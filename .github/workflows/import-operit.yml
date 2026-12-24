@@ -1,0 +1,36 @@
+name: Import Operit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-operit:
+    runs-on: ubuntu-latest
+    env:
+      HOST: github.com
+      SOURCE_REPO: AAswordman/Operit
+    steps:
+      - name: Checkout fuzzy-fishstick
+        uses: actions/checkout@v4
+
+      - name: Shallow clone Operit
+        run: |
+          git clone --depth 1 "https://${{ env.HOST }}/${{ env.SOURCE_REPO }}.git" temp-operit
+          rm -rf temp-operit/.git
+
+      - name: Copy Operit files to root
+        run: |
+          cp -rf temp-operit/* .
+          cp -rf temp-operit/.[!.]* . 2>/dev/null || true
+          rm -rf temp-operit
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add .
+          git commit -m "Import Operit base" || echo "No changes to commit"
+          git push
