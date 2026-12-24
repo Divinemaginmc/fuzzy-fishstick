@@ -20,6 +20,7 @@ jobs:
         run: |
           git clone --depth 1 "https://${{ env.HOST }}/${{ env.SOURCE_REPO }}.git" temp-operit
           rm -rf temp-operit/.git
+          rm -rf temp-operit/.github
 
       - name: Copy Operit files to root
         run: |
