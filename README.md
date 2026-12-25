@@ -1,79 +1,49 @@
 <h1 align="center">
-  <img src="app/src/main/assets/logo.svg" width="48" height="48" align="absmiddle" alt=""> Vexia AI
+  <img src="app/src/main/assets/logo.svg" width="56" height="56" align="absmiddle" alt=""> Vexia AI
 </h1>
 
-<div align="center">
-  <span>English</span>
-  <br>
-  <img src="https://img.shields.io/github/last-commit/AAswordman/Vexia" alt="Last Commit">
-  <img src="https://img.shields.io/badge/Platform-Android_8.0%2B-brightgreen.svg" alt="Platform">
-  <a href="https://github.com/AAswordman/Vexia/releases/latest"><img src="https://img.shields.io/github/v/release/AAswordman/Vexia" alt="Latest Release"></a>
-  <a href="https://github.com/AAswordman/Vexia/stargazers"><img src="https://img.shields.io/github/stars/AAswordman/Vexia" alt="GitHub Stars"></a>
-  <br>
-  <a href="https://vexia.app/"><img src="https://img.shields.io/badge/📖-User_Guide-blue.svg" alt="User Guide"></a>
-  <a href="docs/doc-src/dev-core/CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions Welcome"></a>
-  <a href="https://x.com/VexiaAI"><img src="https://img.shields.io/badge/X-%40VexiaAI-black?logo=x" alt="X"></a>
-</div>
+<p align="center">
+  <b>The open-source AI agent for Android.</b><br>
+  Chat, tools, a terminal, device automation and long-term memory — one agent that does the work instead of describing it.
+</p>
 
-<div align="center">
-  <a href="https://trendshift.io/repositories/14027?utm_source=repository-badge&utm_medium=badge&utm_campaign=badge-repository-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/14027" alt="AAswordman/Vexia | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/daily?language=Kotlin" alt="AAswordman/Vexia | Trendshift Daily #1 (Kotlin)" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/daily" alt="AAswordman/Vexia | Trendshift Daily #2 (All Languages)" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/weekly?language=Kotlin" alt="AAswordman/Vexia | Trendshift Weekly #1 (Kotlin)" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/monthly?language=Kotlin" alt="AAswordman/Vexia | Trendshift" width="250" height="55"/></a>
-</div>
+<p align="center">
+  <a href="https://github.com/Divinemaginmc/fuzzy-fishstick/commits/main"><img src="https://img.shields.io/github/last-commit/Divinemaginmc/fuzzy-fishstick?label=last%20commit" alt="Last commit"></a>
+  <img src="https://img.shields.io/badge/platform-Android%208.0%2B%20%C2%B7%20arm64--v8a-3ddc84?logo=android&logoColor=white" alt="Platform: Android 8.0+, arm64-v8a">
+  <img src="https://img.shields.io/badge/language-Kotlin%20%C2%B7%20Compose-7f52ff?logo=kotlin&logoColor=white" alt="Kotlin and Jetpack Compose">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-blue" alt="License: MITNC-1.0"></a>
+  <a href="https://github.com/Divinemaginmc/fuzzy-fishstick/stargazers"><img src="https://img.shields.io/github/stars/Divinemaginmc/fuzzy-fishstick?color=yellow" alt="GitHub stars"></a>
+  <a href="https://github.com/Divinemaginmc/fuzzy-fishstick/issues"><img src="https://img.shields.io/github/issues/Divinemaginmc/fuzzy-fishstick" alt="Open issues"></a>
+  <a href="https://github.com/Divinemaginmc/fuzzy-fishstick/blob/main/docs/README.md"><img src="https://img.shields.io/badge/docs-read%20the%20guides-blue" alt="Documentation"></a>
+</p>
 
-<div align="center">
-  <img src="docs/assets/readme/vexia-ai-banner-en.webp" width="100%" alt="Vexia AI - AI Agent platform for Android">
-</div>
+<p align="center">
+  <img src="docs/assets/readme/vexia-ai-banner-en.png" alt="Vexia AI — the open-source AI agent for Android" width="100%">
+</p>
 
-## 🚀 Vexia 2: Vexia's Cross-Platform Successor
+---
 
-This repository is Vexia's Android edition. Vexia 2 is a separate second-generation implementation centered on a shared Rust runtime, Flutter clients, and the `vexia2` CLI/TUI. It currently includes implementation or build paths for Android, iOS, Windows, macOS, Linux, and Web, with OpenHarmony support under active development. To follow the cross-platform version, visit [Vexia 2](https://github.com/AAswordman/Vexia2).
+## What Vexia is
 
-<a href="https://github.com/AAswordman/Vexia2">
-  <img src="docs/assets/readme/vexia2-matrix-cards-en.png" width="100%" alt="Vexia 2 cross-platform open-source AI Agent">
-</a>
+Vexia is a source-available AI agent platform for Android. It connects cloud models, custom OpenAI-compatible endpoints and local models to the things a phone can actually do — system capabilities, terminals, browsers, files and project workspaces — so the agent can retrieve information, process files, write and run code, and drive the device itself.
 
-## Introduction
-
-**Vexia AI** is a source-available AI Agent platform for Android that supports cloud and local models, connecting them to Android system capabilities, terminals, browsers, files, and project workspaces to perform real tasks such as information retrieval, file processing, code development, and device automation through tool calling, workflows, and extensions such as ToolPkg, MCP, and Skills.
+Everything runs on the phone. Chats, characters, memories and model configuration stay local; requests go from the device to whichever provider endpoint you configure.
 
 ## Highlights
 
-- **A task-oriented agent workspace**: Work with attachments, workspace context, tool execution progress, file changes, and multi-turn tasks
-- **Your choice of models and services**: Connect cloud models, custom compatible endpoints, and key pools, or use MNN models and GGUF models through llama.cpp
-- **Deep Android and web integration**: Use system capabilities after authorization, operate app interfaces, and read or interact with pages through the built-in browser
-- **Mobile development and terminal environment**: Manage projects, edit code, preview web apps, and use an Ubuntu 24.04 user space, SSH, and SFTP on your phone
-- **Long-term memory and characters**: Manage graph-based memory, chat history, character cards, and multi-character conversations, with an independent set of capabilities assigned to each character
-- **Composable extensions and automation**: Combine tools through the unified marketplace, workflows, and system integrations to create repeatable task flows
+| | |
+|---|---|
+| **A real task workspace** | Attachments, workspace context, live tool-execution progress, file diffs and multi-turn tasks in one conversation |
+| **Any model you like** | Cloud providers, compatible endpoints and key pools, plus local MNN and GGUF inference through llama.cpp |
+| **Deep Android integration** | Accessibility, Shizuku and Root-level automation, screen understanding, and a full built-in browser agent |
+| **A terminal in your pocket** | Ubuntu 24.04 user space via PRoot, SSH/SFTP, Git, SQLite, APKTool and multi-session terminals |
+| **Memory and characters** | Graph memory, hybrid retrieval, character cards and multi-character group chats with per-character tooling |
+| **Composable automation** | ToolPkg extensions, MCP services, Skills and a visual workflow engine, all from one marketplace |
 
-## Feature Showcase
-
-<a href="docs/assets/readme/vexia-agent-task-flow-2400x1000-v3-en.png">
-  <img src="docs/assets/readme/vexia-agent-task-flow-2400x1000-v3-en.png" width="100%" alt="Agent task execution: from request input and tool execution to live preview, debugging, and delivery">
-</a>
-
-<a href="docs/assets/readme/vexia-android-automation-2400x1000-v2-en.png">
-  <img src="docs/assets/readme/vexia-android-automation-2400x1000-v2-en.png" width="100%" alt="Android automation demo">
-</a>
-
-<a href="docs/assets/readme/vexia-memory-multicharacter-chat-2400x1000-v2-en.png">
-  <img src="docs/assets/readme/vexia-memory-multicharacter-chat-2400x1000-v2-en.png" width="100%" alt="Memory and multi-character chat demo">
-</a>
-
-<a href="docs/assets/readme/vexia-workspace-ubuntu-workflow-2400x1000-en.png">
-  <img src="docs/assets/readme/vexia-workspace-ubuntu-workflow-2400x1000-en.png" width="100%" alt="Workspace and Ubuntu workflow demo">
-</a>
-
-<a href="docs/assets/readme/vexia-plugin-ecosystem-agent-creation-2400x1000-v3-en.png">
-  <img src="docs/assets/readme/vexia-plugin-ecosystem-agent-creation-2400x1000-v3-en.png" width="100%" alt="Plugin ecosystem and agent creation demo">
-</a>
-
-## Main Features
+## Main features
 
 <details>
-<summary><b>AI Chat and Models</b></summary>
+<summary><b>AI chat and models</b></summary>
 
 - Add images, audio, video, documents, and workspace files to conversation context
 - Use message branches, chat-history grouping and migration, automatic summaries, context limits, and parallel conversations
@@ -86,7 +56,7 @@ This repository is Vexia's Android edition. Vexia 2 is a separate second-generat
 </details>
 
 <details>
-<summary><b>Tools, Device Automation, and Browser Agent</b></summary>
+<summary><b>Tools, device automation and browser agent</b></summary>
 
 - Use built-in tools for files, networking, search, media, system operations, software management, and development
 - Choose among Allow automatically, Ask every time, and Deny for each tool; the default setting asks for permission
@@ -99,7 +69,7 @@ This repository is Vexia's Android edition. Vexia 2 is a separate second-generat
 </details>
 
 <details>
-<summary><b>Project Workspaces and Terminal</b></summary>
+<summary><b>Project workspaces and terminal</b></summary>
 
 - Start from Web, Android, Flutter, Node.js, TypeScript, Python, Java, Go, and other project templates
 - Use a file tree, code editor, syntax highlighting, live previews, change tracking, backups, and export tools
@@ -112,7 +82,7 @@ This repository is Vexia's Android edition. Vexia 2 is a separate second-generat
 </details>
 
 <details>
-<summary><b>Memory, Characters, and Chat Management</b></summary>
+<summary><b>Memory, characters and chat management</b></summary>
 
 - Manage multiple memory spaces, imported and chunked documents, editable node relationships, and hybrid search
 - Extract information from conversations and attachments, then use temporal, semantic, and relational retrieval for long-term memory
@@ -124,7 +94,7 @@ This repository is Vexia's Android edition. Vexia 2 is a separate second-generat
 </details>
 
 <details>
-<summary><b>Extension Marketplace and Workflows</b></summary>
+<summary><b>Extension marketplace and workflows</b></summary>
 
 - Search, install, and manage scripts, ToolPkg, Skills, and MCP services through one unified marketplace
 - Use the separate prompt and tag marketplace, along with project and Artifact management and publishing flows
@@ -137,7 +107,7 @@ This repository is Vexia's Android edition. Vexia 2 is a separate second-generat
 </details>
 
 <details>
-<summary><b>Voice, Avatars, and Interface</b></summary>
+<summary><b>Voice, avatars and interface</b></summary>
 
 - Use local Chinese and English speech recognition or cloud STT interfaces such as OpenAI and Deepgram
 - Use Android system TTS, local ONNX VITS, custom HTTP services, and multiple cloud TTS providers
@@ -145,92 +115,75 @@ This repository is Vexia's Android edition. Vexia 2 is a separate second-generat
 - Open Vexia from a floating window, chat bubble, home-screen widget, or the Android default assistant entry point
 - Use virtual avatars in DragonBones, WebP, MP4, MMD, glTF/GLB, and FBX formats
 - Customize themes, fonts, chat bubbles, backgrounds, toolbars, Markdown rendering, and layouts
-- Choose Chinese, English, Korean, Spanish, Malay, Indonesian, Brazilian Portuguese, or Romanian, or follow the system language
+- Choose English, Chinese, Korean, Spanish, Malay, Indonesian, Brazilian Portuguese, or Romanian, or follow the system language
 - Optionally enable the LAN Web Chat and HTTP API, which are disabled by default; configure a bearer token and assess the risks of LAN exposure before enabling them
 
 </details>
 
-## Quick Start
+## Quick start
 
 | Item | Description |
 |------|-------------|
-| **System Requirements** | Android 8.0 (API 26) or newer; ARM64 (`arm64-v8a`) devices only |
-| **Resource Usage** | Memory and storage usage depend on the terminal environment, installed tool packages, and local models; reserve space according to each model's documentation |
-| **Download** | Get the latest APK from the [Releases page](https://github.com/AAswordman/Vexia/releases) |
-| **User Guide** | Visit the [Vexia website](https://vexia.app/) for tutorials and examples |
+| **Requirements** | Android 8.0 (API 26) or newer, `arm64-v8a` devices only |
+| **Build** | Kotlin + Jetpack Compose, Gradle; see the [Build Guide](docs/doc-src/dev-core/BUILDING.md) |
+| **First run** | Install the APK, launch Vexia, follow the setup flow to configure a model and grant permissions |
+| **Local models** | MNN models ship through the app; GGUF models are loaded with llama.cpp and need storage headroom |
+| **Resources** | Memory and storage use depend on the terminal environment, installed tool packages and local models |
 
-> **Security notice:** Only download installation packages from the official [Releases page](https://github.com/AAswordman/Vexia/releases) or the [Vexia website](https://vexia.app/). Packages from unknown sources may be modified and may put your data or device at risk.
+> **Security notice:** only install builds you produced yourself or that come from a source you trust. APKs from unknown sources can be modified and put your data and device at risk.
 
-Installation: Download the APK → Install and launch → Follow the setup flow to configure models and permissions → Start using Vexia
+> **Data and network boundaries:** chats, characters, memories and model configurations are stored locally by the app. Cloud-model requests are sent from your device to the provider endpoint you configure; Vexia does not host chat inference. Marketplace, MCP, Skill, speech and drawing features may connect to third-party services. Web Chat/HTTP API are disabled by default — review network exposure and bearer-token settings before enabling them, and use Android intent/broadcast integrations only with trusted apps.
 
-> **Data and network boundaries:** Chats, characters, memories, and model configurations are stored locally by the app. Cloud-model requests are sent from your device to the provider endpoint you configure; Vexia does not host chat inference. Marketplace, MCP, Skill, speech, and drawing features may connect to third-party services. Web Chat/HTTP API are disabled by default; review network exposure and bearer-token settings before enabling them, and use Android intent/broadcast integrations only with trusted apps.
+## Building from source
 
-## Project Evolution
+```bash
+git clone https://github.com/Divinemaginmc/fuzzy-fishstick.git
+cd fuzzy-fishstick
+./gradlew :app:assembleDebug
+```
 
-- **April to August 2025 · From AI chat to tool execution**: Added tool calling, MCP, voice, floating windows, web development, and character cards
-- **September to December 2025 · Deeper device and development integration**: Added the Ubuntu terminal, memory system, MNN, SSH workspaces, GUI automation, and the Skill ecosystem
-- **2026 to present · A mobile agent platform**: Expanded workflows, GGUF local inference, the browser agent, character group chat, Web Chat, ToolPkg, and the unified marketplace
+The full build needs the external `subpack.zip`, `jniLibs.zip` and `libs.zip` archives and an initialised `terminal` submodule; the default local STT model is fetched and verified according to `app/config/stt-model-assets.properties`. The [Build Guide](docs/doc-src/dev-core/BUILDING.md) has the details.
 
-<details>
-<summary><b>View selected release summaries</b></summary>
+| Module | What it provides |
+|---|---|
+| `app` | The Android application: chat, tools, UI, marketplace, workflows |
+| `terminal` | PRoot/terminal runtime used by the workspace |
+| `quickjs` | JavaScript engine for ToolPkg and scripts |
+| `mnn`, `llama` | Local inference backends |
+| `dragonbones`, `mmd`, `fbx` | Avatar renderers |
+| `showerclient` | Screen-streaming client |
 
-- **v1.12.0 · 2026-07-01**: Introduced a unified marketplace and Artifact workflows, enhanced project workspaces and the ToolPkg runtime, expanded language, voice, and media support, and improved crash recovery
-- **v1.11.0 · 2026-05-16**: Added Web Chat, the Artifact marketplace, ToolPkg AI providers and hooks, and improvements to memory, context, and browser automation
-- **v1.10.1 · 2026-04-17**: Upgraded the built-in browser and web automation, added FBX avatars, liquid-glass themes, and a local HTTP chat entry point
-- **v1.10.0 · 2026-03-18**: Added character group chat, AI self-configuration, Ollama/NVIDIA/OpenAI Responses modes, and more development tools
-- **v1.9.1 · 2026-02-20**: Focused fixes for terminals, strict tool calling, remote MCP, memory, and workflows
-- **v1.9.0 · 2026-02-17**: Added mobile web automation, Windows terminal control, the SQLite viewer, and Android workspace templates
-- **v1.8.1 · 2026-02-03**: Added llama.cpp GGUF local inference and expanded interface, backup, Skill, and workspace capabilities
-- **v1.8.0 · 2026-01-13**: Introduced workflows, voice wake triggers, parallel conversations, and automatic backups
-- **v1.7.1 · 2025-12-31**: Added Root virtual displays, the Skill protocol and marketplace, region-based screen recognition, and chat locking
-- **v1.7.0 · 2025-12-19**: Introduced AutoGLM GUI automation and virtual displays
-- **v1.6.4 · 2025-12-12**: Integrated AutoGLM and improved automation status indicators, tool-package environment variables, and debug logs
-- **v1.6.3 · 2025-12-07**: Added native tool calling, multi-model configurations, SSH file systems, and workspace project templates
-- **v1.6.2 · 2025-11-22**: Expanded chat branching and migration, context binding, and academic search
-- **v1.6.1 · 2025-11-16**: Refactored UI rendering and added visual understanding, SSH terminals, automatic summaries, and Deep Search
-- **v1.6.0 · 2025-10-21**: Added MNN local models, intelligent memory, Tasker integration, and desktop pets
-- **v1.5.2 · 2025-10-05**: Improved MCP, workspace `.gitignore` support, camera tools, HTML rendering, and regex filters
-- **v1.5.1 · 2025-09-25**: Added the MCP marketplace, key pools, workspace rollback on chat resend, and manual memory refresh
-- **v1.5.0 · 2025-09-20**: Integrated the Ubuntu 24.04 terminal and Deep Search mode
-- **v1.4.0 · 2025-09-01**: Added parallel tool execution, the character card system, and PNG character card import
-- **v1.3.0 · 2025-08-04**: Added web development, the theme selector, and Anthropic Claude support
-- **v1.2.x · 2025-07**: Added voice conversations, the knowledge base, and DragonBones animation
-- **v1.1.x · 2025-05 to 06**: Added MCP, OCR, floating windows, and Gemini support
-- **v1.0.0 · 2025-04-11**: Released basic AI chat, tool calling, and Shizuku/Root integration
+## Documentation
 
-</details>
+- [Documentation index](docs/README.md)
+- [Contributing guide](docs/doc-src/dev-core/CONTRIBUTING.md)
+- [Build guide](docs/doc-src/dev-core/BUILDING.md)
+- [Script development guide](docs/SCRIPT_DEV_GUIDE.md) — being translated to English
+- [ToolPkg format guide](docs/TOOLPKG_FORMAT_GUIDE.md) — being translated to English
 
-See the [Releases page](https://github.com/AAswordman/Vexia/releases) for complete release notes.
+## Milestones
+
+- **April – August 2025 · From AI chat to tool execution**: tool calling, MCP, voice, floating windows, web development, character cards
+- **September – December 2025 · Deeper device and development integration**: Ubuntu terminal, memory system, MNN, SSH workspaces, GUI automation, the Skill ecosystem
+- **2026 · A mobile agent platform**: workflows, GGUF local inference, the browser agent, character group chat, Web Chat, ToolPkg, the unified marketplace
 
 ## Contributing
 
-Contributions to Vexia's scripts, extensions, documentation, and core features are welcome.
+Contributions to Vexia's scripts, extensions, documentation and core features are welcome — issues and pull requests are read.
 
-- [Contribution Guide](docs/doc-src/dev-core/CONTRIBUTING.md)
-- [Build Guide](docs/doc-src/dev-core/BUILDING.md)
-- [Script Development Guide (Chinese)](docs/SCRIPT_DEV_GUIDE.md)
-- [ToolPkg Format Guide (Chinese)](docs/TOOLPKG_FORMAT_GUIDE.md)
-- Building requires the external `subpack.zip`, `jniLibs.zip`, and `libs.zip` archives and an initialized `terminal` submodule; the default local STT model is fetched and verified according to `app/config/stt-model-assets.properties`
-- Community: [QQ Group](https://qm.qq.com/q/Sa4fKEH7sO) | [Discord](https://discord.gg/sWWErVxpD7)
+- [Contribution guide](docs/doc-src/dev-core/CONTRIBUTING.md)
+- [Build guide](docs/doc-src/dev-core/BUILDING.md)
+- Community: [Discord](https://discord.gg/sWWErVxpD7) · [QQ group](https://qm.qq.com/q/Sa4fKEH7sO)
 
 ### Contributors
 
-<a href="https://github.com/AAswordman/Vexia/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AAswordman/Vexia" alt="Vexia Contributors">
+<a href="https://github.com/Divinemaginmc/fuzzy-fishstick/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Divinemaginmc/fuzzy-fishstick" alt="Vexia contributors">
 </a>
 
 ## Acknowledgements
 
-Thanks to [ChainReactors](https://chainreactors.ai) for providing free security testing support through its Open Source Guardian program and CYBER platform, which helped us review the security of the Vexia marketplace and website.
-
-## Support Development
-
-If Vexia is useful to you, you can voluntarily support ongoing development and basic project operations:
-
-- International support: [Patreon](https://www.patreon.com/c/aaswordsman)
-- Mainland China: [Afdian](https://afdian.com/a/aaswordsman)
-- Support is entirely voluntary and does not unlock features, quotas, updates, answers to questions, or other benefits
-- Choosing not to support does not affect normal use, updates, or access to the source code
+Thanks to [ChainReactors](https://chainreactors.ai) for free security testing support through its Open Source Guardian program and CYBER platform, which helped review the security of the Vexia marketplace and website.
 
 ## License
 
@@ -240,16 +193,14 @@ If Vexia is useful to you, you can voluntarily support ongoing development and b
 
 Earlier releases retain their original terms. See the respective licenses and package metadata for tools, examples, templates, submodules and third-party materials.
 
-## Star History
+## Star history
 
 <div align="center">
   <a href="https://www.star-history.com/#Divinemaginmc/fuzzy-fishstick&Date">
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Divinemaginmc/fuzzy-fishstick&type=Date">
+    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=Divinemaginmc/fuzzy-fishstick&type=Date">
   </a>
 </div>
 
 ---
 
-<div align="center">
-  <sub>Made with ❤️ by the Vexia Team</sub>
-</div>
+<p align="center"><sub>Built by the Vexia team and its contributors.</sub></p>
