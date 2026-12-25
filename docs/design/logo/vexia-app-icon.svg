@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" role="img" aria-label="Vexia app icon">
+  <defs>
+  <linearGradient id="vexiaGradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108">
+    <stop offset="0" stop-color="#4F46E5"/>
+    <stop offset="0.62" stop-color="#312E81"/>
+    <stop offset="1" stop-color="#22D3EE"/>
+  </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" fill="url(#vexiaGradient)"/>
+  <rect x="24" y="27" width="60" height="56" rx="17" fill="#FFFFFF"/>
+  <rect x="13" y="45" width="8" height="20" rx="4" fill="#FFFFFF"/>
+  <rect x="87" y="45" width="8" height="20" rx="4" fill="#FFFFFF"/>
+  <rect x="35" y="41" width="38" height="19" rx="9.5" fill="#1E1B4B"/>
+  <rect x="46" y="67" width="16" height="4.5" rx="2.25" fill="#22D3EE"/>
+</svg>
