@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtLeast
+import com.ai.assistance.vexia.ui.common.components.ToolRunState
 import kotlin.math.max
 
 private const val CANVAS_SINGLE_LINE_TEXT_LIMIT = 160
@@ -54,6 +55,7 @@ internal fun CanvasToolSummaryRow(
     titleColor: Color,
     summaryColor: Color,
     modifier: Modifier = Modifier,
+    runState: ToolRunState? = null,
     onClick: (() -> Unit)? = null,
 ) {
     val density = LocalDensity.current
@@ -88,6 +90,10 @@ internal fun CanvasToolSummaryRow(
         val gap2Px = with(density) { 8.dp.roundToPx().toFloat() }
         val titleMinWidthPx = with(density) { 80.dp.roundToPx() }
         val titleMaxWidthPx = with(density) { 120.dp.roundToPx() }
+        // A run dot takes a fixed gutter at the start of the row; without one the row is unchanged.
+        val dotSizePx = with(density) { 6.dp.roundToPx().toFloat() }
+        val dotGapPx = with(density) { 6.dp.roundToPx().toFloat() }
+        val leadingInsetPx = if (runState != null) dotSizePx + dotGapPx else 0f
 
         val unconstrainedTitleLayout =
             remember(toolName, titleStyle, textMeasurer) {
@@ -114,7 +120,8 @@ internal fun CanvasToolSummaryRow(
             }
 
         val summaryMaxWidth =
-            (widthPx - iconSizePx.toInt() - gap1Px.toInt() - titleWidthPx - gap2Px.toInt())
+            (widthPx - leadingInsetPx.toInt() - iconSizePx.toInt() - gap1Px.toInt() -
+                    titleWidthPx - gap2Px.toInt())
                 .fastCoerceAtLeast(0)
         val summaryLayout =
             remember(measuredSummary, summaryStyle, textMeasurer, summaryMaxWidth) {
@@ -137,8 +144,20 @@ internal fun CanvasToolSummaryRow(
         Canvas(
             modifier = Modifier.fillMaxWidth().height(with(density) { totalHeightPx.toDp() })
         ) {
+            if (runState != null) {
+                drawCircle(
+                    color = runState.color,
+                    radius = dotSizePx / 2f,
+                    center =
+                        Offset(
+                            leadingInsetPx / 2f,
+                            topPaddingPx + contentHeightPx / 2f,
+                        ),
+                )
+            }
+
             val iconTop = topPaddingPx + (contentHeightPx - iconSizePx) / 2f
-            translate(top = iconTop) {
+            translate(left = leadingInsetPx, top = iconTop) {
                 with(iconPainter) {
                     draw(
                         size = Size(iconSizePx, iconSizePx),
@@ -148,7 +167,7 @@ internal fun CanvasToolSummaryRow(
             }
 
             val textTopBase = topPaddingPx.toFloat()
-            val titleX = iconSizePx + gap1Px
+            val titleX = leadingInsetPx + iconSizePx + gap1Px
             val titleY = textTopBase + (contentHeightPx - titleLayout.size.height) / 2f
             drawText(titleLayout, topLeft = Offset(titleX, titleY))
 

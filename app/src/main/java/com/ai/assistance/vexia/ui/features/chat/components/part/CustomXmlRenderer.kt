@@ -56,6 +56,7 @@ import com.ai.assistance.vexia.util.stream.stream
 import java.io.StringReader
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
+import com.ai.assistance.vexia.ui.common.components.ToolRunState
 
 /** 支持多种 XML 标签的自定义渲染器 包含高效的前缀检测，直接解析标签类型 */
 private const val TOOL_PARAM_TOKEN_THRESHOLD = 50
@@ -1092,7 +1093,9 @@ class CustomXmlRenderer(
                 )
             }
 
-        // 特殊处理文件编辑类工具
+        // File-editing tools get their own treatment
+        val runState =
+            if (renderState.isClosed) ToolRunState.Succeeded else ToolRunState.Running
         if (renderState.displayToolName == "apply_file" ||
             renderState.displayToolName == "create_file" ||
             renderState.displayToolName == "edit_file"
@@ -1103,6 +1106,7 @@ class CustomXmlRenderer(
                     params = renderState.paramText,
                     textColor = textColor,
                     modifier = modifier,
+                    runState = runState,
                     enableDialog = enableDialogs
                 )
             } else {
@@ -1111,18 +1115,20 @@ class CustomXmlRenderer(
                     params = renderState.paramText,
                     textColor = textColor,
                     modifier = modifier,
+                    runState = runState,
                     enableDialog = enableDialogs
                 )
             }
         } else {
-            // 对于其他工具，保持原有逻辑
+            // Every other tool keeps the existing compact/detailed split
             if (!renderState.isClosed && paramTokenEstimate > TOOL_PARAM_TOKEN_THRESHOLD) {
                 DetailedToolDisplay(
                         toolName = renderState.rawToolName,
                         params = renderState.paramText,
                         textColor = textColor,
                         modifier = modifier,
-                        enableDialog = enableDialogs  // 传递弹窗启用状态
+                        runState = runState,
+                        enableDialog = enableDialogs
                 )
             } else {
                 CompactToolDisplay(
@@ -1130,7 +1136,8 @@ class CustomXmlRenderer(
                         params = renderState.paramText,
                         textColor = textColor,
                         modifier = modifier,
-                        enableDialog = enableDialogs  // 传递弹窗启用状态
+                        runState = runState,
+                        enableDialog = enableDialogs
                 )
             }
         }
