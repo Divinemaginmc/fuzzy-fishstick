@@ -52,7 +52,7 @@ status: complete
 
 ### `ToolPkg.registerChatMessageMenuItem(definition)`
 
-- **API 版本：** **`1.0.1`**；需要 Operit `1.12.1+4` 或更新版本。
+- **API 版本：** **`1.0.1`**；需要 Vexia `1.12.1+4` 或更新版本。
 - `id`：包内菜单项 ID；宿主内部菜单 ID 会带上容器包名。
 - `title`：必填 `LocalizedText`；本地化解析后若为空，显示 item ID。
 - `icon?`、`order?`：图标名和排序值。
@@ -81,7 +81,7 @@ status: complete
 
 ### `ToolPkg.registerChatRuntimeHook({ id, function })`
 
-- **API 版本：** **`1.0.1`**；需要 Operit `1.12.1+4` 或更新版本。
+- **API 版本：** **`1.0.1`**；需要 Vexia `1.12.1+4` 或更新版本。
 - **事件：** `state_changed`。
 - `chatId`：会话 ID。
 - `slot`：`main` 或 `floating`。

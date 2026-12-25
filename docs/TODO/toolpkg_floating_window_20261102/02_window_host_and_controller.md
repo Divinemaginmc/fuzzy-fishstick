@@ -12,7 +12,7 @@
 
 ## 意图修正
 
-新增插件悬浮窗的宿主与控制器，行为契约逐条对齐 Operit2
+新增插件悬浮窗的宿主与控制器，行为契约逐条对齐 Vexia2
 `RuntimeFloatingWindowController`。
 
 ## 期待的新实现

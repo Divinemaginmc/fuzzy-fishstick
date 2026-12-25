@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/AAswordman/Operit
+fork: https://github.com/AAswordman/Vexia
 ---
 
 # App-Owned OAuth Coordination
@@ -7,13 +7,13 @@ fork: https://github.com/AAswordman/Operit
 ## Existing State
 
 The unshipped implementation placed generic browser callback registration and
-navigation handling in `operit-host-api` and in Flutter's runtime browser
+navigation handling in `vexia-host-api` and in Flutter's runtime browser
 registry. That made an application interaction look like a Core Host
 capability.
 
 ## Intended Change
 
-- Remove `BrowserCallbackHost` and its transport types from `operit-host-api`.
+- Remove `BrowserCallbackHost` and its transport types from `vexia-host-api`.
 - Keep the Core broker service responsible for pending credentials, validation,
   one-time claim, and persisted GitHub authentication.
 - Let the Flutter market dialog present the authorization page and provide its
@@ -24,7 +24,7 @@ capability.
 
 ## Verification
 
-- Search the Operit2 source tree for the removed Host API names.
+- Search the Vexia2 source tree for the removed Host API names.
 - `cargo test --manifest-path apps/cli/Cargo.toml oauth_callback` reaches the
   CLI package, but the package currently fails before tests execute because of
   unrelated Runtime Host Interaction imports, obsolete `setPermissionRequester`

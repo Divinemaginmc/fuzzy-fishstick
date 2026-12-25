@@ -117,7 +117,7 @@
     acceleration: 0.001,
     lastPublishedScore: -1,
     lastPublishedAt: 0,
-    introText: "轻触屏幕或按空格开始",
+    introText: "Tap the screen or press space to start",
   };
 
   var dino = {
@@ -712,10 +712,10 @@
     context.textAlign = "center";
     context.font = "14px 'Microsoft YaHei', sans-serif";
     if (state.crashed) {
-      context.fillText("撞上了，轻触或空格重新开始", VIEWPORT.width / 2, 66);
+      context.fillText("Crashed. Tap or press space to restart", VIEWPORT.width / 2, 66);
       context.fillText("GAME OVER", VIEWPORT.width / 2, 88);
     } else if (state.paused) {
-      context.fillText("已暂停，点击开始/暂停或轻触继续", VIEWPORT.width / 2, 74);
+      context.fillText("Paused. Use start/pause or tap to continue", VIEWPORT.width / 2, 74);
     } else if (!state.running) {
       context.fillText(state.introText, VIEWPORT.width / 2, 74);
     }
@@ -728,7 +728,7 @@
       context.fillStyle = "#535353";
       context.textAlign = "center";
       context.font = "16px 'Microsoft YaHei', sans-serif";
-      context.fillText("正在装载小恐龙资源...", layout.width / 2, layout.height / 2);
+      context.fillText("Loading the dinosaur resources...", layout.width / 2, layout.height / 2);
       context.textAlign = "left";
       return;
     }

@@ -1,6 +1,6 @@
 ---
 title: Issue 842 Gemini 思考参数传递
-fork: https://github.com/tuxKOH/Operit
+fork: https://github.com/tuxKOH/Vexia
 status: complete
 ---
 

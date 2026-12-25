@@ -1,7 +1,7 @@
 ---
 title: 固定 MNN 稳定依赖
 For_Agent: 记录 MNN 原生依赖固定与 PR 合并过程
-fork_repository: "git@github.com:Nyashiiro/Operit-follow-up.git"
+fork_repository: "git@github.com:Nyashiiro/Vexia-follow-up.git"
 ---
 
 # 固定 MNN 稳定依赖
@@ -17,7 +17,7 @@ fork_repository: "git@github.com:Nyashiiro/Operit-follow-up.git"
 - 使用官方最新稳定版 MNN `3.6.1`
 - 使用发布标签背后的不可变提交 `d407447ed56c4121a11ccbd266dc184ca1ead0c2`
 - 将已存在的 `master` 和已知故障提交缓存迁移到稳定提交，避免 Android Studio 复用旧解析结果
-- 强制同步 `OPERIT_MNN_GIT_REF` 缓存，避免旧的 `master` 配置继续生效；后续升级只通过审查后的源码提交完成
+- 强制同步 `VEXIA_MNN_GIT_REF` 缓存，避免旧的 `master` 配置继续生效；后续升级只通过审查后的源码提交完成
 
 ## 作用域
 

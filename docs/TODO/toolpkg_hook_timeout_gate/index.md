@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/tuxKOH/Operit.git
+fork: https://github.com/tuxKOH/Vexia.git
 scope: ToolPkg 聊天输入、Prompt、摘要 Hook 的同步超时门禁与显示设置
 ---
 

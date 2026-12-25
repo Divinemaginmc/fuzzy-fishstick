@@ -1,7 +1,7 @@
 ---
 title: Romanian Locale
-repo: https://github.com/luojiaping/Operit
-upstream: https://github.com/AAswordman/Operit
+repo: https://github.com/luojiaping/Vexia
+upstream: https://github.com/AAswordman/Vexia
 base: 9dbc573002091730a8aafe47c23484e640888819
 status: completed
 ---
@@ -20,8 +20,8 @@ Add Romanian as a complete application locale from the upstream Chinese resource
 
 - `app/src/main/res/values-ro/strings.xml`
 - `app/src/main/res/xml/locales_config.xml`
-- `app/src/main/java/com/ai/assistance/operit/util/LocaleUtils.kt`
-- `app/src/main/java/com/ai/assistance/operit/api/chat/enhance/ConversationService.kt`
+- `app/src/main/java/com/ai/assistance/vexia/util/LocaleUtils.kt`
+- `app/src/main/java/com/ai/assistance/vexia/api/chat/enhance/ConversationService.kt`
 - This TODO directory
 
 No existing locale is removed or renamed. No Gradle build is part of this work.

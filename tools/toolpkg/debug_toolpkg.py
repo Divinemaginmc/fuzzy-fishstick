@@ -15,10 +15,10 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-DEBUG_APP_PACKAGE = "com.ai.assistance.operit.debug"
-RELEASE_APP_PACKAGE = "com.ai.assistance.operit"
+DEBUG_APP_PACKAGE = "com.ai.assistance.vexia.debug"
+RELEASE_APP_PACKAGE = "com.ai.assistance.vexia"
 SUPPORTED_APP_PACKAGES = (DEBUG_APP_PACKAGE, RELEASE_APP_PACKAGE)
-APP_PACKAGE_ENV = "OPERIT_APP_PACKAGE"
+APP_PACKAGE_ENV = "VEXIA_APP_PACKAGE"
 MANIFEST_FILENAMES = ("manifest.json", "manifest.hjson")
 DEFAULT_LOG_WAIT_SECONDS = 6
 LOGCAT_TAGS = (
@@ -34,7 +34,7 @@ MAIN_PATTERN = re.compile(
     r'^\s*["\']?main["\']?\s*:\s*["\']([^"\']+)["\']',
     re.MULTILINE,
 )
-SKIP_DIR_NAMES = {".git", "__pycache__", ".backup", "backup", ".operit"}
+SKIP_DIR_NAMES = {".git", "__pycache__", ".backup", "backup", ".vexia"}
 SKIP_FILE_NAMES = {".DS_Store", "Thumbs.db"}
 
 
@@ -192,7 +192,7 @@ def safe_remote_file_name(package_id: str) -> str:
 
 def build_temp_archive(source: ToolPkgSource) -> Path:
     archive_name = safe_remote_file_name(source.package_id)
-    temp_dir = tempfile.mkdtemp(prefix="operit-toolpkg-debug-")
+    temp_dir = tempfile.mkdtemp(prefix="vexia-toolpkg-debug-")
     archive_path = Path(temp_dir) / archive_name
 
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -283,17 +283,17 @@ def resolve_app_package(
             raise ToolPkgDebugError(
                 f"Application package is not installed on {device_serial}: {configured_package}"
             )
-        print(f"Using Operit application package: {configured_package}")
+        print(f"Using Vexia application package: {configured_package}")
         return configured_package
 
     for app_package in SUPPORTED_APP_PACKAGES:
         if _is_app_package_installed(device_serial, app_package):
-            print(f"Using Operit application package: {app_package}")
+            print(f"Using Vexia application package: {app_package}")
             return app_package
 
     supported = ", ".join(SUPPORTED_APP_PACKAGES)
     raise ToolPkgDebugError(
-        f"Neither supported Operit application package is installed on {device_serial}: {supported}"
+        f"Neither supported Vexia application package is installed on {device_serial}: {supported}"
     )
 
 
@@ -371,7 +371,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Package a ToolPkg folder or use an existing .toolpkg archive, push it to the "
-            "device external packages directory, and trigger Operit's debug install flow."
+            "device external packages directory, and trigger Vexia's debug install flow."
         )
     )
     parser.add_argument(
@@ -389,8 +389,8 @@ def parse_args() -> argparse.Namespace:
         dest="app_package",
         default=None,
         help=(
-            "Operit applicationId to debug. Supports com.ai.assistance.operit.debug and "
-            "com.ai.assistance.operit; defaults to OPERIT_APP_PACKAGE or automatic Debug-first detection."
+            "Vexia applicationId to debug. Supports com.ai.assistance.vexia.debug and "
+            "com.ai.assistance.vexia; defaults to VEXIA_APP_PACKAGE or automatic Debug-first detection."
         ),
     )
     parser.add_argument(
@@ -401,10 +401,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--log-wait-seconds",
         type=int,
-        default=int(os.environ.get("OPERIT_LOG_WAIT_SECONDS", DEFAULT_LOG_WAIT_SECONDS)),
+        default=int(os.environ.get("VEXIA_LOG_WAIT_SECONDS", DEFAULT_LOG_WAIT_SECONDS)),
         help=(
             "Seconds to wait after sending the install broadcast before dumping logcat. "
-            "Defaults to OPERIT_LOG_WAIT_SECONDS or 6."
+            "Defaults to VEXIA_LOG_WAIT_SECONDS or 6."
         ),
     )
     return parser.parse_args()

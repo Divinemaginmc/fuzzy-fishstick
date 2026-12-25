@@ -1,7 +1,7 @@
 import deepSeekHarnessDashboard from "./ui/deepseek_harness_dashboard/index.ui.js";
 
 const DEEPSEEK_HARNESS_ROUTE =
-  "toolpkg:com.operit.sidebar_deepseek_harness:ui:deepseek_harness_dashboard";
+  "toolpkg:com.vexia.sidebar_deepseek_harness:ui:deepseek_harness_dashboard";
 
 export function registerToolPkg(): boolean {
   ToolPkg.registerUiRoute({
@@ -12,7 +12,6 @@ export function registerToolPkg(): boolean {
     params: {},
     keepAlive: true,
     title: {
-      zh: "DeepSeek Harness",
       en: "DeepSeek Harness",
     },
   });
@@ -22,7 +21,6 @@ export function registerToolPkg(): boolean {
     route: DEEPSEEK_HARNESS_ROUTE,
     surface: "main_sidebar_plugins",
     title: {
-      zh: "DeepSeek Harness",
       en: "DeepSeek Harness",
     },
     icon: Icons.Code,

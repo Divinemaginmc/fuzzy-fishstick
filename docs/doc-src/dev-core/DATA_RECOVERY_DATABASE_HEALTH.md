@@ -10,7 +10,7 @@
 - SQL 输入、预设查询和执行结果
 - 文件管理提示
 - 恢复完成后启动主应用
-- `com.ai.assistance.operit.action.OPEN_DATA_RECOVERY` intent action
+- `com.ai.assistance.vexia.action.OPEN_DATA_RECOVERY` intent action
 
 配置和数据库检测区域追加在 SQL 执行器之后，不改变现有入口、数据路径和操作语义。
 

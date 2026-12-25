@@ -1,6 +1,6 @@
 ---
-fork_repository: https://github.com/luojiaping/Operit.git
-base_pr: https://github.com/AAswordman/Operit/pull/950
+fork_repository: https://github.com/luojiaping/Vexia.git
+base_pr: https://github.com/AAswordman/Vexia/pull/950
 working_branch: fix/token-statistics
 ---
 

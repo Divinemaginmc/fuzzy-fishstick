@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerToolPkg = registerToolPkg;
 const index_ui_js_1 = __importDefault(require("./ui/deepseek_harness_dashboard/index.ui.js"));
-const DEEPSEEK_HARNESS_ROUTE = "toolpkg:com.operit.sidebar_deepseek_harness:ui:deepseek_harness_dashboard";
+const DEEPSEEK_HARNESS_ROUTE = "toolpkg:com.vexia.sidebar_deepseek_harness:ui:deepseek_harness_dashboard";
 function registerToolPkg() {
     ToolPkg.registerUiRoute({
         id: "deepseek_harness_dashboard",
@@ -15,7 +15,6 @@ function registerToolPkg() {
         params: {},
         keepAlive: true,
         title: {
-            zh: "DeepSeek Harness",
             en: "DeepSeek Harness",
         },
     });
@@ -24,7 +23,6 @@ function registerToolPkg() {
         route: DEEPSEEK_HARNESS_ROUTE,
         surface: "main_sidebar_plugins",
         title: {
-            zh: "DeepSeek Harness",
             en: "DeepSeek Harness",
         },
         icon: Icons.Code,

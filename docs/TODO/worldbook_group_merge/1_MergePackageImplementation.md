@@ -11,9 +11,9 @@ status: completed
 
 ## 变更
 
-从下载的 `com.operit.worldbook_plus.toolpkg` 同步分组的源码和已编译产物，
-保留稳定的包 ID。将归档内依赖 `com.operit.worldbook_plus` 的 UI 路由改为
-`com.operit.worldbook`，避免安装后导航到不存在的路由。
+从下载的 `com.vexia.worldbook_plus.toolpkg` 同步分组的源码和已编译产物，
+保留稳定的包 ID。将归档内依赖 `com.vexia.worldbook_plus` 的 UI 路由改为
+`com.vexia.worldbook`，避免安装后导航到不存在的路由。
 
 ## 预期结果
 

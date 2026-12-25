@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 status: device-smoke-passed
 last_reviewed: 2026-11-05
 ---

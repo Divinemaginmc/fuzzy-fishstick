@@ -18,11 +18,11 @@ function kotlinScript(path, functionName) {
 }
 
 const runtimeSource = kotlinScript(
-    'app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsInitRuntimeScriptBuilder.kt',
+    'app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsInitRuntimeScriptBuilder.kt',
     'buildRuntimeToolCallScript'
 );
 const toolsSource = kotlinScript(
-    'app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsTools.kt',
+    'app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsTools.kt',
     'getJsToolsDefinition'
 );
 const packageSources = [
@@ -45,16 +45,16 @@ function harness(handlers, packagePath = packageSources[0]) {
     const sandbox = {
         exports: {},
         console: { log() {}, error() {} },
-        OPERIT_CLEAN_ON_EXIT_DIR: '/operit/clean',
+        VEXIA_CLEAN_ON_EXIT_DIR: '/vexia/clean',
         getToolSessionId: () => toolSessionId,
         getChatId: () => { throw new Error('terminal must use its tool-session identity'); },
-        __operitToolPkgApi: {
+        __vexiaToolPkgApi: {
             namespace: (_name, value) => value,
             method: () => ({ since: (_version, implementation) => implementation })
         }
     };
     sandbox.window = sandbox;
-    sandbox.__operitExpose = (name, value) => { sandbox[name] = value; };
+    sandbox.__vexiaExpose = (name, value) => { sandbox[name] = value; };
     const toolHandlers = {
         create_terminal_session: (params) => final({
             success: true,
@@ -182,7 +182,7 @@ for (const packagePath of packageSources) {
         const h = harness({
             execute_in_terminal_session: (params) => final({ success: false, dataType: 'terminal_command_result',
                 message: 'Command exited with code 3',
-                data: { command: params.command, output: params.command.match(/__OPERIT_TERMINAL_WAIT_DONE_\d+_\d+__/u)[0],
+                data: { command: params.command, output: params.command.match(/__VEXIA_TERMINAL_WAIT_DONE_\d+_\d+__/u)[0],
                     exitCode: 3, sessionId: params.session_id, timedOut: false, sessionAlive: false }
             })
         }, packagePath);
@@ -261,7 +261,7 @@ for (const packagePath of packageSources) {
     test(`${packagePath}: observing the marker preserves the successful wait result shape`, async () => {
         const h = harness({
             execute_in_terminal_session: (params) => {
-                const marker = params.command.match(/__OPERIT_TERMINAL_WAIT_DONE_\d+_\d+__/u);
+                const marker = params.command.match(/__VEXIA_TERMINAL_WAIT_DONE_\d+_\d+__/u);
                 assert.ok(marker);
                 return final({ success: true, data: { command: params.command, output: marker[0], exitCode: 0, sessionId: params.session_id, timedOut: false, sessionAlive: true } });
             }

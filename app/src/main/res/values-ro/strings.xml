@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Operit AI</string>
+    <string name="app_name">Vexia AI</string>
     <string name="accessibility_service_description">Utilizat pentru a obțineUIIerarhie, pentruAIAsistentul oferă capacități mai rapide de analiză a interfeței și nu colectează sau stochează nicio informație personală.</string>
 
-    <!-- 模型选择器相关 -->
+    <!-- Model selector -->
     <string name="model_selector_title">Selectarea configurației modelului</string>
     <string name="model_selector_toggle">Afișează selectorul de modele</string>
     <string name="model_selector_toggle_desc">În partea de sus a ferestrei de chat se afișează selectorul de configurații ale modelului, pentru a facilita comutarea rapidă între diferite configurații ale modelului</string>
@@ -128,7 +128,7 @@
     <string name="package_category_plugin">Plugin</string>
     <string name="desktop_pet_start">Pornește animalul de companie de pe birou</string>
 
-    <!-- 工作流相关 -->
+    <!-- Workflows -->
     <string name="workflow_list_title">Lista fluxurilor de lucru</string>
     <string name="workflow_create">Crearea unui flux de lucru</string>
     <string name="workflow_name">Denumirea fluxului de lucru</string>
@@ -333,24 +333,24 @@
 
     <string name="error_title">Eroare</string>
 
-    <!-- 附件面板 -->
+    <!-- Attachment panel -->
     <string name="screen_content">Conținutul ecranului</string>
     <string name="current_notifications">Anunțuri actuale</string>
     <string name="current_location">Poziția curentă</string>
     <string name="screen_ocr_select">Selectare și recunoaștere</string>
 
-    <!-- 模型建议对话框 -->
+    <!-- Model suggestion dialog -->
     <string name="model_suggestion_title">Recomandări privind modelul</string>
     <string name="model_suggestion_message">S-a detectat că modelul pe care îl utilizați în prezent are o capacitate redusă, ceea ce va afecta experiența de utilizare. Vă recomandăm să treceți la un alt model cu performanțe mai bune.</string>
     <string name="change_model">Schimbarea modelului</string>
     <string name="ignore">Ignorare</string>
 
-    <!-- 权限请求 -->
+    <!-- Permission requests -->
     <string name="requested_operation">Operațiunea solicitată</string>
     <string name="used_tool">Instrumentele utilizate</string>
     <string name="tool_category">Categorii de instrumente</string>
 
-    <!-- 助手配置界面 -->
+    <!-- Assistant configuration screen -->
     <string name="assistant_config_title">Configurarea asistentului</string>
     <string name="import_model">Importarea modelului</string>
     <string name="scan_user_models">Modelul utilizatorului scanat</string>
@@ -404,7 +404,7 @@
     <string name="avatar_custom_type_edit_title">Editare tipuri personalizate</string>
     <string name="avatar_custom_type_key">Tasta de tip</string>
     <string name="avatar_custom_type_key_hint">Sunt permise doar litere mici, cifre,_ și -. După normalizare, key:%1$s</string>
-    <string name="avatar_empty_value_placeholder">&lt;Gol&gt;</string>
+    <string name="avatar_empty_value_placeholder">&lt;gol&gt;</string>
     <string name="avatar_custom_type_prompt_hint_label">Explicații privind cuvintele-cheie</string>
     <string name="avatar_custom_type_prompt_hint_help">Acest mesaj va fi inserat în masa de lucru/Avatarul vocal mood În reguli, se precizează în ce situații trebuie utilizat acest tip de model de ghidare.</string>
     <string name="avatar_emotion_mapping_title">Corelarea expresiilor faciale</string>
@@ -525,7 +525,7 @@
     <string name="voice_keyword_attachments_add_item_title">Adăugare element atașat</string>
     <string name="voice_keyword_attachments_type_label">Tip</string>
 
-    <!-- 用于NavItem类的标识符 -->
+    <!-- Identifiers used by the NavItem class -->
     <string name="shizuku_commands">Acordarea drepturilor</string>
     <string name="tool_permissions">Setări privind permisiunile instrumentelor</string>
     <string name="about">Despre</string>
@@ -538,7 +538,7 @@
     <string name="go_to_chat_management">Accesați gestionarea conversațiilor</string>
     <string name="maybe_later">Nu se procesează momentan</string>
 
-    <!-- 聊天记录管理界面 -->
+    <!-- Chat history management screen -->
     <string name="chat_history_manager">Gestionarea istoricului conversațiilor</string>
     <string name="export_chat_history">Exportarea istoricului conversațiilor</string>
     <string name="import_chat_history">Importarea istoricului conversațiilor</string>
@@ -554,7 +554,7 @@
     <string name="danger_zone">Zonă periculoasă</string>
     <string name="chat_statistics">Statistici privind istoricul conversațiilor</string>
     <string name="current_chats">În prezent, există în total %1$d Istoric de conversație</string>
-    <string name="backup_location">Fișierele de rezervă sunt salvate în folderul „Descărcări”/Operit/backupîn folderul „”</string>
+    <string name="backup_location">Fișierele de rezervă sunt salvate în folderul „Descărcări”/Vexia/backupîn folderul „”</string>
     <string name="faq_backup">Întrebări frecvente</string>
     <string name="history_filter_role_card">Clasificare după cărțile de personaj</string>
     <string name="history_filter_role_card_desc">Carte de personaj-Dosar-Clasificarea pe trei niveluri a dialogurilor</string>
@@ -584,13 +584,13 @@
     <string name="termux_setup_guide">Termux Ghidul de configurare</string>
 
     <!-- About Screen -->
-    <string name="about_title">Despre Operit AI</string>
+    <string name="about_title">Despre Vexia AI</string>
     <string name="about_version">Versiune: %1$s</string>
-    <string name="about_description">Operit AIEste o aplicație de asistență inteligentă, care ajută utilizatorii să-și folosească dispozitivele mai eficient, oferind funcții precum analiza interfeței și conversații prin chat.</string>
+    <string name="about_description">Vexia AIEste o aplicație de asistență inteligentă, care ajută utilizatorii să-și folosească dispozitivele mai eficient, oferind funcții precum analiza interfeței și conversații prin chat.</string>
     <string name="about_developer">Dezvoltator: &lt;a href="https://github.com/AAswordman"&gt;AAswordman&lt;/a&gt;</string>
     <string name="about_contact">Contactați-ne: aaswordsman@foxmail.com</string>
-    <string name="about_website">&lt;a href="https://github.com/AAswordman/Operit"&gt;GitHub: https://github.com/AAswordman/Operit&lt;/a&gt;</string>
-    <string name="about_copyright">© 2025 - 2026 Operit. Toate drepturile rezervate.</string>
+    <string name="about_website">&lt;a href="https://github.com/AAswordman/Vexia"&gt;GitHub: https://github.com/AAswordman/Vexia&lt;/a&gt;</string>
+    <string name="about_copyright">© 2025 - 2026 Vexia. Toate drepturile rezervate.</string>
     <string name="star_on_github">în GitHub Dă un clic pe Star</string>
     <string name="update_log">Jurnalul de actualizări</string>
     <string name="app_logo_description">Pictograma aplicației</string>
@@ -609,7 +609,7 @@
     <string name="network_status_label">Starea rețelei</string>
 
     <!-- Configuration Screen -->
-    <string name="config_title">Operit AI asistent</string>
+    <string name="config_title">Vexia AI asistent</string>
     <string name="config_description">Utilizare DeepSeek API Key, sau să configurați alte servicii de modelare</string>
     <string name="config_api_key_label">APICheie</string>
     <string name="config_api_key_placeholder">DeepSeek APICheie</string>
@@ -629,7 +629,7 @@
     <string name="onboarding_config_api_key_invalid">API Key Sau formatul setului de chei este incorect; vă rugăm să verificați și să încercați din nou</string>
     <string name="onboarding_config_apply_failed">Salvarea sau aplicarea configurației modelului a eșuat. Vă rugăm să încercați din nou.</string>
 
-    <!-- 一键配置相关 -->
+    <!-- One-tap setup -->
     <string name="one_click_config_title">Configurare cu un singur clic</string>
     <string name="one_click_config_loading">Se preiau informațiile de configurare...</string>
     <string name="one_click_config_success">Configurarea cu un singur clic a reușit!</string>
@@ -668,7 +668,7 @@
 
     <!-- Plugin Loading Screen -->
     <string name="plugin_skip">Sari peste</string>
-    <string name="plugin_app_name">OPERIT</string>
+    <string name="plugin_app_name">VEXIA</string>
     <string name="plugin_status">A fost lansat: %1$d / %2$d</string>
     <string name="plugin_loading_status_title">Starea de încărcare a pluginului</string>
     <string name="plugin_loading_success">S-a încărcat cu succes</string>
@@ -815,7 +815,7 @@
     <string name="overlay_permission_denied">Nu s-a obținut permisiunea pentru fereastra plutitoare, astfel încât aceasta nu poate fi afișată</string>
     <string name="close_floating_window">Închide fereastra plutitoare</string>
 
-    <!-- 麦克风权限 -->
+    <!-- Microphone permission -->
     <string name="microphone_permission">Permisiuni pentru microfon</string>
     <string name="microphone_permission_required">Este necesară autorizarea pentru microfon</string>
     <string name="microphone_permission_desc">Permite aplicației să înregistreze sunet, pentru introducerea vocală și recunoașterea vocală</string>
@@ -971,13 +971,13 @@
     <string name="feature_unavailable">Nu poate fi utilizatADBFuncții de comandă</string>
     <string name="thinking_process">Procesul de gândire</string>
 
-    <!-- 内置Shizuku -->
+    <!-- Bundled Shizuku -->
     <string name="install_from_store">Instalare din magazinul de aplicații Shizuku</string>
     <string name="install_bundled">Instalarea versiunii integrate (v%1$s)</string>
     <string name="installing_bundled">Se instalează funcția integratăShizuku, vă rugăm să acordați permisiunea de instalare</string>
     <string name="install_failed">Instalare integratăShizukuDacă nu funcționează, încercați să instalați aplicația din magazinul de aplicații</string>
 
-    <!-- 用户偏好 -->
+    <!-- User preferences -->
     <string name="user_preferences_guide">Setări personalizate</string>
     <string name="user_preferences">Setări de preferințe ale utilizatorului</string>
     <string name="user_preferences_settings">Date de utilizator (user.md)</string>
@@ -1019,7 +1019,7 @@
     <string name="quick_plugin_creator_title">Creează-ți rapid pluginul</string>
     <string name="quick_plugin_creator_desc">Nu găsești pluginul dorit nici în cele preinstalate, nici în magazin? Creează-l tu însuți!</string>
     <string name="quick_plugin_creator_step1_title">1. Actualizare sau descărcare de pachete de creație Skill</string>
-    <string name="quick_plugin_creator_step1_desc">După ce faceți clic pe buton, descărcarea va începe automat `install_or_update.js`, și apelează operit_editor al debug_run_sandbox_script Efectuați instalarea sau actualizarea.</string>
+    <string name="quick_plugin_creator_step1_desc">După ce faceți clic pe buton, descărcarea va începe automat `install_or_update.js`, și apelează vexia_editor al debug_run_sandbox_script Efectuați instalarea sau actualizarea.</string>
     <string name="quick_plugin_creator_run_setup">Descărcare și execuție automată</string>
     <string name="quick_plugin_creator_pull_skill_update">Trage Skill Actualizare</string>
     <string name="quick_plugin_creator_setup_success">Creație de pachete Skill Instalarea sau actualizarea s-a finalizat</string>
@@ -1053,7 +1053,7 @@
     <string name="copy_path">Copiază calea</string>
     <string name="path_copied_to_clipboard">Calea a fost copiată în clipboard</string>
     <string name="open_file_manager">Deschideți managerul de fișiere</string>
-    <string name="navigate_to_external_files">Vă rugăm să accesațiAndroid/data/com.ai.assistance.operit/files/packagesCuprins</string>
+    <string name="navigate_to_external_files">Vă rugăm să accesațiAndroid/data/com.ai.assistance.vexia/files/packagesCuprins</string>
     <string name="package_js_only">Se acceptă doar JavaScript(.js) și ToolPkg(.toolpkg) Document</string>
     <string name="package_script_only">Se acceptă doar HJSON(.hjson),JavaScript(.js) și TypeScript(.ts) Document</string>
     <string name="plugin_toolpkg_only">Se acceptă doar ToolPkg(.toolpkg) Document</string>
@@ -1108,18 +1108,18 @@
     <string name="language_changing">Se efectuează schimbarea limbii...</string>
     <string name="language_changed">Limba a fost modificată; aplicația se repornește</string>
 
-    <!-- 用户协议界面 -->
+    <!-- User agreement screen -->
     <string name="agreement_title">Termenii și condițiile de utilizare și politica de confidențialitate</string>
     <string name="agreement_subtitle">Vă rugăm să citiți cu atenție și să acceptați următoarele condiții înainte de utilizare.</string>
     <string name="agreement_version">Versiunea acordului:%1$s</string>
     <string name="agreement_human_readable_title">Versiunea simplificată a acordului (nu este versiunea juridică)</string>
-    <string name="agreement_human_readable_content">Descrierea limitelor serviciului:Operit Nu se oferă servicii de interacțiune emoțională antropomorfă destinate publicului larg.Operit Este un client open-source care rulează local pe dispozitivul utilizatorului; nu operează servicii de inferență a modelelor, nu găzduiește sesiuni de chat sau date de interacțiune și nu distribuie utilizatorilor datele de autentificare ale modelelor partajate. Solicitările către modelele din cloud sunt trimise direct de pe dispozitiv către furnizorul de modele selectat, utilizând datele de autentificare configurate de utilizator, iar datele relevante sunt supuse regulilor respectivului furnizor; modelele locale efectuează inferența în interiorul dispozitivului.\n\nAceastă aplicație poate accesa fișiere, terminalul, funcțiile de automatizare,Root,ADB și capacități precum extensiile. Vă rugăm să verificați conținutul înainte de a efectua operațiunile, să faceți o copie de rezervă a datelor importante și să acordați permisiunile cu prudență; orice pierderi legate de dispozitiv, date, conturi sau de altă natură, cauzate de acțiunile utilizatorului, configurația utilizatorului, serviciile terțe sau extensiile terțe, vor fi gestionate de către persoana care a efectuat operațiunea, în conformitate cu legislația aplicabilă.\n\nPlugin-uri, scripturi și alte elemente de la terți disponibile pe piața de plugin-uri,Skill, kiturile de instrumente și alte conținuturi, ale căror drepturi de autor și responsabilități aferente aparțin autorilor sau titularilor de drepturi menționați. Prezentarea sau instalarea pe piață nu implică Operit Nu oferim nicio garanție, aviz de conformitate sau drepturi asupra acestui conținut. Vă rugăm să verificați personal statutul licenței și al drepturilor înainte de utilizare, modificare, publicare sau redistribuire.</string>
+    <string name="agreement_human_readable_content">Descrierea limitelor serviciului:Vexia Nu se oferă servicii de interacțiune emoțională antropomorfă destinate publicului larg.Vexia Este un client open-source care rulează local pe dispozitivul utilizatorului; nu operează servicii de inferență a modelelor, nu găzduiește sesiuni de chat sau date de interacțiune și nu distribuie utilizatorilor datele de autentificare ale modelelor partajate. Solicitările către modelele din cloud sunt trimise direct de pe dispozitiv către furnizorul de modele selectat, utilizând datele de autentificare configurate de utilizator, iar datele relevante sunt supuse regulilor respectivului furnizor; modelele locale efectuează inferența în interiorul dispozitivului.\n\nAceastă aplicație poate accesa fișiere, terminalul, funcțiile de automatizare,Root,ADB și capacități precum extensiile. Vă rugăm să verificați conținutul înainte de a efectua operațiunile, să faceți o copie de rezervă a datelor importante și să acordați permisiunile cu prudență; orice pierderi legate de dispozitiv, date, conturi sau de altă natură, cauzate de acțiunile utilizatorului, configurația utilizatorului, serviciile terțe sau extensiile terțe, vor fi gestionate de către persoana care a efectuat operațiunea, în conformitate cu legislația aplicabilă.\n\nPlugin-uri, scripturi și alte elemente de la terți disponibile pe piața de plugin-uri,Skill, kiturile de instrumente și alte conținuturi, ale căror drepturi de autor și responsabilități aferente aparțin autorilor sau titularilor de drepturi menționați. Prezentarea sau instalarea pe piață nu implică Vexia Nu oferim nicio garanție, aviz de conformitate sau drepturi asupra acestui conținut. Vă rugăm să verificați personal statutul licenței și al drepturilor înainte de utilizare, modificare, publicare sau redistribuire.</string>
     <string name="agreement_serious_title">Versiunea riguroasă a acordului juridic</string>
     <string name="agreement_serious_content">
-        &lt;p&gt;&lt;b&gt;Operit Termenii și condițiile de utilizare și politica de confidențialitate&lt;/b&gt;&lt;br&gt;Versiune:2026-07-15; Data prevăzută pentru intrarea în vigoare:2026 an 7 Luna 15 Zi.&lt;/p&gt;
-        &lt;p&gt;&lt;b&gt;1. Domeniul de aplicare și versiunea acordului&lt;/b&gt;&lt;br&gt;Prezentul acord se aplică Operit Publicat oficial Android Aplicația și funcțiile sale opționale online. Utilizarea acestei aplicații înseamnă că ați citit și ați acceptat versiunea actuală. La lansare, aplicația înregistrează versiunea acordului pe care ați confirmat-o; în cazul unor actualizări substanțiale ale acordului, aplicația vă va solicita să confirmați din nou înainte de a putea continua utilizarea. Licența codului sursă deschis din depozit se găsește în directorul rădăcină &lt;code&gt;LICENSE&lt;/code&gt; prezentat GNU Licența publică generală largă, ediția a treia (LGPLv3); prezentul acord nu exclude și nu limitează drepturile care vă sunt conferite de legislația aplicabilă și de licențele open source.&lt;/p&gt;
-        &lt;p&gt;&lt;b&gt;2. Poziționarea produsului și serviciile terțe&lt;/b&gt;&lt;br&gt;Operit Este un software client open-source, care nu oferă funcții de inferență sau partajare pentru modelele lingvistice de mari dimensiuni API Key, redirecționarea cererilor de chat sau stocarea în cloud a istoricului conversațiilor. Modelul cloud, funcțiile vocale în cloud, căutarea, desenarea,MCP Alte funcții de rețea pot fi selectate, configurate și activate la alegerea dumneavoastră. Atunci când utilizați aceste servicii, datele vor fi transmise direct furnizorului de servicii respectiv și vor fi supuse termenilor și condițiilor de utilizare, precum și politicii de confidențialitate ale acestuia. Este responsabilitatea dumneavoastră să evaluați securitatea, legalitatea și adecvarea furnizorului de servicii, a modelului, a punctelor de acces și a extensiilor, precum și să păstrați în siguranță datele de autentificare corespunzătoare.&lt;/p&gt;
-        &lt;p&gt;&lt;b&gt;3. Prelucrarea datelor și confidențialitatea&lt;/b&gt;&lt;br&gt;Istoric de conversații, fișe de personaj, amintiri, configurații de modele și API Key De obicei, acestea sunt stocate în datele aplicației de pe dispozitiv. Puteți exporta, face copii de rezervă, încărca fișiere, utiliza funcții de rețea ale unor terți sau transmite către surse externe HTTP Atunci când trimiteți o solicitare de serviciu, datele relevante vor fi copiate, transmise sau divulgate în funcție de acțiunile dumneavoastră. Piață, anunțuri, verificarea actualizărilor,GitHub Funcțiile de autentificare și publicare vor accesa Operit,GitHub sau resurse terțe relevante; aceste funcții nu transmit cererile către modelul de chat. Vă rugăm să vă gestionați datele și datele de autentificare ținând cont de setările de securitate ale dispozitivului, de termenii și condițiile serviciilor terțe și de prezentul acord.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Vexia Termenii și condițiile de utilizare și politica de confidențialitate&lt;/b&gt;&lt;br&gt;Versiune:2026-07-15; Data prevăzută pentru intrarea în vigoare:2026 an 7 Luna 15 Zi.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;1. Domeniul de aplicare și versiunea acordului&lt;/b&gt;&lt;br&gt;Prezentul acord se aplică Vexia Publicat oficial Android Aplicația și funcțiile sale opționale online. Utilizarea acestei aplicații înseamnă că ați citit și ați acceptat versiunea actuală. La lansare, aplicația înregistrează versiunea acordului pe care ați confirmat-o; în cazul unor actualizări substanțiale ale acordului, aplicația vă va solicita să confirmați din nou înainte de a putea continua utilizarea. Licența codului sursă deschis din depozit se găsește în directorul rădăcină &lt;code&gt;LICENSE&lt;/code&gt; prezentat GNU Licența publică generală largă, ediția a treia (LGPLv3); prezentul acord nu exclude și nu limitează drepturile care vă sunt conferite de legislația aplicabilă și de licențele open source.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;2. Poziționarea produsului și serviciile terțe&lt;/b&gt;&lt;br&gt;Vexia Este un software client open-source, care nu oferă funcții de inferență sau partajare pentru modelele lingvistice de mari dimensiuni API Key, redirecționarea cererilor de chat sau stocarea în cloud a istoricului conversațiilor. Modelul cloud, funcțiile vocale în cloud, căutarea, desenarea,MCP Alte funcții de rețea pot fi selectate, configurate și activate la alegerea dumneavoastră. Atunci când utilizați aceste servicii, datele vor fi transmise direct furnizorului de servicii respectiv și vor fi supuse termenilor și condițiilor de utilizare, precum și politicii de confidențialitate ale acestuia. Este responsabilitatea dumneavoastră să evaluați securitatea, legalitatea și adecvarea furnizorului de servicii, a modelului, a punctelor de acces și a extensiilor, precum și să păstrați în siguranță datele de autentificare corespunzătoare.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;3. Prelucrarea datelor și confidențialitatea&lt;/b&gt;&lt;br&gt;Istoric de conversații, fișe de personaj, amintiri, configurații de modele și API Key De obicei, acestea sunt stocate în datele aplicației de pe dispozitiv. Puteți exporta, face copii de rezervă, încărca fișiere, utiliza funcții de rețea ale unor terți sau transmite către surse externe HTTP Atunci când trimiteți o solicitare de serviciu, datele relevante vor fi copiate, transmise sau divulgate în funcție de acțiunile dumneavoastră. Piață, anunțuri, verificarea actualizărilor,GitHub Funcțiile de autentificare și publicare vor accesa Vexia,GitHub sau resurse terțe relevante; aceste funcții nu transmit cererile către modelul de chat. Vă rugăm să vă gestionați datele și datele de autentificare ținând cont de setările de securitate ale dispozitivului, de termenii și condițiile serviciilor terțe și de prezentul acord.&lt;/p&gt;
         &lt;p&gt;&lt;b&gt;4. Responsabilități privind desfășurarea și operarea în străinătate&lt;/b&gt;&lt;br&gt;Extern HTTP Servicii,QQ Bot, răspunsurile automate și funcțiile similare pot fi activate la alegerea dumneavoastră. Atunci când le puneți la dispoziția altor persoane sau a publicului larg, trebuie să vă asumați, în calitate de operator sau administrator efectiv, responsabilitatea pentru controlul accesului, autorizarea utilizatorilor, securitatea conținutului, protecția datelor, protecția minorilor, afișarea avertismentelor necesare și îndeplinirea celorlalte obligații aplicabile. Atunci când furnizați în mod continuu publicului din China servicii de interacțiune emoțională care simulează trăsăturile de personalitate, modurile de gândire sau stilurile de comunicare ale persoanelor fizice, trebuie să evaluați în mod independent și să respectați „Măsurile provizorii privind gestionarea serviciilor de interacțiune antropomorfă bazate pe inteligența artificială” și alte reglementări aplicabile. Nu aveți dreptul să utilizați această aplicație pentru a furniza servicii de relații intime virtuale destinate minorilor, cum ar fi rude virtuale sau parteneri virtuali; nu aveți dreptul să induceți dependență emoțională sau adicție, să practicați manipularea emoțională sau să vă angajați în alte activități care încalcă drepturile și interesele legitime ale altor persoane.&lt;/p&gt;
         &lt;p&gt;&lt;b&gt;5. Utilizarea legală și responsabilitatea privind conținutul&lt;/b&gt;&lt;br&gt;Trebuie să respectați legislația și reglementările aplicabile, regulile serviciilor terțe și regulile platformei; nu aveți dreptul să utilizați această aplicație, extensiile sau configurațiile pentru a desfășura activități ilegale, a încălca drepturile și interesele altor persoane, a accesa fără autorizație sistemele sau datele, sau a difuza conținut ilegal sau dăunător. Sunteți responsabil pentru conținutul și comportamentul pe care le introduceți, configurați, generați, publicați, redistribuiți sau gestionați.AI Informațiile prezentate pot conține erori, omisiuni sau inexactități și nu constituie sfaturi medicale, de gestionare a crizelor psihologice, juridice, financiare sau de altă natură profesională; în situații de urgență sau pericol, vă rugăm să contactați imediat serviciile locale de urgență, instituțiile medicale sau o persoană de încredere.&lt;/p&gt;
         &lt;p&gt;&lt;b&gt;6. Software-ul este furnizat „așa cum este”&lt;/b&gt;&lt;br&gt;În măsura permisă de legislația aplicabilă, acest software este furnizat „așa cum este” și „așa cum este disponibil”. Contribuitorii nu oferă nicio garanție, expresă sau implicită, cu privire la disponibilitatea continuă, acuratețea, securitatea, caracterul comercializabil, adecvarea pentru un scop anume sau lipsa încălcării drepturilor de autor ale software-ului sau ale serviciilor terțe. Pierderile rezultate din utilizarea acestui software, a serviciilor terțe, a extensiilor, a configurărilor utilizatorului sau a modificărilor efectuate de utilizator vor fi tratate în conformitate cu legislația aplicabilă și cu acordurile de servicii corespunzătoare.&lt;/p&gt;
@@ -1338,7 +1338,7 @@
     <string name="shizuku_demo_termux_download_failed">Nu se poate deschide linkul de descărcare; vă rugăm să descărcați și să instalați manualTermux</string>
     <string name="shizuku_demo_termux_tuna_skipped">Configurarea Tsinghua Yuan a fost omisă; o puteți efectua mai târziu înTermuxConfigurarea surselor în mod independent</string>
 
-    <!-- 权限级别卡片 -->
+    <!-- Permission level card -->
     <string name="permission_level">Nivelul de acces</string>
     <string name="permission_level_icon">Pictograma nivelului de acces</string>
     <string name="set_as_current_level">Setează ca nivel curent</string>
@@ -1363,9 +1363,9 @@
     <string name="overlay_permission">Permisiuni pentru ferestrele plutitoare</string>
     <string name="battery_optimization">Derogare privind optimizarea bateriilor</string>
     <string name="location_permission">Permisiuni de localizare</string>
-    <string name="operit_terminal">OperitTerminal</string>
+    <string name="vexia_terminal">VexiaTerminal</string>
 
-    <!-- 权限级别描述 -->
+    <!-- Permission level description -->
     <string name="permission_level_standard">Drepturi standard</string>
     <string name="permission_level_accessibility">Permisiuni de accesibilitate</string>
     <string name="permission_level_admin">Drepturi de administrator</string>
@@ -1382,12 +1382,12 @@
     <string name="permission_level_debugger_full_desc">Drepturi de depanare: Permite accesulADBPentru a efectua operațiuni avansate folosind funcția de depanare, este necesarShizukuServicii</string>
     <string name="permission_level_root_full_desc">RootPermisiuni: permite aplicației să ruleze cu drepturi de superutilizator; este necesar ca dispozitivul să fieRoot</string>
 
-    <!-- Root 状态信息 -->
+    <!-- Root status information -->
     <string name="root_access_granted">Aplicația a fost descărcatăRootDrepturi, posibilitatea de a executa comenzi privilegiate</string>
     <string name="device_rooted_request_permission">Echipamentul a fostRoot, faceți clic pentru a solicita permisiunile aplicației</string>
     <string name="device_not_rooted">Echipamentul nu esteRoot, nu se poate accesaRootDrepturi</string>
 
-    <!-- Toast 消息 -->
+    <!-- Toast messages -->
     <string name="toast_download_link_failed">Nu se poate deschide linkul de descărcare</string>
     <string name="toast_apk_extract_failed">ExtragereAPKEroare. Vă rugăm să încercați din nou mai târziu.</string>
     <string name="toast_open_termux_first">Vă rugăm să porniți mai întâiTermux</string>
@@ -1395,7 +1395,7 @@
     <string name="toast_skip_tuna_source">Configurarea Tsinghua Yuan a fost omisă; o puteți efectua mai târziu înTermuxConfigurarea surselor în mod independent</string>
     <string name="toast_skip_tuna_source_dialog">Ați ales să omiteți configurarea Tsinghua Yuan. Dacă doriți să efectuați configurarea manuală ulterior, vă rugăm să accesațiTermuxExecutați următoarele comenzi:\n\ntermux-change-repo\n\nApoi selectați sursa Tsinghua sau o altă sursă din listă.</string>
 
-    <!-- 聊天历史选择器 -->
+    <!-- Chat history selector -->
     <string name="chat_history">Istoric conversații</string>
     <string name="search_chat_history_hint">Căutare</string>
     <string name="new_chat">Creează o conversație nouă</string>
@@ -1409,7 +1409,7 @@
     <string name="chat_shared_file_target_current_badge">Dialogul curent</string>
     <string name="chat_shared_file_target_no_recent">Momentan nu există conversații recente disponibile; puteți crea direct o conversație nouă.</string>
 
-    <!-- 聊天屏幕头部 -->
+    <!-- Chat screen header -->
     <string name="exit_edit_mode">Ieșire din modul de editare</string>
     <string name="enter_edit_mode">Intră în modul de editare</string>
     <string name="total">Total</string>
@@ -1424,7 +1424,7 @@
     <string name="ai_planning_mode">Căutare avansată:</string>
     <string name="disabled">Este închis</string>
 
-    <!-- Termux 相关 -->
+    <!-- Termux integration -->
     <string name="termux_not_installed_message">Vă rugăm să instalați mai întâiTermuxAplicații</string>
     <string name="termux_manual_auth_title">Este necesară autorizarea manuală</string>
     <string name="termux_manual_auth_message">Nu se poate acorda automatTermuxDrepturi de execuție a comenzilor: vă rugăm să efectuați operațiunea manual:\n\n1. DeschideTermux\n2. Țineți apăsat pe ecran, apoi selectați\'Mai multe\'\n3. Alegere\'Setări\'\n4. Activare\'Permite accesul aplicațiilor externe\'</string>
@@ -1457,7 +1457,7 @@
     <string name="crash_report_export_success">Raportul de erori a fost exportat în\n%1$s</string>
     <string name="crash_report_export_failed">Eșec la exportare: %1$s</string>
 
-    <!-- 模型提示词设置屏幕 -->
+    <!-- Model prompt settings screen -->
     <string name="model_prompts_title">Setări pentru cuvintele-cheie</string>
     <string name="select_persona_config">AlegereAIConfigurarea profilului personajului asistentului</string>
     <string name="select_prompt_config">Vă rugăm să selectați configurația mesajelor de sistem</string>
@@ -1484,7 +1484,7 @@
     <string name="unnamed_config">Configurație fără nume</string>
     <string name="delete_config">Ștergere</string>
 
-    <!-- 功能提示词配置屏幕 -->
+    <!-- Functional prompt configuration screen -->
     <string name="functional_prompt_title">Setări pentru cuvintele-cheie funcționale</string>
     <string name="functional_prompt_desc">Configurați cuvinte-cheie distincte pentru fiecare funcție, astfel încât fiecare funcție să poată utiliza cuvintele-cheie cele mai potrivite.</string>
     <string name="current_prompt_config">Configurația actuală a cuvintelor-cheie: %1$s</string>
@@ -1499,11 +1499,11 @@
     <string name="desktop_pet_function">Funcția „maskotă de birou”</string>
     <string name="desktop_pet_function_desc">Funcția „Animal de companie pe desktop”, personalizarea personalității și a modului de interacțiune al animalului de companie de pe desktop</string>
 
-    <!-- 桌宠服务通知 -->
+    <!-- Desktop pet service notification -->
     <string name="pet_service_notification_title">Servicii pentru animale de companie de birou</string>
     <string name="pet_service_notification_text">Animalul de companie virtual este în funcțiune</string>
 
-    <!-- 设置屏幕新增字符串 -->
+    <!-- Strings added by the settings screen -->
     <string name="settings_prompt_section">Configurarea cuvintelor-cheie</string>
     <string name="settings_prompt_title">Editarea cărților de personaj</string>
     <string name="settings_prompt_desc">PersonalizareAICuvinte-cheie referitoare la comportamentul și personalitatea asistentului</string>
@@ -1513,7 +1513,7 @@
     <string name="settings_configure_functional_prompt">Configurarea cuvintelor-cheie pentru funcții</string>
     <string name="settings_appearance_section">Setări de aspect</string>
 
-    <!-- 关于屏幕 -->
+    <!-- About screen -->
     <string name="check_for_updates">Verifică actualizările</string>
     <string name="checking_updates">În curs de verificare...</string>
     <string name="new_version_found">Descoperă noua versiune</string>
@@ -1705,10 +1705,10 @@
     <string name="permission_guide_intro_2_title">O trusă de instrumente puternică concepută pentru pasionații de tehnologie și dezvoltatori</string>
     <string name="permission_guide_intro_2_desc">Cu peste40O serie de instrumente profesionale, care acoperă gestionarea fișierelor, solicitările de rețea, executarea scripturilor și controlul sistemului. Împreună cu un sistem puternic de pluginuri, puteți automatiza sarcinile și obține un control complet asupra dispozitivului dumneavoastră.</string>
     <string name="permission_guide_intro_3_title">Dă frâu liber creativității, fii mereu pregătit</string>
-    <string name="permission_guide_intro_3_desc">Fie că este vorba de proiectarea paginilor web, gestionarea fișierelor media sau activarea oricând prin fereastra flotantăAI,OperitToate acestea vă oferă un mediu de creație și asistență puternic, flexibil și sigur. Datele dvs. sunt sub controlul dvs.</string>
+    <string name="permission_guide_intro_3_desc">Fie că este vorba de proiectarea paginilor web, gestionarea fișierelor media sau activarea oricând prin fereastra flotantăAI,VexiaToate acestea vă oferă un mediu de creație și asistență puternic, flexibil și sigur. Datele dvs. sunt sub controlul dvs.</string>
     <string name="permission_guide_intro_page_indicator">Prezentarea funcțiilor %1$d/%2$d</string>
 
-    <!-- 调试模式 -->
+    <!-- Debug mode -->
     <string name="debugger_accessibility_fallback_title">Soluții de accelerare fără obstacole (Risc ridicat)</string>
     <string name="debugger_accessibility_fallback_description">Modul de depanare este activat în mod implicitShellExecutareUIOperațiuni. Activarea serviciilor de accesibilitate poate accelera considerabilUIAutomatizare, dar aceasta va crește semnificativ riscul de a fi detectat de anumite aplicații și de a duce la blocarea contului. Cu excepția cazului în care doriți să obțineți o viteză maximă de operare, nu vă recomandăm să activați această opțiune.</string>
 
@@ -2102,7 +2102,7 @@
     <string name="tool_user_agreement">Acordul de utilizare</string>
     <string name="tool_user_agreement_desc">Consultați Termenii și condițiile de utilizare și Politica de confidențialitate ale aplicației</string>
     <string name="tool_default_assistant_guide">Setările implicite ale Asistentului</string>
-    <string name="tool_default_assistant_guide_desc">SetăriOperitAsistența vocală este setată ca asistență implicită a sistemului</string>
+    <string name="tool_default_assistant_guide_desc">SetăriVexiaAsistența vocală este setată ca asistență implicită a sistemului</string>
     <string name="tool_terminal">Terminalul de comenzi</string>
     <string name="tool_terminal_desc">Un terminal de linie de comandă puternic, care execută comenzi de sistem</string>
     <string name="tool_terminal_auto_config">Configurarea automată a terminalelor</string>
@@ -2288,14 +2288,14 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="description">Descriere</string>
     <string name="author">Autorul</string>
 
-    <!-- 缺失的字符串 -->
+    <!-- Missing strings -->
     <string name="configure_speech_services">Configurarea serviciilor vocale</string>
     <string name="microphone_permission_required_title">Este necesară autorizarea accesului la microfon</string>
     <string name="speech_services_settings">Setări servicii vocale</string>
     <string name="speech_services_settings_desc">Configurarea setărilor pentru transformarea textului în vorbire și recunoașterea vocală</string>
     <string name="wifi">WiFi</string>
 
-    <!-- Toast 消息 -->
+    <!-- Toast messages -->
     <string name="confirmation_code_copied">Codul de returnare a fost copiat!</string>
     <string name="message_copied">Mesajul a fost copiat în clipboard</string>
 
@@ -2318,7 +2318,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="root_tutorial_failed">Nu se poate deschideRootLink către tutorial</string>
     <string name="file_open_failed">Nu se poate deschide fișierul: %1$s</string>
 
-    <!-- Snackbar 消息 -->
+    <!-- Snackbar messages -->
     <string name="automation_config_imported">Importul configurației automate s-a realizat cu succes</string>
     <string name="tab_import_not_supported">Fila curentă nu acceptă importul</string>
     <string name="automation_config_deleted">Configurarea automată a fost ștearsă cu succes</string>
@@ -2327,7 +2327,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="plugin_deployed_success">Plugin %1$s A fost implementat cu succes</string>
     <string name="remote_service_updated">Servicii la distanță %1$s A fost actualizat</string>
 
-    <!-- UI 文本 -->
+    <!-- UI text -->
     <string name="plugin_zip_file">Pachetul de fișiere comprimate pentru plugin</string>
     <string name="mcp_plugin">MCP Plugin</string>
 
@@ -2901,18 +2901,18 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="perm_desc_receive_wap_push">Permite aplicației să primeascăWAPNotificări push</string>
     <string name="perm_desc_receive_mms">Permite aplicației să primească mesaje MMS</string>
 
-    <!-- OperitTerminal Wizard Card -->
-    <string name="operit_terminal_wizard_title">OperitTerminal Ghidul de configurare</string>
-    <string name="operit_terminal_not_installed">OperitTerminal Nu este instalat</string>
-    <string name="operit_terminal_update_available">OperitTerminal Este disponibilă o actualizare</string>
-    <string name="operit_terminal_up_to_date">OperitTerminal Este deja cea mai recentă versiune</string>
-    <string name="operit_terminal_install_description">OperitTerminal Este o aplicație terminală puternică, care oferă o gamă completă de Linux Funcții de gestionare a mediului și a pachetelor. Trebuie să instalăm mai întâi această aplicație.</string>
-    <string name="operit_terminal_install_button">Instalare OperitTerminal</string>
-    <string name="operit_terminal_update_description">Descoperire OperitTerminal Noua versiune; vă recomandăm să efectuați actualizarea pentru a beneficia de funcționalități îmbunătățite și de o compatibilitate mai bună.</string>
-    <string name="operit_terminal_release_notes">Note de actualizare:%1$s</string>
-    <string name="operit_terminal_update_button">Actualizare OperitTerminal</string>
-    <string name="operit_terminal_latest_description">Felicitări! Ați instalat cea mai recentă versiune a OperitTerminal, puteți începe să utilizați funcțiile sale puternice de terminal.</string>
-    <string name="operit_terminal_open_button">Deschide OperitTerminal</string>
+    <!-- VexiaTerminal Wizard Card -->
+    <string name="vexia_terminal_wizard_title">VexiaTerminal Ghidul de configurare</string>
+    <string name="vexia_terminal_not_installed">VexiaTerminal Nu este instalat</string>
+    <string name="vexia_terminal_update_available">VexiaTerminal Este disponibilă o actualizare</string>
+    <string name="vexia_terminal_up_to_date">VexiaTerminal Este deja cea mai recentă versiune</string>
+    <string name="vexia_terminal_install_description">VexiaTerminal Este o aplicație terminală puternică, care oferă o gamă completă de Linux Funcții de gestionare a mediului și a pachetelor. Trebuie să instalăm mai întâi această aplicație.</string>
+    <string name="vexia_terminal_install_button">Instalare VexiaTerminal</string>
+    <string name="vexia_terminal_update_description">Descoperire VexiaTerminal Noua versiune; vă recomandăm să efectuați actualizarea pentru a beneficia de funcționalități îmbunătățite și de o compatibilitate mai bună.</string>
+    <string name="vexia_terminal_release_notes">Note de actualizare:%1$s</string>
+    <string name="vexia_terminal_update_button">Actualizare VexiaTerminal</string>
+    <string name="vexia_terminal_latest_description">Felicitări! Ați instalat cea mai recentă versiune a VexiaTerminal, puteți începe să utilizați funcțiile sale puternice de terminal.</string>
+    <string name="vexia_terminal_open_button">Deschide VexiaTerminal</string>
 
     <!-- Functional Config Screen -->
     <string name="functional_model_config_title">Setări de configurare a modelului funcțional</string>
@@ -3081,7 +3081,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="ffmpeg_video_output_placeholder">Calea către fișierul de ieșire(Opțional)</string>
     <string name="ffmpeg_video_transcode">Transcodarea videoclipurilor</string>
 
-    <!-- ShizukuDemoScreen 字符串 -->
+    <!-- ShizukuDemoScreen strings -->
     <string name="loading_app_state">Se încarcă starea aplicației...</string>
     <string name="setup_wizard">Ghidul de configurare</string>
     <string name="setup_wizard_icon_desc">Pictograma ghidului de configurare</string>
@@ -3187,7 +3187,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="chat_speak_message_failed">Eșec la citirea mesajului: %1$s</string>
     <string name="chat_prefill_check_file">Uită-te puțin la acest document</string>
 
-    <!-- Workspace Attachment Processor (AI工具响应) -->
+    <!-- Workspace Attachment Processor (AI tool response) -->
     <string name="workspace_unknown_error">Eroare necunoscută</string>
     <string name="workspace_suggestion_search_first">În ceea ce privește intenția utilizatorului, se recomandă să se utilizeze mai întâi grep_context(căutarea documentelor relevante pe baza intenției) și grep_code(Căutarea unor tipare de cod specifice) Folosiți acest instrument pentru a analiza starea actuală a proiectului, înainte de a efectua modificări.</string>
     <string name="workspace_suggestion_separate_files">Vă rugăm săHTML, CSS, și JavaScript Codul este stocat în fișiere separate.</string>
@@ -3227,9 +3227,9 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="workspace_error_fetch_changes">Nu se pot prelua modificările: %1$s</string>
     <string name="workspace_error_fetch_suggestions">Eroare de sistem. Vă rugăm să verificați configurația spațiului de lucru.</string>
 
-    <!-- Workspace Project Types (项目模板) -->
+    <!-- Workspace Project Types (project templates) -->
     <string name="workspace_project_blank_title">Spațiu de lucru gol</string>
-    <string name="workspace_project_blank_description">Acesta este un spațiu de lucru gol, care conține doar structura de directoare de bază. Poți edita .operit/config.json Configurați tipul de proiect, serverul și comenzile, de exemplu:server.enabled,preview.type,commands etc.</string>
+    <string name="workspace_project_blank_description">Acesta este un spațiu de lucru gol, care conține doar structura de directoare de bază. Poți edita .vexia/config.json Configurați tipul de proiect, serverul și comenzile, de exemplu:server.enabled,preview.type,commands etc.</string>
     <string name="workspace_project_web_title">Web Proiect</string>
     <string name="workspace_project_web_description">HTML/CSS/JavaScript Dezvoltare web, serverul local este activat</string>
     <string name="workspace_project_node_title">Node.js Proiect</string>
@@ -3258,7 +3258,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="workspace_close_preview">Închide previzualizarea</string>
     <string name="workspace_project_suffix">Proiect</string>
     <string name="workspace_click_buttons_below">Faceți clic pe butonul de mai jos pentru a executa comanda</string>
-    <string name="workspace_no_commands_configured">Nu există încă comenzi de configurare\n\nSe poate .operit/config.json Configurarea butonului de comandă în „Mijloc”</string>
+    <string name="workspace_no_commands_configured">Nu există încă comenzi de configurare\n\nSe poate .vexia/config.json Configurarea butonului de comandă în „Mijloc”</string>
     <string name="workspace_path_label">Calea către zona de lucru</string>
     <string name="workspace_rename_action">Redenumirea spațiului de lucru</string>
     <string name="workspace_rename_title">Redenumirea spațiului de lucru</string>
@@ -3272,7 +3272,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="workspace_rename_success">Zona de lucru a fost redenumită %1$s</string>
     <string name="workspace_rename_save_first">Vă rugăm să salvați mai întâi fișierele modificate, apoi să redenumiți spațiul de lucru</string>
 
-    <!-- Workspace Commands (命令标签) -->
+    <!-- Workspace Commands (command labels) -->
     <string name="workspace_preview_button_label_browser">Previzualizare în browser</string>
     <string name="workspace_cmd_python_venv_create">Crearea unui mediu virtual</string>
     <string name="workspace_cmd_python_venv_activate">Activarea mediului virtual</string>
@@ -3457,14 +3457,14 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="settings_summary_threshold">Pragul proporțional de utilizare în context</string>
     <string name="settings_summary_threshold_subtitle">Rezumatul se generează atunci când procentul de utilizare a contextului depășește această valoare(0.1-0.95)</string>
 
-    <!-- 截断设置 -->
+    <!-- Truncation settings -->
     <string name="settings_history_retention_title">Setări de păstrare a conținutului media istoric</string>
     <string name="settings_max_image_history_user_turns">Numărul de runde în care se păstrează imaginile istorice</string>
     <string name="settings_max_image_history_user_turns_subtitle">Se păstrează doar cele mai recente N Imaginile din conversațiile ulterioare ale utilizatorului, pentru a evita trimiterea repetată a imaginilor anterioare</string>
     <string name="settings_max_media_history_user_turns">Numărul de runde de păstrare a înregistrărilor audio și video istorice</string>
     <string name="settings_max_media_history_user_turns_subtitle">Se păstrează doar cele mai recente N Fișierul audio din această conversație cu utilizatorul/Videoclipuri: evitarea trimiterii repetate a fișierelor audio și video din istoric</string>
 
-    <!-- 布局调整设置 -->
+    <!-- Layout adjustment settings -->
     <string name="layout_adjustment_settings_title">Setări de ajustare a dispunerii</string>
     <string name="layout_adjustment_description">Aici puteți regla poziția și marginile elementelor din interfață, personalizându-vă experiența de utilizare</string>
     <string name="chat_settings_bar_section">Bara de setări pentru chat</string>
@@ -3642,7 +3642,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
 
     <!-- User Preferences Settings Screen -->
     <string name="default_profile">Configurația implicită</string>
-    <string name="date_format_chinese">yyyyanMMLunaddzi</string>
+    <string name="date_format_chinese">dd.MM.yyyy</string>
     <string name="save_action">Salvare</string>
     <string name="clear_action">Golește</string>
     <string name="edit_profile">Editare configurație</string>
@@ -3978,7 +3978,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="overseas_provider_warning">S-a detectat că vă aflați în China continentală, dar ați selectat un furnizor de servicii din străinătate. Vă rugăm să verificați dacă ați activat instrumentul de proxy.</string>
     <string name="international_proxy_provider_warning">Acest serviciu direcționează solicitările printr-un proxy internațional terț. Accesul din China continentală necesită un instrument proxy. Datele solicitărilor vor fi retransmise de o terță parte; verificați mediul de rețea, termenii serviciului și cerințele de conformitate a datelor.</string>
 
-    <!-- 自定义参数对话框 -->
+    <!-- Custom parameter dialog -->
     <string name="custom_parameter_added">Au fost adăugate parametri personalizați</string>
     <string name="parameter_name">Denumirea parametrului</string>
     <string name="parameter_name_placeholder">De exemplu: Parametrii mei</string>
@@ -3989,7 +3989,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="parameter_name_required">Numele parametrului nu poate fi gol</string>
     <string name="api_name_required">APICâmpul „Nume” nu poate fi lăsat necompletat</string>
 
-    <!-- 模型參數設置新增字符串 -->
+    <!-- Strings added for model parameter settings -->
     <string name="model_parameters_title">Configurarea parametrilor modelului</string>
     <string name="repetition_parameters">Parametri de control repetat</string>
     <string name="api_name_label">APIDenumire: %1$s</string>
@@ -4018,13 +4018,13 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="settings_title">Setări</string>
     <string name="api_settings_title">API Setări</string>
 
-    <!-- 人设卡生成和Waifu模式设置 -->
+    <!-- Persona card generation and Waifu mode settings -->
     <string name="persona_card_generation">Generarea fișei personajului</string>
     <string name="persona_card_generation_desc">Accesați șiAIGenerarea prin dialog a unei fișe de personaj personalizate</string>
     <string name="waifu_mode_settings">WaifuSetări mod</string>
     <string name="waifu_mode_settings_desc">ConfigurațieAIModul de trimitere a propozițiilor de răspuns</string>
 
-    <!-- 酒馆角色卡导入 -->
+    <!-- SillyTavern character card import -->
     <string name="import_tavern_card">Importarea cărților de personaj din tavernă</string>
     <string name="import_tavern_card_desc">De laJSONsauPNGImportarea fișierelor în formatul „Taverna” pentru fișele personajelor</string>
     <string name="select_tavern_card_file">Selectează fișierul cu cărțile de personaj pentru tavernă</string>
@@ -4185,7 +4185,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="github_account_info_not_available">După autentificare, puteți vizualiza informațiile contului</string>
     <string name="github_account_not_logged_in_desc">Vă rugăm să vă autentificați mai întâi GitHub Cont</string>
 
-    <!-- 角色卡对话框 -->
+    <!-- Character card dialog -->
     <string name="character_card_description">Descriere</string>
     <string name="character_card_character_setting">Caracteristicile personajelor</string>
     <string name="character_card_character_setting_placeholder">Descrierea trăsăturilor de caracter ale personajului...</string>
@@ -4271,15 +4271,15 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="import_color_qr">Importarea codurilor multidimensionale</string>
     <string name="scan_color_qr">Scanează codul multidimensional</string>
     <string name="tavern_json">Taverna JSON</string>
-    <string name="export_tavern_json_desc">Exportă ca .json și salvați în Download/Operit/exports</string>
+    <string name="export_tavern_json_desc">Exportă ca .json și salvați în Download/Vexia/exports</string>
     <string name="tavern_png">Taverna PNG</string>
-    <string name="export_tavern_png_desc">Exportă imaginea într-un format compatibil cu Taverna și salveaz-o în Download/Operit/exports</string>
+    <string name="export_tavern_png_desc">Exportă imaginea într-un format compatibil cu Taverna și salveaz-o în Download/Vexia/exports</string>
     <string name="image_read_error">Nu se poate citi imaginea</string>
     <string name="image_parse_error">Nu se poate interpreta imaginea</string>
     <string name="color_qr_not_recognized">Codul multidimensional color nu poate fi recunoscut</string>
     <string name="file_read_error_message">Nu se poate citi fișierul</string>
 
-    <!-- 权限请求 -->
+    <!-- Permission requests -->
     <string name="delete_character_card_confirm">Ești sigur că vrei să ștergi cartea de personaj „%1$s„? Această acțiune este ireversibilă.”</string>
     <string name="delete_tag">Ștergere etichetă</string>
     <string name="delete_tag_confirm">Sunteți sigur că doriți să ștergeți eticheta „%1$s„? Această acțiune este ireversibilă.”</string>
@@ -4305,7 +4305,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="nodejs_pip_environment_configured">NodeJSșipipMediul a fost configurat și poate fi utilizat în mod normalMCPFuncțiile pluginului.</string>
     <string name="open_terminal">Deschideți terminalul</string>
 
-    <!-- MCP市场界面 -->
+    <!-- MCP marketplace screen -->
     <string name="login_github_to_manage_mcp_plugins">Autentificare GitHub Pentru a publica și a gestiona MCP Plugin</string>
     <string name="login_github_for_skill_market">Autentificare GitHub pentru a obține un rezultat mai bun Skill Experiența pe piață</string>
     <string name="login_github_to_manage_scripts">Autentificare GitHub Pentru publicarea și gestionarea scripturilor dumneavoastră</string>
@@ -4450,7 +4450,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="manage_published_plugins">• Gestionați pluginurile pe care le-ați publicat</string>
     <string name="better_installation_experience">• O experiență de instalare îmbunătățită</string>
 
-    <!-- MCP发布界面 -->
+    <!-- MCP publishing screen -->
     <string name="edit_description">Note editoriale</string>
     <string name="publish_description">Note de lansare</string>
     <string name="only_alphanumeric_underscore_plugin_id">Sunt permise doar litere latine, cifre și linii de subliniere; acest nume va fi folosit ca nume al pluginuluiIDUtilizare</string>
@@ -4467,7 +4467,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="update_success">Actualizarea s-a efectuat cu succes</string>
     <string name="publish_success">Publicarea s-a realizat cu succes</string>
 
-    <!-- MCP配置界面 -->
+    <!-- MCP configuration screen -->
     <string name="mcp_community_resources">MCP Resurse comunitare</string>
     <string name="mcp_official_repo">MCP Depozitul oficial</string>
     <string name="anthropic_official_mcp_servers">AnthropicÎntreținut oficialMCPSetul de servere</string>
@@ -4483,7 +4483,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="more">Mai multe</string>
     <string name="copy_link">Copiază linkul</string>
 
-    <!-- MCP管理界面 -->
+    <!-- MCP management screen -->
     <string name="need_login_github_manage_plugins">Trebuie să vă autentificați GitHub pentru a putea gestiona pluginurile pe care le-ați publicat</string>
     <string name="need_login_github_manage_skills">Trebuie să vă autentificați GitHub pentru a putea gestiona postările dvs. Skill</string>
     <string name="need_login_github_manage_scripts">Trebuie să vă autentificați GitHub pentru a putea gestiona scripturile pe care le-ați publicat</string>
@@ -4521,7 +4521,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="remove">Eliminare</string>
     <string name="republish">Republicare</string>
 
-    <!-- 附加字符串 -->
+    <!-- Additional strings -->
     <string name="author_colon">Autorul:</string>
     <string name="share_colon">Distribuie:</string>
     <string name="downloading_progress">Se descarcă %1$s</string>
@@ -4558,7 +4558,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="screen_title_market">Piața</string>
     <string name="screen_title_artifact_manage">Scripturi și seturi de instrumente de administrare</string>
     <string name="screen_title_artifact_publish">Publicarea unui script sau a unui pachet de instrumente</string>
-    <string name="artifact_publish_info_description">Articolele vor fi încărcate mai întâi în propriul dvs. OperitForge Publicați depozitul, iar acesta va fi înregistrat automat, în funcție de tip, pe piața de scripturi sau pe piața de pachete de instrumente. Vă rugăm să verificați dacă conținutul, versiunea și compatibilitatea sunt corecte.</string>
+    <string name="artifact_publish_info_description">Articolele vor fi încărcate mai întâi în propriul dvs. VexiaForge Publicați depozitul, iar acesta va fi înregistrat automat, în funcție de tip, pe piața de scripturi sau pe piața de pachete de instrumente. Vă rugăm să verificați dacă conținutul, versiunea și compatibilitatea sunt corecte.</string>
     <string name="change">Modificare</string>
     <string name="comma_separator">,</string>
     <string name="github_search_failed">GitHub Căutarea a eșuat</string>
@@ -4579,7 +4579,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="artifact_publish_normalized_id_exists">Uniformizarea pieței ID„%1$s» există deja</string>
     <string name="artifact_publish_identity_conflict_message">%1$s. Dacă este vorba despre lansarea unei noi versiuni, vă rugăm să faceți clic pe butonul „Publicați versiunea actualizată” de pe pagina corespunzătoare a pluginului, în loc să publicați un plugin nou.</string>
     <string name="artifact_publish_stage_validating">Se verifică înregistrările locale</string>
-    <string name="artifact_publish_stage_ensuring_repo">Se verifică OperitForge Depozit</string>
+    <string name="artifact_publish_stage_ensuring_repo">Se verifică VexiaForge Depozit</string>
     <string name="artifact_publish_stage_creating_release">Se creează sau se actualizează GitHub Release</string>
     <string name="artifact_publish_stage_uploading_asset">Se încarcă resursele pentru publicare</string>
     <string name="artifact_publish_stage_resolving_release_asset">Se verifică GitHub Release Active</string>
@@ -4650,13 +4650,13 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="artifact_project_node_view_title">Vizualizare nod</string>
     <string name="artifact_project_nodes_loading">Se încarcă nodurile proiectului...</string>
     <string name="artifact_project_node_selection_hint">Faceți clic pe nod pentru a-l selecta; faceți clic din nou pentru a anula selecția.</string>
-    <string name="plugin_creation_fresh_task_line">Te rugăm să activezioperit editor, și să folosească pachetul Sandbox pentru dezvoltare dev Dezvoltarea unui nou pachet sandbox în cadrul kitului de instrumente.</string>
+    <string name="plugin_creation_fresh_task_line">Te rugăm să activezivexia editor, și să folosească pachetul Sandbox pentru dezvoltare dev Dezvoltarea unui nou pachet sandbox în cadrul kitului de instrumente.</string>
     <string name="plugin_creation_fresh_package_rule_line">Mai întâi, stabiliți noul pachet sandbox id, nu schimbați numele ulterior.</string>
-    <string name="plugin_creation_fresh_dev_directory_line">Catalogul de dezvoltare este setat în mod fix la „Descărcări pe telefonul mobil”/Operit/dev_package/Ești sigur?id. Dezvoltarea, instalarea și testarea se realizează exclusiv aici.</string>
-    <string name="plugin_creation_continue_task_line">Te rugăm să activezioperit editor, căutarea pachetului Sandbox %1$s locația, dezvoltarea și testarea vor continua pe baza acestei versiuni.</string>
-    <string name="plugin_creation_merge_task_line">Te rugăm să activezioperit editor, căutarea pachetului Sandbox %1$s locația, pe baza acestei versiuni se va desfășura dezvoltarea comună și testarea.</string>
+    <string name="plugin_creation_fresh_dev_directory_line">Catalogul de dezvoltare este setat în mod fix la „Descărcări pe telefonul mobil”/Vexia/dev_package/Ești sigur?id. Dezvoltarea, instalarea și testarea se realizează exclusiv aici.</string>
+    <string name="plugin_creation_continue_task_line">Te rugăm să activezivexia editor, căutarea pachetului Sandbox %1$s locația, dezvoltarea și testarea vor continua pe baza acestei versiuni.</string>
+    <string name="plugin_creation_merge_task_line">Te rugăm să activezivexia editor, căutarea pachetului Sandbox %1$s locația, pe baza acestei versiuni se va desfășura dezvoltarea comună și testarea.</string>
     <string name="plugin_creation_existing_package_rule_line">Pachetul actual din mediul de testare id Da %1$s. Pachet id Atât numele pluginului, cât și cel al pachetului trebuie păstrate; nu le schimbați și nu creați un pachet nou.</string>
-    <string name="plugin_creation_existing_dev_directory_line">Catalogul de dezvoltare este setat în mod fix la „Descărcări pe telefonul mobil”/Operit/dev_package/%1$s. Dezvoltarea, instalarea și testarea se realizează exclusiv aici.</string>
+    <string name="plugin_creation_existing_dev_directory_line">Catalogul de dezvoltare este setat în mod fix la „Descărcări pe telefonul mobil”/Vexia/dev_package/%1$s. Dezvoltarea, instalarea și testarea se realizează exclusiv aici.</string>
     <string name="plugin_creation_update_sandbox_package_dev">Mai întâi actualizarea SandboxPackage_DEV.</string>
     <string name="plugin_creation_copy_types_to_dev_dir">Pune skills din types Copiați fișierul „cover” în directorul de dezvoltare.</string>
     <string name="plugin_creation_use_terminal_ts_js_hint">Folosiți pe cât posibil terminalul și acordați prioritate scrierii ts și js, apoi se compilează versiunea finală js.tsconfig Referință examples.</string>
@@ -4676,16 +4676,16 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="min_supported_app_version">Versiunea minimă acceptată a software-ului</string>
     <string name="max_supported_app_version">Versiunea maximă acceptată a software-ului</string>
     <string name="min_supported_version_input_hint">Câmp obligatoriu. Vă rugăm să introduceți `1.10.0` sau `1.10.0+5` Un astfel de număr de versiune</string>
-    <string name="max_supported_version_input_hint">Opțional, dacă se lasă necompletat, se utilizează valoarea implicită 1.99.99. Completați 2.0.0 Și cele de mai sus vor fi permise Operit 2 Utilizare</string>
-    <string name="operit2_version_warning_title">Confirmare acceptare Operit 2?</string>
-    <string name="operit2_version_warning_message">Acest lucru va permite Operit 2 Utilizați acest plugin. Asigurați-vă că pluginul este compatibil cu Operit 2 Funcționează normal.</string>
+    <string name="max_supported_version_input_hint">Opțional, dacă se lasă necompletat, se utilizează valoarea implicită 1.99.99. Completați 2.0.0 Și cele de mai sus vor fi permise Vexia 2 Utilizare</string>
+    <string name="vexia2_version_warning_title">Confirmare acceptare Vexia 2?</string>
+    <string name="vexia2_version_warning_message">Acest lucru va permite Vexia 2 Utilizați acest plugin. Asigurați-vă că pluginul este compatibil cu Vexia 2 Funcționează normal.</string>
     <string name="publish_failed_title">Eșec la publicare</string>
     <string name="retry_market_registration">Reîncercarea înregistrării pe piață</string>
     <string name="update_to_market">Actualizare în magazin</string>
-    <string name="create_operit_forge_title">Creare OperitForge?</string>
-    <string name="create_operit_forge_message">Aceasta este prima ta postare directă.Operit Trebuie mai întâi să... în GitHub Crearea unui depozit public sub cont `OperitForge`.</string>
+    <string name="create_vexia_forge_title">Creare VexiaForge?</string>
+    <string name="create_vexia_forge_message">Aceasta este prima ta postare directă.Vexia Trebuie mai întâi să... în GitHub Crearea unui depozit public sub cont `VexiaForge`.</string>
     <string name="confirm_create_public_forge_title">Confirmarea creării unui depozit public</string>
-    <string name="confirm_create_public_forge_message">Vă rugăm să confirmați încă o dată: doriți să creați acum un depozit public? `OperitForge`. Toate lansările ulterioare vor folosi acest depozit.</string>
+    <string name="confirm_create_public_forge_message">Vă rugăm să confirmați încă o dată: doriți să creați acum un depozit public? `VexiaForge`. Toate lansările ulterioare vor folosi acest depozit.</string>
     <string name="create_and_publish">Creare și publicare</string>
     <string name="artifact_type_script">Scenariu</string>
     <string name="artifact_type_package">Set de instrumente</string>
@@ -4777,7 +4777,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="confirm_remove_script_from_market">Sunteți sigur că doriți să eliminați scriptul „%1$s”? Această operațiune va dezactiva funcția corespunzătoare Issue, dar nu vă va șterge depozitul de publicare.</string>
     <string name="confirm_remove_package_from_market">Sunteți sigur că doriți să eliminați pachetul de instrumente de pe piață „%1$s”? Această operațiune va dezactiva funcția corespunzătoare Issue, dar nu vă va șterge depozitul de publicare.</string>
 
-    <!-- MCPPublishScreen 额外字符串 -->
+    <!-- MCPPublishScreen additional strings -->
     <string name="edit_plugin_info_description">Editați informațiile unui plugin deja publicat. Informațiile modificate vor fi actualizate în secțiunea corespunzătoare din magazinul de pluginuri. Issue În.</string>
     <string name="publish_plugin_info_description">Informațiile despre pluginul dumneavoastră vor fi utilizate ca GitHub Issue Publicați în magazinul de produse. Asigurați-vă că informațiile furnizate sunt corecte și complete. Conținutul formularului va fi salvat automat ca schiță și va fi șters abia după publicarea cu succes.</string>
     <string name="plugin_name_required">Numele pluginului *</string>
@@ -4789,7 +4789,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="skill_publish_info_description">Al dumneavoastră Skill Informațiile vor fi utilizate ca GitHub Issue Publicați în magazinul de produse. Asigurați-vă că informațiile furnizate sunt corecte și complete. Conținutul formularului va fi salvat automat ca schiță și va fi șters abia după publicarea cu succes.</string>
     <string name="skill_edit_info_description">Editați un articol deja publicat Skill Informații. Informațiile modificate vor fi actualizate în depozitul de piață corespunzător Issue În.</string>
     <string name="confirm_skill_git_import_deployment">Am confirmat acest lucru Skill Se poate face prin intermediul programului Git Modul de import din depozit: instalare și utilizare normale</string>
-    <string name="skill_publish_success_message">Al dumneavoastră Skill A fost publicată cu succes pe piață; după aprobarea verificării, va putea fi descoperită și utilizată de alți utilizatori.</string>
+    <string name="skill_publish_success_message">Al dumneavoastră Skill A fost publicată cu succes pe piață; după aprobarea verificării, va putea fi descvexiaă și utilizată de alți utilizatori.</string>
     <string name="skill_update_success_message">Al dumneavoastră Skill Informațiile au fost actualizate cu succes.</string>
     <string name="skill_publish_login_required">GitHub Trebuie să vă autentificați pentru a putea publica Skill.</string>
     <string name="skill_publish_failed_title">Skill Eșec la publicare</string>
@@ -4797,9 +4797,9 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="skill_publish_name_empty">Skill Câmpul „Nume” nu poate fi lăsat necompletat.</string>
     <string name="skill_publish_check_name_conflict_failed">Verificare Skill Eșecul verificării existenței unui nume identic:%1$s</string>
     <string name="skill_publish_name_taken_message">Skill În magazinul de aplicații există deja un plugin cu același nume „%1$s”, te rog să alegi un alt nume.</string>
-    <string name="script_publish_info_description">Scriptul va fi încărcat mai întâi pe propriul dvs. OperitForge Publicați depozitul, apoi înregistrați metadatele în OperitScriptMarket. Vă rugăm să verificați dacă conținutul, versiunea și descrierea scriptului sunt corecte.</string>
+    <string name="script_publish_info_description">Scriptul va fi încărcat mai întâi pe propriul dvs. VexiaForge Publicați depozitul, apoi înregistrați metadatele în VexiaScriptMarket. Vă rugăm să verificați dacă conținutul, versiunea și descrierea scriptului sunt corecte.</string>
     <string name="script_edit_info_description">Editați informațiile unui script deja publicat. După actualizare, acestea vor suprascrie versiunea corespunzătoare din depozitul Market. Issue metadatele.</string>
-    <string name="package_publish_info_description">Pachetul de instrumente va fi încărcat mai întâi pe propriul dvs. OperitForge Publicați depozitul, apoi înregistrați metadatele în OperitPackageMarket. Vă rugăm să verificați dacă conținutul, versiunea și descrierea kitului sunt corecte.</string>
+    <string name="package_publish_info_description">Pachetul de instrumente va fi încărcat mai întâi pe propriul dvs. VexiaForge Publicați depozitul, apoi înregistrați metadatele în VexiaPackageMarket. Vă rugăm să verificați dacă conținutul, versiunea și descrierea kitului sunt corecte.</string>
     <string name="package_edit_info_description">Editați informațiile unui pachet de instrumente deja publicat. După actualizare, acestea vor înlocui informațiile corespunzătoare din depozitul Market. Issue metadatele.</string>
     <string name="script_publish_success_message">Scriptul dvs. a fost publicat cu succes în magazin.</string>
     <string name="script_update_success_message">Informațiile privind scriptul dvs. au fost actualizate cu succes.</string>
@@ -4827,7 +4827,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="update_failed_with_error">Eșecul actualizării:%1$s</string>
     <string name="publish_failed_with_error">Eșec la publicare:%1$s</string>
     <string name="mcp_plugin_update_success_message">Al dumneavoastră MCP Informațiile despre plugin au fost actualizate cu succes.</string>
-    <string name="mcp_plugin_publish_success_message">Al dumneavoastră MCP Extensia a fost publicată cu succes în magazin; odată ce va fi aprobată, va putea fi descoperită și utilizată de alți utilizatori.</string>
+    <string name="mcp_plugin_publish_success_message">Al dumneavoastră MCP Extensia a fost publicată cu succes în magazin; odată ce va fi aprobată, va putea fi descvexiaă și utilizată de alți utilizatori.</string>
 
     <string name="mcp_market_api_rate_limited_login_required">APISolicitarea depășește limita; vă rugăm să vă autentificațiGitHubÎncercați din nou mai târziu</string>
     <string name="mcp_market_load_failed_with_error">Se încarcăMCPEroare la datele de piață: %1$s</string>
@@ -4878,14 +4878,14 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="mcp_issue_body_title_install_info">## Informații privind instalarea</string>
     <string name="mcp_issue_body_repo_address">**Adresa depozitului:** %1$s</string>
     <string name="mcp_issue_body_title_install_method">### Modalități de instalare</string>
-    <string name="mcp_issue_body_install_step1">1. în Operit MCP Pe pagina de configurare, faceți clic pe „Import”</string>
+    <string name="mcp_issue_body_install_step1">1. în Vexia MCP Pe pagina de configurare, faceți clic pe „Import”</string>
     <string name="mcp_issue_body_install_step2">2. Selectați „Import din depozit”</string>
     <string name="mcp_issue_body_install_step3">3. Introduceți adresa depozitului: `%1$s`</string>
     <string name="mcp_issue_body_install_step4">4. Setați numele pluginului și faceți clic pe „Import”</string>
     <string name="mcp_issue_body_title_tech_info">## Informații tehnice</string>
-    <string name="mcp_issue_body_tech_platform">- **Platforma de publicare:** Operit MCP Piața</string>
+    <string name="mcp_issue_body_tech_platform">- **Platforma de publicare:** Vexia MCP Piața</string>
     <string name="mcp_issue_body_tech_publish_time">- **Data publicării:** %1$s</string>
-    <string name="mcp_issue_body_footer_note">*AcestaIssueDe către Operit Generare automată*</string>
+    <string name="mcp_issue_body_footer_note">*AcestaIssueDe către Vexia Generare automată*</string>
 
     <string name="mcp_publish_body_section_plugin_info">## 📋 Informații despre plugin</string>
     <string name="mcp_publish_body_label_description">**Descriere:** %1$s</string>
@@ -4894,18 +4894,18 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="mcp_publish_body_section_quick_install">## ⚡ Instalare rapidă</string>
     <string name="mcp_publish_body_section_install_method">## 📦 Mod de instalare</string>
     <string name="mcp_publish_body_method_repo_import_title">### Metoda 1: Import din depozit</string>
-    <string name="mcp_publish_body_method_repo_import_step1">1. Deschide Operit MCP Pagina de configurare</string>
+    <string name="mcp_publish_body_method_repo_import_step1">1. Deschide Vexia MCP Pagina de configurare</string>
     <string name="mcp_publish_body_method_repo_import_step2">2. Faceți clic pe „Import” → „Import din depozit”</string>
     <string name="mcp_publish_body_method_repo_import_step3">3. Introduceți adresa depozitului:`%1$s`</string>
     <string name="mcp_publish_body_method_repo_import_step4">4. Configurați numele pluginului și importați-l</string>
     <string name="mcp_publish_body_method_config_import_title">### Metoda 2: Importarea configurației</string>
-    <string name="mcp_publish_body_method_config_import_step1">1. Deschide Operit MCP Pagina de configurare</string>
+    <string name="mcp_publish_body_method_config_import_step1">1. Deschide Vexia MCP Pagina de configurare</string>
     <string name="mcp_publish_body_method_config_import_step2">2. Faceți clic pe „Import” → „Import configurare”</string>
     <string name="mcp_publish_body_method_config_import_step3">3. Lipiți următoarea configurație:</string>
     <string name="mcp_publish_body_section_tech_info">## 🛠️ Informații tehnice</string>
     <string name="mcp_publish_body_table_header">| Proiect | valoare |</string>
     <string name="mcp_publish_body_table_separator">|------|-----|</string>
-    <string name="mcp_publish_body_table_row_platform">| Platforma de publicare | Operit MCP Piața |</string>
+    <string name="mcp_publish_body_table_row_platform">| Platforma de publicare | Vexia MCP Piața |</string>
     <string name="mcp_publish_body_table_row_parser_version">| Versiunea de analiză | 1.0 |</string>
     <string name="mcp_publish_body_table_row_publish_time">| Data publicării | %1$s |</string>
 
@@ -4974,7 +4974,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="api_key_pool_clear_marks">Șterge marcajul</string>
     <string name="api_key_pool_test_failed">Testul a eșuat: %1$s</string>
 
-    <!-- 手动更新记忆 -->
+    <!-- Manual memory update -->
     <string name="manual_memory_update">Salvarea manuală a setărilor memorate</string>
     <string name="manual_memory_update_desc">Atunci când este necesar să se salveze imediat conținutul valoros al acestei conversații, se poate declanșa manual procesul de memorare, care va fi stocat direct în baza de date a memoriei pe termen lung.</string>
     <string name="manual_conversation_summary">Rezumatul manual al conversației</string>
@@ -5060,7 +5060,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="custom">Personalizare</string>
 
     <!-- Voice Assistant Widget -->
-    <string name="voice_assistant_widget_description">Pornire rapidă Operit Asistent vocal</string>
+    <string name="voice_assistant_widget_description">Pornire rapidă Vexia Asistent vocal</string>
     <string name="voice_assistant_widget_title">Asistent vocal</string>
     <string name="toolpkg_widget_host_label">Widgeturi personalizate</string>
     <string name="toolpkg_widget_host_description">După adăugare, poate fi asociat cu pagina unui widget înregistrat de un anumit plugin</string>
@@ -5138,14 +5138,14 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="message_limit_reached_message">Numărul actual de conversații a ajuns la %1$d Limita maximă.\nPentru a menține calitatea și performanța conversației, vă rugăm să ștergeți istoricul înainte de a continua.</string>
     <string name="go_clear">A merge la golire</string>
 
-    <!-- MNN 本地推理 -->
+    <!-- MNN local inference -->
     <string name="mnn_local_model_tip">Modelul care rulează local are o capacitate de înțelegere redusă; se recomandă dezactivarea legăturilor de memorie și activarea instrumentului de dezactivare pentru a purta o conversație</string>
     <string name="mnn_model_path">Calea către fișierul modelului</string>
     <string name="mnn_model_path_placeholder">IntroducereMNNCalea completă către fișierul modelului</string>
     <string name="mnn_forward_type">Tip de calcul</string>
     <string name="mnn_thread_count">Numărul de fire de execuție</string>
 
-    <!-- llama.cpp 本地推理 -->
+    <!-- llama.cpp local inference -->
     <string name="llama_local_model_tip">Modelul care rulează local are o capacitate de înțelegere redusă; se recomandă dezactivarea legăturilor de memorie și activarea instrumentului de dezactivare pentru a purta o conversație</string>
     <string name="llama_local_model_download_tip">llama.cpp Modelul trebuie descărcat separat (.gguf). Vă rugăm să plasați fișierul modelului în următorul folder, apoi să completați numele fișierului în câmpul „Numele modelului”:</string>
     <string name="llama_local_model_dir">Directorul implicit al modelelor:%1$s</string>
@@ -5169,7 +5169,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="llama_offload_kqv">Dezinstalare KQV până la GPU</string>
     <string name="llama_offload_kqv_subtitle">Numai în GPU Numărul de etaje este mai mare decât 0 Uneori are sens, alteori nu GPU backend În acest caz, va fi ignorat automat</string>
 
-    <!-- 工作流执行状态 -->
+    <!-- Workflow execution status -->
     <string name="workflow_execution_running">Se execută…</string>
     <string name="workflow_execution_success">Execuție reușită</string>
     <string name="workflow_execution_failed">Execuție eșuată</string>
@@ -5209,49 +5209,49 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="time_hours_ago">%1$d Acum câteva ore</string>
     <string name="time_days_ago">%1$d acum câteva zile</string>
 
-    <!-- 默认助手设置引导 -->
+    <!-- Default assistant setup guide -->
     <string name="default_assistant_guide_title">Setarea asistentului vocal implicit</string>
-    <string name="default_assistant_guide_subtitle">SăOperitSă fiu asistentul tău inteligent</string>
-    <string name="default_assistant_guide_intro">VaOperitDupă ce l-ați setat ca asistent implicit al sistemului, puteți, prin apăsarea îndelungatăHomeApăsați tasta sau folosiți activarea vocală pentru pornire rapidăOperitAsistentul vocal, pentru o experiență mai comodăAIExperiența interactivă.</string>
+    <string name="default_assistant_guide_subtitle">SăVexiaSă fiu asistentul tău inteligent</string>
+    <string name="default_assistant_guide_intro">VaVexiaDupă ce l-ați setat ca asistent implicit al sistemului, puteți, prin apăsarea îndelungatăHomeApăsați tasta sau folosiți activarea vocală pentru pornire rapidăVexiaAsistentul vocal, pentru o experiență mai comodăAIExperiența interactivă.</string>
     <string name="default_assistant_guide_steps_title">Pași de configurare</string>
 
-    <!-- 步骤1: 设置为默认助理 -->
+    <!-- Step 1: set as the default assistant -->
     <string name="default_assistant_guide_step1_title">Setează ca asistent implicit</string>
-    <string name="default_assistant_guide_step1_desc">Va Operit Setați ca aplicație implicită de asistență digitală a sistemului</string>
+    <string name="default_assistant_guide_step1_desc">Va Vexia Setați ca aplicație implicită de asistență digitală a sistemului</string>
     <string name="default_assistant_guide_step1_detail1">• Deschideți Setări sistem → Aplicații → Aplicații implicite → Aplicația Asistent digital</string>
-    <string name="default_assistant_guide_step1_detail2">• Găsiți și selectați „” din lista de aplicații a asistentuluiOperit AI"</string>
+    <string name="default_assistant_guide_step1_detail2">• Găsiți și selectați „” din lista de aplicații a asistentuluiVexia AI"</string>
     <string name="default_assistant_guide_step1_detail_android12">Android 12+: Setări → Aplicații → Aplicații implicite → Aplicația Asistent digital → Aplicația implicită pentru Asistentul digital</string>
     <string name="default_assistant_guide_open_settings">Deschideți setările Asistentului</string>
 
-    <!-- 步骤2: 配置启动手势 -->
+    <!-- Step 2: configure the launch gesture -->
     <string name="default_assistant_guide_open_gesture_settings">Deschide setările pentru gesturi</string>
     <string name="default_assistant_guide_step2_title">Configurarea gesturilor de pornire</string>
-    <string name="default_assistant_guide_step2_desc">Setări pentru activare rapidă Operit asistent</string>
+    <string name="default_assistant_guide_step2_desc">Setări pentru activare rapidă Vexia asistent</string>
     <string name="default_assistant_guide_step2_detail1">• Apăsați și țineți apăsatHomeTastă: cea mai utilizată metodă, disponibilă pe majoritatea dispozitivelor</string>
     <string name="default_assistant_guide_step2_detail2">• Glisați în sus din partea de jos a ecranului: anumite dispozitive care acceptă gesturile pentru ecranul integral</string>
     <string name="default_assistant_guide_step2_detail_android12">Android 12+: Setări → Aplicații → Aplicații implicite → Aplicația Asistent digital → Aplicația implicită pentru Asistentul digital</string>
     <string name="default_assistant_guide_step2_detail3">• Activare vocală: „Hey Google„sau cuvântul de activare specificat de dispozitiv (dacă dispozitivul acceptă această funcție)</string>
     <string name="default_assistant_guide_step2_note">Atenție: setările gesturilor pot varia în funcție de marca telefonului; vă rugăm să verificați opțiunile disponibile în setările sistemului</string>
 
-    <!-- 步骤4: 测试语音助手 -->
+    <!-- Step 4: test the voice assistant -->
     <string name="default_assistant_guide_step4_title">Testarea asistentului vocal</string>
     <string name="default_assistant_guide_step4_desc">După finalizarea configurării, verificați dacă sistemul pornește corect</string>
-    <string name="default_assistant_guide_step4_detail1">• Apăsați și țineți apăsatHomeTasta (butonul de pe ecranul principal) ar trebui să activeze Operit Asistent vocal</string>
-    <string name="default_assistant_guide_step4_detail2">• Dacă dispozitivul acceptă activarea prin comandă vocală, spuneți „Hey Google„Este posibil ca și cuvintele de activare specificate de dispozitiv să declanșeze această funcție” Operit</string>
+    <string name="default_assistant_guide_step4_detail1">• Apăsați și țineți apăsatHomeTasta (butonul de pe ecranul principal) ar trebui să activeze Vexia Asistent vocal</string>
+    <string name="default_assistant_guide_step4_detail2">• Dacă dispozitivul acceptă activarea prin comandă vocală, spuneți „Hey Google„Este posibil ca și cuvintele de activare specificate de dispozitiv să declanșeze această funcție” Vexia</string>
 
-    <!-- 步骤3: 测试助手功能 -->
+    <!-- Step 3: test the assistant -->
     <string name="default_assistant_guide_step3_title">Funcția Asistent de testare</string>
-    <string name="default_assistant_guide_step3_desc">După finalizarea configurării, efectuați un test Operit Se poate activa în mod normal?</string>
+    <string name="default_assistant_guide_step3_desc">După finalizarea configurării, efectuați un test Vexia Se poate activa în mod normal?</string>
     <string name="default_assistant_guide_step3_detail1">• Folosiți gesturile pe care le-ați configurat (de exemplu, apăsarea îndelungatăHome(Tastă) Activare asistent</string>
-    <string name="default_assistant_guide_step3_detail2">• Dacă operațiunea are succes, ar trebui să vedeți Operit Interfața asistentului vocal</string>
+    <string name="default_assistant_guide_step3_detail2">• Dacă operațiunea are succes, ar trebui să vedeți Vexia Interfața asistentului vocal</string>
     <string name="default_assistant_guide_step3_detail3">• Puteți încerca să interacționați cu asistentul vorbind sau introducând text</string>
 
-    <!-- 疑难解答 -->
+    <!-- Troubleshooting -->
     <string name="default_assistant_guide_troubleshooting_title">Ai vreo problemă?</string>
-    <string name="default_assistant_guide_troubleshooting_content">Dacă nu îl găsiți în listăOperit, vă rugăm să vă asigurați că:\n\n• Aplicația a fost instalată corect și nu a fost dezactivată\n• Au fost acordate permisiunile necesare (microfon, fereastră flotantă etc.)\n• Încercați să reconfigurați dispozitivul după ce îl reporniți\n\nAnumite sisteme personalizate pot restricționa utilizarea aplicațiilor terțe ca asistenți impliciți; în acest caz, puteți utiliza în continuare aplicația prin intermediul funcției de fereastră plutitoare din cadrul acesteiaOperit.</string>
+    <string name="default_assistant_guide_troubleshooting_content">Dacă nu îl găsiți în listăVexia, vă rugăm să vă asigurați că:\n\n• Aplicația a fost instalată corect și nu a fost dezactivată\n• Au fost acordate permisiunile necesare (microfon, fereastră flotantă etc.)\n• Încercați să reconfigurați dispozitivul după ce îl reporniți\n\nAnumite sisteme personalizate pot restricționa utilizarea aplicațiilor terțe ca asistenți impliciți; în acest caz, puteți utiliza în continuare aplicația prin intermediul funcției de fereastră plutitoare din cadrul acesteiaVexia.</string>
 
     <!-- Voice Interaction Service -->
-    <string name="voice_interaction_service_name">Operit AI asistent</string>
+    <string name="voice_interaction_service_name">Vexia AI asistent</string>
     <string name="voice_interaction_service_summary">Servicii de asistență vocală inteligentă</string>
 
     <!-- Tool Permission Settings -->
@@ -5273,7 +5273,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="done">Finalizat</string>
     <string name="forbid">Interzis</string>
 
-    <!-- 屏幕方向改变对话框 -->
+    <!-- Screen orientation change dialog -->
     <string name="dialog_title_orientation_change">Schimbarea orientării ecranului</string>
     <string name="dialog_message_orientation_change">S-a detectat o schimbare a orientării ecranului. Doriți să reîncărcați pagina?</string>
     <string name="dialog_button_confirm">Reîncărcare</string>
@@ -5282,7 +5282,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="settings_context_card_title">Instrucțiuni de configurare:</string>
     <string name="settings_context_card_content">· Lungimea contextului: Vă recomandăm să setați această valoare la maximul pe care îl utilizați în mod obișnuit.\n· Lungimea maximă a contextului: Se recomandă stabilirea ca modelAPIValoarea maximă acceptată.\nProgramul va comprima automat contextul atunci când acesta atinge pragul stabilit, pentru a preveni depășirea limitei. Vă rugăm să rețineți că nu este neapărat mai bine ca contextul să fie cât mai mare; este necesară o colaborare între utilizator și program.</string>
 
-    <!-- 聊天组件硬编码字符串 -->
+    <!-- Hardcoded chat component strings -->
     <string name="reply">Răspuns</string>
     <string name="image">Imagine</string>
     <string name="image_expired">Imagine (A expirat)</string>
@@ -5542,7 +5542,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="start_with_new_chat_description">După activare, la fiecare pornire a aplicației se va deschide o nouă fereastră de chat goală, iar conversația anterioară nu se va mai deschide automat.</string>
     <string name="software_identity_title">Logo-ul software-ului</string>
     <string name="software_identity_description">Modificați sigla aplicației afișată în partea de sus a barei laterale.</string>
-    <string name="software_identity_option_operit">Operit AI</string>
+    <string name="software_identity_option_vexia">Vexia AI</string>
     <string name="software_identity_option_lingshu">Ling Shu AI</string>
     <string name="reset_all_display_settings">Resetează toate setările de afișare</string>
     <string name="ui_accessibility_mode">Modul de adaptare pentru accesibilitate</string>
@@ -5602,7 +5602,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="delete_workspaces_confirmation">Sunteți sigur că doriți să ștergeți elementele selectate? %1$d Un spațiu de lucru?\n\nDupă ștergere, toate fișierele și datele vor fi irecuperabile.</string>
     <string name="not_used_by_any_chat">Nu este utilizat în niciun dialog</string>
 
-    <!-- 无障碍朗读 - Markdown 块类型 -->
+    <!-- Accessibility reading - Markdown block types -->
     <string name="code_block">Bloc de cod</string>
     <string name="table_block">Tabel</string>
     <string name="plan_execution_graph">Diagrama de execuție a planului</string>
@@ -5624,14 +5624,14 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="thinking_tools_group_title_with_count">Reflecție și utilizarea instrumentelor (%1$d)</string>
     <string name="tools_group_title_with_count">Apelarea instrumentelor (%1$d)</string>
 
-    <!-- 备份设置界面 -->
+    <!-- Backup settings screen -->
     <string name="backup_data_overview">Prezentare generală a datelor</string>
     <string name="backup_current_profile">Configurația actuală:%1$s</string>
     <string name="backup_chat_count">Istoric de conversații</string>
     <string name="backup_memory_count">Intrări de memorie</string>
     <string name="backup_memory_link_count">Asocieri de memorie</string>
     <string name="backup_files_statistics">Statistici privind fișierele de rezervă</string>
-    <string name="backup_files_statistics_subtitle">Operit Exportarea fișierelor de rezervă din director</string>
+    <string name="backup_files_statistics_subtitle">Vexia Exportarea fișierelor de rezervă din director</string>
     <string name="backup_refresh">Reîmprospătare</string>
     <string name="backup_scanning">Se scanează</string>
     <string name="backup_chat_files">Istoric de conversații</string>
@@ -5665,7 +5665,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="backup_room_db_restart_later">Mai târziu</string>
     <string name="backup_room_db_last_success">Ultima copiere de rezervă reușită:%1$s</string>
     <string name="backup_room_db_last_error">Eroarea anterioară:%1$s</string>
-    <string name="backup_files_location_hint">Notă: Fișierul de rezervă este salvat în Download/Operit Dosar</string>
+    <string name="backup_files_location_hint">Notă: Fișierul de rezervă este salvat în Download/Vexia Dosar</string>
 
     <string name="backup_raw_snapshot_title">Copie de rezervă a instantaneelor de fișiere (experimental)</string>
     <string name="backup_raw_snapshot_subtitle">pe baza documentului/Copierea de rezervă și restaurarea integrală, pe unități de index</string>
@@ -5727,15 +5727,15 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="backup_faq_why">De ce este necesar să se facă o copie de rezervă a datelor?</string>
     <string name="backup_faq_why_answer">Realizarea unei copii de siguranță a istoricului conversațiilor vă poate proteja conținutul important în cazul dezinstalării aplicației sau al pierderii datelor. Este o idee bună să faceți copii de siguranță în mod regulat!</string>
     <string name="backup_faq_where">Unde sunt salvate fișierele exportate?</string>
-    <string name="backup_faq_where_answer">Fișierul de rezervă exportat va fi salvat în folderul „Descărcări” de pe telefonul dumneavoastră/OperitÎn folderul „”, numele fișierelor conțin tipul datelor exportate, data și ora.</string>
+    <string name="backup_faq_where_answer">Fișierul de rezervă exportat va fi salvat în folderul „Descărcări” de pe telefonul dumneavoastră/VexiaÎn folderul „”, numele fișierelor conțin tipul datelor exportate, data și ora.</string>
     <string name="backup_faq_duplicate">După import, vor apărea date duplicate?</string>
     <string name="backup_faq_duplicate_answer">Sistemul va lua în considerare înregistrărileIDConcluzie: identicIDÎnregistrările vor fi actualizate, nu importate din nou. DiferitIDÎnregistrarea respectivă va fi adăugată ca o înregistrare nouă.</string>
 
-    <!-- 导出格式选择 -->
+    <!-- Export format selection -->
     <string name="backup_select_export_format">Alegeți formatul de export</string>
     <string name="backup_select_format_hint">Vă rugăm să selectați formatul în care doriți să exportați istoricul conversațiilor:</string>
     <string name="backup_format_json">JSON(Recomandat)</string>
-    <string name="backup_format_json_desc">Operit Format nativ, care păstrează integral toate datele, inclusiv comutarea mesajelor</string>
+    <string name="backup_format_json_desc">Vexia Format nativ, care păstrează integral toate datele, inclusiv comutarea mesajelor</string>
     <string name="backup_format_markdown">Markdown</string>
     <string name="backup_format_markdown_desc">Un format de marcare ușor, ușor de citit și de editat</string>
     <string name="backup_format_html">HTML</string>
@@ -5743,11 +5743,11 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="backup_format_txt">Text simplu</string>
     <string name="backup_format_txt_desc">Format text simplu, ușor de distribuit</string>
 
-    <!-- 导入格式选择 -->
+    <!-- Import format selection -->
     <string name="backup_select_import_format">Alegeți formatul de import</string>
     <string name="backup_import_format_hint">Vă rugăm să selectați formatul în care doriți să importați istoricul conversațiilor:</string>
-    <string name="backup_format_operit">Operit JSON(Recomandat)</string>
-    <string name="backup_format_operit_desc">Formatul nativ al acestei aplicații, care păstrează integral toate datele, inclusiv comutarea mesajelor</string>
+    <string name="backup_format_vexia">Vexia JSON(Recomandat)</string>
+    <string name="backup_format_vexia_desc">Formatul nativ al acestei aplicații, care păstrează integral toate datele, inclusiv comutarea mesajelor</string>
     <string name="backup_format_chatgpt">ChatGPT</string>
     <string name="backup_format_chatgpt_desc">OpenAI ChatGPT conversations.json Formate de export</string>
     <string name="backup_format_chatbox">ChatBox</string>
@@ -5762,7 +5762,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
 
     <string name="backup_character_cards_title">Carte de personaj</string>
     <string name="backup_character_cards_subtitle">Configurarea rolurilor pentru copierea de rezervă și restaurare</string>
-    <string name="backup_character_cards_current_count">În prezent, există în total %1$d Carte de personaj. Fișierul exportat va fi salvat în „Descărcări”/Operit» din folder.</string>
+    <string name="backup_character_cards_current_count">În prezent, există în total %1$d Carte de personaj. Fișierul exportat va fi salvat în „Descărcări”/Vexia» din folder.</string>
     <string name="backup_character_card_count">Carte de personaj</string>
     <string name="backup_character_card_files">Carte de personaj</string>
 
@@ -5856,7 +5856,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
 
     <!-- Logcat -->
     <string name="logcat_no_logs_to_save">Nu există jurnale care pot fi salvate</string>
-    <string name="logcat_header">=== Operit Jurnal ===</string>
+    <string name="logcat_header">=== Vexia Jurnal ===</string>
     <string name="logcat_date">Data: %1$s</string>
     <string name="logcat_total_count">Numărul total de articole: %1$d</string>
     <string name="logcat_save_failed">Eroare la salvare:%1$s</string>
@@ -5866,7 +5866,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="logcat_cannot_open_output_stream">Nu se poate deschide fluxul de ieșire</string>
     <string name="logcat_mediestore_save_failed">MediaStoreEroare la salvare:%1$s</string>
     <string name="logcat_cannot_create_download_dir">Nu se poate crea directorul de descărcări</string>
-    <string name="logcat_cannot_create_operit_dir">Nu se poate creaoperitCuprins</string>
+    <string name="logcat_cannot_create_vexia_dir">Nu se poate creavexiaCuprins</string>
     <string name="logcat_file_create_failed">Fișierul nu a putut fi creat sau este gol</string>
     <string name="logcat_filesystem_save_failed">Eroare la salvarea sistemului de fișiere:%1$s</string>
 
@@ -5890,11 +5890,11 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="backup_format_unknown">Format necunoscut</string>
     <string name="backup_format_claude">Claude</string>
 
-    <!-- 删除确认对话框 -->
+    <!-- Delete confirmation dialog -->
     <string name="backup_delete_confirm_title">Confirmă ștergerea</string>
     <string name="backup_delete_confirm_message">Ștergerea tuturor istoricului conversațiilor va face ca acestea să nu mai poată fi recuperate. Vă recomandăm să exportați o copie de rezervă înainte de a efectua această operațiune.\n\nSunteți sigur că doriți să ștergeți?</string>
     <string name="backup_delete_result_success">Ștergere reușită %1$d Istoric de conversație</string>
-    <!-- 模型配置导出安全警告 -->
+    <!-- Model configuration export security warning -->
     <string name="backup_model_config_warning_title">Sfaturi de siguranță</string>
     <string name="backup_model_config_warning_contains">Acest profil conține următoarele informații sensibile:</string>
     <string name="backup_model_config_warning_api_key">API Cheie</string>
@@ -5906,7 +5906,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="backup_model_config_warning_export_path">Locația de export:</string>
     <string name="backup_model_config_warning_confirm">Am înțeles</string>
 
-    <!-- 记忆库导入策略 -->
+    <!-- Memory import strategy -->
     <string name="backup_memory_import_strategy_title">Selectarea strategiei de import</string>
     <string name="backup_memory_import_profile_title">Selectați configurația</string>
     <string name="backup_memory_import_strategy_question">Când întâlnești amintiri repetate (UUID(identice) cum se procedează în acest caz?</string>
@@ -6312,14 +6312,14 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="skill_publish_body_section_repo_info">## 🔗 Informații despre depozit</string>
     <string name="skill_publish_body_label_repo_url">**Adresa depozitului:** %1$s</string>
     <string name="skill_publish_body_section_install_method">## 📦 Mod de instalare</string>
-    <string name="skill_publish_body_install_step1">1. Deschide Operit → Gestionarea pachetelor → Skills</string>
+    <string name="skill_publish_body_install_step1">1. Deschide Vexia → Gestionarea pachetelor → Skills</string>
     <string name="skill_publish_body_install_step2">2. Faceți clic pe „Import” Skill」→ 「Import din depozit」</string>
     <string name="skill_publish_body_install_step3">3. Introduceți adresa depozitului:`%1$s`</string>
     <string name="skill_publish_body_install_step4">4. Confirmare import</string>
     <string name="skill_publish_body_section_tech_info">## 🛠️ Informații tehnice</string>
     <string name="skill_publish_body_table_header">| Proiect | valoare |</string>
     <string name="skill_publish_body_table_separator">|------|-----|</string>
-    <string name="skill_publish_body_table_row_platform">| Platforma de publicare | Operit Skill Piața |</string>
+    <string name="skill_publish_body_table_row_platform">| Platforma de publicare | Vexia Skill Piața |</string>
     <string name="skill_publish_body_table_row_parser_version">| Versiunea de analiză | 1.0 |</string>
     <string name="skill_publish_body_table_row_publish_time">| Data publicării | %1$s |</string>
 
@@ -6550,7 +6550,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="functional_config_model_count">%1$dun model</string>
     <string name="functional_config_test_title_generation_user_text">Aș dori să-mi planific o călătorie de trei zile la Tokyo, care să includă informații despre transport, cazare și recomandări culinare.</string>
     <string name="functional_config_test_grep_intent">Găsiți fragmentele care conțin formule de salut.</string>
-    <string name="functional_config_test_grep_display_path">&lt;Testare&gt;</string>
+    <string name="functional_config_test_grep_display_path">&lt;test&gt;</string>
     <string name="functional_config_test_grep_candidates_digest">#1 [file: example.txt]\nBună, lume!\n#2 [file: main.kt]\nfun main() {}</string>
     <string name="functional_config_test_ui_controller_prompt">În prezent UI Stare: [Button(label=„Da”, bounds="[0,0][100,50]")]\nObiectivele misiunii: Faceți clic pe „OK”.\nIstoric de execuție: []</string>
     <string name="functional_config_test_memory_prompt">Conținutul dialogului:\nUtilizator: Probleme legate de testarea conexiunii.\nasistent: Răspuns la testul de conexiune.</string>
@@ -6821,7 +6821,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="demo_cmd_list_activities">Vezi evenimenteleActivity</string>
     <string name="demo_cmd_list_services">Afișează serviciile sistemului</string>
     <string name="demo_cmd_check_resolution">Verifică rezoluția ecranului</string>
-    <string name="demo_cmd_echo_hello">ImprimareHello OperitTerminal</string>
+    <string name="demo_cmd_echo_hello">ImprimareHello VexiaTerminal</string>
     <string name="demo_cmd_list_files">Afișează fișierele și directoarele</string>
     <string name="demo_cmd_show_user">Afișează utilizatorul curent</string>
     <string name="demo_cmd_update_package_manager">Actualizarea managerului de pachete (Ubuntu)</string>
@@ -7362,10 +7362,10 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="update_version_title">Versiune %1$s</string>
     <string name="avatar_reset">Resetare</string>
 
-    <!-- WorkflowExecutor (新增) -->
+    <!-- WorkflowExecutor (added) -->
     <string name="workflow_node_execution_exception">Anomalii la executarea nodului: %1$s</string>
 
-    <!-- MessageCoordinationDelegate (新增) -->
+    <!-- MessageCoordinationDelegate (added) -->
     <string name="chat_cannot_create_new">Nu se poate crea o conversație nouă. Vă rugăm să încercați din nou.</string>
     <string name="chat_ai_service_unavailable_memory">AIServiciul nu este disponibil, nu se poate actualiza memoria</string>
     <string name="chat_history_empty_no_update">Istoricul conversațiilor este gol, nu este necesară actualizarea memoriei</string>
@@ -7382,16 +7382,16 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="chat_summarize_failed_no_valid_summary">Analiza eșecurilor: Nu s-a putut genera un rezumat valabil</string>
     <string name="chat_summarize_generation_failed">Eșecul generării rezumatului: %1$s</string>
 
-    <!-- AIForegroundService (新增) -->
-    <string name="service_operit_running">Operit În curs de execuție</string>
+    <!-- AIForegroundService (added) -->
+    <string name="service_vexia_running">Vexia În curs de execuție</string>
     <string name="service_chat_complete_reminder">Notificare privind finalizarea conversației</string>
     <string name="service_chat_complete_reminder_sound">Notificare privind finalizarea conversației (semnal sonor)</string>
     <string name="service_chat_complete_reminder_vibration">Notificare privind finalizarea conversației (vibrație)</string>
     <string name="service_chat_complete_reminder_sound_vibration">Notificare la finalizarea conversației (sunet și vibrație)</string>
-    <string name="service_keep_background">Menținere Operit Se execută în fundal.</string>
+    <string name="service_keep_background">Menținere Vexia Se execută în fundal.</string>
     <string name="service_notify_when_complete">Te va avertiza după finalizarea conversației.</string>
-    <string name="service_running_wake_pause">Operit În curs de execuție (în așteptare)</string>
-    <string name="service_running_wake_listening">Operit În execuție (în așteptare de activare)</string>
+    <string name="service_running_wake_pause">Vexia În curs de execuție (în așteptare)</string>
+    <string name="service_running_wake_listening">Vexia În execuție (în așteptare de activare)</string>
     <string name="service_running_stats">Fereastra de dialog de execuție %1$d · Instrumente de apelare %2$d</string>
     <string name="service_running_http_listening">Extern HTTP Se monitorizează portul %1$d</string>
     <string name="service_running_with_http">%1$s · Extern HTTP %2$d</string>
@@ -7401,7 +7401,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="service_exit">Ieșire</string>
     <string name="service_stop">Oprire</string>
 
-    <!-- TextExporter (新增) -->
+    <!-- TextExporter (added) -->
     <string name="export_created_time">Data creării: %1$s</string>
     <string name="export_updated_time">Data actualizării: %1$s</string>
     <string name="export_group">Grupare: %1$s</string>
@@ -7413,7 +7413,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="export_assistant">asistent</string>
     <string name="export_model">(Model: %1$s)</string>
 
-    <!-- ChatBoxConverter (新增) -->
+    <!-- ChatBoxConverter (added) -->
     <string name="chatbox_unsupported_format">Nu este acceptat ChatBox Format</string>
     <string name="chatbox_unsupported_format_detail">Vă rugăm să importați ChatBox Exportat JSON(Setări &gt; Setări generale &gt; Backupul datelor &gt; (Exportați datele selectate)</string>
     <string name="chatbox_parse_error">Analiză ChatBox Eroare de formatare: %1$s</string>
@@ -7429,7 +7429,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="role_system">Sistem</string>
     <string name="role_model">Model</string>
 
-    <!-- HtmlExporter (新增) -->
+    <!-- HtmlExporter (added) -->
     <string name="html_export_title">Exportarea istoricului conversațiilor</string>
     <string name="html_export_time">Ora exportului</string>
     <string name="html_export_conversation_count">Numărul de conversații</string>
@@ -7438,9 +7438,9 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="html_export_updated">Actualizare</string>
     <string name="html_export_group">Grupare</string>
     <string name="html_export_message_count">Numărul de mesaje</string>
-    <string name="html_export_footer">Extras din Operit AI Assistant</string>
+    <string name="html_export_footer">Extras din Vexia AI Assistant</string>
 
-    <!-- MnnModelDownloadManager (新增) -->
+    <!-- MnnModelDownloadManager (added) -->
     <string name="mnn_no_cache_data">Date fără cache</string>
     <string name="mnn_response_empty">Corpul răspunsului este gol</string>
     <string name="mnn_fetch_repo_files_failed">Eroare la preluarea listei de fișiere din depozit: %1$s</string>
@@ -7450,7 +7450,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="mnn_download_file_failed">Descărcarea fișierului a eșuat: %1$s (HTTP %2$d)</string>
     <string name="mnn_download_paused">Descărcarea a fost suspendată</string>
 
-    <!-- MCPBridge (新增) -->
+    <!-- MCPBridge (added) -->
     <string name="mcp_send_command">Trimiterea comenzii de bridge</string>
     <string name="mcp_service_label">Servicii</string>
     <string name="mcp_other_params">Alți parametri</string>
@@ -7463,7 +7463,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="mcp_result">Rezultate</string>
     <string name="mcp_error">Eroare</string>
 
-    <!-- EnhancedAIService (新增) -->
+    <!-- EnhancedAIService (added) -->
     <string name="enhanced_processing_input">Se procesează datele introduse...</string>
     <string name="enhanced_processing_message">Se procesează mesajul...</string>
     <string name="enhanced_connecting_service">Se conecteazăAIServicii...</string>
@@ -7477,7 +7477,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="enhanced_process_tool_result_failed">Eșecul execuției instrumentului de procesare: %1$s</string>
     <string name="enhanced_memory_tools_category">Instrumente pentru memorie și baze de date</string>
 
-    <!-- OpenAIProvider (新增) -->
+    <!-- OpenAIProvider (added) -->
     <string name="openai_retry_with_count">%1$s, se află la a %2$d A doua încercare...</string>
     <string name="openai_error_timeout">Timpul de așteptare pentru conectare a expirat</string>
     <string name="openai_error_cannot_resolve_host">Nu se poate identifica numele de gazdă</string>
@@ -7485,7 +7485,7 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="openai_audio_video_omitted">Conținutul audio și video a fost omis; modelul actual nu acceptă procesarea conținutului audio și video</string>
     <string name="openai_image_omitted">Conținutul imaginii a fost omis; modelul actual nu acceptă procesarea imaginilor</string>
 
-    <!-- WorkflowExecutor (新增) -->
+    <!-- WorkflowExecutor (added) -->
     <string name="workflow_non_execute_node">Nod neexecutiv</string>
     <string name="workflow_node_no_action">Nodul nu este configurat actionType</string>
 
@@ -7630,13 +7630,13 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="perform_edit_edittext_empty">EditTextNu poate fi gol</string>
 
     <!-- GraphVisualizer -->
-    <string name="graph_char_for_measurement">în</string>
+    <string name="graph_char_for_measurement">W</string>
 
     <!-- MnnModelDownloadScreen -->
     <!-- No strings needed here -->
 
     <!-- User profile document -->
-    <string name="date_format_pattern">yyyyanMMLunaddzi</string>
+    <string name="date_format_pattern">dd.MM.yyyy</string>
 
     <!-- StreamMarkdownDemo -->
     <string name="demo_complete_message">Bine, dacă aveți întrebări sau aveți nevoie de ajutor, mă puteți contacta oricând.\n\n\n&lt;status type="complete"&gt;&lt;/status&gt;</string>
@@ -8291,11 +8291,11 @@ Acum poate fi utilizat în interfața de dialog AutoGLM A devenit un model.</str
     <string name="user_configuration_auto_update_desc">Dacă este activat, analiza memoriei pe termen lung va actualiza user.md pe baza conversațiilor din spațiul asociat configurației. Blocarea împiedică doar actualizarea automată; editarea manuală rămâne disponibilă.</string>
     <string name="user_configuration_unlock_notice">Această configurație a fost migrată de la setările de blocare din versiunea veche; după salvare, blocarea întregii date va fi eliminată.</string>
     <string name="package_market_origin_title">Avertisment privind originea pachetului extern</string>
-    <string name="package_market_origin_message">Acest pachet provine din piața Operit.\nNume pachet: %1$s\nVersiune: %2$s\nAutor: %3$s\nVă rugăm să sprijiniți autorul original și să fiți atenți la revânzarea neautorizată.</string>
+    <string name="package_market_origin_message">Acest pachet provine din piața Vexia.\nNume pachet: %1$s\nVersiune: %2$s\nAutor: %3$s\nVă rugăm să sprijiniți autorul original și să fiți atenți la revânzarea neautorizată.</string>
     <string name="market_agreement_title">Acordul de utilizare a pieței de pluginuri și codul de conduită</string>
     <string name="market_agreement_subtitle">Înainte de a intra în piața de pluginuri, vă rugăm să citiți și să acceptați acest acord. Piața este folosită pentru partajarea și descoperirea pluginurilor; recomandăm autorilor să publice direct codul sursă prin depozite GitHub publice.</string>
     <string name="market_agreement_version">Versiunea acordului pieței: %1$s</string>
-    <string name="market_agreement_content">1. Poziționarea pieței. Piața de pluginuri Operit este folosită doar pentru partajarea, descoperirea și indexarea scripturilor, kit-urilor de instrumente, Skill, MCP și altor extensii, oferind puncte de acces pentru navigare, descărcare și instalare în piață. Piața nu este autorul, cumpărătorul, vânzătorul, brokerul, colectorul de plăți, garantul sau instituția de înregistrare a drepturilor; afișarea, includerea, sortarea sau recomandarea unui plugin nu înseamnă că pluginul este dezvoltat, deținut, agent sau susținut de Operit.\n\n2. Autorizația de publicare. Prin trimiterea unui plugin în piață, editorul acordă Operit o licență neexclusivă, netransferabilă, necesară doar pentru operarea pieței, pentru a salva, stoca în cache, copia, procesa, afișa, indexa intrările din piață și pentru a oferi utilizatorilor pieței descărcarea și instalarea pluginului. Publicarea implică, de asemenea, că editorul permite utilizatorilor pieței să descarce, să instaleze și să utilizeze pluginul în scopurile sale proiectate, dar nu acordă automat permisiunea de modificare sau redistribuire. Această licență nu transferă drepturile de autor, proprietatea sau alte drepturi asupra pluginului; piața nu poate obține astfel o sublicență liberă în afara pieței. Editorul trebuie să se asigure că are dreptul de a acorda autorizația menționată.\n\n3. Recomandare open-source GitHub. Recomandăm editorilor să publice direct codul sursă, README, licența, versiunile sau Release-urile și jurnalele de modificări în depozite GitHub publice pe care le controlează și să înregistreze sursa din aceste depozite în piață. Vizibilitatea publică a unui depozit GitHub nu echivalează cu acordarea automată a unei licențe open-source; dacă utilizarea, modificarea și redistribuirea sunt permise depinde de licența open-source declarată explicit de autor sau de altă autorizație scrisă.\n\n4. Utilizarea și redistribuirea de către utilizatori. Dreptul de redistribuire a pluginurilor este, în principiu, rezervat autorului sau altor deținători de drepturi. Permisiunea de descărcare, instalare și utilizare normală menționată mai sus nu echivalează cu acordarea fiecărui utilizator a dreptului de a reîncărca, redirecționa, modifica pachetul, vinde sau republica pluginul. Cu excepția cazurilor prevăzute de lege, utilizatorii pot modifica și redistribui doar conform licenței sau autorizației declarate de autor; pluginurile care nu declară permisiunea de redistribuire nu pot fi redistribuite de sine stătător. Domeniul de aplicare al drepturilor pentru pluginurile open-source este conform licenței lor open-source.\n\n5. Riscuri terțe și responsabilitate pentru securitate. Pluginurile au cod, configurare și permisiuni de rulare independente; pot executa cod, porni servicii locale, accesa fișiere, citi variabile de mediu sau conecta la rețea. Utilizatorii ar trebui să revizuiască și să își asume riscurile activării, instalării și utilizării pluginurilor. Editorii nu trebuie să includă chei API, cookie-uri, token-uri, chei private, parole de cont sau date ale utilizatorilor în pluginuri, depozite, exemple sau configurații și trebuie să declare cu exactitate autorul, licența, permisiunile, comportamentul de rețea, variabilele de mediu, serviciile externe și riscurile cunoscute. Operit nu garantează securitatea, acuratețea, disponibilitatea, legalitatea sau compatibilitatea extensiilor terțe.\n\n6. Comentarii și comportamentul comunității. Comentariile ar trebui să fie legate de funcționalitatea pluginului, experiența de utilizare, defecte sau probleme de securitate. Nu este permisă publicarea de numere de grup QQ, Telegram, Discord etc., informații de contact, reclame, conținut de direcționare, informații de tranzacționare, linkuri irelevante sau alt conținut care poate perturba ordinea comunității; nu este permisă publicarea de chei API, cookie-uri, token-uri, chei private, parole de cont sau alte date personale.\n\n7. Interzicerea tranzacțiilor și a direcționării. Nu este permisă vânzarea, revânzarea sau instalarea la cerere a pluginurilor în piață; nu este permisă inducerea altora să plătească pentru pluginuri gratuite prin plăți, donații, abonamente, mesaje private sau linkuri terțe. Piața nu oferă servicii de plată, onorare, rambursare sau soluționare a disputelor de tranzacție. Pluginurile gratuite nu necesită plată către nimeni; taxele, autorizațiile sau promisiunile din canale terțe nu reprezintă aprobarea oficială Operit.\n\n8. Limitele serviciului pieței. Pentru a oferi servicii de partajare, descărcare și instalare, piața poate salva, stoca în cache sau transmite intrările din piață și fișierele pluginurilor, dar nu promite găzduire permanentă, backup, confidențialitate sau prevenirea copierii. Publicarea în piață înseamnă că autorul autorizează piața să ofere descărcarea și instalarea utilizatorilor pieței conform acestui acord, dar nu înseamnă că publicul obține automat dreptul de redistribuire. Accesibilitatea, descărcarea și disponibilitatea continuă a pluginurilor depind, de asemenea, de depozitul autorului, GitHub și alte servicii terțe.\n\n9. Executarea regulilor și actualizarea acordului. Comentariile, intrările sau conturile care încalcă acest cod pot fi restricționate, ascunse sau eliminate. Dacă acordul pieței suferă modificări substanțiale din motive funcționale, legale sau de securitate, versiunea acordului va fi actualizată; utilizatorii vor trebui să recitească și să confirme acordul la următoarea intrare în piață.</string>
+    <string name="market_agreement_content">1. Poziționarea pieței. Piața de pluginuri Vexia este folosită doar pentru partajarea, descoperirea și indexarea scripturilor, kit-urilor de instrumente, Skill, MCP și altor extensii, oferind puncte de acces pentru navigare, descărcare și instalare în piață. Piața nu este autorul, cumpărătorul, vânzătorul, brokerul, colectorul de plăți, garantul sau instituția de înregistrare a drepturilor; afișarea, includerea, sortarea sau recomandarea unui plugin nu înseamnă că pluginul este dezvoltat, deținut, agent sau susținut de Vexia.\n\n2. Autorizația de publicare. Prin trimiterea unui plugin în piață, editorul acordă Vexia o licență neexclusivă, netransferabilă, necesară doar pentru operarea pieței, pentru a salva, stoca în cache, copia, procesa, afișa, indexa intrările din piață și pentru a oferi utilizatorilor pieței descărcarea și instalarea pluginului. Publicarea implică, de asemenea, că editorul permite utilizatorilor pieței să descarce, să instaleze și să utilizeze pluginul în scopurile sale proiectate, dar nu acordă automat permisiunea de modificare sau redistribuire. Această licență nu transferă drepturile de autor, proprietatea sau alte drepturi asupra pluginului; piața nu poate obține astfel o sublicență liberă în afara pieței. Editorul trebuie să se asigure că are dreptul de a acorda autorizația menționată.\n\n3. Recomandare open-source GitHub. Recomandăm editorilor să publice direct codul sursă, README, licența, versiunile sau Release-urile și jurnalele de modificări în depozite GitHub publice pe care le controlează și să înregistreze sursa din aceste depozite în piață. Vizibilitatea publică a unui depozit GitHub nu echivalează cu acordarea automată a unei licențe open-source; dacă utilizarea, modificarea și redistribuirea sunt permise depinde de licența open-source declarată explicit de autor sau de altă autorizație scrisă.\n\n4. Utilizarea și redistribuirea de către utilizatori. Dreptul de redistribuire a pluginurilor este, în principiu, rezervat autorului sau altor deținători de drepturi. Permisiunea de descărcare, instalare și utilizare normală menționată mai sus nu echivalează cu acordarea fiecărui utilizator a dreptului de a reîncărca, redirecționa, modifica pachetul, vinde sau republica pluginul. Cu excepția cazurilor prevăzute de lege, utilizatorii pot modifica și redistribui doar conform licenței sau autorizației declarate de autor; pluginurile care nu declară permisiunea de redistribuire nu pot fi redistribuite de sine stătător. Domeniul de aplicare al drepturilor pentru pluginurile open-source este conform licenței lor open-source.\n\n5. Riscuri terțe și responsabilitate pentru securitate. Pluginurile au cod, configurare și permisiuni de rulare independente; pot executa cod, porni servicii locale, accesa fișiere, citi variabile de mediu sau conecta la rețea. Utilizatorii ar trebui să revizuiască și să își asume riscurile activării, instalării și utilizării pluginurilor. Editorii nu trebuie să includă chei API, cookie-uri, token-uri, chei private, parole de cont sau date ale utilizatorilor în pluginuri, depozite, exemple sau configurații și trebuie să declare cu exactitate autorul, licența, permisiunile, comportamentul de rețea, variabilele de mediu, serviciile externe și riscurile cunoscute. Vexia nu garantează securitatea, acuratețea, disponibilitatea, legalitatea sau compatibilitatea extensiilor terțe.\n\n6. Comentarii și comportamentul comunității. Comentariile ar trebui să fie legate de funcționalitatea pluginului, experiența de utilizare, defecte sau probleme de securitate. Nu este permisă publicarea de numere de grup QQ, Telegram, Discord etc., informații de contact, reclame, conținut de direcționare, informații de tranzacționare, linkuri irelevante sau alt conținut care poate perturba ordinea comunității; nu este permisă publicarea de chei API, cookie-uri, token-uri, chei private, parole de cont sau alte date personale.\n\n7. Interzicerea tranzacțiilor și a direcționării. Nu este permisă vânzarea, revânzarea sau instalarea la cerere a pluginurilor în piață; nu este permisă inducerea altora să plătească pentru pluginuri gratuite prin plăți, donații, abonamente, mesaje private sau linkuri terțe. Piața nu oferă servicii de plată, onorare, rambursare sau soluționare a disputelor de tranzacție. Pluginurile gratuite nu necesită plată către nimeni; taxele, autorizațiile sau promisiunile din canale terțe nu reprezintă aprobarea oficială Vexia.\n\n8. Limitele serviciului pieței. Pentru a oferi servicii de partajare, descărcare și instalare, piața poate salva, stoca în cache sau transmite intrările din piață și fișierele pluginurilor, dar nu promite găzduire permanentă, backup, confidențialitate sau prevenirea copierii. Publicarea în piață înseamnă că autorul autorizează piața să ofere descărcarea și instalarea utilizatorilor pieței conform acestui acord, dar nu înseamnă că publicul obține automat dreptul de redistribuire. Accesibilitatea, descărcarea și disponibilitatea continuă a pluginurilor depind, de asemenea, de depozitul autorului, GitHub și alte servicii terțe.\n\n9. Executarea regulilor și actualizarea acordului. Comentariile, intrările sau conturile care încalcă acest cod pot fi restricționate, ascunse sau eliminate. Dacă acordul pieței suferă modificări substanțiale din motive funcționale, legale sau de securitate, versiunea acordului va fi actualizată; utilizatorii vor trebui să recitească și să confirme acordul la următoarea intrare în piață.</string>
     <string name="multi_select_actions">Acțiuni</string>
     <string name="speech_services_tts_profiles">Profiluri de configurare TTS</string>
     <string name="speech_services_stt_profiles">Profiluri de configurare STT</string>

@@ -1,7 +1,7 @@
 ---
 title: GPT Image 2.6 动图与市场默认筛选
 status: implemented_pending_device_validation
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 branch: feat/gpt-image-26-market-upstream
 date: 2026-11-07
 ---

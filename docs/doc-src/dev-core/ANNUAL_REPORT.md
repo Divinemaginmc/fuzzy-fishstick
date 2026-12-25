@@ -1,6 +1,6 @@
 # 年度报告开发说明
 
-年度报告是一本可以翻页的手绘手账：项目篇讲 Operit 这一年，个人篇讲用户自己的这一年。页面是打包进 APK 的本地 HTML，图形和手写字全部由代码绘制，不使用位图素材和字体文件。入口是侧边栏头部品牌名右侧的手绘徽章，到解锁时刻才会出现，在那之前从关于页的开发测试入口进入。
+年度报告是一本可以翻页的手绘手账：项目篇讲 Vexia 这一年，个人篇讲用户自己的这一年。页面是打包进 APK 的本地 HTML，图形和手写字全部由代码绘制，不使用位图素材和字体文件。入口是侧边栏头部品牌名右侧的手绘徽章，到解锁时刻才会出现，在那之前从关于页的开发测试入口进入。
 
 数据口径和计划见 [年度报告计划](../../TODO/annual_report_20261105/index.md)，字段以 [数据契约](../../TODO/annual_report_20261105/1_data_contract.md) 为准。
 
@@ -21,7 +21,7 @@ annual-report/
 		sketch/
 		styles/
 		ui/
-app/src/main/java/com/ai/assistance/operit/
+app/src/main/java/com/ai/assistance/vexia/
 	data/annualreport/
 	ui/features/annualreport/
 		entry/
@@ -92,7 +92,7 @@ npm --prefix annual-report run generate:badge -- --year 2026
 - 每次抽屉开合重新判断一次，应用常驻着跨过解锁时刻时，下一次打开抽屉入口就会出现
 - 判断逻辑是 `AnnualReportEdition.isUnlocked`，使用处是 `DrawerContent.kt` 的 `SidebarInfoCard`
 
-解锁之前用开发测试入口验收：在关于页连续点击顶部的 Operit 图标 10 次，第 10 次有一次长按触感，随后全屏打开报告。
+解锁之前用开发测试入口验收：在关于页连续点击顶部的 Vexia 图标 10 次，第 10 次有一次长按触感，随后全屏打开报告。
 
 - 相邻两次点击间隔超过 1 秒就从头计数
 - 不受解锁时刻限制，所有构建都带，解锁之后依然可用
@@ -106,7 +106,7 @@ npm --prefix annual-report run generate:badge -- --year 2026
 - `/report-data/user.json` 返回 `AnnualReportCollector` 生成的用户数据；Activity 创建时就开始采集，页面读到个人篇时通常已经完成
 - `/report-data/market.json` 返回登录用户在插件市场的作品，需要联网，只在用户点开对应卡片时请求
 - 其他任何请求都会被拦截并返回 403，页面没有联网能力
-- 原生桥 `OperitAnnualReport` 只有三个方法：关闭、触感反馈、截取海报
+- 原生桥 `VexiaAnnualReport` 只有三个方法：关闭、触感反馈、截取海报
 
 开发服务器里，这些路径由 `vite.config.ts` 的中间件和 `fixtures/dev-bridge.ts` 模拟，页面代码只有一条调用路径。
 
@@ -114,7 +114,7 @@ npm --prefix annual-report run generate:badge -- --year 2026
 
 ## 手写字形
 
-数字、少量汉字和 `Operit` 的笔画骨架定义在 `src/sketch/glyphs.ts`。数字都按 `src/data/format.ts` 的规则格式化成字形表里有的字符，例如千分位逗号、小数点、万和亿。新增字形时按书写顺序列出每一笔的控制点，坐标范围是 0 到 100，基线在 100。
+数字、少量汉字和 `Vexia` 的笔画骨架定义在 `src/sketch/glyphs.ts`。数字都按 `src/data/format.ts` 的规则格式化成字形表里有的字符，例如千分位逗号、小数点、万和亿。新增字形时按书写顺序列出每一笔的控制点，坐标范围是 0 到 100，基线在 100。
 
 其余文字使用系统字体，加上逐字微倾斜和墨迹滤镜做成艺术字，所以动态文本，比如对话标题和模型名，不受字形表限制。
 

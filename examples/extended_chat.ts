@@ -3,11 +3,9 @@
     "name": "extended_chat",
 
     "display_name": {
-        "zh": "增强对话",
         "en": "Extended Chat"
     },
     "description": {
-        "zh": "对话工具包：列出/查找/重命名/删除对话、跨话题读取消息、绑定角色卡对话并发送消息。",
         "en": "Chat toolkit: list/find/rename/delete chats, read messages across chats, bind character cards and send messages."
     },
     "enabledByDefault": true,
@@ -16,122 +14,113 @@
         {
             "name": "list_chats",
             "description": {
-                "zh": "列出并筛选对话（用于获取 chat_id）。",
                 "en": "List and filter chats (to discover chat_id)."
             },
             "parameters": [
-                { "name": "query", "description": { "zh": "可选：标题筛选关键字", "en": "Optional title keyword" }, "type": "string", "required": false },
-                { "name": "match", "description": { "zh": "可选：contains/exact/regex（默认 contains）", "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
-                { "name": "limit", "description": { "zh": "可选：最多返回条数（默认 50）", "en": "Optional max results (default 50)" }, "type": "number", "required": false },
-                { "name": "sort_by", "description": { "zh": "可选：updatedAt/createdAt/messageCount（默认 updatedAt）", "en": "Optional: updatedAt/createdAt/messageCount (default updatedAt)" }, "type": "string", "required": false },
-                { "name": "sort_order", "description": { "zh": "可选：asc/desc（默认 desc）", "en": "Optional: asc/desc (default desc)" }, "type": "string", "required": false }
+                { "name": "query", "description": { "en": "Optional title keyword" }, "type": "string", "required": false },
+                { "name": "match", "description": { "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
+                { "name": "limit", "description": { "en": "Optional max results (default 50)" }, "type": "number", "required": false },
+                { "name": "sort_by", "description": { "en": "Optional: updatedAt/createdAt/messageCount (default updatedAt)" }, "type": "string", "required": false },
+                { "name": "sort_order", "description": { "en": "Optional: asc/desc (default desc)" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "find_chat",
             "description": {
-                "zh": "按标题查找一个对话并返回 chat_id。",
                 "en": "Find a single chat by title and return chat_id."
             },
             "parameters": [
-                { "name": "query", "description": { "zh": "标题关键字/正则", "en": "Title keyword/regex" }, "type": "string", "required": true },
-                { "name": "match", "description": { "zh": "可选：contains/exact/regex（默认 contains）", "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
-                { "name": "index", "description": { "zh": "可选：当匹配多个时选择第 N 个（默认 0）", "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false }
+                { "name": "query", "description": { "en": "Title keyword/regex" }, "type": "string", "required": true },
+                { "name": "match", "description": { "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
+                { "name": "index", "description": { "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false }
             ]
         },
         {
             "name": "read_messages",
             "description": {
-                "zh": "读取指定对话的消息（可按 chat_id 或 chat_title 指定）。",
                 "en": "Read messages from a chat (by chat_id or chat_title)."
             },
             "parameters": [
-                { "name": "chat_id", "description": { "zh": "目标对话 ID（可选）", "en": "Target chat id (optional)" }, "type": "string", "required": false },
-                { "name": "chat_title", "description": { "zh": "目标对话标题（可选；当 chat_id 为空时使用）", "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
-                { "name": "chat_query", "description": { "zh": "可选：标题筛选关键字（当 chat_id/chat_title 为空时使用）", "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
-                { "name": "chat_index", "description": { "zh": "可选：当筛选结果有多个时选择第 N 个（默认 0）", "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
-                { "name": "match", "description": { "zh": "可选：contains/exact/regex（默认 contains）", "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
-                { "name": "order", "description": { "zh": "可选：asc/desc（默认 desc）", "en": "Optional: asc/desc (default desc)" }, "type": "string", "required": false },
-                { "name": "limit", "description": { "zh": "可选：返回消息条数（默认 20）", "en": "Optional: max number of messages (default 20)" }, "type": "number", "required": false }
+                { "name": "chat_id", "description": { "en": "Target chat id (optional)" }, "type": "string", "required": false },
+                { "name": "chat_title", "description": { "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
+                { "name": "chat_query", "description": { "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
+                { "name": "chat_index", "description": { "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
+                { "name": "match", "description": { "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
+                { "name": "order", "description": { "en": "Optional: asc/desc (default desc)" }, "type": "string", "required": false },
+                { "name": "limit", "description": { "en": "Optional: max number of messages (default 20)" }, "type": "number", "required": false }
             ]
         },
         {
             "name": "read_messages_range",
             "description": {
-                "zh": "按消息序号区间读取指定对话的消息；用于超过 read_messages 单次条数限制的大范围读取。",
                 "en": "Read messages from a chat by message index range; useful for reading beyond read_messages single-call limits."
             },
             "parameters": [
-                { "name": "chat_id", "description": { "zh": "目标对话 ID（可选）", "en": "Target chat id (optional)" }, "type": "string", "required": false },
-                { "name": "chat_title", "description": { "zh": "目标对话标题（可选；当 chat_id 为空时使用）", "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
-                { "name": "chat_query", "description": { "zh": "可选：标题筛选关键字（当 chat_id/chat_title 为空时使用）", "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
-                { "name": "chat_index", "description": { "zh": "可选：当筛选结果有多个时选择第 N 个（默认 0）", "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
-                { "name": "match", "description": { "zh": "可选：contains/exact/regex（默认 contains）", "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
-                { "name": "order", "description": { "zh": "可选：asc/desc（默认 asc）", "en": "Optional: asc/desc (default asc)" }, "type": "string", "required": false },
-                { "name": "start", "description": { "zh": "从 0 开始的起始消息序号（包含）", "en": "Zero-based start message index (inclusive)" }, "type": "number", "required": true },
-                { "name": "end", "description": { "zh": "从 0 开始的结束消息序号（包含）", "en": "Zero-based end message index (inclusive)" }, "type": "number", "required": true }
+                { "name": "chat_id", "description": { "en": "Target chat id (optional)" }, "type": "string", "required": false },
+                { "name": "chat_title", "description": { "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
+                { "name": "chat_query", "description": { "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
+                { "name": "chat_index", "description": { "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
+                { "name": "match", "description": { "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false },
+                { "name": "order", "description": { "en": "Optional: asc/desc (default asc)" }, "type": "string", "required": false },
+                { "name": "start", "description": { "en": "Zero-based start message index (inclusive)" }, "type": "number", "required": true },
+                { "name": "end", "description": { "en": "Zero-based end message index (inclusive)" }, "type": "number", "required": true }
             ]
         },
         {
             "name": "rename_chat",
             "description": {
-                "zh": "重命名指定对话（可按 chat_id 或 chat_title 指定）。",
                 "en": "Rename a chat (by chat_id or chat_title)."
             },
             "parameters": [
-                { "name": "new_title", "description": { "zh": "新的对话标题", "en": "New chat title" }, "type": "string", "required": true },
-                { "name": "chat_id", "description": { "zh": "目标对话 ID（可选）", "en": "Target chat id (optional)" }, "type": "string", "required": false },
-                { "name": "chat_title", "description": { "zh": "目标对话标题（可选；当 chat_id 为空时使用）", "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
-                { "name": "chat_query", "description": { "zh": "可选：标题筛选关键字（当 chat_id/chat_title 为空时使用）", "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
-                { "name": "chat_index", "description": { "zh": "可选：当筛选结果有多个时选择第 N 个（默认 0）", "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
-                { "name": "match", "description": { "zh": "可选：contains/exact/regex（默认 contains）", "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false }
+                { "name": "new_title", "description": { "en": "New chat title" }, "type": "string", "required": true },
+                { "name": "chat_id", "description": { "en": "Target chat id (optional)" }, "type": "string", "required": false },
+                { "name": "chat_title", "description": { "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
+                { "name": "chat_query", "description": { "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
+                { "name": "chat_index", "description": { "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
+                { "name": "match", "description": { "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "delete_chat",
             "description": {
-                "zh": "删除指定对话（可按 chat_id 或 chat_title 指定）。",
                 "en": "Delete a chat (by chat_id or chat_title)."
             },
             "parameters": [
-                { "name": "chat_id", "description": { "zh": "目标对话 ID（可选）", "en": "Target chat id (optional)" }, "type": "string", "required": false },
-                { "name": "chat_title", "description": { "zh": "目标对话标题（可选；当 chat_id 为空时使用）", "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
-                { "name": "chat_query", "description": { "zh": "可选：标题筛选关键字（当 chat_id/chat_title 为空时使用）", "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
-                { "name": "chat_index", "description": { "zh": "可选：当筛选结果有多个时选择第 N 个（默认 0）", "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
-                { "name": "match", "description": { "zh": "可选：contains/exact/regex（默认 contains）", "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false }
+                { "name": "chat_id", "description": { "en": "Target chat id (optional)" }, "type": "string", "required": false },
+                { "name": "chat_title", "description": { "en": "Target chat title (optional; used when chat_id is empty)" }, "type": "string", "required": false },
+                { "name": "chat_query", "description": { "en": "Optional title keyword (used when chat_id/chat_title is empty)" }, "type": "string", "required": false },
+                { "name": "chat_index", "description": { "en": "Optional: pick Nth when multiple matches (default 0)" }, "type": "number", "required": false },
+                { "name": "match", "description": { "en": "Optional: contains/exact/regex (default contains)" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "chat_with_agent",
             "description": {
-                "zh": "与对应角色的 agent 对话：传入角色卡名称；chat_id 为空时自动创建新对话并返回新 ID。严格执行一角色一会话，不能多个角色共用同一会话。该工具可用于将任务分担给其他 agent 或与其他角色交流，但通常只有在用户明确表达此意图时使用；多数情况下，能自行完成的任务应优先直接完成。",
                 "en": "Chat with the agent for the specified character card name; if chat_id is empty, create a new chat and return its ID. Enforces one role per chat (no sharing between roles). Use this tool to delegate tasks to other agents or communicate with other roles when the user explicitly intends it; otherwise, prefer completing tasks directly without using this tool."
             },
             "parameters": [
-                { "name": "message", "description": { "zh": "发送给 AI 的内容", "en": "Message to send to AI" }, "type": "string", "required": true },
-                { "name": "character_card_name", "description": { "zh": "角色卡名称", "en": "Character card name" }, "type": "string", "required": true },
-                { "name": "chat_id", "description": { "zh": "目标对话 ID（可选；为空时新建）", "en": "Target chat id (optional; create new if empty)" }, "type": "string", "required": false },
-                { "name": "timeout", "description": { "zh": "可选：等待返回的超时秒数（默认 180）", "en": "Optional timeout seconds to wait for response (default 180)" }, "type": "number", "required": false },
-                { "name": "persist_turn", "description": { "zh": "可选：是否持久化本轮用户消息和 AI 回复（默认 true）", "en": "Optional: whether to persist this turn's user message and AI reply (default true)" }, "type": "boolean", "required": false },
-                { "name": "notify_reply", "description": { "zh": "可选：是否覆盖本轮回复通知开关", "en": "Optional: override reply notification for this turn" }, "type": "boolean", "required": false },
-                { "name": "hide_user_message", "description": { "zh": "可选：是否在 UI 中隐藏用户消息正文并显示占位标记", "en": "Optional: hide the user message body in UI and show a placeholder marker" }, "type": "boolean", "required": false },
-                { "name": "disable_warning", "description": { "zh": "可选：是否关闭本轮 AI 生成的 warning 标记", "en": "Optional: suppress AI-generated warning markup for this turn" }, "type": "boolean", "required": false }
+                { "name": "message", "description": { "en": "Message to send to AI" }, "type": "string", "required": true },
+                { "name": "character_card_name", "description": { "en": "Character card name" }, "type": "string", "required": true },
+                { "name": "chat_id", "description": { "en": "Target chat id (optional; create new if empty)" }, "type": "string", "required": false },
+                { "name": "timeout", "description": { "en": "Optional timeout seconds to wait for response (default 180)" }, "type": "number", "required": false },
+                { "name": "persist_turn", "description": { "en": "Optional: whether to persist this turn's user message and AI reply (default true)" }, "type": "boolean", "required": false },
+                { "name": "notify_reply", "description": { "en": "Optional: override reply notification for this turn" }, "type": "boolean", "required": false },
+                { "name": "hide_user_message", "description": { "en": "Optional: hide the user message body in UI and show a placeholder marker" }, "type": "boolean", "required": false },
+                { "name": "disable_warning", "description": { "en": "Optional: suppress AI-generated warning markup for this turn" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "agent_status",
             "description": {
-                "zh": "查询对话的输入处理状态。",
                 "en": "Check a chat's input processing status."
             },
             "parameters": [
-                { "name": "chat_id", "description": { "zh": "目标对话 ID", "en": "Target chat id" }, "type": "string", "required": true }
+                { "name": "chat_id", "description": { "en": "Target chat id" }, "type": "string", "required": true }
             ]
         },
         {
             "name": "list_character_cards",
             "description": {
-                "zh": "列出所有角色卡（用于获取 character_card_id）。",
                 "en": "List all character cards (to discover character_card_id)."
             },
             "parameters": []
@@ -226,7 +215,7 @@ const HistoryChat = (function () {
         const chats = listResult.chats;
         return {
             success: true,
-            message: '对话列表获取完成',
+            message: 'Conversation list retrieved',
             data: {
                 totalCount: listResult?.totalCount ?? chats.length,
                 currentChatId: listResult?.currentChatId ?? null,
@@ -256,7 +245,7 @@ const HistoryChat = (function () {
 
         return {
             success: true,
-            message: '对话查找完成',
+            message: 'Conversation found',
             data: {
                 chat: picked,
                 matchedCount: findResult?.matchedCount ?? 1,
@@ -317,7 +306,7 @@ const HistoryChat = (function () {
 
         return {
             success: true,
-            message: '读取对话消息完成',
+            message: 'Conversation messages read',
             data: {
                 result,
                 text,
@@ -360,7 +349,7 @@ const HistoryChat = (function () {
 
         return {
             success: true,
-            message: '按区间读取对话消息完成',
+            message: 'Conversation message range read',
             data: {
                 result,
                 text,
@@ -379,7 +368,7 @@ const HistoryChat = (function () {
 
         return {
             success: true,
-            message: '对话重命名完成',
+            message: 'Conversation renamed',
             data: {
                 chat_id: chatId,
                 title: newTitle,
@@ -394,7 +383,7 @@ const HistoryChat = (function () {
 
         return {
             success: true,
-            message: '对话删除完成',
+            message: 'Conversation deleted',
             data: {
                 chat_id: chatId,
                 result,
@@ -410,7 +399,7 @@ const HistoryChat = (function () {
         const result = await Tools.Chat.agentStatus(chatId);
         return {
             success: true,
-            message: '对话状态查询完成',
+            message: 'Conversation status retrieved',
             data: {
                 result,
             },
@@ -422,7 +411,7 @@ const HistoryChat = (function () {
         const cards = result.cards;
         return {
             success: true,
-            message: '角色卡列表获取完成',
+            message: 'Character card list retrieved',
             data: {
                 totalCount: result?.totalCount ?? cards.length,
                 cards,
@@ -466,7 +455,7 @@ const HistoryChat = (function () {
         let chatId = (params?.chat_id ?? '').toString().trim();
         if (!chatId) {
             const lang = (getLang() || '').toLowerCase();
-            const group = lang === 'zh' ? '子任务' : 'subTask';
+            const group = 'subTask';
             const creation = await Tools.Chat.createNew(
                 group,
                 false,
@@ -484,7 +473,7 @@ const HistoryChat = (function () {
             });
             const boundName = findResult?.chat?.characterCardName ?? null;
             if (boundName && boundName !== characterCardName) {
-                throw new Error(`Chat ${chatId} 已绑定角色 ${boundName}，不能与 ${characterCardName} 共用会话`);
+                throw new Error(`Chat ${chatId} is already bound to ${boundName} and cannot be shared with ${characterCardName}`);
             }
         }
 
@@ -522,18 +511,18 @@ const HistoryChat = (function () {
         if (sendResult === null) {
             return {
                 success: true,
-                message: `已发送给 ${characterCardName}，等待响应超时（${timeoutSec}s）`,
+                message: `Sent to ${characterCardName}, but the reply timed out after ${timeoutSec}s`,
                 data: {
                     chat_id: chatId,
                     timeout: true,
-                    hint: '可以通过 agent_status 查看该 agent 是否已处理你的问题。',
+                    hint: 'Use agent_status to see whether that agent has picked up your question.',
                 },
             };
         }
 
         return {
             success: true,
-            message: `发消息给 ${characterCardName}`,
+            message: `Send a message to ${characterCardName}`,
             data: {
                 chat_id: chatId,
                 result: sendResult,
@@ -550,7 +539,7 @@ const HistoryChat = (function () {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `读取对话消息失败: ${message}`,
+                message: `Failed to read the conversation messages: ${message}`,
             });
         }
     }
@@ -564,7 +553,7 @@ const HistoryChat = (function () {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `读取对话消息失败: ${message}`,
+                message: `Failed to read the conversation messages: ${message}`,
             });
         }
     }
@@ -608,7 +597,7 @@ const HistoryChat = (function () {
     async function main(): Promise<void> {
         complete({
             success: true,
-            message: 'extended_chat 工具包已加载',
+            message: 'The extended_chat tool package is loaded',
             data: {
                 hint: 'Use extended_chat:read_messages / rename_chat / delete_chat.',
             },

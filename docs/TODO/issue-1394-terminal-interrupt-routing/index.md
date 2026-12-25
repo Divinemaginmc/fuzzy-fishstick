@@ -1,12 +1,12 @@
 ---
-fork_repository: https://github.com/yoruuuchan/Operit.git
+fork_repository: https://github.com/yoruuuchan/Vexia.git
 ---
 
 # 终端中断按会话定向
 
-关联 Issue：[AAswordman/Operit#1394](https://github.com/AAswordman/Operit/issues/1394)
+关联 Issue：[AAswordman/Vexia#1394](https://github.com/AAswordman/Vexia/issues/1394)
 
-2026-11-06 集成补充：配套终端实现见 [TerminalCore PR #14](https://github.com/AAswordman/OperitTerminalCore/pull/14)，在原定向路由修复上补齐 PTY 非阻塞写入、三秒期限与中断绕开文本 writer。当前子模块指向 `fcdc73da7ddb93dd7bb49da4ae3fee3baaee0b8d`，完整范围和验证边界见[集成记录](../verified_stability_fixes_20261106/index.md)。
+2026-11-06 集成补充：配套终端实现见 [TerminalCore PR #14](https://github.com/AAswordman/VexiaTerminalCore/pull/14)，在原定向路由修复上补齐 PTY 非阻塞写入、三秒期限与中断绕开文本 writer。当前子模块指向 `fcdc73da7ddb93dd7bb49da4ae3fee3baaee0b8d`，完整范围和验证边界见[集成记录](../verified_stability_fixes_20261106/index.md)。
 
 ## 原状
 
@@ -40,7 +40,7 @@ fun sendInterruptSignal(sessionId: String) {
 
 ## 作用域
 
-- `terminal` 子模块（OperitTerminalCore）：新增 `SessionInputRouter` 与 `SessionInputResult`；`TerminalManager` 新增 `sendInputToSession` / `sendInterruptSignalToSession`，无参版本在调用时固定目标。
+- `terminal` 子模块（VexiaTerminalCore）：新增 `SessionInputRouter` 与 `SessionInputResult`；`TerminalManager` 新增 `sendInputToSession` / `sendInterruptSignalToSession`，无参版本在调用时固定目标。
 - `app`：`Terminal.sendInput/sendInterruptSignal(sessionId)` 改为直接调用定向入口并返回结果；`StandardTerminalCommandExecutor` 的超时取消与 `control=ctrl+c` 处理该结果；`ChatViewModel` 取消失败时给出提示。
 - 新增失败文案资源（默认语言与已有 7 个语言）。
 - CI：把 `:terminal:testDebugUnitTest` 加进两个 workflow 的 JVM 测试任务，让这组回归测试真正执行。

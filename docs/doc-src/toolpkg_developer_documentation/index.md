@@ -5,7 +5,7 @@ status: complete
 
 # ToolPkg 开发者文档
 
-这套文档面向已有 JavaScript 或 TypeScript 基础、需要开发 Operit ToolPkg 的开发者。正文聚焦 Operit 宿主接口和 ToolPkg 运行契约，不重复讲解通用语言语法。
+这套文档面向已有 JavaScript 或 TypeScript 基础、需要开发 Vexia ToolPkg 的开发者。正文聚焦 Vexia 宿主接口和 ToolPkg 运行契约，不重复讲解通用语言语法。
 
 当前文档以仓库 `dev` 分支中的类型声明与 Android 运行时实现为依据。声明文件给出可调用形状；宿主实现用于核实执行时序、副作用、错误和版本门禁。若两者不一致，会在对应页面单独指出，不以类型声明替代运行时契约。
 
@@ -68,17 +68,17 @@ toolpkg_developer_documentation/
 
 ## API 版本规则
 
-ToolPkg API 版本表示包所依赖的宿主接口契约，独立于包自身的 `version` 和归档 `formatVer`。仓库当前实现支持 API `1.0.0`；API `1.0.1` 要求 Operit `1.12.1+4` 或更新版本。所有带版本门槛的字段、方法和 Hook 都会在其参考条目中标注 `@since ToolPkg API x.y.z`，并在[兼容规则](./09_compatibility/api_versions.md)集中列出宿主最低版本。
+ToolPkg API 版本表示包所依赖的宿主接口契约，独立于包自身的 `version` 和归档 `formatVer`。仓库当前实现支持 API `1.0.0`；API `1.0.1` 要求 Vexia `1.12.1+4` 或更新版本。所有带版本门槛的字段、方法和 Hook 都会在其参考条目中标注 `@since ToolPkg API x.y.z`，并在[兼容规则](./09_compatibility/api_versions.md)集中列出宿主最低版本。
 
 ## 文档权威来源
 
 - 全局声明与导出入口：[`examples/types/index.d.ts`](../../../examples/types/index.d.ts)
 - ToolPkg 注册、Hook、IPC 和 WASM 类型：[`examples/types/toolpkg.d.ts`](../../../examples/types/toolpkg.d.ts)
 - 各模块声明：[`examples/types/`](../../../examples/types/)
-- 包 Manifest 与解析行为：`app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgParser.kt`
-- API 版本支持策略：`app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgApiVersion.kt`
-- JS 侧版本门禁与 ToolPkg facade：`app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsToolPkgApiRuntime.kt`、`JsToolPkgRegistration.kt`
-- Hook 触发及结果消费：`app/src/main/java/com/ai/assistance/operit/plugins/toolpkg/`
+- 包 Manifest 与解析行为：`app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgParser.kt`
+- API 版本支持策略：`app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgApiVersion.kt`
+- JS 侧版本门禁与 ToolPkg facade：`app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsToolPkgApiRuntime.kt`、`JsToolPkgRegistration.kt`
+- Hook 触发及结果消费：`app/src/main/java/com/ai/assistance/vexia/plugins/toolpkg/`
 
 ## 条目约定
 

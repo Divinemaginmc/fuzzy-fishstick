@@ -1,39 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveSubagentI18n = resolveSubagentI18n;
-const ZH_CN = {
-    stageAccepted: "已接受任务",
-    stagePlanningTargets: "正在分析目标文件",
-    stagePlanningTask: "正在分析委托任务",
-    stageExecuting: "正在执行委托任务",
-    stageSummarizing: "正在汇总结果",
-    toolTriggeredGeneric: "已触发内部工具",
-    toolCalledPrefix: toolName => `已调用 ${toolName}`,
-    toolSucceededPrefix: toolName => `${toolName} 执行成功`,
-    toolFailedPrefix: toolName => `${toolName} 未成功，已保留证据`,
-    errorEvidenceWrite: "无法保存本次运行的完整证据",
-    errorNoAppContext: "无法获取应用上下文",
-    errorNoSummary: "子代理未返回总结文本",
-    errorExecutionFailedPrefix: error => `执行失败：${error}`,
-    stageLabelAccepted: "已接受",
-    stageLabelPlanning: "规划中",
-    stageLabelTool: "工具处理中",
-    stageLabelExecuting: "执行中",
-    stageLabelSummarizing: "汇总中",
-    stageLabelDefault: "进行中",
-    titleStarted: "Subagent 已启动",
-    titleCompleted: "Subagent 已完成",
-    titleFailed: "Subagent 失败",
-    titleBlocked: "Subagent 受阻",
-    badgeSuccess: "成功",
-    badgeFailure: "失败",
-    badgeBlocked: "受阻",
-    detailTargetCount: count => `目标文件 ${count} 个`,
-    badgeTargetCount: count => `目标 ${count}`,
-    detailRun: runId => `运行 ${runId}`,
-    badgeToolCount: count => `工具 ${count}`,
-    detailToolCalls: count => `工具调用 ${count} 次`,
-};
 const EN_US = {
     stageAccepted: "Task accepted",
     stagePlanningTargets: "Analyzing target paths",
@@ -67,13 +34,7 @@ const EN_US = {
     badgeToolCount: count => `Tools ${count}`,
     detailToolCalls: count => `${count} tool calls`,
 };
-function shouldUseEnglish(useEnglish) {
-    if (typeof useEnglish === "boolean") {
-        return useEnglish;
-    }
-    const locale = typeof useEnglish === "string" ? useEnglish : getLang();
-    return typeof locale === "string" && locale.toLowerCase().startsWith("en");
-}
-function resolveSubagentI18n(useEnglish) {
-    return shouldUseEnglish(useEnglish) ? EN_US : ZH_CN;
+function resolveSubagentI18n(_useEnglish) {
+    // English is the only locale kept for the subagent strings.
+    return EN_US;
 }

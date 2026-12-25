@@ -2,11 +2,9 @@
 {
   name: "vflow_trigger"
   display_name: {
-    zh: "VFlow 触发器"
     en: "VFlow Trigger"
   }
   description: {
-    zh: "触发vflow app的工作流。"
     en: "Trigger VFlow app workflows."
   }
   enabledByDefault: false
@@ -15,11 +13,10 @@
     {
       name: "trigger_vflow_workflow"
       description: {
-        zh: "根据 workflow_id 触发 VFlow 工作流（需安装 com.chaomixian.vflow）。"
         en: "Trigger a VFlow workflow by workflow_id (requires com.chaomixian.vflow installed)."
       }
       parameters: [
-        { name: "workflow_id", description: { zh: "工作流 ID", en: "Workflow ID" }, type: "string", required: true }
+        { name: "workflow_id", description: { en: "Workflow ID" }, type: "string", required: true }
       ]
     }
   ]
@@ -37,7 +34,7 @@ const VFlowTrigger = (function () {
 
   async function trigger_vflow_workflow(params: TriggerParams): Promise<any> {
     if (!params || !params.workflow_id) {
-      return { success: false, message: "workflow_id 不能为空" };
+      return { success: false, message: "workflow_id must not be empty" };
     }
 
     const result = await Tools.System.intent({
@@ -51,7 +48,7 @@ const VFlowTrigger = (function () {
 
     return {
       success: true,
-      message: "已触发 VFlow 工作流",
+      message: "VFlow workflow triggered",
       data: result
     };
   }

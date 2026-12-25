@@ -1,5 +1,5 @@
 ---
-fork_repository: https://github.com/AAswordman/Operit.git
+fork_repository: https://github.com/AAswordman/Vexia.git
 ---
 
 # 记忆提取附加规则

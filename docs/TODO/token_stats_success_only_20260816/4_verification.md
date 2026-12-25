@@ -11,7 +11,7 @@
 - [DONE] Commit and push the finished branch (`9593b12b`,
   `fix(stats): record only successful inference with confirmed usage`)
 - [DONE] Dispatch Android Build / assembleDebug in GitHub Actions:
-  [run 31975076398](https://github.com/luojiaping/Operit/actions/runs/31975076398)
+  [run 31975076398](https://github.com/luojiaping/Vexia/actions/runs/31975076398)
   completed successfully in 21m8s
 
 ## Follow-up: Surface Hierarchy Fix
@@ -30,7 +30,7 @@ and the page background. Fixed in `0416adba`
 - `OutlinedTextField` call sites set explicit primary-family colors via
   `tokenStatsTextFieldColors()` instead of relying on scheme roles.
 - Remote verification:
-  [run 32006932434](https://github.com/luojiaping/Operit/actions/runs/32006932434)
+  [run 32006932434](https://github.com/luojiaping/Vexia/actions/runs/32006932434)
   completed successfully.
 
 ## Follow-up: Neutral Page Background With Colored Cards
@@ -51,7 +51,7 @@ primary family, which left the whole page in one tint. Reworked in `045933b2`
 - Chips, text buttons, and text fields inside colored cards/dialogs use
   explicit card-matched colors rather than page-level scheme roles.
 - Remote verification:
-  [run 32037947481](https://github.com/luojiaping/Operit/actions/runs/32037947481)
+  [run 32037947481](https://github.com/luojiaping/Vexia/actions/runs/32037947481)
   completed successfully.
 
 ## Follow-up: Neutral And Accent Card Layering (Design Spec)
@@ -73,7 +73,7 @@ surfaces return to the app's neutral surface scale.
   surface; primary-family text field colors remain only inside the
   primary-styled pricing dialog.
 - Remote verification:
-  [run 32063838307](https://github.com/luojiaping/Operit/actions/runs/32063838307)
+  [run 32063838307](https://github.com/luojiaping/Vexia/actions/runs/32063838307)
   completed successfully.
 
 ## Follow-up: Full IA Rebuild Per Design Spec (2026-08-18)
@@ -109,10 +109,10 @@ theme-bound; only structure and color-role placement changed.
 - Dark mode is primary per the user's instruction; light mode follows
   automatically because every token maps to the theme's own surface ladder.
 - First dispatch failed on one missing `valueSelector` argument in the
-  overview area-chart call ([run 32075433502](https://github.com/luojiaping/Operit/actions/runs/32075433502));
+  overview area-chart call ([run 32075433502](https://github.com/luojiaping/Vexia/actions/runs/32075433502));
   fixed in `6e8647cd`.
 - Remote verification:
-  [run 32076970360](https://github.com/luojiaping/Operit/actions/runs/32076970360)
+  [run 32076970360](https://github.com/luojiaping/Vexia/actions/runs/32076970360)
   completed successfully.
 
 ## Follow-up: Targeted UI And Statistics Fixes
@@ -137,7 +137,7 @@ theme-bound; only structure and color-role placement changed.
   provider identities are retained across range changes, and checkbox clicks
   are handled once before the menu closes.
 - Remote verification:
-  [run 32162595694](https://github.com/luojiaping/Operit/actions/runs/32162595694)
+  [run 32162595694](https://github.com/luojiaping/Vexia/actions/runs/32162595694)
   completed successfully.
 
 ## Local Build Policy

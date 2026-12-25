@@ -1,6 +1,6 @@
 # ADB JavaScript Executor
 
-This repo's ADB JS executors are the main **device-side JavaScript runtime launchers** for Operit.
+This repo's ADB JS executors are the main **device-side JavaScript runtime launchers** for Vexia.
 
 They are used for:
 
@@ -15,7 +15,7 @@ For direct whole-script execution without specifying an exported function, use `
 ## Features
 
 - Push JavaScript files to Android devices using ADB
-- Run JS directly inside the Operit Android runtime
+- Run JS directly inside the Vexia Android runtime
 - Execute specified JavaScript functions
 - Execute complete sandbox scripts
 - Execute a whole JS directory with local module dependencies
@@ -32,7 +32,7 @@ In this repo, the following tools form the main on-device JS execution workflow:
 
 - `tools/adb/execute_js.bat` / `tools/adb/execute_js.sh`
   The main single-file runtime launcher.
-  Pushes one JS file to the Android device and executes an exported function inside the Operit runtime.
+  Pushes one JS file to the Android device and executes an exported function inside the Vexia runtime.
   This is the most direct tool for device-side JS debugging.
 - `tools/adb/execute_js_dir.bat` / `tools/adb/execute_js_dir.sh`
   The directory-entry launcher.
@@ -61,11 +61,11 @@ The directory [app/src/androidTest/js](/d:/Code/prog/assistance/app/src/androidT
 
 Representative locations:
 
-- [app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/bridge_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/bridge_contract)
-- [app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/bridge_edges](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/bridge_edges)
-- [app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/script_mode_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/script_mode_contract)
-- [app/src/androidTest/js/com/ai/assistance/operit/core/tools/defaultTool/standard/browser/main.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/defaultTool/standard/browser/main.js)
-- [app/src/androidTest/js/com/ai/assistance/operit/util/ttscleaner/ttscleaner.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/util/ttscleaner/ttscleaner.js)
+- [app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/bridge_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/bridge_contract)
+- [app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/bridge_edges](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/bridge_edges)
+- [app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/script_mode_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/script_mode_contract)
+- [app/src/androidTest/js/com/ai/assistance/vexia/core/tools/defaultTool/standard/browser/main.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/defaultTool/standard/browser/main.js)
+- [app/src/androidTest/js/com/ai/assistance/vexia/util/ttscleaner/ttscleaner.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/util/ttscleaner/ttscleaner.js)
 
 ## Quick Choice
 
@@ -75,7 +75,7 @@ If you just want the short answer for "which tool should I use":
 - Use `execute_js_dir.*` when the entry depends on sibling modules, or when you are running directory-based tests under `app/src/androidTest/js`
 - Use `run_sandbox_script.*` when you want top-level script-mode execution instead of calling an exported function
 - Use `tools/example_packages/sync_example_packages.py` when you changed an `examples/` package or toolpkg and want it synced into the real package-loading path
-- If you are debugging `operit_editor` tools such as `debug_install_toolpkg`, the usual flow is: sync with `tools/example_packages/sync_example_packages.py`, then call the debug tool with `execute_js.bat`
+- If you are debugging `vexia_editor` tools such as `debug_install_toolpkg`, the usual flow is: sync with `tools/example_packages/sync_example_packages.py`, then call the debug tool with `execute_js.bat`
 
 ## Prerequisites
 
@@ -122,19 +122,19 @@ The single-file executors only push one JS file, so this repo also provides dire
 
 Windows:
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\util\ttscleaner\main.js run "{}"
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\util\ttscleaner\main.js run "{}"
 ```
 
 Linux/macOS:
 ```bash
-./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/operit/util/ttscleaner/ttscleaner.js run '{}'
+./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/vexia/util/ttscleaner/ttscleaner.js run '{}'
 ```
 
 More realistic examples:
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\defaultTool\standard\browser\main.js run "{}"
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\defaultTool\standard\browser\main.js run "{}"
 ```
 
 You can still pass inline JSON directly. The scripts now write that JSON into a temporary file and push it to the device, which avoids the old `adb shell am broadcast --es params ...` quoting breakage. On PowerShell, prefer single-quoted JSON like `'{"param1":"value1"}'` or use `@params.json`.
@@ -217,12 +217,12 @@ This is especially useful for JS runtime tests, because failures come back as st
 You can adjust the wait timeout with:
 
 ```bash
-OPERIT_RESULT_WAIT_SECONDS=30 ./execute_js.sh path/to/your/script.js functionName '{"param1":"value1"}'
+VEXIA_RESULT_WAIT_SECONDS=30 ./execute_js.sh path/to/your/script.js functionName '{"param1":"value1"}'
 ```
 
 ## Sandbox Script Debug Notes
 
-When you use `run_sandbox_script.sh` / `run_sandbox_script.bat`, or call package tools such as `operit_editor:debug_run_sandbox_script` with `source_code`, the code is executed as a **top-level script snippet**, not as `function(params) { ... }`.
+When you use `run_sandbox_script.sh` / `run_sandbox_script.bat`, or call package tools such as `vexia_editor:debug_run_sandbox_script` with `source_code`, the code is executed as a **top-level script snippet**, not as `function(params) { ... }`.
 
 That means:
 
@@ -261,7 +261,7 @@ You give it:
 - one exported function name
 - one JSON parameter payload
 
-It pushes that file to the device and calls that function inside Operit's Android JS runtime.
+It pushes that file to the device and calls that function inside Vexia's Android JS runtime.
 
 Use it for:
 
@@ -273,7 +273,7 @@ Use it for:
 Most common usage:
 
 ```cmd
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 Minimum file requirements:
@@ -310,7 +310,7 @@ Use it for:
 Most common usage:
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
 ```
 
 Call format:
@@ -488,7 +488,7 @@ Recommended order:
 2. Run `tools/example_packages/sync_example_packages.py --include <dir_name>`
 3. Let it pack the directory into `.toolpkg`
 4. Let it sync the generated artifact into assets and the device
-5. Then verify installation through `operit_editor`'s `debug_install_toolpkg` or a related debug entry
+5. Then verify installation through `vexia_editor`'s `debug_install_toolpkg` or a related debug entry
 
 This validates the full chain:
 
@@ -497,11 +497,11 @@ This validates the full chain:
 - whether debug install recognizes it
 - whether the refreshed package actually enters the loading list
 
-### Scenario 4: You changed a debug tool such as `operit_editor`
+### Scenario 4: You changed a debug tool such as `vexia_editor`
 
 Recommended order:
 
-1. Sync `operit_editor` itself with `tools/example_packages/sync_example_packages.py`
+1. Sync `vexia_editor` itself with `tools/example_packages/sync_example_packages.py`
 2. Prepare the package or toolpkg you want it to install
 3. Call the debug function through `execute_js.bat`
 4. Inspect the structured result for success, failure, and related warnings
@@ -509,8 +509,8 @@ Recommended order:
 Example:
 
 ```cmd
-d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include operit_editor --include sidebar_bing_action
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include vexia_editor --include sidebar_bing_action
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 This is good for validating:
@@ -527,7 +527,7 @@ Use `execute_js.bat` / `execute_js.sh` when you want to directly run and debug o
 This is the default choice for ordinary sandbox/package JS development.
 
 ```cmd
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 Typical use cases:
@@ -542,7 +542,7 @@ Typical use cases:
 Use `execute_js_dir.*` when the entry file depends on sibling modules or you are running material under `app/src/androidTest/js`.
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\script_mode_contract\return_object.js run "{}"
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\script_mode_contract\return_object.js run "{}"
 ```
 
 ### 3. Direct sandbox snippet probe
@@ -564,7 +564,7 @@ tools\adb\execute_js.bat examples\my_script.js main @params.json
 ### 2. Run one `androidTest/js` directory-based test entry
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
 ```
 
 ### 3. Run one top-level script-mode probe
@@ -582,8 +582,8 @@ d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\e
 ### 5. Sync first, then call the debug installer tool
 
 ```cmd
-d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include operit_editor --include sidebar_bing_action
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include vexia_editor --include sidebar_bing_action
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 ## JavaScript File Requirements

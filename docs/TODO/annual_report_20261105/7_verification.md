@@ -19,7 +19,7 @@
 
 - 年度报告前端：`npm ci` 加 `vite build`，56 个模块，产出 `index.html`、一个 CSS 和三个 JS 文件，同步脚本无报错
 - Gradle 编译、打包和签名校验通过；Room 走 `kapt`，新增 DAO 的 SQL 已在编译期校验
-- 下载附件 `app-release.apk` 并核对：SHA-256 与附件记录一致，包内有 `assets/annual-report/` 的 5 个文件且 `index.html` 引用的资源齐全，Manifest 声明了 `AnnualReportActivity`，dex 里有桥名 `OperitAnnualReport`
+- 下载附件 `app-release.apk` 并核对：SHA-256 与附件记录一致，包内有 `assets/annual-report/` 的 5 个文件且 `index.html` 引用的资源齐全，Manifest 声明了 `AnnualReportActivity`，dex 里有桥名 `VexiaAnnualReport`
 
 这只说明能编译、能打包，且页面资源确实进了安装包；运行行为仍按下面的清单在真机上验证。
 
@@ -56,5 +56,5 @@
 
 - 系统时间早于 2027-01-03 00:00 UTC 时，侧边栏头部没有徽章，版面和没有年度报告时一致
 - 把系统时间调到该时刻之后，再次打开侧边栏，徽章出现，点击进入报告
-- 关于页连续点击 Operit 图标 10 次进入报告，第 10 次有触感；点到一半停顿超过 1 秒会从头计数；解锁之前同样可用
+- 关于页连续点击 Vexia 图标 10 次进入报告，第 10 次有触感；点到一半停顿超过 1 秒会从头计数；解锁之前同样可用
 - 开启读屏软件后，关于页的图标不会被读成可点击控件

@@ -46,7 +46,7 @@ status: complete
 - Compose DSL：`DialogProperties`、`AlertDialogProps`、`DialogProps`、`AlertDialog` 工厂、`Dialog` 工厂。
 - NativeInterface 同步声明：`registerToolPkgChatMessageMenuItem`、`registerToolPkgChatRuntimeHook`。
 
-宿主最低版本要求按[版本规则](./api_versions.md)单列：ToolPkg API `1.0.1` 要求 Operit `1.12.1+4` 或更新版本。`@since` 注释、类型存在和运行时逐方法门禁是三件不同的事；只有 `JsToolPkgApiRuntime` 明确包装的成员会在调用时执行 facade 版本校验。
+宿主最低版本要求按[版本规则](./api_versions.md)单列：ToolPkg API `1.0.1` 要求 Vexia `1.12.1+4` 或更新版本。`@since` 注释、类型存在和运行时逐方法门禁是三件不同的事；只有 `JsToolPkgApiRuntime` 明确包装的成员会在调用时执行 facade 版本校验。
 
 ## 已确认的声明/运行时差异
 
@@ -73,7 +73,7 @@ status: complete
 
 - [x] 逐个 `.d.ts` 文件列出全部公开值、函数、类方法、事件、参数对象和结果字段。
 - [x] 每个公开方法对应一个有行为说明的参考条目；不能只给类型链接。
-- [x] 每个 `@since` 字段/方法/类型标注 API 版本，并与宿主最低 Operit 版本分开记录。
+- [x] 每个 `@since` 字段/方法/类型标注 API 版本，并与宿主最低 Vexia 版本分开记录。
 - [x] 每项关键错误、空值、超时、取消、缓存、并发和副作用均有实现依据。
 - [x] 记录未实现、未暴露、声明不一致和无法由实现证实的项目。
 - [x] 新文档内所有相对链接有效；旧 `package-dev` 页面已迁移到 `04_modules/` 并删除。

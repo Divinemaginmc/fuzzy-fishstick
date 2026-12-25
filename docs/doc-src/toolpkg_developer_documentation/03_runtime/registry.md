@@ -7,7 +7,7 @@ status: complete
 
 `ToolPkg` 是 ToolPkg 主入口运行时注入的注册对象。注册调用在主模块求值阶段收集为 JSON 定义，宿主完成解析后才把模块、Hook 和 Provider 接入对应运行时。它不是 `Tools` 命名空间，也不是直接执行内置工具的入口。
 
-**版本约定：** 下文未单独注明的注册方法以 `ToolPkg.Registry` 的 API `1.0.0` 基线为准。消息长按菜单与聊天运行态 Hook 从 ToolPkg API `1.0.1` 起提供。Operit 宿主最低版本见[版本规则](../09_compatibility/api_versions.md)。
+**版本约定：** 下文未单独注明的注册方法以 `ToolPkg.Registry` 的 API `1.0.0` 基线为准。消息长按菜单与聊天运行态 Hook 从 ToolPkg API `1.0.1` 起提供。Vexia 宿主最低版本见[版本规则](../09_compatibility/api_versions.md)。
 
 ## 主入口执行约束
 

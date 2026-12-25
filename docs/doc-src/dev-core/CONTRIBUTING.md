@@ -1,6 +1,6 @@
-# Operit 贡献指南
+# Vexia 贡献指南
 
-感谢你为 Operit 提交 Issue、文档、脚本、插件或代码。本文说明当前仓库的协作流程；构建细节请参考 [Android 编译指南](./BUILDING.md)，脚本和 ToolPkg 开发请参考 [脚本开发指南](../../SCRIPT_DEV_GUIDE.md)。
+感谢你为 Vexia 提交 Issue、文档、脚本、插件或代码。本文说明当前仓库的协作流程；构建细节请参考 [Android 编译指南](./BUILDING.md)，脚本和 ToolPkg 开发请参考 [脚本开发指南](../../SCRIPT_DEV_GUIDE.md)。
 
 ## 贡献类型
 
@@ -12,7 +12,7 @@
 
 ## 提交 Issue
 
-请先在 [Issue 区](https://github.com/AAswordman/Operit/issues) 搜索相同问题，再选择对应的 Issue Form：
+请先在 [Issue 区](https://github.com/AAswordman/Vexia/issues) 搜索相同问题，再选择对应的 Issue Form：
 
 - Bug report：错误、崩溃和异常行为
 - Feature request：功能和行为建议
@@ -36,10 +36,10 @@
 Fork 并克隆仓库后，建议保留 `upstream` 远程：
 
 ```bash
-git clone https://github.com/<your-account>/Operit.git
-cd Operit
+git clone https://github.com/<your-account>/Vexia.git
+cd Vexia
 git submodule update --init --recursive terminal
-git remote add upstream https://github.com/AAswordman/Operit.git
+git remote add upstream https://github.com/AAswordman/Vexia.git
 git fetch upstream
 git switch -c fix/short-description upstream/dev
 ```
@@ -155,8 +155,8 @@ GitHub 为 PR 与当前 `dev` 生成的 merge candidate 上：
 
 ## 社区项目与衍生项目
 
-欢迎基于 Operit 开发衍生项目。分发受 [MITNC-1.0](../../../LICENSE) 许可的代码时，请按第 1 条保留版权声明、许可声明和第 2 条的排除条款。我们鼓励你公开源代码，并在项目文档中链接回 Operit，方便社区审查、学习和继续贡献。
+欢迎基于 Vexia 开发衍生项目。分发受 [MITNC-1.0](../../../LICENSE) 许可的代码时，请按第 1 条保留版权声明、许可声明和第 2 条的排除条款。我们鼓励你公开源代码，并在项目文档中链接回 Vexia，方便社区审查、学习和继续贡献。
 
-Operit Logo（应用图标）是已办理著作权登记的美术作品，登记号为 `国作登字-2026-F-00271809`，不在代码许可的授权范围内。发布衍生版本时，除依法可以无需许可使用的情形外，请另行取得权利人的许可，或替换应用图标和文档中使用的 Operit Logo。
+Vexia Logo（应用图标）是已办理著作权登记的美术作品，登记号为 `国作登字-2026-F-00271809`，不在代码许可的授权范围内。发布衍生版本时，除依法可以无需许可使用的情形外，请另行取得权利人的许可，或替换应用图标和文档中使用的 Vexia Logo。
 
 替换时请检查 [README 使用的 Logo](../../../app/src/main/assets/logo.svg) 和 [Android 启动图标前景](../../../app/src/main/res/drawable/ic_launcher_simple_foreground.xml)。常规、圆形和单色启动图标都引用了这份前景资源。

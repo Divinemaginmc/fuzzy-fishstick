@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/AAswordman/Operit
+fork: https://github.com/AAswordman/Vexia
 ---
 
 # GitHub OAuth Completion Delivery
@@ -15,7 +15,7 @@ Deliver one opaque completion URL after the Worker has stored the encrypted auth
 ## Scope
 
 - Worker transaction schema, callback route, and completion redirect validation
-- App-owned browser completion handling in Operit and Operit2
+- App-owned browser completion handling in Vexia and Vexia2
 - Flutter market-dialog completion delivery
 - Rust CLI loopback callback delivery and protocol tests
 

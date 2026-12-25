@@ -4,42 +4,41 @@ METADATA
     "name": "jmcomic_downloader",
 
     "display_name": {
-        "zh": "JMComic 下载器",
         "en": "JMComic Downloader"
     },
-    "description": { "zh": "提供JMComic漫画下载功能，支持搜索、获取信息和下载，包括对新漫画的图片反爬解码。", "en": "JMComic downloader: search comics, fetch details, and download albums. Includes anti-crawling image decoding for newer comics." },
+    "description": { "en": "JMComic downloader: search comics, fetch details, and download albums. Includes anti-crawling image decoding for newer comics." },
     "category": "Media",
     "tools": [
         {
             "name": "main",
-            "description": { "zh": "运行一个内置的测试函数，以验证JMComic工具的基本功能（搜索和获取信息）是否正常工作。", "en": "Run a built-in test to verify basic JMComic functionality (search and info retrieval)." },
+            "description": { "en": "Run a built-in test to verify basic JMComic functionality (search and info retrieval)." },
             "parameters": []
         },
         {
             "name": "search_comics",
-            "description": { "zh": "搜索JMComic漫画", "en": "Search JMComic comics." },
+            "description": { "en": "Search JMComic comics." },
             "parameters": [
                 {
                     "name": "query",
-                    "description": { "zh": "搜索关键词", "en": "Search keyword." },
+                    "description": { "en": "Search keyword." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "page",
-                    "description": { "zh": "页码 (默认: 1)", "en": "Page number (default: 1)." },
+                    "description": { "en": "Page number (default: 1)." },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "order_by",
-                    "description": { "zh": "排序方式 (latest, view, picture, like, 默认: view)", "en": "Sort mode: latest/view/picture/like (default: view)." },
+                    "description": { "en": "Sort mode: latest/view/picture/like (default: view)." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "time",
-                    "description": { "zh": "时间范围 (today, week, month, all, 默认: all)", "en": "Time range: today/week/month/all (default: all)." },
+                    "description": { "en": "Time range: today/week/month/all (default: all)." },
                     "type": "string",
                     "required": false
                 }
@@ -47,11 +46,11 @@ METADATA
         },
         {
             "name": "get_album_info",
-            "description": { "zh": "获取漫画（本子）的详细信息", "en": "Get detailed information for a comic album." },
+            "description": { "en": "Get detailed information for a comic album." },
             "parameters": [
                 {
                     "name": "album_id",
-                    "description": { "zh": "漫画ID", "en": "Album ID." },
+                    "description": { "en": "Album ID." },
                     "type": "string",
                     "required": true
                 }
@@ -59,17 +58,17 @@ METADATA
         },
         {
             "name": "download_album",
-            "description": { "zh": "下载指定ID的单本漫画，包含图片解码功能。", "en": "Download a single comic album by ID, including image decoding." },
+            "description": { "en": "Download a single comic album by ID, including image decoding." },
             "parameters": [
                 {
                     "name": "album_id",
-                    "description": { "zh": "要下载的漫画ID", "en": "Album ID to download." },
+                    "description": { "en": "Album ID to download." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "download_dir",
-                    "description": { "zh": "下载目录 (可选, 默认: /sdcard/Download/Operit/plugins/jmcomic_downloader/downloads)", "en": "Download directory (optional; default: /sdcard/Download/Operit/plugins/jmcomic_downloader/downloads)." },
+                    "description": { "en": "Download directory (optional; default: /sdcard/Download/Vexia/plugins/jmcomic_downloader/downloads)." },
                     "type": "string",
                     "required": false
                 }
@@ -77,17 +76,17 @@ METADATA
         },
         {
             "name": "batch_download_albums",
-            "description": { "zh": "批量下载多本漫画，包含图片解码功能。", "en": "Batch download multiple comic albums, including image decoding." },
+            "description": { "en": "Batch download multiple comic albums, including image decoding." },
             "parameters": [
                 {
                     "name": "album_ids",
-                    "description": { "zh": "要下载的漫画ID列表，用逗号分隔", "en": "Comma-separated list of album IDs to download." },
+                    "description": { "en": "Comma-separated list of album IDs to download." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "download_dir",
-                    "description": { "zh": "下载目录 (可选, 默认: /sdcard/Download/Operit/plugins/jmcomic_downloader/downloads)", "en": "Download directory (optional; default: /sdcard/Download/Operit/plugins/jmcomic_downloader/downloads)." },
+                    "description": { "en": "Download directory (optional; default: /sdcard/Download/Vexia/plugins/jmcomic_downloader/downloads)." },
                     "type": "string",
                     "required": false
                 }
@@ -329,7 +328,7 @@ const jmcomic = (function () {
                     try {
                         results[taskIndex] = await tasks[taskIndex]();
                     } catch (e: any) {
-                        console.error(`并发任务 ${taskIndex} 执行失败: ${e.message}`);
+                        console.error(`Concurrent task ${taskIndex} failed: ${e.message}`);
                         results[taskIndex] = e;
                     }
                 }
@@ -470,12 +469,12 @@ const jmcomic = (function () {
 
                 const decodedImageBase64 = await resultImage.getBase64(Jimp.MIME_JPEG);
 
-                // 移除 "data:image/jpeg;base64," 前缀
+                // Strip the "data:image/jpeg;base64," prefix
                 const pureBase64 = decodedImageBase64.substring(decodedImageBase64.indexOf(',') + 1);
 
                 await Tools.Files.writeBinary(decodedSavePath, pureBase64);
             } catch (e: any) {
-                console.error(`图片解码失败，将保存原始图片: ${e.message}`);
+                console.error(`Image decoding failed, saving the original bytes: ${e.message}`);
                 await Tools.Files.writeBinary(decodedSavePath, imageBase64);
             } finally {
                 if (srcImage) await srcImage.release();
@@ -535,7 +534,7 @@ const jmcomic = (function () {
             try {
                 return JSON.parse(this.resp.content);
             } catch (error: any) {
-                throw new Error(`JSON解析失败: ${error.message}`);
+                throw new Error(`Failed to parse the JSON: ${error.message}`);
             }
         }
 
@@ -553,7 +552,7 @@ const jmcomic = (function () {
 
         get resData(): any {
             if (!this.isSuccessful) {
-                throw new Error(`API请求失败: code=${this.json.code}`);
+                throw new Error(`API request failed: code=${this.json.code}`);
             }
             const decoded = this.decodedData;
             try {
@@ -616,14 +615,14 @@ const jmcomic = (function () {
         async getAlbumDetail(albumId: string): Promise<Album> {
             const resp = await this.reqApi(`${this.API_ALBUM}?id=${albumId}`);
             const data = resp.resData;
-            if (!data || !data.name) throw new Error(`本子 ${albumId} 不存在或数据无效`);
+            if (!data || !data.name) throw new Error(`Album ${albumId} does not exist or its data is invalid`);
             return this.parseAlbumData(albumId, data);
         }
 
         async getPhotoDetail(photoId: string): Promise<Photo> {
             const resp = await this.reqApi(`${this.API_CHAPTER}?id=${photoId}`);
             const data = resp.resData;
-            if (!data || !data.name) throw new Error(`章节 ${photoId} 不存在或数据无效`);
+            if (!data || !data.name) throw new Error(`Chapter ${photoId} does not exist or its data is invalid`);
             return this.parsePhotoData(photoId, data);
         }
 
@@ -671,14 +670,14 @@ const jmcomic = (function () {
                             return new JmApiResp(resp, ts);
                         }
                     } catch (error: any) {
-                        console.log(`[API] 请求失败: ${error.message} 域名: ${domain}`);
+                        console.log(`[API] request failed: ${error.message} domain: ${domain}`);
                         if (retry === this.retryTimes - 1 && i === this.domainList.length - 1) {
-                            throw new Error(`所有域名和重试都失败: ${error.message}`);
+                            throw new Error(`Every domain and retry failed: ${error.message}`);
                         }
                     }
                 }
             }
-            throw new Error('请求失败');
+            throw new Error('Request failed');
         }
 
         async downloadImage(imageUrl: string, savePath: string, scrambleId: number | string, photoId: string): Promise<boolean> {
@@ -698,7 +697,7 @@ const jmcomic = (function () {
 
                 return true;
             } catch (error: any) {
-                console.error(`[图片] 下载失败: ${imageUrl}, 错误: ${error.message}`);
+                console.error(`[image] download failed: ${imageUrl}, error: ${error.message}`);
                 return false;
             }
         }
@@ -711,8 +710,8 @@ const jmcomic = (function () {
             const episodeList = data.series && data.series.length > 0 ? data.series : [{ id: albumId, title: data.name }];
             return {
                 id: albumId,
-                title: data.name || `本子 ${albumId}`,
-                author: (data.author && data.author[0]) || '未知作者',
+                title: data.name || `Album ${albumId}`,
+                author: (data.author && data.author[0]) || 'unknown author',
                 episodeList: episodeList,
                 scrambleId: data.scramble_id || JmMagicConstants.SCRAMBLE_220980,
                 length: episodeList.length,
@@ -722,7 +721,7 @@ const jmcomic = (function () {
         private parsePhotoData(photoId: string, data: any): Photo {
             return {
                 id: photoId,
-                title: data.name || `章节 ${photoId}`,
+                title: data.name || `Chapter ${photoId}`,
                 pageArr: data.images || [],
                 albumId: data.album_id || photoId,
                 scrambleId: data.scramble_id || JmMagicConstants.SCRAMBLE_220980,
@@ -749,17 +748,17 @@ const jmcomic = (function () {
         private async downloadByAlbumDetail(album: Album): Promise<void> {
             const albumDir = this.option.dirRule.decideAlbumRootDir(album);
             await ensureDirExists(albumDir);
-            console.log(`[专辑: ${album.title}] 发现 ${album.episodeList.length} 个章节, 开始下载...`);
+            console.log(`[album: ${album.title}] found ${album.episodeList.length} chapters, downloading...`);
 
             const chapterConcurrency = 5;
             const tasks = album.episodeList.map((episode, i) => async () => {
-                console.log(`  [章节 ${i + 1}/${album.episodeList.length}] 开始下载: ${episode.title} (${episode.id})`);
+                console.log(`  [chapter ${i + 1}/${album.episodeList.length}] downloading: ${episode.title} (${episode.id})`);
                 try {
                     const photo = await this.client.getPhotoDetail(episode.id);
                     await this.downloadPhotoImages(photo, albumDir, album.id);
-                    console.log(`  [章节 ${i + 1}/${album.episodeList.length}] 下载完成: ${episode.title}`);
+                    console.log(`  [chapter ${i + 1}/${album.episodeList.length}] downloaded: ${episode.title}`);
                 } catch (e: any) {
-                    console.error(`  [章节 ${i + 1}/${album.episodeList.length}] 下载失败: ${episode.title}, 错误: ${e.message}`);
+                    console.error(`  [chapter ${i + 1}/${album.episodeList.length}] download failed: ${episode.title}, error: ${e.message}`);
                 }
             });
 
@@ -769,7 +768,7 @@ const jmcomic = (function () {
         private async downloadPhotoImages(photo: Photo, albumDir: string, albumId: string): Promise<void> {
             if (!photo.pageArr || photo.pageArr.length === 0) return;
 
-            console.log(`    [图片集: ${photo.title}] 发现 ${photo.pageArr.length} 张图片, 开始下载...`);
+            console.log(`    [image set: ${photo.title}] found ${photo.pageArr.length} images, downloading...`);
             const concurrencyLimit = 10;
 
             const tasks = photo.pageArr.map((imageName, i) => {
@@ -786,13 +785,13 @@ const jmcomic = (function () {
                     try {
                         await this.client.downloadImage(imageUrl, filePath, photo.scrambleId, photo.id);
                     } catch (e: any) {
-                        console.error(`      [图片下载失败] ${finalFileName} from ${photo.title}: ${e.message}`);
+                        console.error(`      [image download failed] ${finalFileName} from ${photo.title}: ${e.message}`);
                     }
                 };
             });
 
             await runTasksWithConcurrency(tasks, concurrencyLimit);
-            console.log(`    [图片集: ${photo.title}] 所有图片下载任务已处理。`);
+            console.log(`    [image set: ${photo.title}] every image download has been handled.`);
         }
 
         private getFileExtension(filename: string): string {
@@ -815,11 +814,11 @@ const jmcomic = (function () {
             this.option = JmOptionImpl.default(downloadDir);
             this.downloader = new JmDownloaderImpl(this.option);
             this.client = this.option.buildJmClient();
-            console.log(`✅ JM下载器初始化成功, 下载目录: ${this.option.dirRule.baseDir}`);
+            console.log(`✅ JM downloader ready, download directory: ${this.option.dirRule.baseDir}`);
         }
 
         async searchComics(params: SearchParams): Promise<SearchResult> {
-            console.log(`🔍 搜索漫画: ${params.query}`);
+            console.log(`🔍 Searching comics: ${params.query}`);
             return await this.client.searchComics(params);
         }
 
@@ -835,12 +834,12 @@ const jmcomic = (function () {
         }
 
         async downloadAlbum(albumId: string): Promise<DownloadResult> {
-            console.log(`📖 获取本子信息: ${albumId}`);
+            console.log(`📖 Reading the album information: ${albumId}`);
             try {
                 const info = await this.getAlbumInfo(albumId);
-                if (!info.success) return { success: false, albumId, error: "获取信息失败" };
+                if (!info.success) return { success: false, albumId, error: "Failed to read the information" };
 
-                console.log(`📥 开始下载本子: ${info.title}`);
+                console.log(`📥 Downloading the album: ${info.title}`);
                 await this.downloader.downloadAlbum(albumId);
                 const downloadedFiles = await this._checkDownloadedFiles(info.title);
 
@@ -857,17 +856,17 @@ const jmcomic = (function () {
 
         async batchDownload(albumIds: string[]): Promise<BatchDownloadResult[]> {
             const results: BatchDownloadResult[] = [];
-            console.log(`📦 开始批量下载 ${albumIds.length} 个本子`);
+            console.log(`📦 Batch downloading ${albumIds.length} albums`);
 
-            const concurrencyLimit = 3; // 限制并发下载的漫画数量
+            const concurrencyLimit = 3; // how many albums download at once
 
             const tasks = albumIds.map((albumId, i) => async (): Promise<BatchDownloadResult> => {
-                console.log(`\n[${i + 1}/${albumIds.length}] 开始处理本子: ${albumId}`);
+                console.log(`\n[${i + 1}/${albumIds.length}] Processing album: ${albumId}`);
                 const result = await this.downloadAlbum(albumId);
                 if (result.success) {
-                    console.log(`✅ [${i + 1}/${albumIds.length}] 下载成功: ${result.title}`);
+                    console.log(`✅ [${i + 1}/${albumIds.length}] downloaded: ${result.title}`);
                 } else {
-                    console.log(`❌ [${i + 1}/${albumIds.length}] 下载失败: ${albumId}, ${result.error || 'Unknown error'}`);
+                    console.log(`❌ [${i + 1}/${albumIds.length}] download failed: ${albumId}, ${result.error || 'Unknown error'}`);
                 }
                 return result;
             });
@@ -894,44 +893,44 @@ const jmcomic = (function () {
 
     //region Tool Implementations
     async function main() {
-        console.log("🚀 开始执行JMComic工具功能测试...");
+        console.log("🚀 Starting the JMComic tool self-test...");
         const downloader = new SimpleJMDownloader(TEST_DOWNLOAD_DIR);
-        const testQuery = "原神";
+        const testQuery = "Genshin";
 
-        console.log(`1. 测试搜索功能，关键词: "${testQuery}"`);
+        console.log(`1. Testing search with the keyword "${testQuery}"`);
         const searchResult = await downloader.searchComics({ query: testQuery });
 
         if (!searchResult || !searchResult.results || searchResult.results.length === 0) {
-            throw new Error(`搜索测试失败: 未能找到关于 "${testQuery}" 的任何结果。`);
+            throw new Error(`Search test failed: no results for "${testQuery}".`);
         }
 
-        console.log(`✅ 搜索成功, 找到 ${searchResult.total_results} 个结果。`);
+        console.log(`✅ search succeeded, ${searchResult.total_results} results.`);
         const firstAlbum = searchResult.results[0];
-        console.log(`2. 测试获取作品信息功能, 作品ID: ${firstAlbum.id} (${firstAlbum.title})`);
+        console.log(`2. Testing the album info, id: ${firstAlbum.id} (${firstAlbum.title})`);
 
         const albumInfo = await downloader.getAlbumInfo(firstAlbum.id);
 
         if (!albumInfo || !albumInfo.success) {
-            throw new Error(`获取作品信息失败, ID: ${firstAlbum.id}`);
+            throw new Error(`Failed to read the album information, id: ${firstAlbum.id}`);
         }
 
-        console.log(`✅ 作品信息获取成功:`);
-        console.log(`   - 标题: ${albumInfo.title}`);
-        console.log(`   - 作者: ${albumInfo.author}`);
-        console.log(`   - 章节数: ${albumInfo.chapterCount}`);
+        console.log(`✅ album information read:`);
+        console.log(`   - title: ${albumInfo.title}`);
+        console.log(`   - author: ${albumInfo.author}`);
+        console.log(`   - chapters: ${albumInfo.chapterCount}`);
 
-        console.log(`3. 测试下载功能, 作品ID: ${firstAlbum.id} (${firstAlbum.title})`);
+        console.log(`3. Testing the download, id: ${firstAlbum.id} (${firstAlbum.title})`);
         const downloadResult = await downloader.downloadAlbum(firstAlbum.id);
 
         if (!downloadResult || !downloadResult.success) {
-            throw new Error(`下载作品失败, ID: ${firstAlbum.id}`);
+            throw new Error(`Failed to download the album, id: ${firstAlbum.id}`);
         }
 
-        console.log(`✅ 下载成功:`);
-        console.log(`   - 保存目录: ${downloadResult.downloadedFiles!.directory}`);
-        console.log(`   - 文件数量: ${downloadResult.downloadedFiles!.fileCount}`);
+        console.log(`✅ download succeeded:`);
+        console.log(`   - directory: ${downloadResult.downloadedFiles!.directory}`);
+        console.log(`   - file count: ${downloadResult.downloadedFiles!.fileCount}`);
 
-        const summary = `JMComic工具测试完成。成功搜索、获取信息并下载了作品《${albumInfo.title}》。`;
+        const summary = `JMComic self-test finished: searched, read the info and downloaded "${albumInfo.title}".`;
         console.log(`\n${summary}`);
         return summary;
     }
@@ -953,29 +952,29 @@ const jmcomic = (function () {
 
     async function batch_download_albums(params: { album_ids: string, download_dir?: string }) {
         const albumIds = params.album_ids.split(',').map(id => id.trim()).filter(id => id);
-        if (albumIds.length === 0) throw new Error("album_ids不能为空");
+        if (albumIds.length === 0) throw new Error("album_ids must not be empty");
         const downloader = new SimpleJMDownloader(params.download_dir);
         return await downloader.batchDownload(albumIds);
     }
 
     async function jmcomic_wrap(func: Function, params: any, successMessage: string, failMessage: string) {
         try {
-            console.log(`开始执行: ${func.name}`);
+            console.log(`Running: ${func.name}`);
             const result = await func(params);
             complete({ success: true, message: successMessage, data: result });
         } catch (error: any) {
-            console.error(`${func.name} 执行失败: ${error.message}`);
+            console.error(`${func.name} failed: ${error.message}`);
             complete({ success: false, message: `${failMessage}: ${error.message}`, error_stack: error.stack });
         }
     }
     //endregion
 
     return {
-        main: (p: any) => jmcomic_wrap(main, p, '功能测试完成', '功能测试失败'),
-        search_comics: (p: SearchParams) => jmcomic_wrap(search_comics, p, '搜索完成', '搜索失败'),
-        get_album_info: (p: { album_id: string }) => jmcomic_wrap(get_album_info, p, '信息获取完成', '信息获取失败'),
-        download_album: (p: { album_id: string, download_dir?: string }) => jmcomic_wrap(download_album, p, '下载完成', '下载失败'),
-        batch_download_albums: (p: { album_ids: string, download_dir?: string }) => jmcomic_wrap(batch_download_albums, p, '批量下载完成', '批量下载失败'),
+        main: (p: any) => jmcomic_wrap(main, p, 'Self-test finished', 'Self-test failed'),
+        search_comics: (p: SearchParams) => jmcomic_wrap(search_comics, p, 'Search finished', 'Search failed'),
+        get_album_info: (p: { album_id: string }) => jmcomic_wrap(get_album_info, p, 'Information read', 'Failed to read the information'),
+        download_album: (p: { album_id: string, download_dir?: string }) => jmcomic_wrap(download_album, p, 'Download finished', 'Download failed'),
+        batch_download_albums: (p: { album_ids: string, download_dir?: string }) => jmcomic_wrap(batch_download_albums, p, 'Batch download finished', 'Batch download failed'),
     };
 })();
 

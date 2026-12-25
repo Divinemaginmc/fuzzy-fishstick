@@ -118,22 +118,22 @@ fun signApkWithRotation(apkFile: File) {
         "--ks", config.oldStoreFile.path,
         "--ks-type", "PKCS12",
         "--ks-key-alias", config.oldKeyAlias,
-        "--ks-pass", "env:OPERIT_OLD_STORE_PASSWORD",
-        "--key-pass", "env:OPERIT_OLD_KEY_PASSWORD",
+        "--ks-pass", "env:VEXIA_OLD_STORE_PASSWORD",
+        "--key-pass", "env:VEXIA_OLD_KEY_PASSWORD",
         "--next-signer",
         "--ks", config.newStoreFile.path,
         "--ks-type", "PKCS12",
         "--ks-key-alias", config.newKeyAlias,
-        "--ks-pass", "env:OPERIT_NEW_STORE_PASSWORD",
-        "--key-pass", "env:OPERIT_NEW_KEY_PASSWORD",
+        "--ks-pass", "env:VEXIA_NEW_STORE_PASSWORD",
+        "--key-pass", "env:VEXIA_NEW_KEY_PASSWORD",
     )
 
     project.exec {
         commandLine(listOf(config.apksigner.path) + signingArguments)
-        environment("OPERIT_OLD_STORE_PASSWORD", config.oldStorePassword)
-        environment("OPERIT_OLD_KEY_PASSWORD", config.oldKeyPassword)
-        environment("OPERIT_NEW_STORE_PASSWORD", config.newStorePassword)
-        environment("OPERIT_NEW_KEY_PASSWORD", config.newKeyPassword)
+        environment("VEXIA_OLD_STORE_PASSWORD", config.oldStorePassword)
+        environment("VEXIA_OLD_KEY_PASSWORD", config.oldKeyPassword)
+        environment("VEXIA_NEW_STORE_PASSWORD", config.newStorePassword)
+        environment("VEXIA_NEW_KEY_PASSWORD", config.newKeyPassword)
     }
 
     project.exec {
@@ -149,7 +149,7 @@ fun signApkWithRotation(apkFile: File) {
 
 val requiredExternallyBuiltNativeLibraries =
     listOf(
-        file("src/main/jniLibs/arm64-v8a/liboperit_ripgrep.so"),
+        file("src/main/jniLibs/arm64-v8a/libvexia_ripgrep.so"),
     )
 
 val ffmpegKitLocalAar = file("libs/ffmpeg-kit-local.aar")
@@ -265,7 +265,7 @@ fun downloadSttModelAsset(asset: SttModelAsset, destination: File) {
     connection.instanceFollowRedirects = true
     connection.connectTimeout = 30_000
     connection.readTimeout = 120_000
-    connection.setRequestProperty("User-Agent", "Operit Android build STT asset sync")
+    connection.setRequestProperty("User-Agent", "Vexia Android build STT asset sync")
     try {
         val responseCode = connection.responseCode
         require(responseCode in 200..299) {
@@ -357,7 +357,7 @@ val syncMainAssets by tasks.registering(Sync::class) {
 }
 
 android {
-    namespace = "com.ai.assistance.operit"
+    namespace = "com.ai.assistance.vexia"
     compileSdk = 36
 
     sourceSets {
@@ -394,7 +394,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.ai.assistance.operit"
+        applicationId = "com.ai.assistance.vexia"
         minSdk = 26
         targetSdk = 34
         versionCode = 53
@@ -435,7 +435,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             signingConfig = signingConfigs.getByName("debug")
-            resValue("string", "app_name", "Operit Debug")
+            resValue("string", "app_name", "Vexia Debug")
         }
         create("clone") {
             initWith(getByName("debug"))
@@ -444,7 +444,7 @@ android {
                 signingConfig = releaseSigningConfig
             }
             matchingFallbacks += listOf("debug")
-            resValue("string", "app_name", "Operit Clone")
+            resValue("string", "app_name", "Vexia Clone")
         }
         create("nightly") {
             isMinifyEnabled = false

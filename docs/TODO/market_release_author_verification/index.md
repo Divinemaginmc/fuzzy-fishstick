@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/AAswordman/Operit.git
+fork: https://github.com/AAswordman/Vexia.git
 status: in_progress
 ---
 
@@ -7,11 +7,11 @@ status: in_progress
 
 ## Current State
 
-Artifact publication had a single direct-upload path through `OperitForge`, while existing author-maintained GitHub Release assets could not be registered through the same flow.
+Artifact publication had a single direct-upload path through `VexiaForge`, while existing author-maintained GitHub Release assets could not be registered through the same flow.
 
 ## Intent
 
-GitHub Release bodies belong to plugin authors and must remain ordinary release notes. The market must verify a selected release through GitHub metadata without adding or reading Operit-specific body content.
+GitHub Release bodies belong to plugin authors and must remain ordinary release notes. The market must verify a selected release through GitHub metadata without adding or reading Vexia-specific body content.
 
 ## Scope
 

@@ -1,91 +1,91 @@
-# VSCode中运行JavaScript到Android设备的使用说明
+# Running JavaScript on an Android device from VSCode
 
-本项目配置了通过VSCode直接运行JavaScript文件到Android设备的功能。这让您可以快速开发和测试JavaScript脚本，无需手动执行命令行工具。
+This project is set up so VSCode can run a JavaScript file straight onto an Android device. That lets
+you develop and test scripts quickly without driving the command line by hand.
 
-## 准备工作
+## Prerequisites
 
-1. 确保安装了VSCode
-2. 确保Android设备已连接并已启用USB调试
-3. 确保ADB工具可用（已添加到系统路径）
-4. 确保Android设备上安装了兼容的应用程序
+1. VSCode installed
+2. An Android device connected with USB debugging enabled
+3. The ADB tools available, already on your system path
+4. A compatible app installed on the Android device
 
-## 使用方法
+## Usage
 
-### 方法一：通过调试菜单（推荐）
+### Option 1: the debug menu (recommended)
 
-1. 在VSCode中打开要运行的JavaScript文件
-2. 按下`F5`键或点击调试菜单中的"开始调试"
-3. 在弹出的输入框中输入以下信息：
-   - 要执行的JavaScript函数名（如：`showMessage`）
-   - 函数参数，使用JSON格式（如：`{"name": "张三", "message": "你好"}`）
-4. 执行结果将在终端窗口显示
+1. Open the JavaScript file to run in VSCode
+2. Press `F5`, or pick "Start Debugging" from the debug menu
+3. Fill in the input box that appears:
+   - the name of the JavaScript function to run, e.g. `showMessage`
+   - the function arguments as JSON, e.g. `{"name": "Alex", "message": "hello"}`
+4. The result shows up in the terminal window
 
-### 方法二：通过任务菜单
+### Option 2: the task menu
 
-1. 在VSCode中打开要运行的JavaScript文件
-2. 按下`Ctrl+Shift+B`（Windows/Linux）或`Cmd+Shift+B`（macOS）
-3. 在弹出的输入框中输入函数名和参数，同上
+1. Open the JavaScript file to run in VSCode
+2. Press `Ctrl+Shift+B` (Windows/Linux) or `Cmd+Shift+B` (macOS)
+3. Enter the function name and arguments in the input box, as above
 
-## 示例
+## Examples
 
-项目中包含了示例脚本 `examples/demo_script.js`，其中定义了以下函数：
+The project ships an example script, `examples/demo_script.js`, which defines these functions:
 
 ### `main(params)`
 
-默认函数，简单返回提供的参数。
+The default function; returns the arguments it was given.
 
-示例参数：`{"message": "测试"}`
+Example arguments: `{"message": "test"}`
 
 ### `showMessage(params)`
 
-显示消息和当前时间。
+Shows a message and the current time.
 
-示例参数：`{"name": "张三", "message": "欢迎使用"}`
+Example arguments: `{"name": "Alex", "message": "welcome"}`
 
 ### `calculate(params)`
 
-执行简单的计算操作。
+Does a simple calculation.
 
-示例参数：`{"a": 10, "b": 5, "operation": "add"}`
+Example arguments: `{"a": 10, "b": 5, "operation": "add"}`
 
-可用的操作类型：
-- `add`：加法
-- `subtract`：减法
-- `multiply`：乘法
-- `divide`：除法
+Available operations:
+- `add`: addition
+- `subtract`: subtraction
+- `multiply`: multiplication
+- `divide`: division
 
-## 注意事项
+## Things to watch out for
 
-1. 确保JavaScript函数中使用`complete()`函数返回结果，这是必须的
-2. 参数必须是有效的JSON格式
-3. 脚本执行可能需要一些时间，请耐心等待结果
-4. 如果遇到问题，请检查VSCode的终端输出和Android设备的日志
+1. The JavaScript function has to return its result through `complete()`; this is required
+2. The arguments must be valid JSON
+3. A script can take a moment to run, so give it time before you assume it failed
+4. If something goes wrong, check the VSCode terminal output and the device log
 
-## 高级用法
+## Advanced usage
 
-如果需要更复杂的执行选项，可以直接在命令行使用以下命令：
+For finer control, run the tools directly from a shell:
 
 Windows:
 ```
-.\tools\adb\execute_js.bat <JS文件路径> <函数名> <JSON参数或@参数文件>
+.\tools\adb\execute_js.bat <js file path> <function name> <json args or @args file>
 ```
 
 Linux/macOS:
 ```
-./tools/adb/execute_js.sh <JS文件路径> <函数名> <JSON参数或@参数文件>
+./tools/adb/execute_js.sh <js file path> <function name> <json args or @args file>
 ```
 
-例如：
+For example:
 ```
 .\tools\adb\execute_js.bat examples\demo_script.js calculate @params.json
 ```
 
-补充说明：
-- `@params.json` 是当前最稳的传参方式，尤其适合 Windows / PowerShell
-- 如果使用 `run_sandbox_script.*` 或包内的 `debug_run_sandbox_script` 并传 `source_code`，代码会按“顶层脚本”执行
-- 这类内联脚本里应使用 `console.log(...)`、`emit(...)`、`complete(...)`
-- 不要直接写 `params.xxx` 或 `intermediate(...)`
-
+Further notes:
+- `@params.json` is currently the most reliable way to pass arguments, especially on Windows / PowerShell
+- If you use `run_sandbox_script.*`, or `debug_run_sandbox_script` inside a package, and pass `source_code`, the code runs as a top-level script
+- Inline scripts of this kind should use `console.log(...)`, `emit(...)` and `complete(...)`
+- Do not write `params.xxx` or `intermediate(...)` directly
 
 # Assistance Tool Packages
 

@@ -13,7 +13,7 @@ const qqbot_common_1 = require("./qqbot_common");
 const qqbot_state_1 = require("./qqbot_state");
 const qqbot_service_1 = require("./qqbot_service");
 const qqbot_openapi_1 = require("./qqbot_openapi");
-const WaifuMessageProcessor = Java.com.ai.assistance.operit.util.WaifuMessageProcessor;
+const WaifuMessageProcessor = Java.com.ai.assistance.vexia.util.WaifuMessageProcessor;
 const DEFAULT_ASSISTANT_INSTRUCTION = "";
 const DEFAULT_AUTO_REPLY_CONFIG = {
     enabled: false,
@@ -195,9 +195,9 @@ function buildConversationKey(event) {
 function buildChatTitle(event) {
     const scene = (0, qqbot_common_1.asText)(event.scene).trim().toLowerCase();
     if (scene === "group") {
-        return `[QQ][群] ${(0, qqbot_common_1.firstNonBlank)((0, qqbot_common_1.asText)(event.groupOpenId), "unknown")}`;
+        return `[QQ][group] ${(0, qqbot_common_1.firstNonBlank)((0, qqbot_common_1.asText)(event.groupOpenId), "unknown")}`;
     }
-    return `[QQ][私聊] ${(0, qqbot_common_1.firstNonBlank)((0, qqbot_common_1.asText)(event.userOpenId), "unknown")}`;
+    return `[QQ][DM] ${(0, qqbot_common_1.firstNonBlank)((0, qqbot_common_1.asText)(event.userOpenId), "unknown")}`;
 }
 function escapeXml(value) {
     return value
@@ -297,7 +297,7 @@ function extractQQInboundAttachments(event) {
 }
 async function ensureQQBotAttachmentDirAsync(event) {
     const eventDirName = sanitizePathSegment((0, qqbot_common_1.firstNonBlank)((0, qqbot_common_1.asText)(event.eventId).trim(), (0, qqbot_common_1.asText)(event.messageId).trim(), hashText((0, qqbot_common_1.asText)(event.timestamp))), "event");
-    const baseDir = `${OPERIT_CLEAN_ON_EXIT_DIR}/qqbot/${eventDirName}`;
+    const baseDir = `${VEXIA_CLEAN_ON_EXIT_DIR}/qqbot/${eventDirName}`;
     await Tools.Files.mkdir(baseDir, true, "android");
     await Tools.Files.write(`${baseDir}/.nomedia`, "", false, "android");
     return baseDir;
@@ -332,7 +332,7 @@ async function materializeQQInboundAttachmentsAsync(event) {
 }
 function buildInboundChatContextAttachment(config, event) {
     const scene = (0, qqbot_common_1.asText)(event.scene).trim().toLowerCase();
-    const sceneLabel = scene === "group" ? "QQ群消息" : scene === "c2c" ? "QQ私聊消息" : "QQ消息";
+    const sceneLabel = scene === "group" ? "QQ group message" : scene === "c2c" ? "QQ direct message" : "QQ message";
     const contentLines = [
         `scene: ${scene || "unknown"}`,
         `sceneLabel: ${sceneLabel}`,

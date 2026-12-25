@@ -9,7 +9,7 @@ status: in_progress
 
 - 工作区示例使用 `@deepseek-ai/dsh@latest`，验证 pnpm 生命周期构建和
   `node-pty` 原生模块，但没有 AI 可调用的服务控制入口。
-- 官方协作实现 `com.operit.sidebar_dsh` 提供状态查询、启动、重启和停止服务的
+- 官方协作实现 `com.vexia.sidebar_dsh` 提供状态查询、启动、重启和停止服务的
   ToolPkg 子包，以及让安装后台任务脱离终端会话的实现。
 - 社区成员 `zjxdzh` 的投稿与本示例使用同一运行包 ID。为尊重其独立投稿的版权，
   本次整合不纳入其源码；发布说明会感谢其及时跟进 DeepSeek Harness 的社区探索。

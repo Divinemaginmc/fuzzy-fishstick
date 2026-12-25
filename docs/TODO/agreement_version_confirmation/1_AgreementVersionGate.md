@@ -27,9 +27,9 @@ last_reviewed: 2026-07-15
 
 ## 修改作用域
 
-- `app/src/main/java/com/ai/assistance/operit/data/preferences/AgreementPreferences.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/main/MainActivity.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/agreement/screens/AgreementScreen.kt`
+- `app/src/main/java/com/ai/assistance/vexia/data/preferences/AgreementPreferences.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/main/MainActivity.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/agreement/screens/AgreementScreen.kt`
 - `app/src/main/res/values*/strings.xml`
 
 ## 验收

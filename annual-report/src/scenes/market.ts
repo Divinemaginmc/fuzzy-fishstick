@@ -46,7 +46,7 @@ export function marketScene(project: ProjectReport): SceneSpec {
         flapRight,
       );
       const label = el('span', 'parcel-label', ['易碎 · 内含插件']);
-      const tapeStrip = el('div', 'parcel-tape', [el('span', '', ['OPERIT MARKET · OPERIT MARKET · OPERIT MARKET'])]);
+      const tapeStrip = el('div', 'parcel-tape', [el('span', '', ['VEXIA MARKET · VEXIA MARKET · VEXIA MARKET'])]);
       const tapeLeft = el('div', 'parcel-tape-half left');
       const tapeRight = el('div', 'parcel-tape-half right');
       parcel.append(box, label, tapeStrip, tapeLeft, tapeRight);

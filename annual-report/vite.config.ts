@@ -23,7 +23,7 @@ function devReportData(): Plugin {
   };
 
   return {
-    name: 'operit-annual-report-dev-data',
+    name: 'vexia-annual-report-dev-data',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/report-data/user.json', (req, res) => {

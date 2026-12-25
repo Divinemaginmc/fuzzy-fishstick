@@ -5,7 +5,6 @@ export function registerToolPkg(): boolean {
     id: "open_bing_with_action",
     surface: "main_sidebar_plugins",
     title: {
-      zh: "打开 Bing",
       en: "Open Bing",
     },
     icon: Icons.Language,

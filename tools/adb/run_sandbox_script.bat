@@ -7,7 +7,7 @@ if "%~1"=="" (
     echo Example: %0 example.js "{\"name\":\"John\"}"
     echo Example: %0 example.js @params.json
     echo Example: %0 example.js "{}" .env.local
-    echo Note: set OPERIT_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds
+    echo Note: set VEXIA_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds
     exit /b 1
 )
 
@@ -20,10 +20,10 @@ if "%~2"=="" (
     set "ENV_FILE_PATH=%~3"
 )
 
-if "%OPERIT_RESULT_WAIT_SECONDS%"=="" (
+if "%VEXIA_RESULT_WAIT_SECONDS%"=="" (
     set "RESULT_WAIT_SECONDS=15"
 ) else (
-    set "RESULT_WAIT_SECONDS=%OPERIT_RESULT_WAIT_SECONDS%"
+    set "RESULT_WAIT_SECONDS=%VEXIA_RESULT_WAIT_SECONDS%"
 )
 
 if not exist "%FILE_PATH%" (
@@ -80,33 +80,33 @@ if %DEVICE_COUNT% equ 1 (
 )
 
 REM Resolve the installed Debug or Release application package.
-set "APP_PACKAGE=%OPERIT_APP_PACKAGE%"
+set "APP_PACKAGE=%VEXIA_APP_PACKAGE%"
 if defined APP_PACKAGE (
-    if /I not "!APP_PACKAGE!"=="com.ai.assistance.operit.debug" if /I not "!APP_PACKAGE!"=="com.ai.assistance.operit" (
-        echo Error: Unsupported Operit application package - !APP_PACKAGE!
+    if /I not "!APP_PACKAGE!"=="com.ai.assistance.vexia.debug" if /I not "!APP_PACKAGE!"=="com.ai.assistance.vexia" (
+        echo Error: Unsupported Vexia application package - !APP_PACKAGE!
         exit /b 1
     )
     adb -s "!DEVICE_SERIAL!" shell pm list packages "!APP_PACKAGE!" | findstr /x /c:"package:!APP_PACKAGE!" >nul
     if errorlevel 1 (
-        echo Error: Operit application package is not installed - !APP_PACKAGE!
+        echo Error: Vexia application package is not installed - !APP_PACKAGE!
         exit /b 1
     )
 ) else (
     set "APP_PACKAGE="
-    for %%P in (com.ai.assistance.operit.debug com.ai.assistance.operit) do (
+    for %%P in (com.ai.assistance.vexia.debug com.ai.assistance.vexia) do (
         if not defined APP_PACKAGE (
             adb -s "!DEVICE_SERIAL!" shell pm list packages "%%P" | findstr /x /c:"package:%%P" >nul
             if not errorlevel 1 set "APP_PACKAGE=%%P"
         )
     )
     if not defined APP_PACKAGE (
-        echo Error: Neither supported Operit application package is installed
+        echo Error: Neither supported Vexia application package is installed
         exit /b 1
     )
 )
-set "EXECUTE_JS_ACTION=com.ai.assistance.operit.EXECUTE_JS"
+set "EXECUTE_JS_ACTION=com.ai.assistance.vexia.EXECUTE_JS"
 set "SCRIPT_EXECUTION_RECEIVER=!APP_PACKAGE!/.core.tools.javascript.ScriptExecutionReceiver"
-echo Using Operit application package: !APP_PACKAGE!
+echo Using Vexia application package: !APP_PACKAGE!
 
 endlocal & set "DEVICE_SERIAL=%DEVICE_SERIAL%" & set "APP_PACKAGE=%APP_PACKAGE%" & set "EXECUTE_JS_ACTION=%EXECUTE_JS_ACTION%" & set "SCRIPT_EXECUTION_RECEIVER=%SCRIPT_EXECUTION_RECEIVER%"
 setlocal DisableDelayedExpansion
@@ -120,10 +120,10 @@ if "%~2"=="" (
     set "ENV_FILE_PATH=%~3"
 )
 
-if "%OPERIT_RESULT_WAIT_SECONDS%"=="" (
+if "%VEXIA_RESULT_WAIT_SECONDS%"=="" (
     set "RESULT_WAIT_SECONDS=15"
 ) else (
-    set "RESULT_WAIT_SECONDS=%OPERIT_RESULT_WAIT_SECONDS%"
+    set "RESULT_WAIT_SECONDS=%VEXIA_RESULT_WAIT_SECONDS%"
 )
 
 set "PARAMS_NEEDS_LEGACY_NORMALIZATION=false"
@@ -258,14 +258,14 @@ if defined LOCAL_PARAMS_FILE (
 )
 
 set "PARAMS_LOCAL_TEMP=true"
-set "LOCAL_PARAMS_FILE=%TEMP%\operit_js_params_%RANDOM%_%RANDOM%.json"
-set "OPERIT_JSON_FILE=%LOCAL_PARAMS_FILE%"
-set "OPERIT_JSON_CONTENT=%PARAMS_ARG%"
-set "OPERIT_JSON_LEGACY_MODE=%PARAMS_NEEDS_LEGACY_NORMALIZATION%"
-powershell -NoProfile -Command "$raw=$env:OPERIT_JSON_CONTENT; if ($env:OPERIT_JSON_LEGACY_MODE -eq 'true') { $normalized=$raw -replace '^\{\\\s+','{\"' -replace '\\,\\','\",\"' -replace ',\\',',\"' -replace '\\:','\":' -replace ':\\',':\"' -replace '\\}','\"}' -replace '\\/','/' } else { $normalized=$raw }; [System.IO.File]::WriteAllText($env:OPERIT_JSON_FILE, $normalized, [System.Text.UTF8Encoding]::new($false))"
-set "OPERIT_JSON_FILE="
-set "OPERIT_JSON_CONTENT="
-set "OPERIT_JSON_LEGACY_MODE="
+set "LOCAL_PARAMS_FILE=%TEMP%\vexia_js_params_%RANDOM%_%RANDOM%.json"
+set "VEXIA_JSON_FILE=%LOCAL_PARAMS_FILE%"
+set "VEXIA_JSON_CONTENT=%PARAMS_ARG%"
+set "VEXIA_JSON_LEGACY_MODE=%PARAMS_NEEDS_LEGACY_NORMALIZATION%"
+powershell -NoProfile -Command "$raw=$env:VEXIA_JSON_CONTENT; if ($env:VEXIA_JSON_LEGACY_MODE -eq 'true') { $normalized=$raw -replace '^\{\\\s+','{\"' -replace '\\,\\','\",\"' -replace ',\\',',\"' -replace '\\:','\":' -replace ':\\',':\"' -replace '\\}','\"}' -replace '\\/','/' } else { $normalized=$raw }; [System.IO.File]::WriteAllText($env:VEXIA_JSON_FILE, $normalized, [System.Text.UTF8Encoding]::new($false))"
+set "VEXIA_JSON_FILE="
+set "VEXIA_JSON_CONTENT="
+set "VEXIA_JSON_LEGACY_MODE="
 if errorlevel 1 (
     echo Error: Failed to create local params file
     exit /b 1

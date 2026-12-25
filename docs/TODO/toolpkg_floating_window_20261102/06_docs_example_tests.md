@@ -6,7 +6,7 @@
   `04_modules/toolpkg.md` 覆盖 Registry 全部成员与 API 版本说明
   （1.0.0/1.0.1 门禁语义）。
 - 示例包在 `examples/` 与 `app/src/main/assets/packages/`；
-  Operit2 侧有 `floating_windows_smoke.dart` 冒烟参照。
+  Vexia2 侧有 `floating_windows_smoke.dart` 冒烟参照。
 
 ## 意图修正
 
@@ -17,9 +17,9 @@
 
 - 文档：
   - `04_modules/toolpkg.md`：API 版本节补 `1.1.0`（引入
-    `ui.floatingWindows`，说明与 Operit2 v2 同形但版本号独立）；Registry
+    `ui.floatingWindows`，说明与 Vexia2 v2 同形但版本号独立）；Registry
     节补 `ui` 成员
-  - 版本说明明确：Operit 的 1.1.0 ≠ Operit2 的 2.0.0，跨平台包在两端的
+  - 版本说明明确：Vexia 的 1.1.0 ≠ Vexia2 的 2.0.0，跨平台包在两端的
     manifest `api_version` 门禁各自独立判断
 - 示例：`examples/` 增加 smoke 包（或扩展现有包），覆盖
   open → update(options+state) → show/hide → list → close 全流程，

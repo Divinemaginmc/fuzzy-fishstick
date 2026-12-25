@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-使用 zh strings.xml 作为基准，自动补全其它语言缺失的字符串。
+Fill missing translations for every language, using the default (English) strings.xml as the baseline.
 
-默认行为：
-- 扫描 app/src/main/res 下已有的语言目录（values-en / values-es / values-pt-rBR ...）
-- 删除目标语言中源文件已不存在的 <string>
-- 翻译并追加缺失的 <string>，不覆盖已有翻译
-- 复用 tools/github/.env 中的 OpenAI 兼容接口配置
+Default behaviour:
+- Scan the language directories that exist under app/src/main/res (values-es / values-ja / values-pt-rBR ...)
+- Drop <string> entries from a target language when the source no longer defines them
+- Translate and append the missing <string> entries without overwriting existing translations
+- Reuse the OpenAI-compatible endpoint configured in tools/github/.env
 
-示例：
+Examples:
     python tools/string/fill_missing_translations.py --report-only
     python tools/string/fill_missing_translations.py
     python tools/string/fill_missing_translations.py --targets all,ms,id
@@ -50,18 +50,20 @@ LANG_DIR_RE = re.compile(r"^values-([a-z]{2,3})(?:-r([A-Z0-9]{2,3}))?$")
 PAIRED_SINGLE_QUOTE_RE = re.compile(r"(?<![\\\w])'([^'\n]+)'(?!\w)")
 
 LANGUAGE_NAME_MAP = {
-    "zh": "Simplified Chinese",
     "en": "English",
+    "ja": "Japanese",
     "ko": "Korean",
     "es": "Spanish",
     "pt-BR": "Portuguese (Brazil)",
     "ms": "Malay",
     "id": "Indonesian",
+    "ro": "Romanian",
 }
 
 LANGUAGE_DIR_OVERRIDES = {
-    "zh": "values",
-    "en": "values-en",
+    "en": "values",
+    "ja": "values-ja",
+    "ro": "values-ro",
     "ko": "values-ko",
     "es": "values-es",
     "pt-BR": "values-pt-rBR",
@@ -235,7 +237,7 @@ def _split_csv(value: str) -> list[str]:
 
 def _dir_to_language_code(dir_name: str) -> Optional[str]:
     if dir_name == "values":
-        return "zh"
+        return "en"
     match = LANG_DIR_RE.fullmatch(dir_name)
     if not match:
         return None
@@ -278,7 +280,7 @@ def _discover_existing_targets(res_dir: Path) -> list[TargetSpec]:
         if not child.is_dir():
             continue
         code = _dir_to_language_code(child.name)
-        if code in (None, "zh"):
+        if code in (None, "en"):
             continue
         file_path = child / "strings.xml"
         if not file_path.exists():
@@ -294,7 +296,7 @@ def _resolve_targets(res_dir: Path, raw_targets: str) -> list[TargetSpec]:
         code = _dir_to_language_code(dir_name)
         if code is None:
             raise RuntimeError(f"Unsupported resource directory: {dir_name}")
-        if code == "zh":
+        if code == "en":
             return
         resolved[code] = TargetSpec(
             code=code,
@@ -401,14 +403,14 @@ def _build_translation_prompts(target: TargetSpec, batch: list[StringEntry]) -> 
 
     system_prompt = textwrap.dedent(
         f"""
-        Translate Android app string resources from Simplified Chinese to {target.display_name}.
+        Translate Android app string resources from English to {target.display_name}.
 
         Rules:
         - Return JSON only: one object mapping string key -> translated string.
         - Preserve every key exactly.
         - Preserve placeholders exactly, including forms like %1$s, %d, %1$.1f and {{text}}.
         - Preserve HTML/XML tags exactly, including attributes and tag names.
-        - Preserve any angle-bracket wrapped literal tokens exactly, such as <空>, <null>, <think> and similar forms.
+        - Preserve any angle-bracket wrapped literal tokens exactly, such as <null>, <empty>, <think> and similar forms.
         - Preserve escape sequences exactly, including \\n, \\t, \\" and \\' when present.
         - If the source contains backslashes or escaped quotes such as \\" or \\\\, keep those characters exactly as-is in the output.
         - Preserve markdown markers, backticks, URLs, product names, code identifiers and API names unless translation is obviously needed.
@@ -558,11 +560,11 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(
         prog="fill_missing_translations.py",
-        description="Use zh strings.xml as the baseline and fill missing translations for other languages.",
+        description="Use the default (English) strings.xml as the baseline and fill missing translations for other languages.",
     )
     parser.add_argument("--env", default=str(default_env), help="Path to .env file")
     parser.add_argument("--res-dir", default=str(default_res_dir), help="Android res directory")
-    parser.add_argument("--source-file", default=str(default_source), help="Source zh strings.xml")
+    parser.add_argument("--source-file", default=str(default_source), help="Source strings.xml (default English resources)")
     parser.add_argument(
         "--targets",
         default="",

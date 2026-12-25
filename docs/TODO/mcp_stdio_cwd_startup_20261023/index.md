@@ -1,7 +1,7 @@
 ---
 title: MCP stdio cwd and startup diagnostics
 status: implemented-verification-pending
-fork: https://github.com/yoruuuchan/Operit.git
+fork: https://github.com/yoruuuchan/Vexia.git
 ---
 
 # MCP stdio cwd 与启动诊断
@@ -9,7 +9,7 @@ fork: https://github.com/yoruuuchan/Operit.git
 ## 原状
 
 - `mcpServers.<id>` 的模型只有 `command`、`args`、`env`、`autoApprove`、`disabled`，标准 MCP 的 `cwd` 会在读取、导入、部署和启动各环节被丢弃。
-- 本地插件是否“已安装”按 Android 侧 `Download/Operit/mcp_plugins/<pluginId>` 目录判定。用户已在 Linux 终端维护好的插件目录即使写进 `mcpServers`，也会被判定为未安装，无法进入启动列表。
+- 本地插件是否“已安装”按 Android 侧 `Download/Vexia/mcp_plugins/<pluginId>` 目录判定。用户已在 Linux 终端维护好的插件目录即使写进 `mcpServers`，也会被判定为未安装，无法进入启动列表。
 - 启动本地插件时 `MCPStarter` 固定把 `cwd` 设为 `~/mcp_plugins/<shortName>`，配置中声明的绝对命令、绝对入口或工作目录不会生效。
 - `initBridge()` 对所有本地插件无条件检查 `pnpm`，即使插件只使用 `node` 或 `sh`。
 - 连接失败时 `MCPManager` 把 bridge 的具体失败原因覆盖成 `MCP runtime connection failed`，加载页只显示「验证失败」；`server_status.json` 的 `lastStartTime` 不会在成功启动后写入。
@@ -33,7 +33,7 @@ fork: https://github.com/yoruuuchan/Operit.git
 - `PluginLoadingScreen` 失败文案与 `MCPConfigScreen` 失败提示。
 - `MCPBridge` 日志脱敏。
 - `tools/mcp_bridge` 的启动失败诊断和场景测试。
-- `examples/operit_editor.ts`、`examples/operit_editor.js`、`app/src/main/assets/packages/operit_editor.js` 的配置手册。
+- `examples/vexia_editor.ts`、`examples/vexia_editor.js`、`app/src/main/assets/packages/vexia_editor.js` 的配置手册。
 
 ## 验证
 

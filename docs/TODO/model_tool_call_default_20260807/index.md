@@ -1,5 +1,5 @@
 ---
-fork_repository: https://github.com/AAswordman/Operit.git
+fork_repository: https://github.com/AAswordman/Vexia.git
 ---
 
 # 模型配置默认启用 Tool Call

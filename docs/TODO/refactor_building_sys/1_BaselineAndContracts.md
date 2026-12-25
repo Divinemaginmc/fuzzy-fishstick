@@ -5,7 +5,7 @@ document_type: implementation-step
 For_Agent: 未经用户明确授权，不执行编译、构建、测试或发布命令
 step: 1
 depends_on: []
-fork_repository: "git@github.com:Nyashiiro/Operit-follow-up.git"
+fork_repository: "git@github.com:Nyashiiro/Vexia-follow-up.git"
 last_reviewed: 2026-07-14
 ---
 

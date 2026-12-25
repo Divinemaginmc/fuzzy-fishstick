@@ -19,7 +19,7 @@ For_Agent: ToolPkg 发布来源注入与受保护归档
 
 ## 作用域
 
-- `app/src/main/java/com/ai/assistance/operit/util/ToolPkgArtifactMinifier.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/packages/market/GitHubForgePublishService.kt`
+- `app/src/main/java/com/ai/assistance/vexia/util/ToolPkgArtifactMinifier.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/packages/market/GitHubForgePublishService.kt`
 
 [DONE]

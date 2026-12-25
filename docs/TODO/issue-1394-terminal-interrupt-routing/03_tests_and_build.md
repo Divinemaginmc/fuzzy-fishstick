@@ -2,7 +2,7 @@
 
 ## 测试位置
 
-`terminal/src/test/java/com/ai/assistance/operit/terminal/SessionInputRouterTest.kt`
+`terminal/src/test/java/com/ai/assistance/vexia/terminal/SessionInputRouterTest.kt`
 
 `terminal` 模块此前没有 JVM 测试源集，本次一并启用：
 
@@ -41,6 +41,6 @@ dependencies {
 :app:compileDebugKotlin      BUILD SUCCESSFUL
 ```
 
-`verifyExternallyBuiltNativeLibraries` 需要预置 `liboperit_ripgrep.so` 与 `ffmpeg-kit-local.aar`，两者都在 `.gitignore` 内，从本机已有产物复制，不进入提交。
+`verifyExternallyBuiltNativeLibraries` 需要预置 `libvexia_ripgrep.so` 与 `ffmpeg-kit-local.aar`，两者都在 `.gitignore` 内，从本机已有产物复制，不进入提交。
 
 本机另有会话占用 Gradle 共享构建缓存锁，验证时使用 `--no-build-cache` 规避，不影响产物正确性。

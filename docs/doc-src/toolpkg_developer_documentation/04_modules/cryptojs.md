@@ -13,8 +13,8 @@ CryptoJS
 实现位于：
 
 - `app/src/main/assets/js/CryptoJS.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsNativeInterfaceDelegates.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsNativeInterfaceDelegates.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
 
 运行时最终导出的对象只有 `MD5`、`AES`、`enc`、`pad` 和 `mode`。声明中的 `CryptoJS.WordArray` 是类型接口，不会作为 `CryptoJS.WordArray` 构造器挂到运行时对象上。
 
@@ -169,6 +169,6 @@ const plaintext = decrypted.toString(CryptoJS.enc.Utf8);
 
 - `examples/types/cryptojs.d.ts`
 - `app/src/main/assets/js/CryptoJS.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsNativeInterfaceDelegates.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsLibraries.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsNativeInterfaceDelegates.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsLibraries.kt`

@@ -1,5 +1,5 @@
 ---
-fork_repository: https://github.com/luojiaping/Operit.git
+fork_repository: https://github.com/luojiaping/Vexia.git
 working_branch: fix/thinking-quality-slider
 status: in_progress
 ---
@@ -8,7 +8,7 @@ status: in_progress
 
 ## Background
 
-Operit has OpenAI Responses support and a separate GitHub OAuth flow, but it
+Vexia has OpenAI Responses support and a separate GitHub OAuth flow, but it
 does not have a ChatGPT/Codex login provider. Codex login uses a first-party
 OAuth flow and the ChatGPT Codex Responses backend rather than the public API
 key endpoint.
@@ -16,7 +16,7 @@ key endpoint.
 ## Intent
 
 Add a built-in Codex provider that keeps OAuth credentials outside model
-configuration backups, refreshes access tokens during use, and reuses Operit's
+configuration backups, refreshes access tokens during use, and reuses Vexia's
 existing Responses streaming, tool-call, reasoning, and usage pipelines.
 
 The model catalog follows the current OpenCode OAuth model policy: explicitly

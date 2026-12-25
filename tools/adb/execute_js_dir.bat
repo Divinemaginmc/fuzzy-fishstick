@@ -7,14 +7,14 @@ REM Usage:
 REM   execute_js_dir.bat <suite_dir> [entry_js_rel_path] [function_name] [parameters_JSON|@params_file] [env_file_path]
 REM
 REM Examples:
-REM   execute_js_dir.bat app\\src\\androidTest\\js com\\ai\\assistance\\operit\\util\\ttscleaner\\main.js run "{}"
-REM   execute_js_dir.bat app\\src\\androidTest\\js com\\ai\\assistance\\operit\\util\\ttscleaner\\main.js run @params.json
+REM   execute_js_dir.bat app\\src\\androidTest\\js com\\ai\\assistance\\vexia\\util\\ttscleaner\\main.js run "{}"
+REM   execute_js_dir.bat app\\src\\androidTest\\js com\\ai\\assistance\\vexia\\util\\ttscleaner\\main.js run @params.json
 REM
 REM Notes:
 REM - Inline JSON is written into a temp file then pushed to device (avoids quoting issues).
 REM - If env_file_path is omitted, tries <suite_dir>\.env.local
 REM - Bundles the entry with esbuild first, so shared local modules work without app-side module loading.
-REM - set OPERIT_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds
+REM - set VEXIA_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds
 
 if "%~1"=="" (
     echo Usage: %0 ^<suite_dir^> [entry_js_rel_path] [function_name] [parameters_JSON^|@params_file] [env_file_path]
@@ -31,10 +31,10 @@ if "%ENTRY_REL%"=="" set "ENTRY_REL=main.js"
 if "%FUNCTION_NAME%"=="" set "FUNCTION_NAME=run"
 if "%PARAMS_ARG%"=="" set "PARAMS_ARG={}"
 
-if "%OPERIT_RESULT_WAIT_SECONDS%"=="" (
+if "%VEXIA_RESULT_WAIT_SECONDS%"=="" (
     set "RESULT_WAIT_SECONDS=15"
 ) else (
-    set "RESULT_WAIT_SECONDS=%OPERIT_RESULT_WAIT_SECONDS%"
+    set "RESULT_WAIT_SECONDS=%VEXIA_RESULT_WAIT_SECONDS%"
 )
 
 if not exist "%SUITE_DIR%" (
@@ -97,33 +97,33 @@ if %DEVICE_COUNT% equ 1 (
 )
 
 REM Resolve the installed Debug or Release application package.
-set "APP_PACKAGE=%OPERIT_APP_PACKAGE%"
+set "APP_PACKAGE=%VEXIA_APP_PACKAGE%"
 if defined APP_PACKAGE (
-    if /I not "!APP_PACKAGE!"=="com.ai.assistance.operit.debug" if /I not "!APP_PACKAGE!"=="com.ai.assistance.operit" (
-        echo Error: Unsupported Operit application package - !APP_PACKAGE!
+    if /I not "!APP_PACKAGE!"=="com.ai.assistance.vexia.debug" if /I not "!APP_PACKAGE!"=="com.ai.assistance.vexia" (
+        echo Error: Unsupported Vexia application package - !APP_PACKAGE!
         exit /b 1
     )
     adb -s "!DEVICE_SERIAL!" shell pm list packages "!APP_PACKAGE!" | findstr /x /c:"package:!APP_PACKAGE!" >nul
     if errorlevel 1 (
-        echo Error: Operit application package is not installed - !APP_PACKAGE!
+        echo Error: Vexia application package is not installed - !APP_PACKAGE!
         exit /b 1
     )
 ) else (
     set "APP_PACKAGE="
-    for %%P in (com.ai.assistance.operit.debug com.ai.assistance.operit) do (
+    for %%P in (com.ai.assistance.vexia.debug com.ai.assistance.vexia) do (
         if not defined APP_PACKAGE (
             adb -s "!DEVICE_SERIAL!" shell pm list packages "%%P" | findstr /x /c:"package:%%P" >nul
             if not errorlevel 1 set "APP_PACKAGE=%%P"
         )
     )
     if not defined APP_PACKAGE (
-        echo Error: Neither supported Operit application package is installed
+        echo Error: Neither supported Vexia application package is installed
         exit /b 1
     )
 )
-set "EXECUTE_JS_ACTION=com.ai.assistance.operit.EXECUTE_JS"
+set "EXECUTE_JS_ACTION=com.ai.assistance.vexia.EXECUTE_JS"
 set "SCRIPT_EXECUTION_RECEIVER=!APP_PACKAGE!/.core.tools.javascript.ScriptExecutionReceiver"
-echo Using Operit application package: !APP_PACKAGE!
+echo Using Vexia application package: !APP_PACKAGE!
 
 endlocal & set "DEVICE_SERIAL=%DEVICE_SERIAL%" & set "APP_PACKAGE=%APP_PACKAGE%" & set "EXECUTE_JS_ACTION=%EXECUTE_JS_ACTION%" & set "SCRIPT_EXECUTION_RECEIVER=%SCRIPT_EXECUTION_RECEIVER%" & set "SUITE_DIR=%SUITE_DIR%" & set "ENTRY_REL=%ENTRY_REL%" & set "ENTRY_REL_LOCAL=%ENTRY_REL_LOCAL%" & set "FUNCTION_NAME=%FUNCTION_NAME%" & set "PARAMS_ARG=%PARAMS_ARG%" & set "ENV_FILE_PATH=%ENV_FILE_PATH%" & set "RESULT_WAIT_SECONDS=%RESULT_WAIT_SECONDS%"
 setlocal EnableExtensions DisableDelayedExpansion
@@ -135,13 +135,13 @@ set "TARGET_BASE=/sdcard/Android/data/%APP_PACKAGE%/js_temp"
 set "TARGET_SUITES_DIR=%TARGET_BASE%/suites"
 set "TARGET_RESULT_FILE=%TARGET_BASE%/%SUITE_NAME%_%FUNCTION_NAME%_%RANDOM%.json"
 set "BUNDLED_FILE="
-set "OPERIT_TEMP_EXT=.js"
-set "OPERIT_TEMP_PREFIX=operit_js_bundle_"
-for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$tmp = [System.IO.Path]::GetTempFileName(); $ext = $env:OPERIT_TEMP_EXT; $prefix = $env:OPERIT_TEMP_PREFIX; $dir = [System.IO.Path]::GetDirectoryName($tmp); $base = [System.IO.Path]::GetFileNameWithoutExtension($tmp); $target = Join-Path $dir ($prefix + $base + $ext); Move-Item -LiteralPath $tmp -Destination $target -Force; Write-Output $target"`) do (
+set "VEXIA_TEMP_EXT=.js"
+set "VEXIA_TEMP_PREFIX=vexia_js_bundle_"
+for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$tmp = [System.IO.Path]::GetTempFileName(); $ext = $env:VEXIA_TEMP_EXT; $prefix = $env:VEXIA_TEMP_PREFIX; $dir = [System.IO.Path]::GetDirectoryName($tmp); $base = [System.IO.Path]::GetFileNameWithoutExtension($tmp); $target = Join-Path $dir ($prefix + $base + $ext); Move-Item -LiteralPath $tmp -Destination $target -Force; Write-Output $target"`) do (
     set "BUNDLED_FILE=%%T"
 )
-set "OPERIT_TEMP_EXT="
-set "OPERIT_TEMP_PREFIX="
+set "VEXIA_TEMP_EXT="
+set "VEXIA_TEMP_PREFIX="
 if not defined BUNDLED_FILE (
     echo Error: Failed to allocate bundle temp file
     exit /b 1
@@ -206,22 +206,22 @@ if defined LOCAL_PARAMS_FILE (
     )
 ) else (
     set "PARAMS_LOCAL_TEMP=true"
-    set "OPERIT_TEMP_EXT=.json"
-    set "OPERIT_TEMP_PREFIX=operit_js_params_"
-    for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$tmp = [System.IO.Path]::GetTempFileName(); $ext = $env:OPERIT_TEMP_EXT; $prefix = $env:OPERIT_TEMP_PREFIX; $dir = [System.IO.Path]::GetDirectoryName($tmp); $base = [System.IO.Path]::GetFileNameWithoutExtension($tmp); $target = Join-Path $dir ($prefix + $base + $ext); Move-Item -LiteralPath $tmp -Destination $target -Force; Write-Output $target"`) do (
+    set "VEXIA_TEMP_EXT=.json"
+    set "VEXIA_TEMP_PREFIX=vexia_js_params_"
+    for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$tmp = [System.IO.Path]::GetTempFileName(); $ext = $env:VEXIA_TEMP_EXT; $prefix = $env:VEXIA_TEMP_PREFIX; $dir = [System.IO.Path]::GetDirectoryName($tmp); $base = [System.IO.Path]::GetFileNameWithoutExtension($tmp); $target = Join-Path $dir ($prefix + $base + $ext); Move-Item -LiteralPath $tmp -Destination $target -Force; Write-Output $target"`) do (
         set "LOCAL_PARAMS_FILE=%%T"
     )
-    set "OPERIT_TEMP_EXT="
-    set "OPERIT_TEMP_PREFIX="
-    call set "OPERIT_JSON_FILE=%%LOCAL_PARAMS_FILE%%"
-    if not defined OPERIT_JSON_FILE (
+    set "VEXIA_TEMP_EXT="
+    set "VEXIA_TEMP_PREFIX="
+    call set "VEXIA_JSON_FILE=%%LOCAL_PARAMS_FILE%%"
+    if not defined VEXIA_JSON_FILE (
         echo Error: Failed to allocate local params temp file
         exit /b 1
     )
-    set "OPERIT_JSON_CONTENT=%PARAMS_ARG%"
-    powershell -NoProfile -Command "[System.IO.File]::WriteAllText($env:OPERIT_JSON_FILE, $env:OPERIT_JSON_CONTENT, [System.Text.UTF8Encoding]::new($false))"
-    set "OPERIT_JSON_FILE="
-    set "OPERIT_JSON_CONTENT="
+    set "VEXIA_JSON_CONTENT=%PARAMS_ARG%"
+    powershell -NoProfile -Command "[System.IO.File]::WriteAllText($env:VEXIA_JSON_FILE, $env:VEXIA_JSON_CONTENT, [System.Text.UTF8Encoding]::new($false))"
+    set "VEXIA_JSON_FILE="
+    set "VEXIA_JSON_CONTENT="
     if errorlevel 1 (
         echo Error: Failed to create local params file
         exit /b 1
@@ -278,13 +278,13 @@ if not defined RESULT_READY (
 
 :result_ready
 set "LOCAL_RESULT_FILE="
-set "OPERIT_TEMP_EXT=.json"
-set "OPERIT_TEMP_PREFIX=operit_js_result_"
-for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$tmp = [System.IO.Path]::GetTempFileName(); $ext = $env:OPERIT_TEMP_EXT; $prefix = $env:OPERIT_TEMP_PREFIX; $dir = [System.IO.Path]::GetDirectoryName($tmp); $base = [System.IO.Path]::GetFileNameWithoutExtension($tmp); $target = Join-Path $dir ($prefix + $base + $ext); Move-Item -LiteralPath $tmp -Destination $target -Force; Write-Output $target"`) do (
+set "VEXIA_TEMP_EXT=.json"
+set "VEXIA_TEMP_PREFIX=vexia_js_result_"
+for /f "usebackq delims=" %%T in (`powershell -NoProfile -Command "$tmp = [System.IO.Path]::GetTempFileName(); $ext = $env:VEXIA_TEMP_EXT; $prefix = $env:VEXIA_TEMP_PREFIX; $dir = [System.IO.Path]::GetDirectoryName($tmp); $base = [System.IO.Path]::GetFileNameWithoutExtension($tmp); $target = Join-Path $dir ($prefix + $base + $ext); Move-Item -LiteralPath $tmp -Destination $target -Force; Write-Output $target"`) do (
     set "LOCAL_RESULT_FILE=%%T"
 )
-set "OPERIT_TEMP_EXT="
-set "OPERIT_TEMP_PREFIX="
+set "VEXIA_TEMP_EXT="
+set "VEXIA_TEMP_PREFIX="
 if not defined LOCAL_RESULT_FILE (
     echo Error: Failed to create local result temp file
     adb -s "%DEVICE_SERIAL%" shell rm -f "%TARGET_RESULT_FILE%"
@@ -298,10 +298,10 @@ if errorlevel 1 (
 )
 
 echo Structured execution summary:
-set "OPERIT_RESULT_FILE=%LOCAL_RESULT_FILE%"
+set "VEXIA_RESULT_FILE=%LOCAL_RESULT_FILE%"
 powershell -NoProfile -Command ^
   "$ErrorActionPreference = 'Stop';" ^
-  "$path = $env:OPERIT_RESULT_FILE;" ^
+  "$path = $env:VEXIA_RESULT_FILE;" ^
   "$raw = Get-Content -Raw -Path $path;" ^
   "$data = $raw | ConvertFrom-Json;" ^
   "$status = if ($data.success) { 'PASS' } else { 'FAIL' };" ^
@@ -316,7 +316,7 @@ powershell -NoProfile -Command ^
   "if ($data.error) { Write-Host ('Error    : ' + $data.error); }" ^
   "if ($isTestSummary) { Write-Host ('Tests    : ' + $result.passed + ' passed, ' + $result.failed + ' failed'); if ($result.suites -and $result.suites.Count -gt 0) { Write-Host 'Suites   :'; foreach ($suite in $result.suites) { $suiteStatus = if ($suite.success) { 'PASS' } else { 'FAIL' }; Write-Host ('  - ' + $suite.name + ': ' + $suiteStatus + ' [' + $suite.passed + ' passed, ' + $suite.failed + ' failed, ' + $suite.durationMs + ' ms]'); } } if ($result.failures -and $result.failures.Count -gt 0) { Write-Host 'Failures :'; foreach ($failure in $result.failures) { Write-Host ('  - ' + $failure.name); if ($failure.error) { Write-Host ('    ' + ($failure.error -replace \"`r?`n\", ' ')); } } } } elseif ($null -ne $result) { Write-Host 'Result   :'; $result | ConvertTo-Json -Depth 100; }" ^
   "if ($data.events -and $data.events.Count -gt 0) { Write-Host 'Events   :'; foreach ($event in $data.events) { Write-Host ('  - ' + $event); } }" ^
-  "if ($env:OPERIT_SHOW_RAW_RESULT -eq '1') { Write-Host ''; Write-Host 'Raw JSON :'; Write-Host $raw; }"
+  "if ($env:VEXIA_SHOW_RAW_RESULT -eq '1') { Write-Host ''; Write-Host 'Raw JSON :'; Write-Host $raw; }"
 if errorlevel 1 (
     echo Structured execution result ^(raw^):
     type "%LOCAL_RESULT_FILE%"

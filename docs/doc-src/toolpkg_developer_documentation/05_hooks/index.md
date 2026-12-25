@@ -62,12 +62,12 @@ Hook 回调接收 `HookEventBase<TEventName, TPayload>`：
 ## 版本与类型差异
 
 - ToolPkg API `1.0.0` 是当前基线。
-- 消息长按菜单和聊天运行态 Hook 从 ToolPkg API `1.0.1` 开始，需要 Operit `1.12.1+4`。
+- 消息长按菜单和聊天运行态 Hook 从 ToolPkg API `1.0.1` 开始，需要 Vexia `1.12.1+4`。
 - `ToolLifecycleEventName` 已声明 `tool_call_intercept`；运行时仍在权限检查前同步派发该事件，阻断语义见[工具调用生命周期](./tool_lifecycle.md)。
 - 各个版本化方法和数据类型应以其页面的逐项注记为准，集中策略见[API 版本与兼容](../09_compatibility/api_versions.md)。
 
 ## 权威来源
 
 - `examples/types/toolpkg.d.ts`
-- `app/src/main/java/com/ai/assistance/operit/plugins/toolpkg/`
+- `app/src/main/java/com/ai/assistance/vexia/plugins/toolpkg/`
 - 各 Hook 家族的宿主调用点见对应页面“实现依据”。

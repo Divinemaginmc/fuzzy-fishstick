@@ -4,9 +4,8 @@ exports.subagent_run = subagent_run;
 /* METADATA
 {
     "name": "subagent",
-    "display_name": { "zh": "被动式 Subagent", "en": "Passive Subagent" },
+    "display_name": { "en": "Passive Subagent" },
     "description": {
-        "zh": "执行一次被动式子代理委托任务，返回明确完成状态和可核验的工具证据。",
         "en": "Run one delegated passive subagent task with an explicit outcome and verifiable tool evidence."
     },
     "enabledByDefault": true,
@@ -14,14 +13,13 @@ exports.subagent_run = subagent_run;
     "tools": [{
         "name": "subagent_run",
         "description": {
-            "zh": "接受具体委托，返回完成、受阻或失败状态及实际工具证据路径；摘要超限时完整正文见 evidence_path。",
             "en": "Return completed, blocked or failed with actual evidence; full text exceeding the inline summary limit is in evidence_path."
         },
         "parameters": [
-            { "name": "task", "description": { "zh": "非空的具体委托任务。", "en": "A non-empty concrete delegated task." }, "type": "string", "required": true },
-            { "name": "context_text", "description": { "zh": "补充上下文、限制和验收条件。", "en": "Additional context, constraints and acceptance criteria." }, "type": "string", "required": false },
-            { "name": "target_paths_json", "description": { "zh": "非空文件路径组成的 JSON 字符串数组。", "en": "A JSON array of non-empty file path strings." }, "type": "string", "required": false },
-            { "name": "max_tool_calls", "description": { "zh": "实际工具调用预算，整数 1 至 64，默认 8。", "en": "An enforced tool-call budget, integer 1 to 64, default 8." }, "type": "number", "required": false }
+            { "name": "task", "description": { "en": "A non-empty concrete delegated task." }, "type": "string", "required": true },
+            { "name": "context_text", "description": { "en": "Additional context, constraints and acceptance criteria." }, "type": "string", "required": false },
+            { "name": "target_paths_json", "description": { "en": "A JSON array of non-empty file path strings." }, "type": "string", "required": false },
+            { "name": "max_tool_calls", "description": { "en": "An enforced tool-call budget, integer 1 to 64, default 8." }, "type": "number", "required": false }
         ]
     }]
 }
@@ -69,10 +67,10 @@ async function executionSettings(service, functionType) {
     return { maxTokens, tokenUsageThreshold: threshold };
 }
 async function persistEvidence(runId, outcome, records, decision) {
-    const directory = await Tools.Files.mkdir(OPERIT_CLEAN_ON_EXIT_DIR, true, "android");
+    const directory = await Tools.Files.mkdir(VEXIA_CLEAN_ON_EXIT_DIR, true, "android");
     if (!directory.successful)
         throw new subagent_protocol_js_1.SubagentProtocolError("evidence_write_failed", directory.details);
-    const path = `${OPERIT_CLEAN_ON_EXIT_DIR}/subagent_${runId}.json`;
+    const path = `${VEXIA_CLEAN_ON_EXIT_DIR}/subagent_${runId}.json`;
     const written = await Tools.Files.write(path, JSON.stringify({
         run: runId,
         outcome,
@@ -102,11 +100,11 @@ async function subagent_run(params) {
         const task = (0, subagent_protocol_js_1.validateTask)(params);
         context.emitIntermediate(updateXml(runId, "accepted", text.stageAccepted));
         context.emitIntermediate(updateXml(runId, "planning", task.targetPaths.length > 0 ? text.stagePlanningTargets : text.stagePlanningTask));
-        const EnhancedAIService = bridge.type("com.ai.assistance.operit.api.chat.EnhancedAIService");
+        const EnhancedAIService = bridge.type("com.ai.assistance.vexia.api.chat.EnhancedAIService");
         const service = EnhancedAIService.getInstance(bridge.getApplicationContext());
-        const FunctionType = bridge.type("com.ai.assistance.operit.data.model.FunctionType");
+        const FunctionType = bridge.type("com.ai.assistance.vexia.data.model.FunctionType");
         const settings = await executionSettings(service, FunctionType.getStatic("CHAT"));
-        const SendMessageOptionsClass = bridge.type("com.ai.assistance.operit.api.chat.EnhancedAIService$SendMessageOptions");
+        const SendMessageOptionsClass = bridge.type("com.ai.assistance.vexia.api.chat.EnhancedAIService$SendMessageOptions");
         const options = new SendMessageOptionsClass();
         options.message = buildTaskMessage(task);
         options.chatHistory = [];
@@ -114,7 +112,7 @@ async function subagent_run(params) {
         options.roleCardId = context.callerCardId ?? null;
         options.maxTokens = settings.maxTokens;
         options.tokenUsageThreshold = settings.tokenUsageThreshold;
-        options.customSystemPromptTemplate = buildSystemPrompt(bridge.type("com.ai.assistance.operit.core.config.SystemPromptConfig").getStatic("SUBTASK_AGENT_PROMPT_TEMPLATE"));
+        options.customSystemPromptTemplate = buildSystemPrompt(bridge.type("com.ai.assistance.vexia.core.config.SystemPromptConfig").getStatic("SUBTASK_AGENT_PROMPT_TEMPLATE"));
         options.subTask = true;
         options.subtaskMaxToolCalls = task.maxToolCalls;
         options.proxySenderName = "Subagent";

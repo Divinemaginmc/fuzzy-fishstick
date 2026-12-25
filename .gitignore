@@ -41,7 +41,7 @@ app/src/main/assets/pets
 .gradle
 
 
-# 没有AI的项目 毫无意义
+# a project without AI is pointless
 .idea
 .cursor
 .kotlin
@@ -58,7 +58,7 @@ mnn/build/*
 mnn/build
 kls_database.db
 
-operit-pc-agent.zip
+vexia-pc-agent.zip
 .uv-caches
 
 # generated toolpkg bundles
@@ -82,13 +82,18 @@ debug_output
 tools/native_ripgrep/target/
 
 
-# windows拉的屎
+# windows droppings
 desktop.ini
 
 
 
-# 系统级临时目录/文件
+# system-level temporary directories and files
 tmp
 temp
 .tmp
 .temp
+
+# English-only conversion: the compiled Chinese locale files were deleted and must not come back.
+# dist/ trees are build output; these entries stop leftovers from re-entering the index.
+*/dist/i18n/zh-CN.js
+examples/qqbot/dist/packages/qqbot_auto_reply.js

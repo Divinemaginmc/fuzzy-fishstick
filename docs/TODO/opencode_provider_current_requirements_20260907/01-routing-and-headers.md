@@ -14,7 +14,7 @@ Zen 使用 `https://opencode.ai/zen/v1/models`，Go 使用 `https://opencode.ai/
 
 ## [DONE] Go 客户端身份
 
-- `User-Agent` 使用 `Operit/<version>`。
+- `User-Agent` 使用 `Vexia/<version>`。
 - `x-opencode-session` 使用模型配置 ID 生成稳定值，使同一配置创建的请求保持一致。
 
 当前 `AIService` 接口没有向 provider 传递聊天记录所属会话 ID，因此这里使用稳定的模型配置标识；后续若公共聊天接口暴露会话 ID，应将该值替换为真实聊天会话标识。

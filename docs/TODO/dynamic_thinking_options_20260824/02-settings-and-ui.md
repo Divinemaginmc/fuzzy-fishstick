@@ -6,7 +6,7 @@
 模型配置页新增“思考配置”块，和模型参数同级。外层默认收起；展开后只展示每条配置的模型匹配、请求路径和控件摘要。点击单条预览进入对应配置的紧凑弹窗，写入动作和滑块档位在弹窗内继续折叠。
 
 规则跟随模型配置保存。新建配置或切换供应商时，从
-`app/src/main/java/com/ai/assistance/operit/data/collects/ModelThinkingConfigDefaultsCollect.kt`
+`app/src/main/java/com/ai/assistance/vexia/data/collects/ModelThinkingConfigDefaultsCollect.kt`
 写入对应内置规则。请求阶段只读取当前模型配置，不再读取收集目录。思考档位也只从当前模型配置读取，
 不再保存在 `ApiPreferences` 的全局状态中。
 

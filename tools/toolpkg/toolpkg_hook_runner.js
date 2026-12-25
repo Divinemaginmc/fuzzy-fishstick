@@ -369,7 +369,7 @@ async function main() {
   const payload = readJsonInput(options.payload, "payload");
   const fixtures = readJsonInput(options.fixtures, "fixtures");
   const configDir = path.resolve(
-    options.configDir || path.join(os.tmpdir(), "operit_toolpkg_hook_runner")
+    options.configDir || path.join(os.tmpdir(), "vexia_toolpkg_hook_runner")
   );
 
   if (options.resetConfig) {

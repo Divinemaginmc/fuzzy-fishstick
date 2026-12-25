@@ -1,43 +1,43 @@
 <h1 align="center">
-  <img src="app/src/main/assets/logo.svg" width="48" height="48" align="absmiddle" alt=""> Operit AI
+  <img src="app/src/main/assets/logo.svg" width="48" height="48" align="absmiddle" alt=""> Vexia AI
 </h1>
 
 <div align="center">
-  <a href="README.zh-CN.md">中文</a> | <span>English</span>
+  <span>English</span>
   <br>
-  <img src="https://img.shields.io/github/last-commit/AAswordman/Operit" alt="Last Commit">
+  <img src="https://img.shields.io/github/last-commit/AAswordman/Vexia" alt="Last Commit">
   <img src="https://img.shields.io/badge/Platform-Android_8.0%2B-brightgreen.svg" alt="Platform">
-  <a href="https://github.com/AAswordman/Operit/releases/latest"><img src="https://img.shields.io/github/v/release/AAswordman/Operit" alt="Latest Release"></a>
-  <a href="https://github.com/AAswordman/Operit/stargazers"><img src="https://img.shields.io/github/stars/AAswordman/Operit" alt="GitHub Stars"></a>
+  <a href="https://github.com/AAswordman/Vexia/releases/latest"><img src="https://img.shields.io/github/v/release/AAswordman/Vexia" alt="Latest Release"></a>
+  <a href="https://github.com/AAswordman/Vexia/stargazers"><img src="https://img.shields.io/github/stars/AAswordman/Vexia" alt="GitHub Stars"></a>
   <br>
-  <a href="https://operit.app/"><img src="https://img.shields.io/badge/📖-User_Guide-blue.svg" alt="User Guide"></a>
+  <a href="https://vexia.app/"><img src="https://img.shields.io/badge/📖-User_Guide-blue.svg" alt="User Guide"></a>
   <a href="docs/doc-src/dev-core/CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions Welcome"></a>
-  <a href="https://x.com/OperitAI"><img src="https://img.shields.io/badge/X-%40OperitAI-black?logo=x" alt="X"></a>
+  <a href="https://x.com/VexiaAI"><img src="https://img.shields.io/badge/X-%40VexiaAI-black?logo=x" alt="X"></a>
 </div>
 
 <div align="center">
-  <a href="https://trendshift.io/repositories/14027?utm_source=repository-badge&utm_medium=badge&utm_campaign=badge-repository-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/14027" alt="AAswordman/Operit | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/daily?language=Kotlin" alt="AAswordman/Operit | Trendshift Daily #1 (Kotlin)" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/daily" alt="AAswordman/Operit | Trendshift Daily #2 (All Languages)" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/weekly?language=Kotlin" alt="AAswordman/Operit | Trendshift Weekly #1 (Kotlin)" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/monthly?language=Kotlin" alt="AAswordman/Operit | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/14027?utm_source=repository-badge&utm_medium=badge&utm_campaign=badge-repository-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/14027" alt="AAswordman/Vexia | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/daily?language=Kotlin" alt="AAswordman/Vexia | Trendshift Daily #1 (Kotlin)" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/daily" alt="AAswordman/Vexia | Trendshift Daily #2 (All Languages)" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/weekly?language=Kotlin" alt="AAswordman/Vexia | Trendshift Weekly #1 (Kotlin)" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/14027?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-14027" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14027/monthly?language=Kotlin" alt="AAswordman/Vexia | Trendshift" width="250" height="55"/></a>
 </div>
 
 <div align="center">
-  <img src="docs/assets/readme/operit-ai-banner-en.webp" width="100%" alt="Operit AI - AI Agent platform for Android">
+  <img src="docs/assets/readme/vexia-ai-banner-en.webp" width="100%" alt="Vexia AI - AI Agent platform for Android">
 </div>
 
-## 🚀 Operit 2: Operit's Cross-Platform Successor
+## 🚀 Vexia 2: Vexia's Cross-Platform Successor
 
-This repository is Operit's Android edition. Operit 2 is a separate second-generation implementation centered on a shared Rust runtime, Flutter clients, and the `operit2` CLI/TUI. It currently includes implementation or build paths for Android, iOS, Windows, macOS, Linux, and Web, with OpenHarmony support under active development. To follow the cross-platform version, visit [Operit 2](https://github.com/AAswordman/Operit2).
+This repository is Vexia's Android edition. Vexia 2 is a separate second-generation implementation centered on a shared Rust runtime, Flutter clients, and the `vexia2` CLI/TUI. It currently includes implementation or build paths for Android, iOS, Windows, macOS, Linux, and Web, with OpenHarmony support under active development. To follow the cross-platform version, visit [Vexia 2](https://github.com/AAswordman/Vexia2).
 
-<a href="https://github.com/AAswordman/Operit2">
-  <img src="docs/assets/readme/operit2-matrix-cards-en.png" width="100%" alt="Operit 2 cross-platform open-source AI Agent">
+<a href="https://github.com/AAswordman/Vexia2">
+  <img src="docs/assets/readme/vexia2-matrix-cards-en.png" width="100%" alt="Vexia 2 cross-platform open-source AI Agent">
 </a>
 
 ## Introduction
 
-**Operit AI** is a source-available AI Agent platform for Android that supports cloud and local models, connecting them to Android system capabilities, terminals, browsers, files, and project workspaces to perform real tasks such as information retrieval, file processing, code development, and device automation through tool calling, workflows, and extensions such as ToolPkg, MCP, and Skills.
+**Vexia AI** is a source-available AI Agent platform for Android that supports cloud and local models, connecting them to Android system capabilities, terminals, browsers, files, and project workspaces to perform real tasks such as information retrieval, file processing, code development, and device automation through tool calling, workflows, and extensions such as ToolPkg, MCP, and Skills.
 
 ## Highlights
 
@@ -50,24 +50,24 @@ This repository is Operit's Android edition. Operit 2 is a separate second-gener
 
 ## Feature Showcase
 
-<a href="docs/assets/readme/operit-agent-task-flow-2400x1000-v3-en.png">
-  <img src="docs/assets/readme/operit-agent-task-flow-2400x1000-v3-en.png" width="100%" alt="Agent task execution: from request input and tool execution to live preview, debugging, and delivery">
+<a href="docs/assets/readme/vexia-agent-task-flow-2400x1000-v3-en.png">
+  <img src="docs/assets/readme/vexia-agent-task-flow-2400x1000-v3-en.png" width="100%" alt="Agent task execution: from request input and tool execution to live preview, debugging, and delivery">
 </a>
 
-<a href="docs/assets/readme/operit-android-automation-2400x1000-v2-en.png">
-  <img src="docs/assets/readme/operit-android-automation-2400x1000-v2-en.png" width="100%" alt="Android automation demo">
+<a href="docs/assets/readme/vexia-android-automation-2400x1000-v2-en.png">
+  <img src="docs/assets/readme/vexia-android-automation-2400x1000-v2-en.png" width="100%" alt="Android automation demo">
 </a>
 
-<a href="docs/assets/readme/operit-memory-multicharacter-chat-2400x1000-v2-en.png">
-  <img src="docs/assets/readme/operit-memory-multicharacter-chat-2400x1000-v2-en.png" width="100%" alt="Memory and multi-character chat demo">
+<a href="docs/assets/readme/vexia-memory-multicharacter-chat-2400x1000-v2-en.png">
+  <img src="docs/assets/readme/vexia-memory-multicharacter-chat-2400x1000-v2-en.png" width="100%" alt="Memory and multi-character chat demo">
 </a>
 
-<a href="docs/assets/readme/operit-workspace-ubuntu-workflow-2400x1000-en.png">
-  <img src="docs/assets/readme/operit-workspace-ubuntu-workflow-2400x1000-en.png" width="100%" alt="Workspace and Ubuntu workflow demo">
+<a href="docs/assets/readme/vexia-workspace-ubuntu-workflow-2400x1000-en.png">
+  <img src="docs/assets/readme/vexia-workspace-ubuntu-workflow-2400x1000-en.png" width="100%" alt="Workspace and Ubuntu workflow demo">
 </a>
 
-<a href="docs/assets/readme/operit-plugin-ecosystem-agent-creation-2400x1000-v3-en.png">
-  <img src="docs/assets/readme/operit-plugin-ecosystem-agent-creation-2400x1000-v3-en.png" width="100%" alt="Plugin ecosystem and agent creation demo">
+<a href="docs/assets/readme/vexia-plugin-ecosystem-agent-creation-2400x1000-v3-en.png">
+  <img src="docs/assets/readme/vexia-plugin-ecosystem-agent-creation-2400x1000-v3-en.png" width="100%" alt="Plugin ecosystem and agent creation demo">
 </a>
 
 ## Main Features
@@ -142,7 +142,7 @@ This repository is Operit's Android edition. Operit 2 is a separate second-gener
 - Use local Chinese and English speech recognition or cloud STT interfaces such as OpenAI and Deepgram
 - Use Android system TTS, local ONNX VITS, custom HTTP services, and multiple cloud TTS providers
 - Enable continuous voice conversations, background wake-up, custom wake templates, automatic read-aloud, and music queues
-- Open Operit from a floating window, chat bubble, home-screen widget, or the Android default assistant entry point
+- Open Vexia from a floating window, chat bubble, home-screen widget, or the Android default assistant entry point
 - Use virtual avatars in DragonBones, WebP, MP4, MMD, glTF/GLB, and FBX formats
 - Customize themes, fonts, chat bubbles, backgrounds, toolbars, Markdown rendering, and layouts
 - Choose Chinese, English, Korean, Spanish, Malay, Indonesian, Brazilian Portuguese, or Romanian, or follow the system language
@@ -156,14 +156,14 @@ This repository is Operit's Android edition. Operit 2 is a separate second-gener
 |------|-------------|
 | **System Requirements** | Android 8.0 (API 26) or newer; ARM64 (`arm64-v8a`) devices only |
 | **Resource Usage** | Memory and storage usage depend on the terminal environment, installed tool packages, and local models; reserve space according to each model's documentation |
-| **Download** | Get the latest APK from the [Releases page](https://github.com/AAswordman/Operit/releases) |
-| **User Guide** | Visit the [Operit website](https://operit.app/) for tutorials and examples |
+| **Download** | Get the latest APK from the [Releases page](https://github.com/AAswordman/Vexia/releases) |
+| **User Guide** | Visit the [Vexia website](https://vexia.app/) for tutorials and examples |
 
-> **Security notice:** Only download installation packages from the official [Releases page](https://github.com/AAswordman/Operit/releases) or the [Operit website](https://operit.app/). Packages from unknown sources may be modified and may put your data or device at risk.
+> **Security notice:** Only download installation packages from the official [Releases page](https://github.com/AAswordman/Vexia/releases) or the [Vexia website](https://vexia.app/). Packages from unknown sources may be modified and may put your data or device at risk.
 
-Installation: Download the APK → Install and launch → Follow the setup flow to configure models and permissions → Start using Operit
+Installation: Download the APK → Install and launch → Follow the setup flow to configure models and permissions → Start using Vexia
 
-> **Data and network boundaries:** Chats, characters, memories, and model configurations are stored locally by the app. Cloud-model requests are sent from your device to the provider endpoint you configure; Operit does not host chat inference. Marketplace, MCP, Skill, speech, and drawing features may connect to third-party services. Web Chat/HTTP API are disabled by default; review network exposure and bearer-token settings before enabling them, and use Android intent/broadcast integrations only with trusted apps.
+> **Data and network boundaries:** Chats, characters, memories, and model configurations are stored locally by the app. Cloud-model requests are sent from your device to the provider endpoint you configure; Vexia does not host chat inference. Marketplace, MCP, Skill, speech, and drawing features may connect to third-party services. Web Chat/HTTP API are disabled by default; review network exposure and bearer-token settings before enabling them, and use Android intent/broadcast integrations only with trusted apps.
 
 ## Project Evolution
 
@@ -200,11 +200,11 @@ Installation: Download the APK → Install and launch → Follow the setup flow 
 
 </details>
 
-See the [Releases page](https://github.com/AAswordman/Operit/releases) for complete release notes.
+See the [Releases page](https://github.com/AAswordman/Vexia/releases) for complete release notes.
 
 ## Contributing
 
-Contributions to Operit's scripts, extensions, documentation, and core features are welcome.
+Contributions to Vexia's scripts, extensions, documentation, and core features are welcome.
 
 - [Contribution Guide](docs/doc-src/dev-core/CONTRIBUTING.md)
 - [Build Guide](docs/doc-src/dev-core/BUILDING.md)
@@ -215,17 +215,17 @@ Contributions to Operit's scripts, extensions, documentation, and core features 
 
 ### Contributors
 
-<a href="https://github.com/AAswordman/Operit/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AAswordman/Operit" alt="Operit Contributors">
+<a href="https://github.com/AAswordman/Vexia/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=AAswordman/Vexia" alt="Vexia Contributors">
 </a>
 
 ## Acknowledgements
 
-Thanks to [ChainReactors](https://chainreactors.ai) for providing free security testing support through its Open Source Guardian program and CYBER platform, which helped us review the security of the Operit marketplace and website.
+Thanks to [ChainReactors](https://chainreactors.ai) for providing free security testing support through its Open Source Guardian program and CYBER platform, which helped us review the security of the Vexia marketplace and website.
 
 ## Support Development
 
-If Operit is useful to you, you can voluntarily support ongoing development and basic project operations:
+If Vexia is useful to you, you can voluntarily support ongoing development and basic project operations:
 
 - International support: [Patreon](https://www.patreon.com/c/aaswordsman)
 - Mainland China: [Afdian](https://afdian.com/a/aaswordsman)
@@ -234,20 +234,20 @@ If Operit is useful to you, you can voluntarily support ongoing development and 
 
 ## License
 
-[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) applies to Operit's main code and accompanying documentation to the extent authorized by the copyright holders. Licensees may modify, commercialize and redistribute the work subject to the notice and redistribution requirements in Section 1. Anthropic and the other parties defined in Section 2 receive no license. Section 2(c) explains how independent users may choose tools and services for their own purposes.
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE) applies to Vexia's main code and accompanying documentation to the extent authorized by the copyright holders. Licensees may modify, commercialize and redistribute the work subject to the notice and redistribution requirements in Section 1. Anthropic and the other parties defined in Section 2 receive no license. Section 2(c) explains how independent users may choose tools and services for their own purposes.
 
-**The Operit logo and app icon are excluded from this license.** The copyright registration number for this artwork is `国作登字-2026-F-00271809`. When distributing a derivative, use your own branding and icon or obtain separate permission from the rights holder, unless applicable law allows the use without permission.
+**The Vexia logo and app icon are excluded from this license.** The copyright registration number for this artwork is `国作登字-2026-F-00271809`. When distributing a derivative, use your own branding and icon or obtain separate permission from the rights holder, unless applicable law allows the use without permission.
 
 Earlier releases retain their original terms. See the respective licenses and package metadata for tools, examples, templates, submodules and third-party materials.
 
 ## Star History
 
 <div align="center">
-  <a href="https://www.star-history.com/?repos=AAswordman%2FOperit&amp;type=date&amp;legend=top-left">
+  <a href="https://www.star-history.com/?repos=AAswordman%2FVexia&amp;type=date&amp;legend=top-left">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=AAswordman/Operit&amp;type=date&amp;theme=dark&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=AAswordman%2FOperit&amp;type=date&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
-      <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=AAswordman%2FOperit&amp;type=date&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=AAswordman/Vexia&amp;type=date&amp;theme=dark&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=AAswordman%2FVexia&amp;type=date&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
+      <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=AAswordman%2FVexia&amp;type=date&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
     </picture>
   </a>
 </div>
@@ -255,5 +255,5 @@ Earlier releases retain their original terms. See the respective licenses and pa
 ---
 
 <div align="center">
-  <sub>Made with ❤️ by the Operit Team</sub>
+  <sub>Made with ❤️ by the Vexia Team</sub>
 </div>

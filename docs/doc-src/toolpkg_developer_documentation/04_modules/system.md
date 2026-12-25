@@ -93,7 +93,7 @@ function usePackage(packageName: string): Promise<string>;
 function installApp(path: string): Promise<AppOperationData>;
 ```
 
-`path` 必须指向存在的 APK 文件。宿主通过 Android 安装 Intent 打开安装流程，返回表示“安装请求已发出”的 `AppOperationData`，不等待用户确认或系统安装完成。若 APK 位于 Operit 自身私有目录，宿主会先复制到临时清理目录，再通过 `FileProvider` 提供给安装器。
+`path` 必须指向存在的 APK 文件。宿主通过 Android 安装 Intent 打开安装流程，返回表示“安装请求已发出”的 `AppOperationData`，不等待用户确认或系统安装完成。若 APK 位于 Vexia 自身私有目录，宿主会先复制到临时清理目录，再通过 `FileProvider` 提供给安装器。
 
 结果中的 `operationType` 当前为 `install_request`，`packageName` 在安装请求路径中保存传入 APK 路径，`success` 和 `details` 表示请求是否成功发出。
 
@@ -282,7 +282,7 @@ function close(sessionId: string): Promise<string>;
 运行时规则：
 
 - `address` 必填；不传 UUID 时使用默认 SPP UUID `00001101-0000-1000-8000-00805F9B34FB`。
-- `listen` 默认名称为 `Operit Bluetooth`；返回 `mode = "classic_listener"` 的监听会话。
+- `listen` 默认名称为 `Vexia Bluetooth`；返回 `mode = "classic_listener"` 的监听会话。
 - `accept` 默认超时 `30000` 毫秒，成功后创建新的 `mode = "classic"` 会话。
 - `read` 默认 `maxBytes = 4096`、`timeoutMs = 3000`；没有数据时在超时后返回 `bytesRead = 0`。
 - `send` 和 `sendAndRead` 中如果同时提供 `dataBase64` 与 `text`，优先解码并发送 Base64 数据；否则按 UTF-8 编码文本。
@@ -609,12 +609,12 @@ await Tools.System.music.play({
 
 - `examples/types/system.d.ts`
 - `examples/types/results.d.ts`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/ToolRegistration.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardSystemOperationTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardTerminalCommandExecutor.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/BluetoothSessionManager.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardMusicPlaybackTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardIntentToolExecutor.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardSendBroadcastToolExecutor.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/ToolRegistration.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardSystemOperationTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardTerminalCommandExecutor.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/BluetoothSessionManager.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardMusicPlaybackTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardIntentToolExecutor.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardSendBroadcastToolExecutor.kt`
 - [公共结果类型](results.md)

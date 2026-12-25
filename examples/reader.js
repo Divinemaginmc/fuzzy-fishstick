@@ -3,39 +3,38 @@
   name: code_reader
 
   display_name: {
-    zh: "代码读取器"
     en: "Code Reader"
   }
-  description: { zh: "提供代码匹配抓取功能", en: "Provide code searching and extraction utilities." },
+  description: { en: "Provide code searching and extraction utilities." },
   enabledByDefault: true
   
   category: "File"
   tools: [
     {
       name: search_code_in_folder
-      description: { zh: "在文件夹中搜索匹配的代码", en: "Search for matching code in a folder." }
+      description: { en: "Search for matching code in a folder." }
       parameters: [
         {
           name: folder_path
-          description: { zh: "要搜索的文件夹路径", en: "Folder path to search." }
+          description: { en: "Folder path to search." }
           type: string
           required: true
         },
         {
           name: pattern
-          description: { zh: "要搜索的代码模式(字符串或正则表达式)", en: "Pattern to search for (string or regular expression)." }
+          description: { en: "Pattern to search for (string or regular expression)." }
           type: string
           required: true
         },
         {
           name: file_extensions
-          description: { zh: "要搜索的文件扩展名列表(如 \".ts,.js\")", en: "File extension list to include (e.g. \".ts,.js\")." }
+          description: { en: "File extension list to include (e.g. \".ts,.js\")." }
           type: string
           required: false
         },
         {
           name: recursive
-          description: { zh: "是否递归搜索子文件夹(true/false)", en: "Whether to search subfolders recursively (true/false)." }
+          description: { en: "Whether to search subfolders recursively (true/false)." }
           type: string
           required: false
         }
@@ -43,29 +42,29 @@
     },
     {
       name: extract_functions
-      description: { zh: "提取文件夹中的所有函数定义", en: "Extract all function definitions from a folder." }
+      description: { en: "Extract all function definitions from a folder." }
       parameters: [
         {
           name: folder_path
-          description: { zh: "要搜索的文件夹路径", en: "Folder path to search." }
+          description: { en: "Folder path to search." }
           type: string
           required: true
         },
         {
           name: function_name_pattern
-          description: { zh: "函数名匹配模式(可选)", en: "Function name matching pattern (optional)." }
+          description: { en: "Function name matching pattern (optional)." }
           type: string
           required: false
         },
         {
           name: file_extensions
-          description: { zh: "要搜索的文件扩展名列表(如 \".ts,.js\")", en: "File extension list to include (e.g. \".ts,.js\")." }
+          description: { en: "File extension list to include (e.g. \".ts,.js\")." }
           type: string
           required: false
         },
         {
           name: recursive
-          description: { zh: "是否递归搜索子文件夹(true/false)", en: "Whether to search subfolders recursively (true/false)." }
+          description: { en: "Whether to search subfolders recursively (true/false)." }
           type: string
           required: false
         }
@@ -73,23 +72,23 @@
     },
     {
       name: extract_function_block
-      description: { zh: "提取特定函数的代码块", en: "Extract the code block for a specific function." }
+      description: { en: "Extract the code block for a specific function." }
       parameters: [
         {
           name: file_path
-          description: { zh: "要读取的文件路径", en: "File path to read." }
+          description: { en: "File path to read." }
           type: string
           required: true
         },
         {
           name: function_name
-          description: { zh: "要提取的函数名称", en: "Function name to extract." }
+          description: { en: "Function name to extract." }
           type: string
           required: true
         },
         {
           name: include_line_numbers
-          description: { zh: "是否在结果中包含行号(true/false)", en: "Whether to include line numbers in the result (true/false)." }
+          description: { en: "Whether to include line numbers in the result (true/false)." }
           type: string
           required: false
         }
@@ -97,23 +96,23 @@
     },
     {
       name: find_code_blocks
-      description: { zh: "查找文件中的代码块", en: "Find code blocks in a file." }
+      description: { en: "Find code blocks in a file." }
       parameters: [
         {
           name: file_path
-          description: { zh: "要读取的文件路径", en: "File path to read." }
+          description: { en: "File path to read." }
           type: string
           required: true
         },
         {
           name: block_pattern
-          description: { zh: "代码块匹配模式(如类定义、接口等)", en: "Code block matching pattern (e.g., class definition, interface, etc.)." }
+          description: { en: "Code block matching pattern (e.g., class definition, interface, etc.)." }
           type: string
           required: true
         },
         {
           name: include_line_numbers
-          description: { zh: "是否在结果中包含行号(true/false)", en: "Whether to include line numbers in the result (true/false)." }
+          description: { en: "Whether to include line numbers in the result (true/false)." }
           type: string
           required: false
         }
@@ -121,23 +120,23 @@
     },
     {
       name: read_regex_matches
-      description: { zh: "读取文件中匹配正则表达式的内容", en: "Read content in a file that matches a regular expression." }
+      description: { en: "Read content in a file that matches a regular expression." }
       parameters: [
         {
           name: file_path
-          description: { zh: "要读取的文件路径", en: "File path to read." }
+          description: { en: "File path to read." }
           type: string
           required: true
         },
         {
           name: regex
-          description: { zh: "正则表达式字符串", en: "Regular expression string." }
+          description: { en: "Regular expression string." }
           type: string
           required: true
         },
         {
           name: include_line_numbers
-          description: { zh: "是否在结果中包含行号(true/false)", en: "Whether to include line numbers in the result (true/false)." }
+          description: { en: "Whether to include line numbers in the result (true/false)." }
           type: string
           required: false
         }
@@ -146,14 +145,14 @@
   ]
 }*/
 /**
- * Writer模块 - 提供代码抓取和分析功能
+ * Writer module - code extraction and analysis helpers
  */
 const writer = (function () {
     /**
-     * 参数类型转换函数 - 将输入参数转换为期望的数据类型
-     * @param params 输入参数对象
-     * @param paramTypes 参数类型定义
-     * @returns 转换后的参数对象
+     * Convert the incoming parameters to the declared data types
+     * @param params the incoming parameters
+     * @param paramTypes the parameter type declarations
+     * @returns the converted parameters
      */
     function convertParamTypes(params, paramTypes) {
         if (!params || !paramTypes)
@@ -166,16 +165,16 @@ const writer = (function () {
             }
             const expectedType = paramTypes[key];
             if (!expectedType) {
-                // 如果没有指定类型，保持原样
+                // Keep the value as-is when no type is declared
                 result[key] = params[key];
                 continue;
             }
-            // 获取参数值
+            // Read the parameter value
             const value = params[key];
             try {
                 switch (expectedType.toLowerCase()) {
                     case 'number':
-                        // 将字符串转换为数字
+                        // Convert the string to a number
                         if (typeof value === 'string') {
                             if (value.includes('.')) {
                                 result[key] = parseFloat(value);
@@ -183,9 +182,9 @@ const writer = (function () {
                             else {
                                 result[key] = parseInt(value, 10);
                             }
-                            // 检查转换结果是否为有效数字
+                            // Check that the result is a valid number
                             if (isNaN(result[key])) {
-                                throw new Error(`参数 ${key} 无法转换为数字: ${value}`);
+                                throw new Error(`Parameter ${key} cannot be converted to a number: ${value}`);
                             }
                         }
                         else {
@@ -193,7 +192,7 @@ const writer = (function () {
                         }
                         break;
                     case 'boolean':
-                        // 将字符串转换为布尔值
+                        // Convert the string to a boolean
                         if (typeof value === 'string') {
                             const lowerValue = value.toLowerCase();
                             if (lowerValue === 'true' || lowerValue === '1' || lowerValue === 'yes') {
@@ -203,7 +202,7 @@ const writer = (function () {
                                 result[key] = false;
                             }
                             else {
-                                throw new Error(`参数 ${key} 无法转换为布尔值: ${value}`);
+                                throw new Error(`Parameter ${key} cannot be converted to a boolean: ${value}`);
                             }
                         }
                         else {
@@ -211,16 +210,16 @@ const writer = (function () {
                         }
                         break;
                     case 'array':
-                        // 将字符串转换为数组
+                        // Convert the string to an array
                         if (typeof value === 'string') {
                             try {
                                 result[key] = JSON.parse(value);
                                 if (!Array.isArray(result[key])) {
-                                    throw new Error('解析结果不是数组');
+                                    throw new Error('The parsed result is not an array');
                                 }
                             }
                             catch (e) {
-                                throw new Error(`参数 ${key} 无法转换为数组: ${value}`);
+                                throw new Error(`Parameter ${key} cannot be converted to an array: ${value}`);
                             }
                         }
                         else {
@@ -228,16 +227,16 @@ const writer = (function () {
                         }
                         break;
                     case 'object':
-                        // 将字符串转换为对象
+                        // Convert the string to an object
                         if (typeof value === 'string') {
                             try {
                                 result[key] = JSON.parse(value);
                                 if (Array.isArray(result[key]) || typeof result[key] !== 'object') {
-                                    throw new Error('解析结果不是对象');
+                                    throw new Error('The parsed result is not an object');
                                 }
                             }
                             catch (e) {
-                                throw new Error(`参数 ${key} 无法转换为对象: ${value}`);
+                                throw new Error(`Parameter ${key} cannot be converted to an object: ${value}`);
                             }
                         }
                         else {
@@ -245,45 +244,45 @@ const writer = (function () {
                         }
                         break;
                     default:
-                        // 其他类型或未指定类型，保持原样
+                        // Other or undeclared types keep the original value
                         result[key] = value;
                 }
             }
             catch (error) {
-                console.error(`参数类型转换错误: ${error.message}`);
-                // 转换失败时保留原始值
+                console.error(`Parameter type conversion error: ${error.message}`);
+                // Keep the original value when the conversion fails
                 result[key] = value;
             }
         }
         return result;
     }
     /**
-     * 包装函数 - 统一处理所有Writer函数的返回结果
-     * @param func 原始函数
-     * @param params 函数参数
-     * @param successMessage 成功消息
-     * @param failMessage 失败消息
+     * Wrapper that normalises the return value of every Writer function
+     * @param func the original function
+     * @param params the function parameters
+     * @param successMessage message used on success
+     * @param failMessage message used on failure
      */
     async function writer_wrap(func, params, successMessage, failMessage) {
         try {
-            console.log(`开始执行函数: ${func.name || '匿名函数'}`);
-            console.log(`参数:`, JSON.stringify(params, undefined, 2));
-            // 执行原始函数
+            console.log(`Running function: ${func.name || 'anonymous'}`);
+            console.log(`Parameters:`, JSON.stringify(params, undefined, 2));
+            // Run the original function
             const result = await func(params);
-            console.log(`函数 ${func.name || '匿名函数'} 执行结果:`, JSON.stringify(result, undefined, 2));
-            // 如果原始函数已经调用了complete，就不需要再次调用
+            console.log(`Function ${func.name || 'anonymous'} result:`, JSON.stringify(result, undefined, 2));
+            // Nothing left to do when the original function already called complete
             if (result === undefined)
                 return;
-            // 根据结果类型处理
+            // Branch on the result type
             if (typeof result === "boolean") {
-                // 布尔类型结果
+                // boolean result
                 complete({
                     success: result,
                     message: result ? successMessage : failMessage
                 });
             }
             else {
-                // 数据类型结果
+                // data result
                 complete({
                     success: true,
                     message: successMessage,
@@ -292,11 +291,11 @@ const writer = (function () {
             }
         }
         catch (error) {
-            // 详细记录错误信息
-            console.error(`函数 ${func.name || '匿名函数'} 执行失败!`);
-            console.error(`错误信息: ${error.message}`);
-            console.error(`错误堆栈: ${error.stack}`);
-            // 处理错误
+            // Log the failure in detail
+            console.error(`Function ${func.name || 'anonymous'} failed!`);
+            console.error(`Error message: ${error.message}`);
+            console.error(`Error stack: ${error.stack}`);
+            // Handle the failure
             complete({
                 success: false,
                 message: `${failMessage}: ${error.message}`,
@@ -305,26 +304,26 @@ const writer = (function () {
         }
     }
     /**
-     * 递归读取目录中的所有文件
-     * @param dir 目录路径
-     * @param fileList 文件列表累加器
-     * @param extensions 文件扩展名过滤列表
-     * @returns 文件路径列表
+     * Recursively read every file in a directory
+     * @param dir the directory path
+     * @param fileList the accumulator for the file list
+     * @param extensions the allowed file extensions
+     * @returns the list of file paths
      */
     async function readFilesRecursively(dir, fileList = [], extensions) {
         try {
-            // 使用Tools.Files.list替代fs.readdirSync
+            // Tools.Files.list replaces fs.readdirSync
             const listResult = await Tools.Files.list(dir);
             const entries = listResult.entries || [];
-            // 遍历目录条目
+            // Walk the directory entries
             for (const entry of entries) {
                 const filePath = `${dir}/${entry.name}`;
                 if (entry.isDirectory) {
-                    // 递归处理子目录
+                    // Recurse into subdirectories
                     await readFilesRecursively(filePath, fileList, extensions);
                 }
                 else {
-                    // 过滤文件扩展名
+                    // Filter by file extension
                     if (!extensions || extensions.length === 0 ||
                         extensions.some(ext => entry.name.toLowerCase().endsWith(ext.toLowerCase()))) {
                         fileList.push(filePath);
@@ -333,14 +332,14 @@ const writer = (function () {
             }
         }
         catch (error) {
-            console.error(`读取目录失败: ${error.message}`);
+            console.error(`Failed to read the directory: ${error.message}`);
         }
         return fileList;
     }
     /**
-     * 在文件夹中搜索匹配的代码
-     * @param params 搜索参数
-     * @returns 搜索结果
+     * Search a folder for matching code
+     * @param params the search parameters
+     * @returns the search results
      */
     async function search_code_in_folder(params) {
         const paramTypes = {
@@ -348,23 +347,23 @@ const writer = (function () {
         };
         params = convertParamTypes(params, paramTypes);
         const { folder_path, pattern, file_extensions = '.js,.ts,.jsx,.tsx,.java,.cs,.py', recursive = true } = params;
-        // 验证必需参数
+        // Validate the required parameters
         if (!folder_path) {
-            throw new Error('文件夹路径不能为空');
+            throw new Error('The folder path must not be empty');
         }
         if (!pattern) {
-            throw new Error('搜索模式不能为空');
+            throw new Error('The search pattern must not be empty');
         }
         try {
             const patternRegex = new RegExp(pattern, 'gm');
             const extensions = file_extensions.split(',');
             let files;
-            // 根据recursive参数决定是否递归搜索
+            // The recursive flag decides whether subfolders are searched
             if (recursive) {
                 files = await readFilesRecursively(folder_path, [], extensions);
             }
             else {
-                // 使用Tools.Files.list替代fs.readdirSync
+                // Tools.Files.list replaces fs.readdirSync
                 const listResult = await Tools.Files.list(folder_path);
                 const entries = listResult.entries || [];
                 files = entries
@@ -372,17 +371,17 @@ const writer = (function () {
                     extensions.some(ext => entry.name.toLowerCase().endsWith(ext.toLowerCase())))
                     .map(entry => `${folder_path}/${entry.name}`);
             }
-            // 搜索结果
+            // Search results
             const results = [];
             for (const file of files) {
                 try {
-                    // 使用Tools.Files.read替代fs.readFileSync
+                    // Tools.Files.read replaces fs.readFileSync
                     const fileResult = await Tools.Files.read(file);
                     const content = fileResult.content || '';
                     const matches = [];
                     let match;
-                    // 使用正则表达式查找所有匹配项
-                    patternRegex.lastIndex = 0; // 重置正则表达式索引
+                    // Find every match with the regular expression
+                    patternRegex.lastIndex = 0; // reset the regex index
                     while ((match = patternRegex.exec(content)) !== undefined) {
                         const lineNumber = content.substring(0, match.index).split('\n').length;
                         const lineContent = content.split('\n')[lineNumber - 1];
@@ -400,19 +399,19 @@ const writer = (function () {
                     }
                 }
                 catch (error) {
-                    console.error(`处理文件 ${file} 时出错: ${error.message}`);
+                    console.error(`Error while processing ${file}: ${error.message}`);
                 }
             }
             return results;
         }
         catch (error) {
-            throw new Error(`搜索代码时出错: ${error.message}`);
+            throw new Error(`Error while searching the code: ${error.message}`);
         }
     }
     /**
-     * 提取文件夹中的所有函数定义
-     * @param params 提取参数
-     * @returns 提取结果
+     * Extract every function definition from a folder
+     * @param params the extraction parameters
+     * @returns the extraction result
      */
     async function extract_functions(params) {
         const paramTypes = {
@@ -420,26 +419,26 @@ const writer = (function () {
         };
         params = convertParamTypes(params, paramTypes);
         const { folder_path, function_name_pattern = '.*', file_extensions = '.js,.ts,.jsx,.tsx', recursive = true } = params;
-        // 验证必需参数
+        // Validate the required parameters
         if (!folder_path) {
-            throw new Error('文件夹路径不能为空');
+            throw new Error('The folder path must not be empty');
         }
         try {
-            // 函数定义的正则表达式模式
-            // 匹配函数声明、函数表达式、箭头函数、类方法等
+            // Regex patterns for function definitions
+            // Matches function declarations, function expressions, arrow functions and class methods
             const functionPatterns = [
-                // 函数声明: function name() {}
+                // function declaration: function name() {}
                 `function\\s+(${function_name_pattern})\\s*\\([^)]*\\)\\s*\\{`,
-                // 函数表达式: const name = function() {}
+                // function expression: const name = function() {}
                 `(?:const|let|var)\\s+(${function_name_pattern})\\s*=\\s*function\\s*\\([^)]*\\)\\s*\\{`,
-                // 箭头函数: const name = () => {}
+                // arrow function: const name = () => {}
                 `(?:const|let|var)\\s+(${function_name_pattern})\\s*=\\s*\\([^)]*\\)\\s*=>\\s*\\{`,
-                // 类方法: name() {}
+                // class method: name() {}
                 `(?:async\\s+)?(${function_name_pattern})\\s*\\([^)]*\\)\\s*\\{`
             ];
-            // 合并所有模式
+            // Combine every pattern
             const combinedPattern = functionPatterns.join('|');
-            // 使用通用代码搜索功能查找所有函数
+            // Reuse the generic code search to find every function
             return await search_code_in_folder({
                 folder_path,
                 pattern: combinedPattern,
@@ -448,13 +447,13 @@ const writer = (function () {
             });
         }
         catch (error) {
-            throw new Error(`提取函数时出错: ${error.message}`);
+            throw new Error(`Error while extracting the functions: ${error.message}`);
         }
     }
     /**
-     * 提取特定函数的代码块
-     * @param params 提取参数
-     * @returns 提取结果
+     * Extract the code block of one function
+     * @param params the extraction parameters
+     * @returns the extraction result
      */
     async function extract_function_block(params) {
         const paramTypes = {
@@ -462,33 +461,33 @@ const writer = (function () {
         };
         params = convertParamTypes(params, paramTypes);
         const { file_path, function_name, include_line_numbers = false } = params;
-        // 验证必需参数
+        // Validate the required parameters
         if (!file_path) {
-            throw new Error('文件路径不能为空');
+            throw new Error('The file path must not be empty');
         }
         if (!function_name) {
-            throw new Error('函数名称不能为空');
+            throw new Error('The function name must not be empty');
         }
         try {
-            // 使用Tools.Files.read替代fs.readFileSync
+            // Tools.Files.read replaces fs.readFileSync
             const fileResult = await Tools.Files.read(file_path);
             const content = fileResult.content || '';
             const lines = content.split('\n');
-            // 函数定义的正则表达式模式
+            // Regex patterns for function definitions
             const functionPatterns = [
-                // 函数声明: function name() {}
+                // function declaration: function name() {}
                 `function\\s+${function_name}\\s*\\([^)]*\\)\\s*\\{`,
-                // 函数表达式: const name = function() {}
+                // function expression: const name = function() {}
                 `(?:const|let|var)\\s+${function_name}\\s*=\\s*function\\s*\\([^)]*\\)\\s*\\{`,
-                // 箭头函数: const name = () => {}
+                // arrow function: const name = () => {}
                 `(?:const|let|var)\\s+${function_name}\\s*=\\s*\\([^)]*\\)\\s*=>\\s*\\{`,
-                // 类方法: name() {}
+                // class method: name() {}
                 `(?:async\\s+)?${function_name}\\s*\\([^)]*\\)\\s*\\{`
             ];
-            // 合并所有模式
+            // Combine every pattern
             const combinedPattern = functionPatterns.join('|');
             const functionRegex = new RegExp(combinedPattern);
-            // 查找函数定义行
+            // Find the definition line
             let startLine = -1;
             for (let i = 0; i < lines.length; i++) {
                 if (functionRegex.test(lines[i])) {
@@ -497,47 +496,47 @@ const writer = (function () {
                 }
             }
             if (startLine === -1) {
-                return { error: `未找到函数: ${function_name}` };
+                return { error: `Function not found: ${function_name}` };
             }
-            // 追踪括号匹配，找到函数结束位置
+            // Track brace balance to find where the function ends
             let bracesCount = 0;
             let endLine = startLine;
-            // 检查函数定义那一行的花括号
+            // Count the braces on the definition line
             const openingBraces = (lines[startLine].match(/{/g) || []).length;
             const closingBraces = (lines[startLine].match(/}/g) || []).length;
             bracesCount = openingBraces - closingBraces;
-            // 继续向下查找匹配的闭合括号
+            // Keep scanning for the matching closing brace
             for (let i = startLine + 1; i < lines.length; i++) {
                 const openBraces = (lines[i].match(/{/g) || []).length;
                 const closeBraces = (lines[i].match(/}/g) || []).length;
                 bracesCount += openBraces;
                 bracesCount -= closeBraces;
-                // 当括号计数归零，找到函数结束位置
+                // A zero brace count marks the end of the function
                 if (bracesCount === 0) {
                     endLine = i;
                     break;
                 }
             }
-            // 提取函数代码块
+            // Extract the function body
             const functionBlock = lines.slice(startLine, endLine + 1).join('\n');
             const result = {
                 function_name,
                 code: functionBlock,
             };
             if (include_line_numbers) {
-                result.start_line = startLine + 1; // 转换为1-based索引
+                result.start_line = startLine + 1; // convert to a 1-based index
                 result.end_line = endLine + 1;
             }
             return result;
         }
         catch (error) {
-            throw new Error(`提取函数代码块时出错: ${error.message}`);
+            throw new Error(`Error while extracting the function block: ${error.message}`);
         }
     }
     /**
-     * 查找文件中的代码块
-     * @param params 查找参数
-     * @returns 查找结果
+     * Find code blocks inside a file
+     * @param params the search parameters
+     * @returns the search result
      */
     async function find_code_blocks(params) {
         const paramTypes = {
@@ -545,40 +544,40 @@ const writer = (function () {
         };
         params = convertParamTypes(params, paramTypes);
         const { file_path, block_pattern, include_line_numbers = false } = params;
-        // 验证必需参数
+        // Validate the required parameters
         if (!file_path) {
-            throw new Error('文件路径不能为空');
+            throw new Error('The file path must not be empty');
         }
         if (!block_pattern) {
-            throw new Error('代码块匹配模式不能为空');
+            throw new Error('The code block pattern must not be empty');
         }
         try {
-            // 使用Tools.Files.read替代fs.readFileSync
+            // Tools.Files.read replaces fs.readFileSync
             const fileResult = await Tools.Files.read(file_path);
             const content = fileResult.content || '';
             const blockRegex = new RegExp(block_pattern, 'gm');
             const matches = [];
             let match;
-            // 使用正则表达式查找所有匹配项
+            // Find every match with the regular expression
             while ((match = blockRegex.exec(content)) !== undefined) {
                 const matchText = match[0];
                 const startIndex = match.index;
-                // 查找代码块的开始和结束位置
+                // Locate the start and end of the code block
                 const lines = content.substring(0, startIndex).split('\n');
                 const startLine = lines.length;
                 let endIndex = startIndex + matchText.length;
                 let bracesCount = 0;
-                // 如果匹配到的是代码块开始，需要找到对应的结束
+                // On a block opener, find the matching closer
                 if (matchText.includes('{')) {
-                    // 计算初始左括号数量
+                    // Count the initial opening braces
                     const initialOpenBraces = (matchText.match(/{/g) || []).length;
                     const initialCloseBraces = (matchText.match(/}/g) || []).length;
                     bracesCount = initialOpenBraces - initialCloseBraces;
-                    // 如果括号不平衡，继续向后查找
+                    // Keep scanning while the braces are unbalanced
                     if (bracesCount > 0) {
                         const remainingContent = content.substring(endIndex);
                         let currentPos = 0;
-                        // 逐字符扫描，跟踪括号嵌套
+                        // Scan character by character, tracking nesting
                         for (let i = 0; i < remainingContent.length; i++) {
                             const char = remainingContent[i];
                             if (char === '{') {
@@ -586,20 +585,20 @@ const writer = (function () {
                             }
                             else if (char === '}') {
                                 bracesCount--;
-                                // 找到匹配的闭合括号
+                                // Matching closing brace found
                                 if (bracesCount === 0) {
-                                    currentPos = i + 1; // +1 包含闭合括号
+                                    currentPos = i + 1; // +1 to include the closing brace
                                     break;
                                 }
                             }
                         }
-                        // 更新块的结束位置
+                        // Update the end of the block
                         endIndex += currentPos;
                     }
                 }
-                // 提取完整的代码块
+                // Extract the whole code block
                 const codeBlock = content.substring(startIndex, endIndex);
-                // 确定结束行号
+                // Work out the end line number
                 const blockLines = codeBlock.split('\n');
                 const endLine = startLine + blockLines.length - 1;
                 const result = {
@@ -617,13 +616,13 @@ const writer = (function () {
             };
         }
         catch (error) {
-            throw new Error(`查找代码块时出错: ${error.message}`);
+            throw new Error(`Error while searching for code blocks: ${error.message}`);
         }
     }
     /**
-     * 读取文件中匹配正则表达式的内容
-     * @param params 读取参数
-     * @returns 读取结果
+     * Read the parts of a file that match a regular expression
+     * @param params the read parameters
+     * @returns the read result
      */
     async function read_regex_matches(params) {
         const paramTypes = {
@@ -631,22 +630,22 @@ const writer = (function () {
         };
         params = convertParamTypes(params, paramTypes);
         const { file_path, regex, include_line_numbers = false } = params;
-        // 验证必需参数
+        // Validate the required parameters
         if (!file_path) {
-            throw new Error('文件路径不能为空');
+            throw new Error('The file path must not be empty');
         }
         if (!regex) {
-            throw new Error('正则表达式不能为空');
+            throw new Error('The regular expression must not be empty');
         }
         try {
-            // 使用Tools.Files.read替代fs.readFileSync
+            // Tools.Files.read replaces fs.readFileSync
             const fileResult = await Tools.Files.read(file_path);
             const content = fileResult.content || '';
             const lines = content.split('\n');
             const pattern = new RegExp(regex, 'gm');
             const matches = [];
             let match;
-            // 使用正则表达式查找所有匹配项
+            // Find every match with the regular expression
             while ((match = pattern.exec(content)) !== undefined) {
                 const lineNumber = content.substring(0, match.index).split('\n').length;
                 const lineContent = content.split('\n')[lineNumber - 1];
@@ -657,7 +656,7 @@ const writer = (function () {
                 if (include_line_numbers) {
                     result.line = lineNumber;
                 }
-                // 添加捕获组
+                // Include the capture groups
                 if (match.length > 1) {
                     result.groups = match.slice(1);
                 }
@@ -669,19 +668,19 @@ const writer = (function () {
             };
         }
         catch (error) {
-            throw new Error(`匹配正则表达式时出错: ${error.message}`);
+            throw new Error(`Error while matching the regular expression: ${error.message}`);
         }
     }
-    // 返回模块公共方法
+    // Public methods of the module
     return {
-        search_code_in_folder: (params) => writer_wrap(search_code_in_folder, params, '代码搜索完成', '代码搜索失败'),
-        extract_functions: (params) => writer_wrap(extract_functions, params, '函数提取完成', '函数提取失败'),
-        extract_function_block: (params) => writer_wrap(extract_function_block, params, '函数代码块提取完成', '函数代码块提取失败'),
-        find_code_blocks: (params) => writer_wrap(find_code_blocks, params, '代码块查找完成', '代码块查找失败'),
-        read_regex_matches: (params) => writer_wrap(read_regex_matches, params, '正则表达式匹配完成', '正则表达式匹配失败')
+        search_code_in_folder: (params) => writer_wrap(search_code_in_folder, params, 'Code search finished', 'Code search failed'),
+        extract_functions: (params) => writer_wrap(extract_functions, params, 'Function extraction finished', 'Function extraction failed'),
+        extract_function_block: (params) => writer_wrap(extract_function_block, params, 'Function block extraction finished', 'Function block extraction failed'),
+        find_code_blocks: (params) => writer_wrap(find_code_blocks, params, 'Code block search finished', 'Code block search failed'),
+        read_regex_matches: (params) => writer_wrap(read_regex_matches, params, 'Regex matching finished', 'Regex matching failed')
     };
 })();
-// 导出所有函数
+// Export every function
 exports.search_code_in_folder = writer.search_code_in_folder;
 exports.extract_functions = writer.extract_functions;
 exports.extract_function_block = writer.extract_function_block;

@@ -1,6 +1,6 @@
 ---
 title: 聊天角色卡 UUID 绑定回退
-fork: https://github.com/tuxKOH/Operit
+fork: https://github.com/tuxKOH/Vexia
 status: complete
 ---
 

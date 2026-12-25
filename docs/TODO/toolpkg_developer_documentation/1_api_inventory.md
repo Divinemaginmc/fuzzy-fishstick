@@ -14,7 +14,7 @@ status: in_progress
 
 - 以公开类型声明建立候选 API 清单，再逐项定位 JS facade、宿主注册和执行桥接。
 - 只有声明与运行时都可确认的行为写为契约；对无法由实现确认的项显式记录待核实状态。
-- 版本注记以 `@since ToolPkg API x.y.z` 为接口最低 API 版本要求；宿主 Operit 最低版本单独列出。
+- 版本注记以 `@since ToolPkg API x.y.z` 为接口最低 API 版本要求；宿主 Vexia 最低版本单独列出。
 - 区分 `manifest.api_version`、`manifest.version`、`formatVer` 和市场版本对象中的 `apiVersion`。
 
 ## 期待结果

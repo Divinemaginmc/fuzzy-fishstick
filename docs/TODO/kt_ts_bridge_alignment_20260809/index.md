@@ -1,6 +1,6 @@
 ---
 title: Kotlin 与 TypeScript 桥接接口对齐
-fork: https://github.com/tuxKOH/Operit
+fork: https://github.com/tuxKOH/Vexia
 status: complete
 ---
 

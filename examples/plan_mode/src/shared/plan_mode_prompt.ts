@@ -30,10 +30,10 @@ export function buildExistingPlanPrompt(useEnglish?: boolean): string {
       `- When and only when every planned item is truly complete, call \`${completePlanTool}\` exactly once.`
     );
   } else {
-    lines.push(`- 在开始工作前，先调用 \`${getPlanTool}\`。`);
-    lines.push("- 根据返回的计划内容执行实施。");
+    lines.push(`- Call \`${getPlanTool}\` before starting any work.`);
+    lines.push("- Carry out the plan that comes back.");
     lines.push(
-      `- 只有当所有计划项都真正完成后，才调用一次 \`${completePlanTool}\`。`
+      `- Call \`${completePlanTool}\` once, and only after every plan item is genuinely done.`
     );
   }
   return lines.join("\n");

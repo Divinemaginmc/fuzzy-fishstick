@@ -4,7 +4,7 @@
 #include <cctype>
 #include <mutex>
 
-namespace operit::androidbridge {
+namespace vexia::androidbridge {
 namespace {
 
 std::mutex gAssetManagerMutex;
@@ -130,4 +130,4 @@ std::string ResolveBuiltinAssetPath(const std::string& logicalPath) {
     return normalized;
 }
 
-}  // namespace operit::androidbridge
+}  // namespace vexia::androidbridge

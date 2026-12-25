@@ -382,7 +382,7 @@ std::string callWasm(
 }  // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_ai_assistance_operit_util_ToolPkgWasmNative_load(JNIEnv *env, jobject, jbyteArray bytes) {
+Java_com_ai_assistance_vexia_util_ToolPkgWasmNative_load(JNIEnv *env, jobject, jbyteArray bytes) {
     if (!ensureRuntime()) {
         throwJava(
                 env,
@@ -453,7 +453,7 @@ Java_com_ai_assistance_operit_util_ToolPkgWasmNative_load(JNIEnv *env, jobject, 
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_ai_assistance_operit_util_ToolPkgWasmNative_call(
+Java_com_ai_assistance_vexia_util_ToolPkgWasmNative_call(
         JNIEnv *env,
         jobject,
         jlong handle_value,
@@ -503,7 +503,7 @@ Java_com_ai_assistance_operit_util_ToolPkgWasmNative_call(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_ai_assistance_operit_util_ToolPkgWasmNative_close(JNIEnv *, jobject, jlong handle_value) {
+Java_com_ai_assistance_vexia_util_ToolPkgWasmNative_close(JNIEnv *, jobject, jlong handle_value) {
     auto *handle = reinterpret_cast<ToolPkgWasmModule *>(handle_value);
     destroyModule(handle);
 }

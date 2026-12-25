@@ -5,7 +5,7 @@ status: complete
 
 # Java 与 Kotlin Bridge
 
-全局 `Java` 提供 QuickJS 到 Android JVM 的动态反射代理。它不是 JavaScript 的 `import`，也不自动把 JVM API 类型加入 TypeScript；包代码应只引用目标 Operit 运行时中存在且可访问的类。`Java` 与 `Kotlin` 的全局声明见 `examples/types/index.d.ts`。
+全局 `Java` 提供 QuickJS 到 Android JVM 的动态反射代理。它不是 JavaScript 的 `import`，也不自动把 JVM API 类型加入 TypeScript；包代码应只引用目标 Vexia 运行时中存在且可访问的类。`Java` 与 `Kotlin` 的全局声明见 `examples/types/index.d.ts`。
 
 当前 `java-bridge.d.ts` 没有 ToolPkg API `@since` 标记；以下接口按当前基线记录。运行时同时把同一个 bridge 暴露为全局 `Java` 和 `Kotlin`，但声明文件只定义 `JavaBridgeApi`。外部 DEX/JAR 加载和类代理实现分别位于 `JsExternalJavaCodeLoader`、`JsJavaBridge` 与 `JsJavaBridgeDelegates`。
 
@@ -162,7 +162,7 @@ complete({ text, hasRunnable: Runnable !== null });
 ## 相关源码
 
 - 声明：`examples/types/java-bridge.d.ts`
-- JS facade：`app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsJavaBridge.kt`
-- 类型转换、反射与接口代理：`app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsJavaBridgeDelegates.kt`
-- JavaScript bridge 注册：`app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
-- DEX/JAR loader：`app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsExternalJavaCodeLoader.kt`
+- JS facade：`app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsJavaBridge.kt`
+- 类型转换、反射与接口代理：`app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsJavaBridgeDelegates.kt`
+- JavaScript bridge 注册：`app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
+- DEX/JAR loader：`app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsExternalJavaCodeLoader.kt`

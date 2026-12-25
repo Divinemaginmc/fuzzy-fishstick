@@ -22,7 +22,7 @@ export function commitsScene(project: ProjectReport): SceneSpec {
     id: 'commits',
     surface: 'paper',
     build(ctx) {
-      const frame = sceneFrame(ctx, { kicker: '项目篇 · 01', title: '这一年，{{Operit}} 写下了', seed: 1201 });
+      const frame = sceneFrame(ctx, { kicker: '项目篇 · 01', title: '这一年，{{Vexia}} 写下了', seed: 1201 });
       const total = written(groupDigits(commits.total), { size: 70, seed: 1202, ink: 'ink', unit: '次提交' });
       const totalRow = el('div', 'commit-total', [total.el]);
       totalRow.style.visibility = 'hidden';

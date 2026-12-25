@@ -1,5 +1,5 @@
 function(download_ncnn)
-  include("${CMAKE_CURRENT_LIST_DIR}/../../../../../cmake/operit_git_source.cmake")
+  include("${CMAKE_CURRENT_LIST_DIR}/../../../../../cmake/vexia_git_source.cmake")
 
   set(NCNN_PIXEL OFF CACHE BOOL "" FORCE)
   set(NCNN_PIXEL_ROTATE OFF CACHE BOOL "" FORCE)
@@ -95,7 +95,7 @@ function(download_ncnn)
     set(WITH_LAYER_${name} OFF CACHE BOOL "" FORCE)
   endforeach()
 
-  operit_declare_git_source(
+  vexia_declare_git_source(
     ncnn
     "https://github.com/Tencent/ncnn.git"
     "master"
@@ -105,7 +105,7 @@ function(download_ncnn)
       -P
       ${CMAKE_CURRENT_LIST_DIR}/patch-ncnn.cmake
   )
-  operit_populate_git_source(ncnn_SOURCE_DIR ncnn_BINARY_DIR ncnn)
+  vexia_populate_git_source(ncnn_SOURCE_DIR ncnn_BINARY_DIR ncnn)
 
   message(STATUS "ncnn source dir: ${ncnn_SOURCE_DIR}")
   message(STATUS "ncnn binary dir: ${ncnn_BINARY_DIR}")

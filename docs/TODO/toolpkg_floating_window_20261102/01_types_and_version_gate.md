@@ -9,9 +9,9 @@
 
 ## 意图修正
 
-把 Operit2 v2 的五个悬浮窗接口定义（FloatingWindowOptions /
+把 Vexia2 v2 的五个悬浮窗接口定义（FloatingWindowOptions /
 FloatingWindowOpenOptions / FloatingWindowCapabilities / FloatingWindowInfo /
-FloatingWindowApi + UiApi 容器）以**同形**方式引入 Operit 的 d.ts，挂到
+FloatingWindowApi + UiApi 容器）以**同形**方式引入 Vexia 的 d.ts，挂到
 `Registry.ui.floatingWindows`；版本标 `@since ToolPkg API 1.1.0`（本地编号线，
 不跟 2.0.0）。
 
@@ -19,7 +19,7 @@ FloatingWindowApi + UiApi 容器）以**同形**方式引入 Operit 的 d.ts，�
 
 - `examples/types/toolpkg.d.ts`：
   - 新增 `ToolPkg.FloatingWindowOptions`（x/y/width/height/alwaysOnTop/
-    clickThrough/focusable/draggable，注释与 Operit2 逐字对齐）
+    clickThrough/focusable/draggable，注释与 Vexia2 逐字对齐）
   - 新增 `ToolPkg.FloatingWindowOpenOptions`（id/route/state/options）
   - 新增 `ToolPkg.FloatingWindowCapabilities`（scope/systemOverlay/
     applicationOverlay/supported/permissionGranted/positioning/alwaysOnTop/

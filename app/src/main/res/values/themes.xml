@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.Operit" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    <style name="Theme.Vexia" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
@@ -15,9 +15,11 @@
         
     </style>
 
-    <!-- 年度报告：全屏手账页，没有标题栏，系统栏透明，背景色由 AnnualReportActivity 按深浅色设置。
-         不延伸进挖孔区：系统栏隐藏后页面顶部的进度条和关闭按钮不会被摄像头挡住。 -->
-    <style name="Theme.Operit.AnnualReport" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- Annual report: full-screen journal page with no title bar and transparent system bars;
+         AnnualReportActivity sets the background colour for light and dark themes. It does not extend
+         into the display cutout area, so the progress bar and close button near the top stay clear of
+         the camera once the system bars are hidden. -->
+    <style name="Theme.Vexia.AnnualReport" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

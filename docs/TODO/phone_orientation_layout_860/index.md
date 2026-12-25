@@ -1,8 +1,8 @@
 ---
-fork_repository: https://github.com/luojiaping/Operit.git
-upstream: https://github.com/AAswordman/Operit.git
+fork_repository: https://github.com/luojiaping/Vexia.git
+upstream: https://github.com/AAswordman/Vexia.git
 base: f83e69cba8e28ac78a35cffc4f1dae4acb118911
-issue: https://github.com/AAswordman/Operit/issues/860
+issue: https://github.com/AAswordman/Vexia/issues/860
 status: completed
 ---
 
@@ -18,7 +18,7 @@ Use a sparse locale-only configuration override. Window size, orientation, densi
 
 ## Scope
 
-- `LocaleUtils`, `OperitApplication`, and `MainActivity` locale context creation
+- `LocaleUtils`, `VexiaApplication`, and `MainActivity` locale context creation
 - Android instrumentation coverage for sparse locale overrides
 - This TODO directory
 

@@ -10,14 +10,11 @@ import {
   setExtraInfoInjectionEnabled,
 } from "./shared";
 
-const EnhancedAIService = Java.com.ai.assistance.operit.api.chat.EnhancedAIService;
-const InputProcessingStateBase = "com.ai.assistance.operit.data.model.InputProcessingState$";
+const EnhancedAIService = Java.com.ai.assistance.vexia.api.chat.EnhancedAIService;
+const InputProcessingStateBase = "com.ai.assistance.vexia.data.model.InputProcessingState$";
 
 function resolveInjectionStatusText(): string {
-  const locale = typeof getLang === "function" ? String(getLang() || "").trim().toLowerCase() : "";
-  return locale.startsWith("en")
-    ? "Injecting extra info"
-    : "正在注入额外信息";
+  return "Injecting extra info";
 }
 
 function pushInjectionProcessingState(chatId?: string): void {
@@ -87,7 +84,6 @@ export function registerToolPkg(): boolean {
     screen: toolboxUI,
     params: {},
     title: {
-      zh: "额外信息注入",
       en: "Extra Info Injection",
     },
   });

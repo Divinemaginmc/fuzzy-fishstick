@@ -1,6 +1,6 @@
 # 01 核心定向写入与结果类型
 
-子模块仓库：[OperitTerminalCore](https://github.com/AAswordman/OperitTerminalCore)
+子模块仓库：[VexiaTerminalCore](https://github.com/AAswordman/VexiaTerminalCore)
 
 ## 旧实现
 

@@ -2,11 +2,9 @@
 {
     "name": "browser",
     "display_name": {
-        "zh": "Browser 自动化操作",
         "en": "Browser Automation"
     },
     "description": {
-        "zh": "严格对齐 Playwright MCP 默认 browser 工具面的浏览器自动化工具集。",
         "en": "Browser automation tools aligned to the default Playwright MCP browser surface."
     },
     "enabledByDefault": true,
@@ -14,164 +12,164 @@
     "tools": [
         {
             "name": "click",
-            "description": { "zh": "按快照 ref 点击页面元素，包括同源 iframe 内的元素。", "en": "Click an element by snapshot ref, including refs inside same-origin iframes." },
+            "description": { "en": "Click an element by snapshot ref, including refs inside same-origin iframes." },
             "parameters": [
-                { "name": "ref", "description": { "zh": "快照中的目标元素引用；和 selector 至少提供一个。", "en": "Target element ref from the snapshot; provide ref or selector." }, "type": "string", "required": false },
-                { "name": "selector", "description": { "zh": "可选，ref 不可用时的元素选择器。", "en": "Optional selector fallback when ref is not available." }, "type": "string", "required": false },
-                { "name": "element", "description": { "zh": "可选，人类可读元素描述。", "en": "Optional human-readable element description." }, "type": "string", "required": false },
-                { "name": "doubleClick", "description": { "zh": "可选，是否双击。", "en": "Optional double click." }, "type": "boolean", "required": false },
-                { "name": "button", "description": { "zh": "可选，left/right/middle。", "en": "Optional mouse button: left/right/middle." }, "type": "string", "required": false },
-                { "name": "modifiers", "description": { "zh": "可选，修饰键数组。", "en": "Optional modifier keys array." }, "type": "array", "required": false }
+                { "name": "ref", "description": { "en": "Target element ref from the snapshot; provide ref or selector." }, "type": "string", "required": false },
+                { "name": "selector", "description": { "en": "Optional selector fallback when ref is not available." }, "type": "string", "required": false },
+                { "name": "element", "description": { "en": "Optional human-readable element description." }, "type": "string", "required": false },
+                { "name": "doubleClick", "description": { "en": "Optional double click." }, "type": "boolean", "required": false },
+                { "name": "button", "description": { "en": "Optional mouse button: left/right/middle." }, "type": "string", "required": false },
+                { "name": "modifiers", "description": { "en": "Optional modifier keys array." }, "type": "array", "required": false }
             ]
         },
         {
             "name": "close",
-            "description": { "zh": "关闭当前 tab。", "en": "Close the current tab." },
+            "description": { "en": "Close the current tab." },
             "parameters": []
         },
         {
             "name": "console_messages",
-            "description": { "zh": "读取控制台消息。", "en": "Read console messages." },
+            "description": { "en": "Read console messages." },
             "parameters": [
-                { "name": "level", "description": { "zh": "可选，日志级别：error/warning/info/debug，默认 info。", "en": "Optional log level: error/warning/info/debug. Defaults to info." }, "type": "string", "required": false },
-                { "name": "filename", "description": { "zh": "可选，保存输出的文件名。", "en": "Optional output file name." }, "type": "string", "required": false }
+                { "name": "level", "description": { "en": "Optional log level: error/warning/info/debug. Defaults to info." }, "type": "string", "required": false },
+                { "name": "filename", "description": { "en": "Optional output file name." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "drag",
-            "description": { "zh": "在两个元素之间拖拽。", "en": "Drag between two elements." },
+            "description": { "en": "Drag between two elements." },
             "parameters": [
-                { "name": "startElement", "description": { "zh": "源元素的人类可读描述。", "en": "Human-readable source element description." }, "type": "string", "required": true },
-                { "name": "startRef", "description": { "zh": "源元素 ref。", "en": "Source element ref." }, "type": "string", "required": true },
-                { "name": "endElement", "description": { "zh": "目标元素的人类可读描述。", "en": "Human-readable target element description." }, "type": "string", "required": true },
-                { "name": "endRef", "description": { "zh": "目标元素 ref。", "en": "Target element ref." }, "type": "string", "required": true }
+                { "name": "startElement", "description": { "en": "Human-readable source element description." }, "type": "string", "required": true },
+                { "name": "startRef", "description": { "en": "Source element ref." }, "type": "string", "required": true },
+                { "name": "endElement", "description": { "en": "Human-readable target element description." }, "type": "string", "required": true },
+                { "name": "endRef", "description": { "en": "Target element ref." }, "type": "string", "required": true }
             ]
         },
         {
             "name": "evaluate",
-            "description": { "zh": "在页面或元素上执行 JavaScript 函数。", "en": "Evaluate a JavaScript function on the page or an element." },
+            "description": { "en": "Evaluate a JavaScript function on the page or an element." },
             "parameters": [
-                { "name": "function", "description": { "zh": "要执行的函数源码。", "en": "Function source to execute." }, "type": "string", "required": true },
-                { "name": "element", "description": { "zh": "可选，人类可读元素描述。", "en": "Optional human-readable element description." }, "type": "string", "required": false },
-                { "name": "ref", "description": { "zh": "可选，目标元素 ref。", "en": "Optional target element ref." }, "type": "string", "required": false }
+                { "name": "function", "description": { "en": "Function source to execute." }, "type": "string", "required": true },
+                { "name": "element", "description": { "en": "Optional human-readable element description." }, "type": "string", "required": false },
+                { "name": "ref", "description": { "en": "Optional target element ref." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "upload",
-            "description": { "zh": "向当前文件选择器上传文件。", "en": "Upload files to the current file chooser." },
+            "description": { "en": "Upload files to the current file chooser." },
             "parameters": [
-                { "name": "paths", "description": { "zh": "可选，绝对路径数组；不传则取消 file chooser。", "en": "Optional absolute file paths; omit to cancel the file chooser." }, "type": "array", "required": false }
+                { "name": "paths", "description": { "en": "Optional absolute file paths; omit to cancel the file chooser." }, "type": "array", "required": false }
             ]
         },
         {
             "name": "fill_form",
-            "description": { "zh": "批量填写表单字段。", "en": "Fill multiple form fields." },
+            "description": { "en": "Fill multiple form fields." },
             "parameters": [
-                { "name": "fields", "description": { "zh": "字段数组。", "en": "Array of form fields." }, "type": "array", "required": true }
+                { "name": "fields", "description": { "en": "Array of form fields." }, "type": "array", "required": true }
             ]
         },
         {
             "name": "handle_dialog",
-            "description": { "zh": "处理当前对话框。", "en": "Handle the current dialog." },
+            "description": { "en": "Handle the current dialog." },
             "parameters": [
-                { "name": "accept", "description": { "zh": "是否接受对话框。", "en": "Whether to accept the dialog." }, "type": "boolean", "required": true },
-                { "name": "promptText", "description": { "zh": "可选，prompt 的输入文本。", "en": "Optional prompt text." }, "type": "string", "required": false }
+                { "name": "accept", "description": { "en": "Whether to accept the dialog." }, "type": "boolean", "required": true },
+                { "name": "promptText", "description": { "en": "Optional prompt text." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "hover",
-            "description": { "zh": "悬停到页面元素上。", "en": "Hover over an element." },
+            "description": { "en": "Hover over an element." },
             "parameters": [
-                { "name": "ref", "description": { "zh": "目标元素 ref。", "en": "Target element ref." }, "type": "string", "required": true },
-                { "name": "element", "description": { "zh": "可选，人类可读元素描述。", "en": "Optional human-readable element description." }, "type": "string", "required": false }
+                { "name": "ref", "description": { "en": "Target element ref." }, "type": "string", "required": true },
+                { "name": "element", "description": { "en": "Optional human-readable element description." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "goto",
-            "description": { "zh": "导航到指定 URL。", "en": "Navigate to a URL." },
+            "description": { "en": "Navigate to a URL." },
             "parameters": [
-                { "name": "url", "description": { "zh": "目标 URL。", "en": "Target URL." }, "type": "string", "required": true }
+                { "name": "url", "description": { "en": "Target URL." }, "type": "string", "required": true }
             ]
         },
         {
             "name": "back",
-            "description": { "zh": "后退到上一页。", "en": "Go back to the previous page." },
+            "description": { "en": "Go back to the previous page." },
             "parameters": []
         },
         {
             "name": "network_requests",
-            "description": { "zh": "读取当前页面的网络请求。", "en": "Read network requests for the current page." },
+            "description": { "en": "Read network requests for the current page." },
             "parameters": [
-                { "name": "includeStatic", "description": { "zh": "可选，是否包含静态资源请求，默认 false。", "en": "Optional include static resource requests. Defaults to false." }, "type": "boolean", "required": false },
-                { "name": "filename", "description": { "zh": "可选，保存输出的文件名。", "en": "Optional output file name." }, "type": "string", "required": false }
+                { "name": "includeStatic", "description": { "en": "Optional include static resource requests. Defaults to false." }, "type": "boolean", "required": false },
+                { "name": "filename", "description": { "en": "Optional output file name." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "press_key",
-            "description": { "zh": "按下键盘按键。", "en": "Press a keyboard key." },
+            "description": { "en": "Press a keyboard key." },
             "parameters": [
-                { "name": "key", "description": { "zh": "按键名。", "en": "Key name." }, "type": "string", "required": true }
+                { "name": "key", "description": { "en": "Key name." }, "type": "string", "required": true }
             ]
         },
         {
             "name": "resize",
-            "description": { "zh": "调整浏览器视口大小。", "en": "Resize the browser viewport." },
+            "description": { "en": "Resize the browser viewport." },
             "parameters": [
-                { "name": "width", "description": { "zh": "宽度。", "en": "Width." }, "type": "number", "required": true },
-                { "name": "height", "description": { "zh": "高度。", "en": "Height." }, "type": "number", "required": true }
+                { "name": "width", "description": { "en": "Width." }, "type": "number", "required": true },
+                { "name": "height", "description": { "en": "Height." }, "type": "number", "required": true }
             ]
         },
         {
             "name": "run_code",
-            "description": { "zh": "运行 Playwright 风格代码片段。", "en": "Run a Playwright-style code snippet." },
+            "description": { "en": "Run a Playwright-style code snippet." },
             "parameters": [
-                { "name": "code", "description": { "zh": "代码片段。", "en": "Code snippet." }, "type": "string", "required": true }
+                { "name": "code", "description": { "en": "Code snippet." }, "type": "string", "required": true }
             ]
         },
         {
             "name": "select_option",
-            "description": { "zh": "在下拉框中选择选项。", "en": "Select options in a dropdown." },
+            "description": { "en": "Select options in a dropdown." },
             "parameters": [
-                { "name": "ref", "description": { "zh": "目标元素 ref。", "en": "Target element ref." }, "type": "string", "required": true },
-                { "name": "values", "description": { "zh": "要选择的值数组。", "en": "Values to select." }, "type": "array", "required": true },
-                { "name": "element", "description": { "zh": "可选，人类可读元素描述。", "en": "Optional human-readable element description." }, "type": "string", "required": false }
+                { "name": "ref", "description": { "en": "Target element ref." }, "type": "string", "required": true },
+                { "name": "values", "description": { "en": "Values to select." }, "type": "array", "required": true },
+                { "name": "element", "description": { "en": "Optional human-readable element description." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "snapshot",
-            "description": { "zh": "获取当前页面结构化快照，包括同源 iframe 内容。", "en": "Get a structured page snapshot, including same-origin iframe content." },
+            "description": { "en": "Get a structured page snapshot, including same-origin iframe content." },
             "parameters": [
-                { "name": "filename", "description": { "zh": "可选，保存快照的文件名。", "en": "Optional snapshot output file name." }, "type": "string", "required": false },
-                { "name": "selector", "description": { "zh": "可选，作为快照根节点的元素选择器。", "en": "Optional root element selector for a partial snapshot." }, "type": "string", "required": false },
-                { "name": "depth", "description": { "zh": "可选，限制快照树深度。", "en": "Optional snapshot tree depth limit." }, "type": "number", "required": false }
+                { "name": "filename", "description": { "en": "Optional snapshot output file name." }, "type": "string", "required": false },
+                { "name": "selector", "description": { "en": "Optional root element selector for a partial snapshot." }, "type": "string", "required": false },
+                { "name": "depth", "description": { "en": "Optional snapshot tree depth limit." }, "type": "number", "required": false }
             ]
         },
         {
             "name": "type",
-            "description": { "zh": "向可编辑元素输入文本。", "en": "Type text into an editable element." },
+            "description": { "en": "Type text into an editable element." },
             "parameters": [
-                { "name": "ref", "description": { "zh": "目标元素 ref。", "en": "Target element ref." }, "type": "string", "required": true },
-                { "name": "text", "description": { "zh": "输入文本。", "en": "Text to type." }, "type": "string", "required": true },
-                { "name": "element", "description": { "zh": "可选，人类可读元素描述。", "en": "Optional human-readable element description." }, "type": "string", "required": false },
-                { "name": "submit", "description": { "zh": "可选，输入后是否提交。", "en": "Optional submit after typing." }, "type": "boolean", "required": false },
-                { "name": "slowly", "description": { "zh": "可选，是否逐字输入。", "en": "Optional type slowly." }, "type": "boolean", "required": false }
+                { "name": "ref", "description": { "en": "Target element ref." }, "type": "string", "required": true },
+                { "name": "text", "description": { "en": "Text to type." }, "type": "string", "required": true },
+                { "name": "element", "description": { "en": "Optional human-readable element description." }, "type": "string", "required": false },
+                { "name": "submit", "description": { "en": "Optional submit after typing." }, "type": "boolean", "required": false },
+                { "name": "slowly", "description": { "en": "Optional type slowly." }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "wait_for",
-            "description": { "zh": "等待文本出现、消失或等待指定时间。", "en": "Wait for text to appear, disappear, or for a duration." },
+            "description": { "en": "Wait for text to appear, disappear, or for a duration." },
             "parameters": [
-                { "name": "time", "description": { "zh": "可选，等待秒数。", "en": "Optional number of seconds to wait." }, "type": "number", "required": false },
-                { "name": "text", "description": { "zh": "可选，等待出现的文本。", "en": "Optional text to wait for." }, "type": "string", "required": false },
-                { "name": "textGone", "description": { "zh": "可选，等待消失的文本。", "en": "Optional text to wait to disappear." }, "type": "string", "required": false }
+                { "name": "time", "description": { "en": "Optional number of seconds to wait." }, "type": "number", "required": false },
+                { "name": "text", "description": { "en": "Optional text to wait for." }, "type": "string", "required": false },
+                { "name": "textGone", "description": { "en": "Optional text to wait to disappear." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "tabs",
-            "description": { "zh": "列出、创建、切换或关闭 tab。", "en": "List, create, select, or close tabs." },
+            "description": { "en": "List, create, select, or close tabs." },
             "parameters": [
-                { "name": "action", "description": { "zh": "操作：list/create/select/close。", "en": "Action: list/create/select/close." }, "type": "string", "required": true },
-                { "name": "index", "description": { "zh": "可选，0-based tab 索引。", "en": "Optional 0-based tab index." }, "type": "number", "required": false }
+                { "name": "action", "description": { "en": "Action: list/create/select/close." }, "type": "string", "required": true },
+                { "name": "index", "description": { "en": "Optional 0-based tab index." }, "type": "number", "required": false }
             ]
         },
     ]
@@ -210,13 +208,13 @@ function normalizeOptionalString(value) {
 function buildLargeOutputFilename(prefix, extension) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
     const rand = Math.floor(Math.random() * 1000000);
-    return OPERIT_CLEAN_ON_EXIT_DIR + "/browser_" + prefix + "_" + timestamp + "_" + rand + "." + extension;
+    return VEXIA_CLEAN_ON_EXIT_DIR + "/browser_" + prefix + "_" + timestamp + "_" + rand + "." + extension;
 }
 async function maybePersistLargeBrowserResponse(result, prefix, extension = "md") {
     if (result.length <= MAX_INLINE_BROWSER_TEXT_CHARS) {
         return result;
     }
-    await Tools.Files.mkdir(OPERIT_CLEAN_ON_EXIT_DIR, true);
+    await Tools.Files.mkdir(VEXIA_CLEAN_ON_EXIT_DIR, true);
     const filename = buildLargeOutputFilename(prefix, extension);
     await Tools.Files.write(filename, result, false);
     const normalizedPath = filename.replace(/\\/g, "/");

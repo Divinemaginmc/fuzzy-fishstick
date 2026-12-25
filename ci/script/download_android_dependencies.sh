@@ -19,7 +19,7 @@ esac
 rm -rf "$destination"
 mkdir -p "$destination"
 
-venv_dir="${RUNNER_TEMP:?RUNNER_TEMP is required}/operit-gdown-venv"
+venv_dir="${RUNNER_TEMP:?RUNNER_TEMP is required}/vexia-gdown-venv"
 python3 -m venv "$venv_dir"
 "$venv_dir/bin/python" -m pip install --disable-pip-version-check gdown==6.1.0
 

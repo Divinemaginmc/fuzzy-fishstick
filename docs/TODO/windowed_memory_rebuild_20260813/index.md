@@ -1,5 +1,5 @@
 ---
-fork_repository: https://github.com/AAswordman/Operit.git
+fork_repository: https://github.com/AAswordman/Vexia.git
 ---
 
 # 分窗口重建聊天记忆

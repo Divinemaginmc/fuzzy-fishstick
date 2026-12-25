@@ -1,7 +1,7 @@
 ---
 title: 第三批 PR 缺陷修复集成
 status: in_progress
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 branch: fix/pr-fixes-batch3-20261106
 date: 2026-11-06
 ---

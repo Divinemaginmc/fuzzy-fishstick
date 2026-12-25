@@ -17,8 +17,7 @@ def _repo_root() -> str:
 
 def _default_files(repo_root: str) -> dict:
     return {
-        "zh": os.path.join(repo_root, "app", "src", "main", "res", "values", "strings.xml"),
-        "en": os.path.join(repo_root, "app", "src", "main", "res", "values-en", "strings.xml"),
+        "en": os.path.join(repo_root, "app", "src", "main", "res", "values", "strings.xml"),
     }
 
 
@@ -50,7 +49,7 @@ def _validate_name(name: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="add_string.py")
-    parser.add_argument("--lang", choices=["zh", "en"], help="target language file")
+    parser.add_argument("--lang", choices=["en"], help="target language file")
     parser.add_argument("--file", help="explicit strings.xml path")
     parser.add_argument("--name", required=True, help="string key")
     parser.add_argument("--value", required=True, help="string value")
@@ -61,7 +60,7 @@ def main() -> int:
 
     repo_root = _repo_root()
     defaults = _default_files(repo_root)
-    file_path = args.file or defaults.get(args.lang or "zh")
+    file_path = args.file or defaults.get(args.lang or "en")
     if not file_path:
         print("[X] missing --file or --lang")
         return 2

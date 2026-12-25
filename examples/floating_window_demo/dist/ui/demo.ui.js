@@ -2,24 +2,24 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = Screen;
 /**
- * 工具箱控制页：驱动悬浮窗全生命周期。
- * capabilities / open / update / hide / show / close / list 各一个按钮，
- * 最后一次操作结果显示在页底。
+ * Toolbox control page that drives the whole floating window lifecycle.
+ * One button each for capabilities / open / update / hide / show / close / list,
+ * with the last result shown at the bottom of the page.
  */
 function Screen(ctx) {
     const { UI } = ctx;
     const colors = ctx.MaterialTheme.colorScheme;
-    const [status, setStatus] = ctx.useState("status", "尚未操作");
+    const [status, setStatus] = ctx.useState("status", "No action yet");
     const [sent, setSent] = ctx.useState("sentCount", 0);
     const report = (label) => (result) => {
         setStatus(`${label}: ${JSON.stringify(result)}`);
     };
     const fail = (label) => (error) => {
-        setStatus(`${label} 失败: ${error instanceof Error ? error.message : String(error)}`);
+        setStatus(`${label} failed: ${error instanceof Error ? error.message : String(error)}`);
     };
     const windows = () => ToolPkg.ui.floatingWindows;
     const windowId = "demo_window";
-    const windowRoute = "toolpkg:com.operit.floating_window_demo:ui:smoke_window";
+    const windowRoute = "toolpkg:com.vexia.floating_window_demo:ui:smoke_window";
     const action = (label, run) => {
         run().then(report(label)).catch(fail(label));
     };
@@ -29,7 +29,7 @@ function Screen(ctx) {
         spacing: 8,
     }, [
         UI.Text({
-            text: "悬浮窗 API 控制",
+            text: "Floating window API control",
             style: "titleLarge",
             color: colors.onSurface,
         }),
@@ -47,7 +47,7 @@ function Screen(ctx) {
             })),
         }),
         UI.Button({
-            text: "update() 计数 +1",
+            text: "update() count +1",
             onClick: () => {
                 const next = sent + 1;
                 setSent(next);
@@ -71,7 +71,7 @@ function Screen(ctx) {
             onClick: () => action("close", () => windows().close(windowId)),
         }),
         UI.Text({
-            text: `结果：${status}`,
+            text: `Result: ${status}`,
             style: "bodySmall",
             color: colors.onSurfaceVariant,
         }),

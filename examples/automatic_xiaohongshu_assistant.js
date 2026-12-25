@@ -1,35 +1,34 @@
 /*
 METADATA
 {
-    // 小红书智能助手包
+    // Xiaohongshu assistant tool package
     name: "Automatic_xiaohongshu_assistant",
 
     display_name: {
-      zh: "小红书自动化助手"
       en: "Xiaohongshu Automation Assistant"
-    }description: { zh: "高级小红书智能助手，通过UI自动化技术实现小红书应用交互，支持内容浏览、搜索查看、评论互动、内容发布等功能，为AI赋予小红书社交和内容创作能力。适用于内容营销、社交互动、生活分享等场景。", en: "Advanced Xiaohongshu (RED) assistant powered by UI automation. Supports browsing feeds, searching and viewing content, commenting and interactions, and publishing posts, enabling AI-driven social interaction and content creation. Useful for content marketing and social engagement." },
+    }description: { en: "Advanced Xiaohongshu (RED) assistant powered by UI automation. Supports browsing feeds, searching and viewing content, commenting and interactions, and publishing posts, enabling AI-driven social interaction and content creation. Useful for content marketing and social engagement." },
     
     // Tools in this package
     category: "Automatic"
     tools: [
         {
             name: "workflow_guide",
-            description: { zh: "小红书助手工具使用流程指南。工具主要分为几类：\n1. **内容发现**: 使用 `browse_home_feed` 浏览主页，或用 `search_content` 搜索特定内容。\n2. **查看与互动**: 发现帖子后，用 `view_post` 查看详情。在详情页内可执行 `like_post`, `collect_post`, `comment_post`, `follow_user`, `unfollow_user` 等并列互动操作。\n3. **内容发布**: `publish_post` 是一个独立的发布流程。\n4. **导航**: `navigate_to_home`, `back_to_feed` 等工具用于在各页面间跳转。", en: "Workflow guide for the Xiaohongshu assistant:\n1. **Discover**: browse the home feed via `browse_home_feed`, or search via `search_content`.\n2. **View & interact**: after finding a post, open it with `view_post`. On the detail page you can run `like_post`, `collect_post`, `comment_post`, `follow_user`, `unfollow_user`, etc.\n3. **Publish**: `publish_post` is a dedicated publishing flow.\n4. **Navigation**: use tools like `navigate_to_home` and `back_to_feed` to switch between pages." },
+            description: { en: "Workflow guide for the Xiaohongshu assistant:\n1. **Discover**: browse the home feed via `browse_home_feed`, or search via `search_content`.\n2. **View & interact**: after finding a post, open it with `view_post`. On the detail page you can run `like_post`, `collect_post`, `comment_post`, `follow_user`, `unfollow_user`, etc.\n3. **Publish**: `publish_post` is a dedicated publishing flow.\n4. **Navigation**: use tools like `navigate_to_home` and `back_to_feed` to switch between pages." },
             parameters: []
         },
         {
             name: "browse_home_feed",
-            description: { zh: "浏览小红书主页信息流，获取推荐内容", en: "Browse the Xiaohongshu home feed and collect recommended content." },
+            description: { en: "Browse the Xiaohongshu home feed and collect recommended content." },
             parameters: [
                 {
                     name: "scroll_count",
-                    description: { zh: "滚动次数，控制浏览的内容量，默认为3次", en: "Number of scrolls (controls how much content to browse; default: 3)." },
+                    description: { en: "Number of scrolls (controls how much content to browse; default: 3)." },
                     type: "number",
                     required: false
                 },
                 {
                     name: "collect_posts",
-                    description: { zh: "是否收集帖子信息，默认为true", en: "Whether to collect post info (default: true)." },
+                    description: { en: "Whether to collect post info (default: true)." },
                     type: "boolean",
                     required: false
                 }
@@ -37,17 +36,17 @@ METADATA
         },
         {
             name: "search_content",
-            description: { zh: "在小红书中搜索内容、用户或话题", en: "Search content, users, or topics in Xiaohongshu." },
+            description: { en: "Search content, users, or topics in Xiaohongshu." },
             parameters: [
                 {
                     name: "keyword",
-                    description: { zh: "搜索关键词", en: "Search keyword." },
+                    description: { en: "Search keyword." },
                     type: "string",
                     required: true
                 },
                 {
                     name: "search_type",
-                    description: { zh: "搜索类型：comprehensive(综合)、note(笔记)、user(用户)、topic(话题)", en: "Search type: comprehensive, note, user, topic." },
+                    description: { en: "Search type: comprehensive, note, user, topic." },
                     type: "string",
                     required: false
                 }
@@ -55,17 +54,17 @@ METADATA
         },
         {
             name: "view_post",
-            description: { zh: "查看指定的帖子详情", en: "View details of a specific post." },
+            description: { en: "View details of a specific post." },
             parameters: [
                 {
                     name: "post_title",
-                    description: { zh: "要查看的帖子标题关键词", en: "Keyword to match the post title (optional)." },
+                    description: { en: "Keyword to match the post title (optional)." },
                     type: "string",
                     required: false
                 },
                 {
                     name: "post_index",
-                    description: { zh: "要查看的帖子在列表中的索引位置（从1开始）", en: "Index of the post in the list (1-based, optional)." },
+                    description: { en: "Index of the post in the list (1-based, optional)." },
                     type: "number",
                     required: false
                 }
@@ -73,16 +72,16 @@ METADATA
         },
         {
             name: "like_post",
-            description: { zh: "给当前帖子点赞", en: "Like the current post." },
+            description: { en: "Like the current post." },
             parameters: []
         },
         {
             name: "collect_post",
-            description: { zh: "收藏当前帖子", en: "Save (collect) the current post." },
+            description: { en: "Save (collect) the current post." },
             parameters: [
                 {
                     name: "collection_name",
-                    description: { zh: "收藏夹名称，留空则使用默认收藏夹", en: "Collection name (leave empty to use the default collection)." },
+                    description: { en: "Collection name (leave empty to use the default collection)." },
                     type: "string",
                     required: false
                 }
@@ -90,21 +89,21 @@ METADATA
         },
         {
             name: "follow_user",
-            description: { zh: "关注当前帖子的作者", en: "Follow the author of the current post." },
+            description: { en: "Follow the author of the current post." },
             parameters: []
         },
         {
             name: "unfollow_user",
-            description: { zh: "取消关注当前帖子的作者", en: "Unfollow the author of the current post." },
+            description: { en: "Unfollow the author of the current post." },
             parameters: []
         },
         {
             name: "comment_post",
-            description: { zh: "在当前帖子下发表评论", en: "Post a comment under the current post." },
+            description: { en: "Post a comment under the current post." },
             parameters: [
                 {
                     name: "comment_text",
-                    description: { zh: "要发表的评论内容", en: "Comment text to post." },
+                    description: { en: "Comment text to post." },
                     type: "string",
                     required: true
                 }
@@ -112,34 +111,34 @@ METADATA
         },
         {
             name: "get_post_info",
-            description: { zh: "获取当前帖子的详细信息，包括标题、作者、点赞数、评论数、发布日期和热门评论等", en: "Get detailed info of the current post: title, author, likes, comments, publish date, hot comments, etc." },
+            description: { en: "Get detailed info of the current post: title, author, likes, comments, publish date, hot comments, etc." },
             parameters: []
         },
         {
             name: "publish_post",
-            description: { zh: "发布新的帖子内容", en: "Publish a new post." },
+            description: { en: "Publish a new post." },
             parameters: [
                 {
                     name: "content_text",
-                    description: { zh: "帖子文字内容", en: "Post text content." },
+                    description: { en: "Post text content." },
                     type: "string",
                     required: true
                 },
                 {
                     name: "image_paths",
-                    description: { zh: "图片文件路径列表，用逗号分隔", en: "Comma-separated list of image file paths (optional)." },
+                    description: { en: "Comma-separated list of image file paths (optional)." },
                     type: "string",
                     required: false
                 },
                 {
                     name: "tags",
-                    description: { zh: "话题标签，用逗号分隔", en: "Comma-separated topic tags (optional)." },
+                    description: { en: "Comma-separated topic tags (optional)." },
                     type: "string",
                     required: false
                 },
                 {
                     name: "location",
-                    description: { zh: "地理位置信息", en: "Location information (optional)." },
+                    description: { en: "Location information (optional)." },
                     type: "string",
                     required: false
                 }
@@ -147,40 +146,40 @@ METADATA
         },
         {
             name: "navigate_to_home",
-            description: { zh: "导航到小红书首页", en: "Navigate to the Xiaohongshu home page." },
+            description: { en: "Navigate to the Xiaohongshu home page." },
             parameters: []
         },
         {
             name: "navigate_to_profile",
-            description: { zh: "导航到个人主页", en: "Navigate to the profile page." },
+            description: { en: "Navigate to the profile page." },
             parameters: []
         },
         {
             name: "navigate_to_search",
-            description: { zh: "导航到搜索页面", en: "Navigate to the search page." },
+            description: { en: "Navigate to the search page." },
             parameters: []
         },
         {
             name: "navigate_to_publish",
-            description: { zh: "导航到发布页面", en: "Navigate to the publish page." },
+            description: { en: "Navigate to the publish page." },
             parameters: []
         },
         {
             name: "back_to_feed",
-            description: { zh: "从帖子详情页返回到信息流列表", en: "Return from the post detail page back to the feed list." },
+            description: { en: "Return from the post detail page back to the feed list." },
             parameters: []
         }
     ]
 }*/
 const XiaohongshuAssistant = (function () {
-    // 添加 Array.prototype.at 支持
+    // Add Array.prototype.at support
     Array.prototype.at = function (index) {
         if (index < 0) {
             index = this.length + index;
         }
         return this[index];
     };
-    // 小红书应用包名和主要Activity
+    // Xiaohongshu package name and main Activity
     const XIAOHONGSHU_PACKAGE = "com.xingin.xhs";
     const MAIN_ACTIVITY = "com.xingin.xhs.activity.SplashActivity";
     const HOME_ACTIVITY = "com.xingin.xhs.index.v2.IndexActivityV2";
@@ -207,13 +206,13 @@ const XiaohongshuAssistant = (function () {
     }
     async function ensureMain(packageName = XIAOHONGSHU_PACKAGE) {
         let pageInfo = await Tools.UI.getPageInfo();
-        // 1. 如果不在小红书app，则启动
+        // 1. Launch the app when it is not in the foreground
         if (pageInfo.packageName !== packageName) {
             await Tools.System.startApp(packageName);
             await Tools.System.sleep(3000);
             pageInfo = await Tools.UI.getPageInfo();
         }
-        // 2. 检查是否在首页
+        // 2. Check whether we are on the home page
         const isAlreadyOnHome = async () => {
             const page = await UINode.getCurrentPage();
             const followButton = page.findByContentDesc("关注");
@@ -222,61 +221,61 @@ const XiaohongshuAssistant = (function () {
             return followButton && discoverButton && searchButton;
         };
         if (await isAlreadyOnHome()) {
-            console.log("已经在首页。");
+            console.log("Already on the home page.");
             return true;
         }
-        // 3. 尝试通过返回回到首页
-        console.log("尝试返回到首页。");
+        // 3. Try to get back to the home page with the back button
+        console.log("Trying to return to the home page.");
         for (let i = 0; i < 4; i++) {
             await Tools.UI.pressKey("KEYCODE_BACK");
             await Tools.System.sleep(1000);
             if (await isAlreadyOnHome()) {
-                console.log("成功回到首页。");
+                console.log("Returned to the home page.");
                 return true;
             }
             pageInfo = await Tools.UI.getPageInfo();
             if (pageInfo.packageName !== packageName) {
-                console.log("返回时退出了app。");
+                console.log("Going back left the app.");
                 break; // Exit loop if we've exited the app
             }
         }
-        // 4. 如果返回失败，重启app
-        console.log("返回失败，重启app。");
+        // 4. Restart the app when going back failed
+        console.log("Going back failed, restarting the app.");
         await Tools.System.stopApp(packageName);
         await Tools.System.sleep(1000);
         await Tools.System.startApp(packageName);
         await Tools.System.sleep(5000);
         pageInfo = await Tools.UI.getPageInfo();
         if (pageInfo.packageName === packageName) {
-            console.log("App重启成功。");
+            console.log("App restarted successfully.");
             return true;
         }
-        console.error(`无法导航到 ${packageName} 的首页。`);
+        console.error(`Could not navigate to the home page of ${packageName}.`);
         return false;
     }
-    // --- 小红书自动化逻辑 ---
+    // --- Xiaohongshu automation ---
     let lastBrowseResults = [];
     async function browse_home_feed(params) {
         const { scroll_count = 5, collect_posts = false } = params;
         const posts = [];
-        console.log(`开始浏览, 滑动次数: ${scroll_count}, 是否收集帖子: ${collect_posts}`);
+        console.log(`Starting the browse, scrolls: ${scroll_count}, collect posts: ${collect_posts}`);
         for (let i = 0; i < scroll_count; i++) {
-            console.log(`第 ${i + 1} 次滑动...`);
+            console.log(`Scroll ${i + 1}...`);
             if (collect_posts) {
                 const currentPage = await UINode.getCurrentPage();
                 const searchScopeNode = currentPage;
-                console.log("将在整个页面范围内查找帖子。");
-                // 为了调试，我们先找到所有 FrameLayout 并打印它们的 contentDesc
+                console.log("Looking for posts across the whole page.");
+                // For debugging, collect every FrameLayout first and print its contentDesc
                 const allFrameLayouts = searchScopeNode.findAll(n => n.className === 'FrameLayout');
-                console.log(`[调试] 在查找范围内找到了 ${allFrameLayouts.length} 个 FrameLayout 节点。`);
+                console.log(`[debug] Found ${allFrameLayouts.length} FrameLayout nodes in the search range.`);
                 for (const frame of allFrameLayouts) {
                     if (frame.contentDesc) {
-                        console.log(`[调试] FrameLayout contentDesc: "${frame.contentDesc}"`);
+                        console.log(`[debug] FrameLayout contentDesc: "${frame.contentDesc}"`);
                     }
                 }
-                // 正式筛选帖子节点
+                // Now filter the real post nodes
                 const postNodes = allFrameLayouts.filter(n => n.contentDesc && n.contentDesc.includes(' 来自'));
-                console.log(`本次查找共发现 ${postNodes.length} 个帖子。`);
+                console.log(`Found ${postNodes.length} posts in this pass.`);
                 for (const postNode of postNodes) {
                     const desc = postNode.contentDesc;
                     if (desc) {
@@ -285,7 +284,7 @@ const XiaohongshuAssistant = (function () {
                             if (parts.length > 1) {
                                 const authorAndLikesStr = parts.pop().trim();
                                 let title = parts.join(' 来自').trim();
-                                // 移除 "笔记" or "视频" 前缀, 包括中间有空格或换行的情况
+                                // Strip the "note" or "video" prefix, including spaces or newlines in between
                                 title = title.replace(/^(?:笔\s*记|视\s*频)\s*/, '');
                                 const words = authorAndLikesStr.split(/\s+/);
                                 if (words.length > 0) {
@@ -294,11 +293,11 @@ const XiaohongshuAssistant = (function () {
                                     if (title && likesWithSuffix && likesWithSuffix.endsWith('赞')) {
                                         const post = {
                                             title,
-                                            author: author || "未知作者",
+                                            author: author || "unknown author",
                                             likes: likesWithSuffix.replace('赞', '').trim()
                                         };
                                         if (!posts.some(p => p.title === post.title && p.author === post.author)) {
-                                            console.log(` -> 收集到新帖子: ${post.title} | 作者: ${post.author} | 赞: ${post.likes}`);
+                                            console.log(` -> collected new post: ${post.title} | author: ${post.author} | likes: ${post.likes}`);
                                             posts.push(post);
                                         }
                                     }
@@ -306,69 +305,69 @@ const XiaohongshuAssistant = (function () {
                             }
                         }
                         catch (e) {
-                            console.log(`解析时出现异常: "${desc}"`, e);
+                            console.log(`Exception while parsing: "${desc}"`, e);
                         }
                     }
                 }
             }
-            await Tools.UI.swipe(500, 1800, 500, 500); // 从下往上滑动
-            await Tools.System.sleep(2500); // 等待新内容加载
+            await Tools.UI.swipe(500, 1800, 500, 500); // swipe from bottom to top
+            await Tools.System.sleep(2500); // wait for new content to load
         }
-        console.log(`浏览结束, 共收集到 ${posts.length} 个独立帖子。`);
-        return createResponse(true, "成功浏览主页信息流", { posts: posts });
+        console.log(`Browse finished, collected ${posts.length} unique posts.`);
+        return createResponse(true, "Browsed the home feed", { posts: posts });
     }
     async function search_content(params) {
         const { keyword, search_type = "comprehensive" } = params;
-        console.log(`搜索内容: ${keyword}, 类型: ${search_type}`);
-        // 确保小红书已在前台运行
+        console.log(`Search: ${keyword}, type: ${search_type}`);
+        // Make sure Xiaohongshu is in the foreground
         if (!await ensureMain()) {
-            return createResponse(false, "无法启动或切换到小红书");
+            return createResponse(false, "Could not launch or switch to Xiaohongshu");
         }
-        // 1. 点击主页右上角的搜索图标
+        // 1. Tap the search icon in the top right corner of the home page
         let page = await UINode.getCurrentPage();
         const searchIcon = page.findByContentDesc("搜索");
         if (!searchIcon) {
-            return createResponse(false, "在主页上找不到带 '搜索' contentDesc 的图标");
+            return createResponse(false, "Could not find an icon with the '搜索' contentDesc on the home page");
         }
         await searchIcon.click();
-        await Tools.System.sleep(2000); // 等待搜索页面加载
-        // 2. 在搜索页面，找到输入框并输入文字
+        await Tools.System.sleep(2000); // wait for the search page to load
+        // 2. On the search page, find the input field and type the text
         page = await UINode.getCurrentPage();
         const searchInput = page.findByClass("EditText");
         if (!searchInput) {
-            return createResponse(false, "在搜索页面找不到输入框");
+            return createResponse(false, "Could not find the input field on the search page");
         }
         await searchInput.click();
         await Tools.System.sleep(1000);
         await Tools.UI.setText(keyword);
         await Tools.System.sleep(500);
-        // 3. 点击“搜索”按钮
+        // 3. Tap the search button
         page = await UINode.getCurrentPage();
         const searchButtons = page.findAllByText("搜索");
-        const searchButton = searchButtons.at(-1); // 通常，实际的搜索按钮是最后一个
+        const searchButton = searchButtons.at(-1); // the real search button is usually the last one
         if (!searchButton) {
-            console.log("找不到文本为'搜索'的按钮，尝试按回车键");
+            console.log("No button with the text '搜索', trying the enter key");
             await Tools.UI.pressKey("KEYCODE_ENTER");
         }
         else {
             await searchButton.click();
         }
-        await Tools.System.sleep(3000); // 等待搜索结果加载
-        // 应用搜索类型过滤
+        await Tools.System.sleep(3000); // wait for the results to load
+        // Apply the search type filter
         if (search_type !== "comprehensive") {
             await applySearchFilter(search_type);
         }
-        // 获取搜索结果
+        // Collect the search results
         const results = await getSearchResults();
-        return createResponse(true, `搜索到 ${results.length} 条相关内容`, {
+        return createResponse(true, `Found ${results.length} related results`, {
             keyword: keyword,
             search_type: search_type,
-            results: results.map(({ element, ...rest }) => rest), // 移除element属性
+            results: results.map(({ element, ...rest }) => rest), // drop the element property
             result_count: results.length
         });
     }
     async function applySearchFilter(filterType) {
-        console.log(`应用搜索过滤器: ${filterType}`);
+        console.log(`Applying the search filter: ${filterType}`);
         const page = await UINode.getCurrentPage();
         let filterButton;
         switch (filterType) {
@@ -388,40 +387,40 @@ const XiaohongshuAssistant = (function () {
         }
     }
     function extractPostInfoFromNode(node, index) {
-        // 改进视频帖子过滤逻辑
+        // Improved video post filtering
         const relativeLayout = node.findByClass("RelativeLayout");
         if (relativeLayout) {
             const directImageViews = relativeLayout.children.filter(child => child.className === "ImageView");
             if (directImageViews.length > 1) {
-                // console.log("检测到视频帖子（多个直接ImageView子节点），已跳过。");
+                // console.log("Video post detected (several direct ImageView children), skipped.");
                 return null;
             }
         }
         const allTextViews = node.findAllByClass("TextView");
-        // 过滤广告
+        // Filter out ads
         if (allTextViews.some(tv => tv.text === "广告")) {
-            // console.log("检测到广告，已跳过。")
+            // console.log("Ad detected, skipped.")
             return null;
         }
         if (allTextViews.length < 2)
-            return null; // 需要标题和其他信息
-        // 1. 寻找标题：通常是当中最长的文本
+            return null; // a title and other information are required
+        // 1. Find the title: usually the longest text
         const sortedByLength = [...allTextViews].sort((a, b) => (b.text?.length || 0) - (a.text?.length || 0));
         const titleNode = sortedByLength[0];
         if (!titleNode || !titleNode.text || titleNode.text.length < 5)
             return null;
         const title = titleNode.text;
         const otherTextViews = allTextViews.filter(tv => tv !== titleNode);
-        // 2. 寻找点赞数：包含数字，可能带“万”
+        // 2. Find the like count: digits, optionally with the "万" multiplier
         const likesRegex = /^\s*\d+(\.\d+)?\s*万?\s*$/;
         const likesNode = otherTextViews.find(tv => tv.text && likesRegex.test(tv.text.trim()));
-        const likes = likesNode?.text?.trim() || "未知";
-        // 3. 寻找作者：不是点赞数，也不是日期
+        const likes = likesNode?.text?.trim() || "unknown";
+        // 3. Find the author: neither the like count nor the date
         const dateRegex = /^\d{2,4}-\d{2}(-\d{2})?$/;
         const authorNode = otherTextViews.find(tv => tv.text &&
             tv !== likesNode &&
             !dateRegex.test(tv.text.trim()));
-        const author = authorNode?.text?.trim() || "未知作者";
+        const author = authorNode?.text?.trim() || "unknown author";
         if (title === author) {
             return null;
         }
@@ -443,7 +442,7 @@ const XiaohongshuAssistant = (function () {
             const page = await UINode.getCurrentPage();
             const resultsContainer = page.findByClass("RecyclerView");
             if (!resultsContainer) {
-                console.log("未找到搜索结果容器 (RecyclerView)");
+                console.log("Search result container (RecyclerView) not found");
                 if (i === 0)
                     return [];
                 else
@@ -461,7 +460,7 @@ const XiaohongshuAssistant = (function () {
             if (results.length >= desiredCount)
                 break;
             if (results.length === lastResultCount) {
-                console.log("滚动未产生新结果，停止滚动");
+                console.log("Scrolling produced no new results, stopping");
                 break;
             }
             lastResultCount = results.length;
@@ -479,9 +478,9 @@ const XiaohongshuAssistant = (function () {
     async function view_post(params) {
         const { post_title, post_index } = params;
         if (!post_title && !post_index) {
-            return createResponse(false, "请提供帖子标题或索引");
+            return createResponse(false, "Provide a post title or index");
         }
-        console.log(`尝试查看帖子 - 标题: "${post_title}", 索引: ${post_index}`);
+        console.log(`Trying to open the post - title: "${post_title}", index: ${post_index}`);
         let targetPost = null;
         let currentIndex = 0;
         const seenTitles = new Set();
@@ -491,7 +490,7 @@ const XiaohongshuAssistant = (function () {
             const resultsContainer = page.findByClass("RecyclerView");
             if (!resultsContainer) {
                 if (i === 0)
-                    return createResponse(false, "未找到帖子列表容器 (RecyclerView)");
+                    return createResponse(false, "Post list container (RecyclerView) not found");
                 else
                     break;
             }
@@ -520,17 +519,17 @@ const XiaohongshuAssistant = (function () {
         }
         if (targetPost) {
             await targetPost.item.click();
-            await Tools.System.sleep(3000); // 等待帖子详情页加载
+            await Tools.System.sleep(3000); // wait for the post detail page to load
             let res = await get_post_info({});
-            return createResponse(true, `成功打开帖子并完成内容加载: "${targetPost.title}"`, res);
+            return createResponse(true, `Opened the post and loaded its content: "${targetPost.title}"`, res);
         }
         else {
-            return createResponse(false, "未找到指定的帖子", { post_title, post_index });
+            return createResponse(false, "The requested post was not found", { post_title, post_index });
         }
     }
     async function isInPostDetail() {
         const page = await UINode.getCurrentPage();
-        // 检测是否在帖子详情页的特征元素
+        // Elements that only exist on the post detail page
         const likeButton = page.findByContentDesc("点赞") ||
             page.findByText("赞") ||
             page.find(n => n.contentDesc && n.contentDesc.includes("点赞"));
@@ -562,30 +561,30 @@ const XiaohongshuAssistant = (function () {
     }
     async function like_post(params) {
         if (!await isInPostDetail()) {
-            return createResponse(false, "当前不在帖子详情页");
+            return createResponse(false, "Not on a post detail page");
         }
-        console.log("给帖子点赞");
+        console.log("Liking the post");
         const likeButton = await findLikeButton();
         if (likeButton) {
             await likeButton.click();
             await Tools.System.sleep(1000);
-            return createResponse(true, "点赞成功");
+            return createResponse(true, "Post liked");
         }
         else {
-            return createResponse(false, "未找到点赞按钮");
+            return createResponse(false, "Like button not found");
         }
     }
     async function collect_post(params) {
         if (!await isInPostDetail()) {
-            return createResponse(false, "当前不在帖子详情页");
+            return createResponse(false, "Not on a post detail page");
         }
         const { collection_name } = params;
-        console.log(`收藏帖子到: ${collection_name || "默认收藏夹"}`);
+        console.log(`Saving the post to: ${collection_name || "default collection"}`);
         const collectButton = await findCollectButton();
         if (collectButton) {
             await collectButton.click();
             await Tools.System.sleep(2000);
-            // 如果指定了收藏夹名称，尝试选择
+            // If a collection name was given, try to select it
             if (collection_name) {
                 const collectionPage = await UINode.getCurrentPage();
                 const targetCollection = collectionPage.findByText(collection_name);
@@ -594,91 +593,91 @@ const XiaohongshuAssistant = (function () {
                     await Tools.System.sleep(1000);
                 }
             }
-            return createResponse(true, "收藏成功", { collection_name });
+            return createResponse(true, "Post saved", { collection_name });
         }
         else {
-            return createResponse(false, "未找到收藏按钮", { collection_name });
+            return createResponse(false, "Save button not found", { collection_name });
         }
     }
     async function follow_user(params) {
         if (!await isInPostDetail()) {
-            return createResponse(false, "当前不在帖子详情页");
+            return createResponse(false, "Not on a post detail page");
         }
-        console.log("关注用户");
+        console.log("Following the user");
         const page = await UINode.getCurrentPage();
         const followButton = page.findByText("关注");
         if (followButton) {
             await followButton.click();
             await Tools.System.sleep(1000);
-            return createResponse(true, "关注成功");
+            return createResponse(true, "User followed");
         }
         else {
-            return createResponse(false, "未找到关注按钮或已经关注");
+            return createResponse(false, "Follow button not found or already following");
         }
     }
     async function unfollow_user(params) {
         if (!await isInPostDetail()) {
-            return createResponse(false, "当前不在帖子详情页");
+            return createResponse(false, "Not on a post detail page");
         }
-        console.log("不关注用户");
+        console.log("Unfollowing the user");
         const page = await UINode.getCurrentPage();
         const followButton = page.findByText("已关注");
         if (followButton) {
             await followButton.click();
             await Tools.System.sleep(1000);
             (await UINode.getCurrentPage()).findByText("不再关注")?.click();
-            return createResponse(true, "取消关注成功");
+            return createResponse(true, "User unfollowed");
         }
         else {
-            return createResponse(false, "未找到不关注按钮或已经不关注");
+            return createResponse(false, "Unfollow entry not found or already not following");
         }
     }
     async function comment_post(params) {
         if (!await isInPostDetail()) {
-            return createResponse(false, "当前不在帖子详情页");
+            return createResponse(false, "Not on a post detail page");
         }
         const { comment_text } = params;
-        console.log(`发表评论: ${comment_text}`);
+        console.log(`Posting a comment: ${comment_text}`);
         const page = await UINode.getCurrentPage();
         const commentBox = page.findByContentDesc("评论框");
         if (commentBox) {
             await commentBox.click();
             await Tools.System.sleep(1000);
-            // 输入评论内容
+            // Type the comment
             await Tools.UI.setText(comment_text);
             await Tools.System.sleep(500);
-            // 查找发送按钮
+            // Find the send button
             const sendButton = (await UINode.getCurrentPage()).findByText("发送");
             if (sendButton) {
                 await sendButton.click();
                 await Tools.System.sleep(2000);
-                return createResponse(true, "评论发表成功", { comment_text });
+                return createResponse(true, "Comment posted", { comment_text });
             }
             else {
-                return createResponse(false, "未找到发送按钮", { comment_text });
+                return createResponse(false, "Send button not found", { comment_text });
             }
         }
         else {
-            return createResponse(false, "未找到评论输入框", { comment_text });
+            return createResponse(false, "Comment input box not found", { comment_text });
         }
     }
     async function get_post_info(params) {
         if (!await isInPostDetail()) {
-            return createResponse(false, "当前不在帖子详情页");
+            return createResponse(false, "Not on a post detail page");
         }
-        console.log("获取帖子信息...");
+        console.log("Reading the post information...");
         // Initial scroll to load content below the media
         await Tools.UI.swipe(540, 1600, 540, 1000);
         await Tools.System.sleep(1500);
         const page = await UINode.getCurrentPage();
         const postInfo = {
-            title: "未知",
-            author: "未知",
+            title: "unknown",
+            author: "unknown",
             content: "",
-            like_count: "未知",
-            comment_count: "未知",
-            collect_count: "未知",
-            publish_date: "未知",
+            like_count: "unknown",
+            comment_count: "unknown",
+            collect_count: "unknown",
+            publish_date: "unknown",
             comments: [],
         };
         // 1. Parse static information first
@@ -703,7 +702,7 @@ const XiaohongshuAssistant = (function () {
         }
         const findCountFromButton = (button) => {
             if (!button)
-                return "未知";
+                return "unknown";
             if (button.contentDesc) {
                 const match = button.contentDesc.match(/(\d+(\.\d+)?[万wW]?)/);
                 if (match && match[1])
@@ -713,7 +712,7 @@ const XiaohongshuAssistant = (function () {
             if (countNode && countNode.text && /^\d+(\.\d+)?[万wW]?$/.test(countNode.text.trim())) {
                 return countNode.text.trim();
             }
-            return "未知";
+            return "unknown";
         };
         postInfo.like_count = findCountFromButton(await findLikeButton());
         postInfo.comment_count = findCountFromButton(await findCommentButton());
@@ -731,8 +730,8 @@ const XiaohongshuAssistant = (function () {
             return tv && !commentTextViews.has(tv);
         });
         const ignoredTexts = new Set(['关注', '赞', '评论', '收藏', '翻译', '说点什么...', postInfo.author]);
-        if (postInfo.author === '未知') {
-            ignoredTexts.delete('未知');
+        if (postInfo.author === 'unknown') {
+            ignoredTexts.delete('unknown');
         }
         const contentTextNodes = mainTextViews.filter(tv => {
             if (!tv.text)
@@ -747,7 +746,7 @@ const XiaohongshuAssistant = (function () {
             }
         }
         // 4. Scroll and parse comments iteratively
-        console.log("开始滚动并解析评论...");
+        console.log("Scrolling and parsing the comments...");
         const seenComments = new Set();
         let stableScrolls = 0;
         const maxScrolls = 10;
@@ -765,7 +764,7 @@ const XiaohongshuAssistant = (function () {
                     const textViews = item.findAllByClass("TextView");
                     if (textViews.length < 2)
                         continue;
-                    const comment = { author: "未知", content: "未知", likes: "0", date: "未知" };
+                    const comment = { author: "unknown", content: "unknown", likes: "0", date: "unknown" };
                     const likesRegex = /^\d+(\.\d+)?[万wW]?$/;
                     const likesNode = item.find(n => n.className === 'TextView' && n.text && likesRegex.test(n.text));
                     comment.likes = likesNode?.text ?? "0";
@@ -775,7 +774,7 @@ const XiaohongshuAssistant = (function () {
                     contentCandidates.sort((a, b) => (b.text?.length ?? 0) - (a.text?.length ?? 0));
                     let contentText = contentCandidates[0].text ?? "";
                     const authorNode = contentCandidates.length > 1 ? contentCandidates[1] : undefined;
-                    comment.author = authorNode?.text?.replace("作者", "").trim() || "未知";
+                    comment.author = authorNode?.text?.replace("作者", "").trim() || "unknown";
                     const dateRegex = /(\d{2}-\d{2}( \d{2}:\d{2})?|\d+天前|昨天 \d{2}:\d{2})/;
                     let dateMatch = contentText.match(dateRegex);
                     if (dateMatch) {
@@ -791,66 +790,66 @@ const XiaohongshuAssistant = (function () {
                     if (comment.content === comment.author || !comment.content)
                         continue;
                     const uniqueKey = `${comment.author}:${comment.content}`;
-                    if (comment.content && comment.content !== "未知" && !seenComments.has(uniqueKey)) {
+                    if (comment.content && comment.content !== "unknown" && !seenComments.has(uniqueKey)) {
                         seenComments.add(uniqueKey);
                         postInfo.comments.push(comment);
                     }
                 }
             }
             if (postInfo.comments.length >= 20) {
-                console.log("已收集到20条评论，停止滚动。");
+                console.log("Collected 20 comments, stopping the scroll.");
                 break;
             }
             if (postInfo.comments.length === currentCommentCount) {
                 stableScrolls++;
                 if (stableScrolls >= 2) {
-                    console.log("滚动两次未发现新评论，停止。");
+                    console.log("Two scrolls produced no new comments, stopping.");
                     break;
                 }
             }
             else {
                 stableScrolls = 0;
             }
-            console.log(`第 ${i + 1}/${maxScrolls} 次滚动... 当前评论数: ${postInfo.comments.length}`);
+            console.log(`Scroll ${i + 1}/${maxScrolls}... comments so far: ${postInfo.comments.length}`);
             await Tools.UI.swipe(540, 1600, 540, 800);
             await Tools.System.sleep(2000);
         }
-        return createResponse(true, "获取帖子信息成功", { post_info: postInfo });
+        return createResponse(true, "Post information read", { post_info: postInfo });
     }
     async function publish_post(params) {
         const { content_text, image_paths, tags, location } = params;
-        console.log(`发布帖子: ${content_text.substring(0, 20)}...`);
-        // 确保小红书已在前台运行
+        console.log(`Publishing the post: ${content_text.substring(0, 20)}...`);
+        // Make sure Xiaohongshu is in the foreground
         if (!await ensureMain()) {
-            return createResponse(false, "无法启动或切换到小红书");
+            return createResponse(false, "Could not launch or switch to Xiaohongshu");
         }
-        // 点击发布按钮（通常在底部导航栏中间）
+        // Tap the publish button, usually in the middle of the bottom navigation bar
         const page = await UINode.getCurrentPage();
         const publishButton = page.findByText("发布") ||
             page.findByText("+") ||
             page.findByContentDesc("发布");
         if (!publishButton) {
-            return createResponse(false, "未找到发布按钮");
+            return createResponse(false, "Publish button not found");
         }
         await publishButton.click();
         await Tools.System.sleep(3000);
-        // 选择发布类型（如果需要）
+        // Choose the publish type when needed
         const noteOption = (await UINode.getCurrentPage()).findByText("笔记") ||
             (await UINode.getCurrentPage()).findByText("图文");
         if (noteOption) {
             await noteOption.click();
             await Tools.System.sleep(2000);
         }
-        // 如果提供了图片路径，添加图片
+        // Add the images when paths were provided
         if (image_paths) {
             const imagePaths = image_paths.split(',');
             for (const imagePath of imagePaths) {
-                // 这里需要根据实际的图片选择界面来实现
-                console.log(`添加图片: ${imagePath.trim()}`);
-                // 实际实现中需要打开相册、选择图片等步骤
+                // This has to follow the real image picker flow
+                console.log(`Adding image: ${imagePath.trim()}`);
+                // The real flow opens the gallery and picks the images
             }
         }
-        // 输入文字内容
+        // Type the text content
         const pageForInput = await UINode.getCurrentPage();
         const textInput = pageForInput.findByClass("EditText") ||
             pageForInput.findByText("分享你的生活...");
@@ -860,25 +859,25 @@ const XiaohongshuAssistant = (function () {
             await Tools.UI.setText(content_text);
             await Tools.System.sleep(1000);
         }
-        // 添加标签
+        // Add the topic tags
         if (tags) {
             const tagList = tags.split(',');
             for (const tag of tagList) {
                 const tagText = tag.trim();
                 if (tagText) {
-                    // 在文本末尾添加话题标签
+                    // Append the topic tags at the end of the text
                     await Tools.UI.setText(` #${tagText}`);
                     await Tools.System.sleep(500);
                 }
             }
         }
-        // 添加位置信息
+        // Add the location
         if (location) {
             const locationButton = (await UINode.getCurrentPage()).findByText("添加地点");
             if (locationButton) {
                 await locationButton.click();
                 await Tools.System.sleep(2000);
-                // 搜索并选择位置
+                // Search for the location and pick it
                 await Tools.UI.setText(location);
                 await Tools.System.sleep(1000);
                 const firstLocation = (await UINode.getCurrentPage()).findByClass("TextView");
@@ -888,12 +887,12 @@ const XiaohongshuAssistant = (function () {
                 }
             }
         }
-        // 发布帖子
+        // Publish the post
         const finalPublishButton = (await UINode.getCurrentPage()).findByText("发布");
         if (finalPublishButton) {
             await finalPublishButton.click();
-            await Tools.System.sleep(5000); // 等待发布完成
-            return createResponse(true, "帖子发布成功", {
+            await Tools.System.sleep(5000); // wait for publishing to finish
+            return createResponse(true, "Post published", {
                 content_text: content_text,
                 image_paths: image_paths,
                 tags: tags,
@@ -901,13 +900,13 @@ const XiaohongshuAssistant = (function () {
             });
         }
         else {
-            return createResponse(false, "未找到最终发布按钮", {
+            return createResponse(false, "Final publish button not found", {
                 content_text: content_text
             });
         }
     }
     async function navigate_to_home(params) {
-        console.log("导航到首页");
+        console.log("Navigating to the home page");
         if (await ensureMain()) {
             const page = await UINode.getCurrentPage();
             const homeTab = page.findByText("首页");
@@ -915,14 +914,14 @@ const XiaohongshuAssistant = (function () {
                 await homeTab.click();
                 await Tools.System.sleep(1000);
             }
-            return createResponse(true, "已导航到首页");
+            return createResponse(true, "Navigated to the home page");
         }
         else {
-            return createResponse(false, "无法导航到首页");
+            return createResponse(false, "Could not navigate to the home page");
         }
     }
     async function navigate_to_profile(params) {
-        console.log("导航到个人主页");
+        console.log("Navigating to the profile page");
         if (await ensureMain()) {
             const page = await UINode.getCurrentPage();
             const profileTab = page.findByText("我") ||
@@ -930,18 +929,18 @@ const XiaohongshuAssistant = (function () {
             if (profileTab) {
                 await profileTab.click();
                 await Tools.System.sleep(2000);
-                return createResponse(true, "已导航到个人主页");
+                return createResponse(true, "Navigated to the profile page");
             }
             else {
-                return createResponse(false, "未找到个人主页标签");
+                return createResponse(false, "Profile tab not found");
             }
         }
         else {
-            return createResponse(false, "无法导航到个人主页");
+            return createResponse(false, "Could not navigate to the profile page");
         }
     }
     async function navigate_to_search(params) {
-        console.log("导航到搜索页面");
+        console.log("Navigating to the search page");
         if (await ensureMain()) {
             const page = await UINode.getCurrentPage();
             const searchTab = page.findByText("搜索") ||
@@ -949,21 +948,21 @@ const XiaohongshuAssistant = (function () {
             if (searchTab) {
                 await searchTab.click();
                 await Tools.System.sleep(1500);
-                return createResponse(true, "已导航到搜索页面");
+                return createResponse(true, "Navigated to the search page");
             }
             else {
-                // 尝试点击顶部搜索区域
+                // Try tapping the search area at the top
                 await Tools.UI.tap(540, 200);
                 await Tools.System.sleep(1500);
-                return createResponse(true, "已打开搜索页面");
+                return createResponse(true, "Search page opened");
             }
         }
         else {
-            return createResponse(false, "无法导航到搜索页面");
+            return createResponse(false, "Could not navigate to the search page");
         }
     }
     async function navigate_to_publish(params) {
-        console.log("导航到发布页面");
+        console.log("Navigating to the publish page");
         if (await ensureMain()) {
             const page = await UINode.getCurrentPage();
             const publishTab = page.findByText("发布") ||
@@ -971,25 +970,25 @@ const XiaohongshuAssistant = (function () {
             if (publishTab) {
                 await publishTab.click();
                 await Tools.System.sleep(2000);
-                return createResponse(true, "已导航到发布页面");
+                return createResponse(true, "Navigated to the publish page");
             }
             else {
-                return createResponse(false, "未找到发布按钮");
+                return createResponse(false, "Publish button not found");
             }
         }
         else {
-            return createResponse(false, "无法导航到发布页面");
+            return createResponse(false, "Could not navigate to the publish page");
         }
     }
     async function back_to_feed(params) {
-        console.log("从帖子详情页返回到信息流");
+        console.log("Returning from the post detail page to the feed");
         if (await isInPostDetail()) {
             await Tools.UI.pressKey("KEYCODE_BACK");
             await Tools.System.sleep(2000);
-            return createResponse(true, "已返回到信息流列表");
+            return createResponse(true, "Back on the feed list");
         }
         else {
-            return createResponse(true, "当前不在帖子详情页，无需返回");
+            return createResponse(true, "Not on a post detail page, nothing to go back from");
         }
     }
     async function wrapToolExecution(func, params) {
@@ -999,32 +998,32 @@ const XiaohongshuAssistant = (function () {
                 complete(result);
             }
             else {
-                complete({ success: true, message: "操作成功完成但无返回数据。" });
+                complete({ success: true, message: "The operation completed without returning data." });
             }
         }
         catch (error) {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `工具执行时发生意外错误: ${error instanceof Error ? error.message : String(error)}`,
+                message: `Unexpected error while running the tool: ${error instanceof Error ? error.message : String(error)}`,
             });
         }
     }
     async function main(params) {
-        console.log("=== 小红书智能助手测试 ===");
-        console.log("测试搜索功能...");
-        // let res = await search_content({ keyword: "美食" });
+        console.log("=== Xiaohongshu assistant self-test ===");
+        console.log("Testing the search...");
+        // let res = await search_content({ keyword: "food" });
         // console.log(JSON.stringify(res, null, 2));
         // if (res.success && (res.result_count as number) > 0) {
-        //     console.log("测试查看帖子功能...");
+        //     console.log("Testing the post viewer...");
         //     let view_res = await view_post({ post_index: 10 });
         //     console.log(JSON.stringify(view_res, null, 2));
         // } else {
-        //     console.log("搜索无结果，跳过查看帖子测试。");
+        //     console.log("The search returned nothing, skipping the post viewer test.");
         // }
         console.log(JSON.stringify(await get_post_info({}), null, 2));
     }
-    // 导出所有工具
+    // Export every tool
     return {
         browse_home_feed: async (params) => await wrapToolExecution(browse_home_feed, params),
         search_content: async (params) => await wrapToolExecution(search_content, params),
@@ -1044,7 +1043,7 @@ const XiaohongshuAssistant = (function () {
         main: async (params) => await wrapToolExecution(main, params),
     };
 })();
-// 逐个导出，以便在外部调用
+// Exported one by one so they can be called from outside
 exports.browse_home_feed = XiaohongshuAssistant.browse_home_feed;
 exports.search_content = XiaohongshuAssistant.search_content;
 exports.view_post = XiaohongshuAssistant.view_post;

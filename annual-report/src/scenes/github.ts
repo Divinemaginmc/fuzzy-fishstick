@@ -29,7 +29,7 @@ export function githubScene(project: ProjectReport, user: UserReport, github: Gi
     id: 'github',
     surface: 'paper',
     build(ctx) {
-      const frame = sceneFrame(ctx, { kicker, title: `@${login}，\n你和 Operit 的{{缘分}}`, seed: 4001 });
+      const frame = sceneFrame(ctx, { kicker, title: `@${login}，\n你和 Vexia 的{{缘分}}`, seed: 4001 });
       const list = el('div', 'bond-list');
       const items: Item[] = [];
       const finishOne = (item: Item) => {
@@ -86,7 +86,7 @@ export function githubScene(project: ProjectReport, user: UserReport, github: Gi
         const badge = el('div', 'bond-card tappable');
         const badgeArt = svgRoot(64, 64, 'bond-icon');
         badgeArt.append(star(32, 32, 24, 'lavender', 4010, false));
-        const badgeBody = el('div', 'bond-body', [el('span', 'bond-title', ['你也写过 Operit 的代码？']), el('span', 'caption', ['点一下盖个章'])]);
+        const badgeBody = el('div', 'bond-body', [el('span', 'bond-title', ['你也写过 Vexia 的代码？']), el('span', 'caption', ['点一下盖个章'])]);
         badge.append(badgeArt, badgeBody);
         const badgeItem: Item = { root: badge, done: false };
         items.push(badgeItem);
@@ -94,7 +94,7 @@ export function githubScene(project: ProjectReport, user: UserReport, github: Gi
           if (badgeItem.done) return;
           ctx.haptic('heavy');
           badgeArt.replaceChildren(star(32, 32, 24, 'lavender', 4011, true));
-          badgeBody.replaceChildren(el('span', 'bond-title', [`今年的 ${project.contributors.total} 位贡献者里，有你`]), el('span', 'caption', ['谢谢你让 Operit 变得更好']));
+          badgeBody.replaceChildren(el('span', 'bond-title', [`今年的 ${project.contributors.total} 位贡献者里，有你`]), el('span', 'caption', ['谢谢你让 Vexia 变得更好']));
           void play(badge, [{ transform: 'scale(1.08) rotate(-2deg)' }, { transform: 'scale(1) rotate(0)' }], { duration: 420, easing: EASE.outBack });
           finishOne(badgeItem);
         }, { once: true });

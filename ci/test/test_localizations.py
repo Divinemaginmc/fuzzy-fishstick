@@ -23,7 +23,7 @@ def entry(name: str, text: str) -> ResourceEntry:
 
 
 def strings_path(locale: str) -> str:
-    if locale == "zh":
+    if locale == "en":
         return "app/src/main/res/values/strings.xml"
     parts = locale.split("-")
     if len(parts) == 1:
@@ -40,7 +40,7 @@ def strings_path(locale: str) -> str:
 
 def snapshot(entries: dict[str, dict[str, ResourceEntry]]) -> Snapshot:
     files = {locale: strings_path(locale) for locale in entries}
-    tags = {"zh" if locale == "zh" else locale for locale in entries}
+    tags = set(entries)
     blobs = {path: repr(entries[locale]).encode() for locale, path in files.items()}
     blobs["app/src/main/res/xml/locales_config.xml"] = repr(tags).encode()
     return Snapshot(
@@ -61,8 +61,8 @@ class LocalizationAttributionTest(unittest.TestCase):
     def test_existing_other_locale_mismatch_does_not_block_new_locale(self) -> None:
         base = snapshot(
             {
-                "zh": {"welcome": entry("welcome", "Hello %1$s")},
-                "en": {"welcome": entry("welcome", "Hello")},
+                "en": {"welcome": entry("welcome", "Hello %1$s")},
+                "ja": {"welcome": entry("welcome", "Hello")},
             }
         )
         candidate = snapshot(
@@ -80,20 +80,20 @@ class LocalizationAttributionTest(unittest.TestCase):
     def test_source_change_rechecks_existing_translations(self) -> None:
         base = snapshot(
             {
-                "zh": {"welcome": entry("welcome", "Hello")},
                 "en": {"welcome": entry("welcome", "Hello")},
+                "ja": {"welcome": entry("welcome", "Hello")},
             }
         )
         candidate = snapshot(
             {
-                "zh": {"welcome": entry("welcome", "Hello %1$s")},
-                "en": {"welcome": entry("welcome", "Hello")},
+                "en": {"welcome": entry("welcome", "Hello %1$s")},
+                "ja": {"welcome": entry("welcome", "Hello")},
             }
         )
 
         blocking, _ = select_blocking_issues(base, candidate)
 
-        self.assertEqual([issue.locale for issue in blocking], ["en"])
+        self.assertEqual([issue.locale for issue in blocking], ["ja"])
 
     def test_array_placeholders_are_compared_by_index(self) -> None:
         source = ResourceEntry(
@@ -116,11 +116,11 @@ class LocalizationAttributionTest(unittest.TestCase):
     def test_one_key_does_not_promote_other_errors_in_same_locale(self) -> None:
         base = snapshot(
             {
-                "zh": {
+                "en": {
                     "first": entry("first", "First %1$s"),
                     "second": entry("second", "Second %1$s"),
                 },
-                "en": {
+                "ja": {
                     "first": entry("first", "First"),
                     "second": entry("second", "Second"),
                 },
@@ -128,8 +128,8 @@ class LocalizationAttributionTest(unittest.TestCase):
         )
         candidate = snapshot(
             {
-                "zh": base.entries["zh"],
-                "en": {
+                "en": base.entries["en"],
+                "ja": {
                     "first": entry("first", "First %1$s"),
                     "second": entry("second", "Second"),
                 },
@@ -142,7 +142,7 @@ class LocalizationAttributionTest(unittest.TestCase):
         self.assertEqual(existing_count, 1)
 
     def test_changed_locale_config_blocks_the_remaining_parse_error(self) -> None:
-        base = snapshot({"zh": {"welcome": entry("welcome", "Hello")}})
+        base = snapshot({"en": {"welcome": entry("welcome", "Hello")}})
         candidate = snapshot(base.entries)
         base.config_error = "invalid locale config: duplicate locale entries"
         candidate.config_error = base.config_error
@@ -156,14 +156,14 @@ class LocalizationAttributionTest(unittest.TestCase):
     def test_combined_locale_qualifier_is_checked_independently(self) -> None:
         base = snapshot(
             {
-                "zh": {"welcome": entry("welcome", "Hello %1$s")},
                 "en": {"welcome": entry("welcome", "Hello %1$s")},
+                "ja": {"welcome": entry("welcome", "Hello %1$s")},
             }
         )
         candidate = snapshot(base.entries)
-        variant_path = "app/src/main/res/values-en-night/strings.xml"
+        variant_path = "app/src/main/res/values-ja-night/strings.xml"
         candidate.localized_files[variant_path] = (
-            "en",
+            "ja",
             {"welcome": entry("welcome", "Hello")},
         )
         candidate.localized_duplicates[variant_path] = set()
@@ -172,7 +172,7 @@ class LocalizationAttributionTest(unittest.TestCase):
         blocking, _ = select_blocking_issues(base, candidate)
 
         self.assertEqual([issue.path for issue in blocking], [variant_path])
-        self.assertEqual(locale_from_path(variant_path), "en")
+        self.assertEqual(locale_from_path(variant_path), "ja")
 
     def test_android_locale_qualifier_forms_are_normalized(self) -> None:
         self.assertEqual(

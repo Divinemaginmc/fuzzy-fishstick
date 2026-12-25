@@ -260,9 +260,9 @@ await Tools.UI.clickElement({
 
 - `examples/types/ui.d.ts`
 - `examples/types/results.d.ts`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsTools.kt`
 - `app/src/main/assets/js/UINode.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/ToolRegistration.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardUITools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/accessbility/AccessibilityUITools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/ToolRegistration.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardUITools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/accessbility/AccessibilityUITools.kt`
 - `docs/doc-src/toolpkg_developer_documentation/04_modules/results.md`

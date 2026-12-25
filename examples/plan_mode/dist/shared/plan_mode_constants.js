@@ -16,5 +16,5 @@ exports.PLANASK_XML_TAG = "planask";
 exports.SUBPACKAGE_ID = "plan_mode_tools";
 exports.GET_PLAN_TOOL_NAME = "get_plan";
 exports.COMPLETE_PLAN_TOOL_NAME = "complete_plan";
-exports.PLAN_FILE_DIRECTORY_NAME = ".operit";
+exports.PLAN_FILE_DIRECTORY_NAME = ".vexia";
 exports.PLAN_FILE_NAME = "planmode.md";

@@ -2,21 +2,21 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project("dragonbones_native")
 
-include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/operit_git_source.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/vexia_git_source.cmake")
 
 # The module relocation removed ignored vendored sources, so clean builds must
 # populate the same runtime snapshot through the repository's archive helper.
-operit_prepare_git_source(
-    OPERIT_DRAGONBONES_CPP_SOURCE_DIR
-    OPERIT_DRAGONBONES_CPP_BINARY_DIR
+vexia_prepare_git_source(
+    VEXIA_DRAGONBONES_CPP_SOURCE_DIR
+    VEXIA_DRAGONBONES_CPP_BINARY_DIR
     dragonbones_cpp
     "https://github.com/DragonBones/DragonBonesCPP.git"
     "f696143045e07b7c4c4590bdd95534e9e8074b37"
 )
 
-set(DRAGONBONES_RUNTIME_ROOT "${OPERIT_DRAGONBONES_CPP_SOURCE_DIR}/DragonBones/src")
-set(DRAGONBONES_RAPIDJSON_ROOT "${OPERIT_DRAGONBONES_CPP_SOURCE_DIR}/3rdParty")
-set(DRAGONBONES_ANDROID_CPP_ROOT "${OPERIT_DRAGONBONES_CPP_SOURCE_DIR}/AndroidCompose/src/dragonBones/cpp")
+set(DRAGONBONES_RUNTIME_ROOT "${VEXIA_DRAGONBONES_CPP_SOURCE_DIR}/DragonBones/src")
+set(DRAGONBONES_RAPIDJSON_ROOT "${VEXIA_DRAGONBONES_CPP_SOURCE_DIR}/3rdParty")
+set(DRAGONBONES_ANDROID_CPP_ROOT "${VEXIA_DRAGONBONES_CPP_SOURCE_DIR}/AndroidCompose/src/dragonBones/cpp")
 
 # Gather all C++ source files from the dragonbones library
 file(GLOB_RECURSE DRAGONBONES_SOURCES

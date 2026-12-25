@@ -14,10 +14,10 @@ from pathlib import Path, PurePosixPath
 MANIFEST_FILENAMES = ("manifest.hjson", "manifest.json")
 SYNCABLE_SUFFIXES = {".js", ".toolpkg"}
 SYNC_MODES = ("normal", "test")
-DEBUG_APP_PACKAGE = "com.ai.assistance.operit.debug"
-RELEASE_APP_PACKAGE = "com.ai.assistance.operit"
+DEBUG_APP_PACKAGE = "com.ai.assistance.vexia.debug"
+RELEASE_APP_PACKAGE = "com.ai.assistance.vexia"
 SUPPORTED_APP_PACKAGES = (DEBUG_APP_PACKAGE, RELEASE_APP_PACKAGE)
-APP_PACKAGE_ENV = "OPERIT_APP_PACKAGE"
+APP_PACKAGE_ENV = "VEXIA_APP_PACKAGE"
 HOT_RELOAD_STATE_FILE = ".sync_example_packages_hot_reload_state.json"
 LOCAL_SYNC_STATE_FILE = ".sync_example_packages_local_state.json"
 
@@ -616,17 +616,17 @@ def _resolve_app_package(device_serial: str, requested_package: str | None) -> s
             raise ValueError(
                 f"Application package is not installed on {device_serial}: {configured_package}"
             )
-        print(f"Using Operit application package: {configured_package}")
+        print(f"Using Vexia application package: {configured_package}")
         return configured_package
 
     for app_package in SUPPORTED_APP_PACKAGES:
         if _is_app_package_installed(device_serial, app_package):
-            print(f"Using Operit application package: {app_package}")
+            print(f"Using Vexia application package: {app_package}")
             return app_package
 
     supported = ", ".join(SUPPORTED_APP_PACKAGES)
     raise ValueError(
-        f"Neither supported Operit application package is installed on {device_serial}: {supported}"
+        f"Neither supported Vexia application package is installed on {device_serial}: {supported}"
     )
 
 
@@ -930,9 +930,9 @@ def main() -> int:
         dest="app_package",
         default=None,
         help=(
-            "Operit applicationId for post-sync hot reload. Supports "
-            "com.ai.assistance.operit.debug and com.ai.assistance.operit; defaults to "
-            "OPERIT_APP_PACKAGE or automatic Debug-first detection."
+            "Vexia applicationId for post-sync hot reload. Supports "
+            "com.ai.assistance.vexia.debug and com.ai.assistance.vexia; defaults to "
+            "VEXIA_APP_PACKAGE or automatic Debug-first detection."
         ),
     )
     parser.add_argument(

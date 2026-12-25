@@ -5,7 +5,7 @@ status: complete
 
 # ToolPkg 快速开始
 
-以下最小包注册一个聊天输入 Hook。示例只依赖 Operit 注入的 `ToolPkg` 和 `ChatInputHookEvent` 类型，不包含通用 JavaScript 教程。
+以下最小包注册一个聊天输入 Hook。示例只依赖 Vexia 注入的 `ToolPkg` 和 `ChatInputHookEvent` 类型，不包含通用 JavaScript 教程。
 
 ## 文件布局
 

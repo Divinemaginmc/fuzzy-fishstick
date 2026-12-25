@@ -254,6 +254,6 @@ interface RuntimeStreamInfo {
 - `examples/types/results.d.ts`
 - `examples/types/tool-types.d.ts`
 - `app/src/main/assets/packages/ffmpeg.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardFFmpegTool.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/ToolResultDataClasses.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardFFmpegTool.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/ToolResultDataClasses.kt`

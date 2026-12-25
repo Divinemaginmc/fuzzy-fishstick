@@ -23,6 +23,6 @@ status: done
 
 ## Scope
 
-- `OperitApplication`
+- `VexiaApplication`
 - `AndroidPermissionPreferences`
 - Focused documentation for the startup contract

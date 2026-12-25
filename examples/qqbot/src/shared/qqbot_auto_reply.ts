@@ -35,7 +35,7 @@ import {
 } from "./qqbot_service";
 import { buildSendMessageBody, fetchAccessToken, openApiRequest } from "./qqbot_openapi";
 
-const WaifuMessageProcessor = Java.com.ai.assistance.operit.util.WaifuMessageProcessor;
+const WaifuMessageProcessor = Java.com.ai.assistance.vexia.util.WaifuMessageProcessor;
 
 const DEFAULT_ASSISTANT_INSTRUCTION = "";
 
@@ -357,9 +357,9 @@ function buildConversationKey(event: AutoReplyEvent): string {
 function buildChatTitle(event: AutoReplyEvent): string {
     const scene = asText(event.scene).trim().toLowerCase();
     if (scene === "group") {
-        return `[QQ][群] ${firstNonBlank(asText(event.groupOpenId), "unknown")}`;
+        return `[QQ][group] ${firstNonBlank(asText(event.groupOpenId), "unknown")}`;
     }
-    return `[QQ][私聊] ${firstNonBlank(asText(event.userOpenId), "unknown")}`;
+    return `[QQ][DM] ${firstNonBlank(asText(event.userOpenId), "unknown")}`;
 }
 
 function escapeXml(value: string): string {
@@ -484,7 +484,7 @@ async function ensureQQBotAttachmentDirAsync(event: AutoReplyEvent): Promise<str
         firstNonBlank(asText(event.eventId).trim(), asText(event.messageId).trim(), hashText(asText(event.timestamp))),
         "event"
     );
-    const baseDir = `${OPERIT_CLEAN_ON_EXIT_DIR}/qqbot/${eventDirName}`;
+    const baseDir = `${VEXIA_CLEAN_ON_EXIT_DIR}/qqbot/${eventDirName}`;
     await Tools.Files.mkdir(baseDir, true, "android");
     await Tools.Files.write(`${baseDir}/.nomedia`, "", false, "android");
     return baseDir;
@@ -524,7 +524,7 @@ async function materializeQQInboundAttachmentsAsync(event: AutoReplyEvent): Prom
 
 function buildInboundChatContextAttachment(config: AutoReplyConfig, event: AutoReplyEvent): string {
     const scene = asText(event.scene).trim().toLowerCase();
-    const sceneLabel = scene === "group" ? "QQ群消息" : scene === "c2c" ? "QQ私聊消息" : "QQ消息";
+    const sceneLabel = scene === "group" ? "QQ group message" : scene === "c2c" ? "QQ direct message" : "QQ message";
     const contentLines = [
         `scene: ${scene || "unknown"}`,
         `sceneLabel: ${sceneLabel}`,

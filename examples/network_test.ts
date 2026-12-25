@@ -4,25 +4,24 @@ METADATA
     "name": "network_test",
 
     "display_name": {
-        "zh": "网络测试",
         "en": "Network Test"
     },
     "category": "Network",
-    "description": { "zh": "网络测试工具集合，提供基于OkHttp3的网络请求功能，包括GET、POST、PUT、DELETE请求方法，以及请求超时设置、重定向控制和拦截器管理。支持多种数据格式，便于测试API接口和网络连接性能。", "en": "Network testing tools based on OkHttp3. Provides GET/POST/PUT/DELETE requests, timeout settings, redirect control, and interceptor management. Supports multiple data formats for API testing and connectivity diagnostics." },
+    "description": { "en": "Network testing tools based on OkHttp3. Provides GET/POST/PUT/DELETE requests, timeout settings, redirect control, and interceptor management. Supports multiple data formats for API testing and connectivity diagnostics." },
     "tools": [
         {
             "name": "http_get",
-            "description": { "zh": "发送HTTP GET请求", "en": "Send an HTTP GET request." },
+            "description": { "en": "Send an HTTP GET request." },
             "parameters": [
                 {
                     "name": "url",
-                    "description": { "zh": "请求URL", "en": "Request URL." },
+                    "description": { "en": "Request URL." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "headers",
-                    "description": { "zh": "请求头", "en": "Request headers." },
+                    "description": { "en": "Request headers." },
                     "type": "object",
                     "required": false
                 }
@@ -30,29 +29,29 @@ METADATA
         },
         {
             "name": "http_post",
-            "description": { "zh": "发送HTTP POST请求", "en": "Send an HTTP POST request." },
+            "description": { "en": "Send an HTTP POST request." },
             "parameters": [
                 {
                     "name": "url",
-                    "description": { "zh": "请求URL", "en": "Request URL." },
+                    "description": { "en": "Request URL." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "body",
-                    "description": { "zh": "请求体", "en": "Request body." },
+                    "description": { "en": "Request body." },
                     "type": "object",
                     "required": true
                 },
                 {
                     "name": "headers",
-                    "description": { "zh": "请求头", "en": "Request headers." },
+                    "description": { "en": "Request headers." },
                     "type": "object",
                     "required": false
                 },
                 {
                     "name": "body_type",
-                    "description": { "zh": "请求体类型，支持'text'、'json'、'form'、'multipart'", "en": "Body type: 'text', 'json', 'form', or 'multipart'." },
+                    "description": { "en": "Body type: 'text', 'json', 'form', or 'multipart'." },
                     "type": "string",
                     "required": false
                 }
@@ -60,29 +59,29 @@ METADATA
         },
         {
             "name": "http_put",
-            "description": { "zh": "发送HTTP PUT请求", "en": "Send an HTTP PUT request." },
+            "description": { "en": "Send an HTTP PUT request." },
             "parameters": [
                 {
                     "name": "url",
-                    "description": { "zh": "请求URL", "en": "Request URL." },
+                    "description": { "en": "Request URL." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "body",
-                    "description": { "zh": "请求体", "en": "Request body." },
+                    "description": { "en": "Request body." },
                     "type": "object",
                     "required": true
                 },
                 {
                     "name": "headers",
-                    "description": { "zh": "请求头", "en": "Request headers." },
+                    "description": { "en": "Request headers." },
                     "type": "object",
                     "required": false
                 },
                 {
                     "name": "body_type",
-                    "description": { "zh": "请求体类型，支持'text'、'json'、'form'、'multipart'", "en": "Body type: 'text', 'json', 'form', or 'multipart'." },
+                    "description": { "en": "Body type: 'text', 'json', 'form', or 'multipart'." },
                     "type": "string",
                     "required": false
                 }
@@ -90,17 +89,17 @@ METADATA
         },
         {
             "name": "http_delete",
-            "description": { "zh": "发送HTTP DELETE请求", "en": "Send an HTTP DELETE request." },
+            "description": { "en": "Send an HTTP DELETE request." },
             "parameters": [
                 {
                     "name": "url",
-                    "description": { "zh": "请求URL", "en": "Request URL." },
+                    "description": { "en": "Request URL." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "headers",
-                    "description": { "zh": "请求头", "en": "Request headers." },
+                    "description": { "en": "Request headers." },
                     "type": "object",
                     "required": false
                 }
@@ -108,35 +107,35 @@ METADATA
         },
         {
             "name": "config_client",
-            "description": { "zh": "配置HTTP客户端", "en": "Configure the HTTP client." },
+            "description": { "en": "Configure the HTTP client." },
             "parameters": [
                 {
                     "name": "connect_timeout",
-                    "description": { "zh": "连接超时时间(毫秒)", "en": "Connection timeout (milliseconds)." },
+                    "description": { "en": "Connection timeout (milliseconds)." },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "read_timeout",
-                    "description": { "zh": "读取超时时间(毫秒)", "en": "Read timeout (milliseconds)." },
+                    "description": { "en": "Read timeout (milliseconds)." },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "write_timeout",
-                    "description": { "zh": "写入超时时间(毫秒)", "en": "Write timeout (milliseconds)." },
+                    "description": { "en": "Write timeout (milliseconds)." },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "follow_redirects",
-                    "description": { "zh": "是否跟随重定向", "en": "Whether to follow redirects." },
+                    "description": { "en": "Whether to follow redirects." },
                     "type": "boolean",
                     "required": false
                 },
                 {
                     "name": "retry_on_failure",
-                    "description": { "zh": "是否在连接失败时重试", "en": "Whether to retry on connection failure." },
+                    "description": { "en": "Whether to retry on connection failure." },
                     "type": "boolean",
                     "required": false
                 }
@@ -144,17 +143,17 @@ METADATA
         },
         {
             "name": "ping_test",
-            "description": { "zh": "测试与指定URL的网络连接", "en": "Test network connectivity to a specified URL." },
+            "description": { "en": "Test network connectivity to a specified URL." },
             "parameters": [
                 {
                     "name": "url",
-                    "description": { "zh": "要测试的URL", "en": "URL to test." },
+                    "description": { "en": "URL to test." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "count",
-                    "description": { "zh": "测试次数", "en": "Number of test attempts." },
+                    "description": { "en": "Number of test attempts." },
                     "type": "number",
                     "required": false
                 }
@@ -162,17 +161,17 @@ METADATA
         },
         {
             "name": "test_all",
-            "description": { "zh": "运行所有网络测试", "en": "Run all network tests." },
+            "description": { "en": "Run all network tests." },
             "parameters": []
         }
     ]
 }*/
 
 const networkTest = (function () {
-    // 默认客户端
+    // Default client
     let defaultClient = OkHttp.newClient();
 
-    // 客户端配置
+    // Client configuration
     let clientConfig: OkHttpConfig = {
         timeouts: {
             connect: 10000,
@@ -185,8 +184,8 @@ const networkTest = (function () {
     };
 
     /**
-     * 配置HTTP客户端
-     * @param params - 配置参数
+     * Configure the HTTP client
+     * @param params - configuration parameters
      */
     async function config_client(params: {
         connect_timeout?: number,
@@ -196,7 +195,7 @@ const networkTest = (function () {
         retry_on_failure?: boolean
     }): Promise<any> {
         try {
-            // 更新配置
+            // Update the configuration
             if (params.connect_timeout !== undefined) {
                 clientConfig.timeouts.connect = params.connect_timeout;
             }
@@ -213,7 +212,7 @@ const networkTest = (function () {
                 clientConfig.retryOnConnectionFailure = params.retry_on_failure;
             }
 
-            // 创建新客户端
+            // Create a new client
             const builder = OkHttp.newBuilder()
                 .connectTimeout(clientConfig.timeouts.connect)
                 .readTimeout(clientConfig.timeouts.read)
@@ -221,74 +220,74 @@ const networkTest = (function () {
                 .followRedirects(clientConfig.followRedirects)
                 .retryOnConnectionFailure(clientConfig.retryOnConnectionFailure);
 
-            // 添加拦截器
+            // Add the interceptors
             if (clientConfig.interceptors.length > 0) {
                 for (const interceptor of clientConfig.interceptors) {
                     builder.addInterceptor(interceptor);
                 }
             }
 
-            // 构建客户端
+            // Build the client
             defaultClient = builder.build();
 
             return {
                 success: true,
-                message: "HTTP客户端配置已更新",
+                message: "HTTP client configuration updated",
                 config: {
                     ...clientConfig
                 }
             };
         } catch (error) {
-            throw new Error(`配置HTTP客户端失败: ${error.message}`);
+            throw new Error(`Failed to configure the HTTP client: ${error.message}`);
         }
     }
 
     /**
-     * 发送HTTP GET请求
-     * @param params - 请求参数
+     * Send an HTTP GET request
+     * @param params - request parameters
      */
     async function http_get(params: { url: string, headers?: Record<string, string> }): Promise<any> {
         try {
             if (!params.url) {
-                throw new Error("URL不能为空");
+                throw new Error("The URL must not be empty");
             }
 
-            console.log(`发送GET请求: ${params.url}`);
-            console.log(`请求头: ${JSON.stringify(params.headers || {})}`);
+            console.log(`Sending the GET request: ${params.url}`);
+            console.log(`Headers: ${JSON.stringify(params.headers || {})}`);
 
-            // 准备请求
+            // Prepare the request
             const request = defaultClient.newRequest()
                 .url(params.url)
                 .method('GET');
 
-            // 添加请求头
+            // Add the headers
             if (params.headers) {
                 request.headers(params.headers);
             }
 
-            // 执行请求
+            // Run the request
             const response = await request.build().execute();
 
-            // 返回结果
+            // Return the result
             const result = await formatResponse(response);
 
-            // 额外输出重要的响应信息
-            console.log(`\n🟢 GET请求完成: ${params.url}`);
-            console.log(`🟢 状态码: ${result.status_code} ${result.status_message}`);
+            // Print the important response details as well
+            console.log(`\n🟢 GET request finished: ${params.url}`);
+            console.log(`🟢 Status: ${result.status_code} ${result.status_message}`);
             if (result.json) {
-                console.log(`🟢 返回数据类型: ${Array.isArray(result.json) ? '数组' : (typeof result.json === 'object' ? '对象' : typeof result.json)}`);
+                console.log(`🟢 Response data type: ${Array.isArray(result.json) ? 'array' : (typeof result.json === 'object' ? 'object' : typeof result.json)}`);
             }
-            console.log(`🟢 响应大小: ${result.content_length} 字节\n`);
+            console.log(`🟢 Response size: ${result.content_length} bytes\n`);
 
             return result;
         } catch (error) {
-            throw new Error(`GET请求失败: ${error.message}`);
+            throw new Error(`GET request failed: ${error.message}`);
         }
     }
 
     /**
-     * 发送HTTP POST请求
-     * @param params - 请求参数
+     * Send an HTTP POST request
+     * @param params - request parameters
      */
     async function http_post(params: {
         url: string,
@@ -298,42 +297,42 @@ const networkTest = (function () {
     }): Promise<any> {
         try {
             if (!params.url) {
-                throw new Error("URL不能为空");
+                throw new Error("The URL must not be empty");
             }
 
             if (params.body === undefined) {
-                throw new Error("请求体不能为空");
+                throw new Error("The request body must not be empty");
             }
 
-            console.log(`发送POST请求: ${params.url}`);
+            console.log(`Sending the POST request: ${params.url}`);
 
-            // 准备请求
+            // Prepare the request
             const request = defaultClient.newRequest()
                 .url(params.url)
                 .method('POST');
 
-            // 添加请求头
+            // Add the headers
             if (params.headers) {
                 request.headers(params.headers);
             }
 
-            // 添加请求体
+            // Add the body
             const bodyType = params.body_type || 'json';
             request.body(params.body, bodyType);
 
-            // 执行请求
+            // Run the request
             const response = await request.build().execute();
 
-            // 返回结果
+            // Return the result
             return await formatResponse(response);
         } catch (error) {
-            throw new Error(`POST请求失败: ${error.message}`);
+            throw new Error(`POST request failed: ${error.message}`);
         }
     }
 
     /**
-     * 发送HTTP PUT请求
-     * @param params - 请求参数
+     * Send an HTTP PUT request
+     * @param params - request parameters
      */
     async function http_put(params: {
         url: string,
@@ -343,129 +342,129 @@ const networkTest = (function () {
     }): Promise<any> {
         try {
             if (!params.url) {
-                throw new Error("URL不能为空");
+                throw new Error("The URL must not be empty");
             }
 
             if (params.body === undefined) {
-                throw new Error("请求体不能为空");
+                throw new Error("The request body must not be empty");
             }
 
-            console.log(`发送PUT请求: ${params.url}`);
+            console.log(`Sending the PUT request: ${params.url}`);
 
-            // 准备请求
+            // Prepare the request
             const request = defaultClient.newRequest()
                 .url(params.url)
                 .method('PUT');
 
-            // 添加请求头
+            // Add the headers
             if (params.headers) {
                 request.headers(params.headers);
             }
 
-            // 添加请求体
+            // Add the body
             const bodyType = params.body_type || 'json';
             request.body(params.body, bodyType);
 
-            // 执行请求
+            // Run the request
             const response = await request.build().execute();
 
-            // 返回结果
+            // Return the result
             return await formatResponse(response);
         } catch (error) {
-            throw new Error(`PUT请求失败: ${error.message}`);
+            throw new Error(`PUT request failed: ${error.message}`);
         }
     }
 
     /**
-     * 发送HTTP DELETE请求
-     * @param params - 请求参数
+     * Send an HTTP DELETE request
+     * @param params - request parameters
      */
     async function http_delete(params: { url: string, headers?: Record<string, string> }): Promise<any> {
         try {
             if (!params.url) {
-                throw new Error("URL不能为空");
+                throw new Error("The URL must not be empty");
             }
 
-            console.log(`发送DELETE请求: ${params.url}`);
+            console.log(`Sending the DELETE request: ${params.url}`);
 
-            // 准备请求
+            // Prepare the request
             const request = defaultClient.newRequest()
                 .url(params.url)
                 .method('DELETE');
 
-            // 添加请求头
+            // Add the headers
             if (params.headers) {
                 request.headers(params.headers);
             }
 
-            // 执行请求
+            // Run the request
             const response = await request.build().execute();
 
-            // 返回结果
+            // Return the result
             return await formatResponse(response);
         } catch (error) {
-            throw new Error(`DELETE请求失败: ${error.message}`);
+            throw new Error(`DELETE request failed: ${error.message}`);
         }
     }
 
     /**
-     * 格式化响应结果
-     * @param response - OkHttp响应
+     * Format the response
+     * @param response - the OkHttp response
      */
     async function formatResponse(response: OkHttpResponse): Promise<any> {
         try {
             let responseBody = '';
             let jsonData: any = undefined;
 
-            // 获取响应文本
+            // Read the response text
             responseBody = response.content;
-            console.log(`\n===== 响应内容开始 =====`);
-            console.log(`状态码: ${response.statusCode} ${response.statusMessage}`);
-            console.log(`内容类型: ${response.contentType || '未知'}`);
+            console.log(`\n===== Response body starts =====`);
+            console.log(`Status: ${response.statusCode} ${response.statusMessage}`);
+            console.log(`Content type: ${response.contentType || 'unknown'}`);
 
-            // 如果响应体不太长，完整显示
+            // Print the whole body when it is short enough
             if (responseBody && responseBody.length < 1000) {
-                console.log(`响应体:\n${responseBody}`);
+                console.log(`Response body:\n${responseBody}`);
             } else if (responseBody) {
-                console.log(`响应体(截断):\n${responseBody.substring(0, 500)}...`);
-                console.log(`[完整长度: ${responseBody.length} 字符]`);
+                console.log(`Response body (truncated):\n${responseBody.substring(0, 500)}...`);
+                console.log(`[full length: ${responseBody.length} chars]`);
             } else {
-                console.log(`响应体为空`);
+                console.log(`The response body is empty`);
             }
 
-            // 尝试解析JSON
+            // Try to parse the JSON
             if (response.contentType && response.contentType.includes('application/json')) {
                 try {
                     jsonData = response.json();
                     if (jsonData) {
                         if (Array.isArray(jsonData)) {
-                            console.log(`- 数组数据, 长度: ${(jsonData as any[]).length}`);
+                            console.log(`- array data, length: ${(jsonData as any[]).length}`);
                             if ((jsonData as any[]).length > 0) {
-                                console.log(`- 第一项样本: ${JSON.stringify(jsonData[0]).substring(0, 100)}${JSON.stringify(jsonData[0]).length > 100 ? '...' : ''}`);
+                                console.log(`- first item sample: ${JSON.stringify(jsonData[0]).substring(0, 100)}${JSON.stringify(jsonData[0]).length > 100 ? '...' : ''}`);
                             }
                         } else if (typeof jsonData === 'object') {
                             const keys = Object.keys(jsonData);
-                            console.log(`- 对象数据, 字段数: ${keys.length}`);
-                            console.log(`- 字段列表: ${keys.slice(0, 5).join(', ')}${keys.length > 5 ? '...' : ''}`);
-                            // 输出一个示例值
+                            console.log(`- object data, ${keys.length} fields`);
+                            console.log(`- field list: ${keys.slice(0, 5).join(', ')}${keys.length > 5 ? '...' : ''}`);
+                            // Print one sample value
                             if (keys.length > 0) {
                                 const sampleKey = keys[0];
                                 const sampleValue = JSON.stringify(jsonData[sampleKey]);
-                                console.log(`- 示例 "${sampleKey}": ${sampleValue.substring(0, 60)}${sampleValue.length > 60 ? '...' : ''}`);
+                                console.log(`- sample "${sampleKey}": ${sampleValue.substring(0, 60)}${sampleValue.length > 60 ? '...' : ''}`);
                             }
 
-                            // 输出完整的JSON格式化数据
-                            console.log(`\nJSON完整数据:`);
+                            // Print the whole formatted JSON
+                            console.log(`\nFull JSON:`);
                             console.log(JSON.stringify(jsonData, undefined, 2));
                         } else {
-                            console.log(`- 基本类型数据: ${JSON.stringify(jsonData).substring(0, 100)}`);
+                            console.log(`- primitive value: ${JSON.stringify(jsonData).substring(0, 100)}`);
                         }
                     }
                 } catch (e) {
-                    console.warn("响应内容不是有效的JSON格式");
+                    console.warn("The response is not valid JSON");
                 }
             }
-            console.log(`===== 响应内容结束 =====\n`);
+            console.log(`===== Response body ends =====\n`);
 
             return {
                 success: response.isSuccessful(),
@@ -481,22 +480,22 @@ const networkTest = (function () {
                 }
             };
         } catch (error) {
-            console.error(`格式化响应出错: ${error.message}`);
+            console.error(`Error while formatting the response: ${error.message}`);
             return {
                 success: false,
-                error: `格式化响应出错: ${error.message}`
+                error: `Error while formatting the response: ${error.message}`
             };
         }
     }
 
     /**
-     * 测试与指定URL的网络连接
-     * @param params - 测试参数
+     * Test connectivity to a URL
+     * @param params - test parameters
      */
     async function ping_test(params: { url: string, count?: number }): Promise<any> {
         try {
             if (!params.url) {
-                throw new Error("URL不能为空");
+                throw new Error("The URL must not be empty");
             }
 
             const count = params.count || 3;
@@ -511,12 +510,12 @@ const networkTest = (function () {
             let successCount = 0;
             let failCount = 0;
 
-            console.log(`开始Ping测试: ${params.url}, 次数: ${count}`);
+            console.log(`Starting the ping test: ${params.url}, attempts: ${count}`);
 
             for (let i = 0; i < count; i++) {
                 const startTime = Date.now();
                 try {
-                    // 发送简单的HEAD请求来测试连接
+                    // Send a lightweight HEAD request to test the connection
                     const request = defaultClient.newRequest()
                         .url(params.url)
                         .method('HEAD')
@@ -536,9 +535,9 @@ const networkTest = (function () {
                         status: response.statusCode
                     });
 
-                    console.log(`Ping #${i + 1}: ${elapsed}ms, 状态: ${response.statusCode}`);
+                    console.log(`Ping #${i + 1}: ${elapsed}ms, status: ${response.statusCode}`);
 
-                    // 等待一小段时间后再发送下一个请求
+                    // Wait a little before the next request
                     if (i < count - 1) {
                         await sleep(500);
                     }
@@ -554,9 +553,9 @@ const networkTest = (function () {
                         error: error.message
                     });
 
-                    console.log(`Ping #${i + 1}: 失败, 错误: ${error.message}`);
+                    console.log(`Ping #${i + 1}: failed, error: ${error.message}`);
 
-                    // 等待一小段时间后再发送下一个请求
+                    // Wait a little before the next request
                     if (i < count - 1) {
                         await sleep(500);
                     }
@@ -578,28 +577,28 @@ const networkTest = (function () {
                 detail_results: results
             };
         } catch (error) {
-            throw new Error(`Ping测试失败: ${error.message}`);
+            throw new Error(`Ping test failed: ${error.message}`);
         }
     }
 
     /**
-     * 等待指定的毫秒数
-     * @param ms 等待的毫秒数
+     * Wait for the given number of milliseconds
+     * @param ms how many milliseconds to wait
      */
     async function sleep(ms: number | string): Promise<void> {
         const sleepTime = Number(ms);
         if (isNaN(sleepTime)) {
-            throw new Error("无效的等待时间");
+            throw new Error("Invalid wait duration");
         }
         return new Promise(resolve => setTimeout(resolve, sleepTime));
     }
 
     /**
-     * 测试所有网络功能
+     * Test every network feature
      */
     async function test_all(): Promise<any> {
         try {
-            console.log("开始网络功能测试...");
+            console.log("Starting the network feature test...");
 
             const results: {
                 config?: any;
@@ -610,8 +609,8 @@ const networkTest = (function () {
                 delete?: any;
             } = {};
 
-            // 1. 测试客户端配置
-            console.log("测试客户端配置...");
+            // 1. Test the client configuration
+            console.log("Testing the client configuration...");
             try {
                 const configResult = await config_client({
                     connect_timeout: 8000,
@@ -621,28 +620,28 @@ const networkTest = (function () {
                     retry_on_failure: true
                 });
                 results.config = configResult;
-                console.log("✓ 客户端配置成功");
+                console.log("✓ Client configured");
             } catch (error) {
-                results.config = { error: `客户端配置失败: ${error.message}` };
-                console.log("✗ 客户端配置失败");
+                results.config = { error: `Failed to configure the client: ${error.message}` };
+                console.log("✗ Client configuration failed");
             }
 
-            // 2. 测试连接
-            console.log("测试网络连接...");
+            // 2. Test connectivity
+            console.log("Testing network connectivity...");
             try {
                 const pingResult = await ping_test({
                     url: "https://httpbin.org",
                     count: 2
                 });
                 results.ping = pingResult;
-                console.log("✓ Ping测试成功");
+                console.log("✓ Ping test passed");
             } catch (error) {
-                results.ping = { error: `Ping测试失败: ${error.message}` };
-                console.log("✗ Ping测试失败");
+                results.ping = { error: `Ping test failed: ${error.message}` };
+                console.log("✗ Ping test failed");
             }
 
-            // 3. 测试GET请求
-            console.log("测试GET请求...");
+            // 3. Test the GET request
+            console.log("Testing the GET request...");
             try {
                 const getResult = await http_get({
                     url: "https://httpbin.org/get",
@@ -651,45 +650,45 @@ const networkTest = (function () {
                     }
                 });
                 results.get = getResult;
-                console.log("✓ GET请求成功");
+                console.log("✓ GET request passed");
 
-                // 显示更多关于GET响应的信息
-                console.log("\n====== GET请求结果摘要 ======");
-                console.log(`状态: ${getResult.status_code} ${getResult.status_message}`);
+                // Show a little more about the GET response
+                console.log("\n====== GET response summary ======");
+                console.log(`Status: ${getResult.status_code} ${getResult.status_message}`);
 
-                // 如果有JSON数据，显示一些关键信息
+                // Show a few key fields when the response is JSON
                 if (getResult.json) {
-                    console.log("GET响应数据预览:");
+                    console.log("GET response preview:");
 
-                    // httpbin.org/get 通常会返回请求信息的镜像
+                    // httpbin.org/get echoes the request back
                     if (getResult.json.headers) {
-                        console.log("- 发送的请求头:");
+                        console.log("- request headers sent:");
                         Object.keys(getResult.json.headers).forEach(key => {
                             console.log(`  ${key}: ${getResult.json.headers[key]}`);
                         });
                     }
 
                     if (getResult.json.url) {
-                        console.log(`- 请求URL: ${getResult.json.url}`);
+                        console.log(`- request URL: ${getResult.json.url}`);
                     }
 
                     if (getResult.json.origin) {
-                        console.log(`- 来源IP: ${getResult.json.origin}`);
+                        console.log(`- origin IP: ${getResult.json.origin}`);
                     }
                 }
                 console.log("===============================\n");
             } catch (error) {
-                results.get = { error: `GET请求失败: ${error.message}` };
-                console.log("✗ GET请求失败");
+                results.get = { error: `GET request failed: ${error.message}` };
+                console.log("✗ GET request failed");
             }
 
-            // 4. 测试POST请求
-            console.log("测试POST请求...");
+            // 4. Test the POST request
+            console.log("Testing the POST request...");
             try {
                 const postResult = await http_post({
                     url: "https://httpbin.org/post",
                     body: {
-                        name: "OkHttp网络测试",
+                        name: "OkHttp network test",
                         timestamp: new Date().toISOString()
                     },
                     headers: {
@@ -698,19 +697,19 @@ const networkTest = (function () {
                     }
                 });
                 results.post = postResult;
-                console.log("✓ POST请求成功");
+                console.log("✓ POST request passed");
             } catch (error) {
-                results.post = { error: `POST请求失败: ${error.message}` };
-                console.log("✗ POST请求失败");
+                results.post = { error: `POST request failed: ${error.message}` };
+                console.log("✗ POST request failed");
             }
 
-            // 5. 测试PUT请求
-            console.log("测试PUT请求...");
+            // 5. Test the PUT request
+            console.log("Testing the PUT request...");
             try {
                 const putResult = await http_put({
                     url: "https://httpbin.org/put",
                     body: {
-                        name: "OkHttp网络测试",
+                        name: "OkHttp network test",
                         timestamp: new Date().toISOString(),
                         action: "update"
                     },
@@ -720,14 +719,14 @@ const networkTest = (function () {
                     }
                 });
                 results.put = putResult;
-                console.log("✓ PUT请求成功");
+                console.log("✓ PUT request passed");
             } catch (error) {
-                results.put = { error: `PUT请求失败: ${error.message}` };
-                console.log("✗ PUT请求失败");
+                results.put = { error: `PUT request failed: ${error.message}` };
+                console.log("✗ PUT request failed");
             }
 
-            // 6. 测试DELETE请求
-            console.log("测试DELETE请求...");
+            // 6. Test the DELETE request
+            console.log("Testing the DELETE request...");
             try {
                 const deleteResult = await http_delete({
                     url: "https://httpbin.org/delete",
@@ -736,34 +735,34 @@ const networkTest = (function () {
                     }
                 });
                 results.delete = deleteResult;
-                console.log("✓ DELETE请求成功");
+                console.log("✓ DELETE request passed");
             } catch (error) {
-                results.delete = { error: `DELETE请求失败: ${error.message}` };
-                console.log("✗ DELETE请求失败");
+                results.delete = { error: `DELETE request failed: ${error.message}` };
+                console.log("✗ DELETE request failed");
             }
 
-            // 返回所有测试结果
+            // Return every test result
             return {
-                message: "网络功能测试完成",
+                message: "Network feature test finished",
                 test_results: results,
                 timestamp: new Date().toISOString(),
-                summary: "测试了各种网络功能，包括配置、Ping测试和HTTP请求。请查看各功能的测试结果。"
+                summary: "Exercised the network features, including configuration, ping and HTTP requests. Check the per-feature test results."
             };
         } catch (error) {
             return {
                 success: false,
-                message: `测试过程中发生错误: ${error.message}`
+                message: `Error while running the tests: ${error.message}`
             };
         }
     }
 
     /**
-     * 包装函数 - 统一处理所有network_test函数的返回结果
-     * @param func 原始函数
-     * @param params 函数参数
-     * @param successMessage 成功消息
-     * @param failMessage 失败消息
-     * @param additionalInfo 附加信息(可选)
+     * Wrapper that normalises the return value of every network_test function
+     * @param func the original function
+     * @param params the function parameters
+     * @param successMessage message used on success
+     * @param failMessage message used on failure
+     * @param additionalInfo optional extra information
      */
     async function network_wrap<T>(
         func: (params: any) => Promise<any>,
@@ -773,27 +772,27 @@ const networkTest = (function () {
         additionalInfo: string = ""
     ): Promise<void> {
         try {
-            console.log(`开始执行函数: ${func.name || '匿名函数'}`);
-            console.log(`参数:`, JSON.stringify(params, undefined, 2));
+            console.log(`Running function: ${func.name || 'anonymous'}`);
+            console.log(`Parameters:`, JSON.stringify(params, undefined, 2));
 
-            // 执行原始函数
+            // Run the original function
             const result = await func(params);
 
-            console.log(`函数 ${func.name || '匿名函数'} 执行结果:`, JSON.stringify(result, undefined, 2));
+            console.log(`Function ${func.name || 'anonymous'} result:`, JSON.stringify(result, undefined, 2));
 
-            // 如果原始函数已经调用了complete，就不需要再次调用
+            // Nothing left to do when the original function already called complete
             if (result === undefined) return;
 
-            // 根据结果类型处理
+            // Branch on the result type
             if (typeof result === "boolean") {
-                // 布尔类型结果
+                // boolean result
                 complete({
                     success: result,
                     message: result ? successMessage : failMessage,
                     additionalInfo: additionalInfo
                 });
             } else {
-                // 数据类型结果
+                // data result
                 complete({
                     success: true,
                     message: successMessage,
@@ -802,12 +801,12 @@ const networkTest = (function () {
                 });
             }
         } catch (error) {
-            // 详细记录错误信息
-            console.error(`函数 ${func.name || '匿名函数'} 执行失败!`);
-            console.error(`错误信息: ${error.message}`);
-            console.error(`错误堆栈: ${error.stack}`);
+            // Log the failure in detail
+            console.error(`Function ${func.name || 'anonymous'} failed!`);
+            console.error(`Error message: ${error.message}`);
+            console.error(`Error stack: ${error.stack}`);
 
-            // 处理错误
+            // Handle the failure
             complete({
                 success: false,
                 message: `${failMessage}: ${error.message}`,
@@ -821,49 +820,49 @@ const networkTest = (function () {
         config_client: async (params) => await network_wrap(
             config_client,
             params,
-            "配置HTTP客户端成功",
-            "配置HTTP客户端失败"
+            "HTTP client configured",
+            "Failed to configure the HTTP client"
         ),
         http_get: async (params) => await network_wrap(
             http_get,
             params,
-            "GET请求成功",
-            "GET请求失败"
+            "GET request succeeded",
+            "GET request failed"
         ),
         http_post: async (params) => await network_wrap(
             http_post,
             params,
-            "POST请求成功",
-            "POST请求失败"
+            "POST request succeeded",
+            "POST request failed"
         ),
         http_put: async (params) => await network_wrap(
             http_put,
             params,
-            "PUT请求成功",
-            "PUT请求失败"
+            "PUT request succeeded",
+            "PUT request failed"
         ),
         http_delete: async (params) => await network_wrap(
             http_delete,
             params,
-            "DELETE请求成功",
-            "DELETE请求失败"
+            "DELETE request succeeded",
+            "DELETE request failed"
         ),
         ping_test: async (params) => await network_wrap(
             ping_test,
             params,
-            "网络连接测试成功",
-            "网络连接测试失败"
+            "Connectivity test succeeded",
+            "Connectivity test failed"
         ),
         test_all: async () => await network_wrap(
             test_all,
             {},
-            "网络功能测试完成",
-            "网络功能测试失败"
+            "Network feature test finished",
+            "Network feature test failed"
         )
     };
 })();
 
-// 导出所有函数
+// Export every function
 exports.config_client = networkTest.config_client;
 exports.http_get = networkTest.http_get;
 exports.http_post = networkTest.http_post;

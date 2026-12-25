@@ -2,11 +2,9 @@
 {
   "name": "floating_window_smoke",
   "display_name": {
-    "zh": "悬浮窗 API 冒烟",
     "en": "Floating Window API Smoke"
   },
   "description": {
-    "zh": "演示 ToolPkg.ui.floatingWindows 全生命周期：capabilities、权限、open、update、show/hide、list、close。需要 api_version 1.1.0。",
     "en": "Exercise the full ToolPkg.ui.floatingWindows lifecycle: capabilities, permission, open, update, show/hide, list, close. Requires api_version 1.1.0."
   },
   "env": [],
@@ -14,7 +12,6 @@
   "tools": [{
     "name": "floating_window_smoke",
     "description": {
-      "zh": "打开一个演示悬浮窗，依次执行 update/hide/show/list 后关闭，返回每步结果。",
       "en": "Open a demo floating window, run update/hide/show/list, then close it; returns each step's outcome."
     },
     "parameters": []
@@ -22,10 +19,10 @@
  } */
 
 /**
- * ToolPkg.ui.floatingWindows 冒烟示例（@since ToolPkg API 1.1.0）。
+ * Smoke example for ToolPkg.ui.floatingWindows (@since ToolPkg API 1.1.0).
  *
- * 窗口内容来自本包 registerUiRoute 注册的 Compose DSL 路由；
- * state 变化经 update 浅合并后驱动重渲染。
+ * The window content comes from a Compose DSL route registered with registerUiRoute;
+ * state changes shallow-merge through update and drive the re-render.
  */
 
 async function floating_window_smoke(): Promise<string> {

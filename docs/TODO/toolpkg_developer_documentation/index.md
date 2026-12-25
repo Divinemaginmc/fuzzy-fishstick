@@ -1,9 +1,9 @@
 ---
 title: ToolPkg 开发者文档重建
 status: complete
-personal_repository: https://github.com/3316891527/Operit
+personal_repository: https://github.com/3316891527/Vexia
 upstream_target: dev
-related_discussion: https://github.com/AAswordman/Operit/discussions/1328
+related_discussion: https://github.com/AAswordman/Vexia/discussions/1328
 ---
 
 # ToolPkg 开发者文档重建
@@ -14,7 +14,7 @@ related_discussion: https://github.com/AAswordman/Operit/discussions/1328
 - 当前文档入口主要位于 `docs/doc-src/toolpkg_developer_documentation/`，另有 `docs/TOOLPKG_FORMAT_GUIDE.md`、`docs/SCRIPT_DEV_GUIDE.md` 和 `docs/SCRIPT_DEV_SKILL.md` 作为格式、脚本和安装说明。
 - 原 `docs/doc-src/package-dev/` 的 API 页面已迁移并扩展到新文档的 `04_modules/`，本次完成引用迁移后删除旧目录。
 - `examples/types/*.d.ts` 描述静态类型；运行时实现位于 `app/src/main/java/.../core/tools/packTool/`、`core/tools/javascript/` 和 `plugins/toolpkg/`。
-- ToolPkg API 兼容性实现目前支持 `1.0.0`；`1.0.1` 从 Operit `1.12.1+4` 起支持。包版本、宿主 API 版本和归档格式版本是不同字段。
+- ToolPkg API 兼容性实现目前支持 `1.0.0`；`1.0.1` 从 Vexia `1.12.1+4` 起支持。包版本、宿主 API 版本和归档格式版本是不同字段。
 - 旧文档在新文档完整后再单独审阅兼容入口、引用迁移和删除范围；本次已将 `package-dev` 的引用迁移到新目录，并删除旧目录。
 
 ## 目标
@@ -26,7 +26,7 @@ related_discussion: https://github.com/AAswordman/Operit/discussions/1328
 ## 范围
 
 - 纳入 ToolPkg manifest、子包脚本、全局运行时、工具模块、Android/Java Bridge、UI/Compose DSL、Hook、公共结果类型、内置库和 WASM 接口。
-- 对每个版本化字段或方法标注 ToolPkg API `@since` 要求，并区分 Operit 最低支持版本、包自身版本和格式版本。
+- 对每个版本化字段或方法标注 ToolPkg API `@since` 要求，并区分 Vexia 最低支持版本、包自身版本和格式版本。
 - 为公开符号建立声明文件与文档页面的覆盖清单，并记录声明与运行时不一致或尚无证据的项目。
 - 新文档已完成模块 API、运行时、Hook、UI、结果类型、类型/库和兼容性参考；旧 `package-dev` 页面已迁移、引用已更新并删除。
 - 不扩写通用 JavaScript/TypeScript 教程，不虚构 API，不修改运行时实现。
@@ -43,8 +43,8 @@ related_discussion: https://github.com/AAswordman/Operit/discussions/1328
 
 - 分支：`docs/toolpkg-developer-reference`
 - PR 目标：`dev`
-- 个人仓库：`https://github.com/3316891527/Operit`
-- 本分支文档实现已完成，目标分支为上游 `dev`；PR：[AAswordman/Operit#1330](https://github.com/AAswordman/Operit/pull/1330)。
+- 个人仓库：`https://github.com/3316891527/Vexia`
+- 本分支文档实现已完成，目标分支为上游 `dev`；PR：[AAswordman/Vexia#1330](https://github.com/AAswordman/Vexia/pull/1330)。
 
 ## 本轮进度
 

@@ -19,8 +19,8 @@ export function coverScene(project: ProjectReport): SceneSpec {
       const logo = svgRoot(72, 72, 'cover-logo');
       const logoArt = sketchLogo(72, 41);
       logo.append(logoArt);
-      const eyebrow = el('div', 'cover-eyebrow', ['OPERIT · ANNUAL REPORT']);
-      const brand = handText('Operit', { size: 50, seed: 7, ink: 'lavender', weight: 0.1, slant: 0.18 });
+      const eyebrow = el('div', 'cover-eyebrow', ['VEXIA · ANNUAL REPORT']);
+      const brand = handText('Vexia', { size: 50, seed: 7, ink: 'lavender', weight: 0.1, slant: 0.18 });
       const heading = handText('年度报告', { size: 58, seed: 19, ink: 'ink', weight: 0.095, tracking: 6 });
       const year = handText(String(project.year), { size: 104, seed: 2026, ink: 'coral', weight: 0.085, tracking: 2 });
       const yearWrap = el('div', 'cover-year', [year.svg]);

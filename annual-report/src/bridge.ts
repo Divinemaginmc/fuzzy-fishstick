@@ -4,7 +4,7 @@
 export type HapticKind = 'tick' | 'tap' | 'success' | 'heavy';
 export type PosterAction = 'save' | 'share';
 
-export interface OperitAnnualReportBridge {
+export interface VexiaAnnualReportBridge {
   close(): void;
   haptic(kind: string): void;
   capturePoster(action: string, left: number, top: number, width: number, height: number, ratio: number): void;
@@ -12,7 +12,7 @@ export interface OperitAnnualReportBridge {
 
 declare global {
   interface Window {
-    OperitAnnualReport: OperitAnnualReportBridge;
+    VexiaAnnualReport: VexiaAnnualReportBridge;
     __annualReportPosterResult: (action: string, ok: boolean, message: string) => void;
   }
 }
@@ -38,16 +38,16 @@ export function installBridgeCallbacks(): void {
 
 export const bridge = {
   close(): void {
-    window.OperitAnnualReport.close();
+    window.VexiaAnnualReport.close();
   },
   haptic(kind: HapticKind): void {
-    window.OperitAnnualReport.haptic(kind);
+    window.VexiaAnnualReport.haptic(kind);
   },
   capturePoster(action: PosterAction, rect: DOMRect): Promise<PosterResult> {
     if (pendingPoster !== null) return Promise.reject(new Error('上一张海报还在处理中'));
     return new Promise((resolve) => {
       pendingPoster = resolve;
-      window.OperitAnnualReport.capturePoster(
+      window.VexiaAnnualReport.capturePoster(
         action,
         rect.left,
         rect.top,

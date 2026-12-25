@@ -18,7 +18,7 @@ Recommended usage:
 1. Import this folder as a ToolPkg.
 2. Enable the package.
 3. Open model settings.
-4. Select `示例 OpenAI 兼容供应商`.
+4. Select `Example Provider`.
 5. Fill in:
    - `API Endpoint`
    - `API Key`

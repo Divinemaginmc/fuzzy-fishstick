@@ -6,7 +6,7 @@ External ToolPkg imports return only the destination message, with no provenance
 
 ## Change
 
-Append an author-support and resale-warning notice for imported packages with validated Operit marketplace origin. Add focused unit coverage for origin parsing, marker absence, invalid metadata, and the import notice.
+Append an author-support and resale-warning notice for imported packages with validated Vexia marketplace origin. Add focused unit coverage for origin parsing, marker absence, invalid metadata, and the import notice.
 
 ## Expected Result
 

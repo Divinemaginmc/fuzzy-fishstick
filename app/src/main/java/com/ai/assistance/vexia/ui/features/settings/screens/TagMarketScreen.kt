@@ -1,0 +1,221 @@
+package com.ai.assistance.vexia.ui.features.settings.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Label
+import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Book
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import com.ai.assistance.vexia.ui.components.CustomScaffold
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.ai.assistance.vexia.R
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ai.assistance.vexia.data.model.PromptTag
+import com.ai.assistance.vexia.data.model.TagType
+import com.ai.assistance.vexia.data.preferences.PromptTagManager
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+
+// Import the preset tags
+// Note: the presetTags list lives in TagMarketPresetData.kt
+// Use presetTags from TagMarketPresetData.kt instead
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TagMarketScreen(onBackPressed: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val promptTagManager = remember { PromptTagManager.getInstance(context) }
+    var showSaveSuccessHighlight by remember { mutableStateOf(false) }
+    var showCreateDialog by remember { mutableStateOf(false) }
+    var selectedPreset by remember { mutableStateOf<PresetTagPreset?>(null) }
+    var newTagName by remember { mutableStateOf("") }
+
+    CustomScaffold() { paddingValues ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Group the tags by category
+            val groupedTags = presetTags.groupBy { it.category }
+            groupedTags.forEach { (category, tags) ->
+                item {
+                    Text(
+                        text = category,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                    )
+                }
+
+                items(tags) { preset ->
+                    PresetTagCard(
+                        preset = preset,
+                        context = context,
+                        onUseClick = {
+                            selectedPreset = it
+                            newTagName = it.name // use the preset name by default
+                            showCreateDialog = true
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    if (showCreateDialog && selectedPreset != null) {
+        AlertDialog(
+            onDismissRequest = { showCreateDialog = false },
+            title = { Text(stringResource(R.string.add_tag)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.add_to_tag_library, selectedPreset?.name ?: ""))
+                    Spacer(modifier = Modifier.height(16.dp))
+                    OutlinedTextField(
+                        value = newTagName,
+                        onValueChange = { newTagName = it },
+                        label = { Text(stringResource(R.string.tag_name)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        if (newTagName.isNotBlank()) {
+                            scope.launch {
+                                promptTagManager.createPromptTag(
+                                    name = newTagName,
+                                    description = selectedPreset!!.description,
+                                    promptContent = selectedPreset!!.promptContent,
+                                    tagType = selectedPreset!!.tagType
+                                )
+                                showCreateDialog = false
+                                showSaveSuccessHighlight = true
+                                // stay on the tag market page so the user can add or edit more tags
+                            }
+                        }
+                    }
+                ) { Text(stringResource(R.string.add)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCreateDialog = false }) { Text(stringResource(R.string.cancel)) }
+            }
+        )
+    }
+
+    // bottom highlight confirming the save, gone after 1.5s
+    if (showSaveSuccessHighlight) {
+        LaunchedEffect(Unit) {
+            delay(1500)
+            showSaveSuccessHighlight = false
+        }
+        Box(modifier = Modifier.fillMaxSize()) {
+            Surface(
+                modifier = Modifier
+                    .padding(bottom = 16.dp)
+                    .align(Alignment.BottomCenter),
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                tonalElevation = 6.dp,
+                shadowElevation = 6.dp
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = context.getString(com.ai.assistance.vexia.R.string.save_successful), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PresetTagCard(preset: PresetTagPreset, context: android.content.Context, onUseClick: (PresetTagPreset) -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = preset.icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = preset.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                // tag type badge
+                AssistChip(
+                    onClick = { },
+                    label = { Text(preset.tagType.name, fontSize = 10.sp) },
+                    colors = AssistChipDefaults.assistChipColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    ),
+                    modifier = Modifier.height(24.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = preset.description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.height(40.dp) // keep roughly two lines of height
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(stringResource(R.string.tag_content), style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = preset.promptContent,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 6,
+                modifier = Modifier.heightIn(max = 100.dp)
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = { onUseClick(preset) },
+                modifier = Modifier.align(Alignment.End),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.tag_add))
+            }
+        }
+    }
+}

@@ -5,7 +5,7 @@ const site_catalog_js_1 = require("../../shared/site_catalog.js");
 function renderSiteCard(ctx, site) {
     const { UI } = ctx;
     const colors = ctx.MaterialTheme.colorScheme;
-    const subtitle = [site.provider, site.requiresLogin ? "需登录" : "直达"]
+    const subtitle = [site.provider, site.requiresLogin ? "login required" : "direct"]
         .filter(Boolean)
         .join(" · ");
     const tagLine = site.tags.slice(0, 3).join(" · ");
@@ -109,7 +109,7 @@ function Screen(ctx) {
         padding: 14,
         spacing: 10,
     }, [
-        ...renderSection(ctx, "国内站点", domesticSites),
-        ...renderSection(ctx, "国际站点", globalSites),
+        ...renderSection(ctx, "Chinese sites", domesticSites),
+        ...renderSection(ctx, "International sites", globalSites),
     ]);
 }

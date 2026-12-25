@@ -76,7 +76,7 @@ extern "C" {
 
 JNIEXPORT jlong JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeCreateRenderer(JNIEnv*, jclass) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = new RendererHandle();
     handle->viewer = std::make_unique<saba::Viewer>();
     __android_log_print(
@@ -93,7 +93,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeCreateRenderer(JNIEnv*, jclass) {
 
 JNIEXPORT void JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeDestroyRenderer(JNIEnv*, jclass, jlong handleValue) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle == nullptr) {
         return;
@@ -117,7 +117,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeOnSurfaceCreated(
     jlong handleValue,
     jobject assetManager
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle == nullptr || handle->viewer == nullptr) {
         return;
@@ -129,7 +129,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeOnSurfaceCreated(
         "surface created handle=%p",
         static_cast<void*>(handle)
     );
-    operit::androidbridge::SetAssetManager(AAssetManager_fromJava(env, assetManager));
+    vexia::androidbridge::SetAssetManager(AAssetManager_fromJava(env, assetManager));
     std::string error;
     if (!handle->viewer->OnSurfaceCreated(&error)) {
         SetError(handle, error);
@@ -151,7 +151,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeOnSurfaceChanged(
     jint width,
     jint height
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle == nullptr || handle->viewer == nullptr) {
         return;
@@ -180,7 +180,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeOnSurfaceChanged(
 
 JNIEXPORT jboolean JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeRender(JNIEnv*, jclass, jlong handleValue) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle == nullptr || handle->viewer == nullptr) {
         return JNI_FALSE;
@@ -201,7 +201,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeRender(JNIEnv*, jclass, jlong handleV
 
 JNIEXPORT void JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativePause(JNIEnv*, jclass, jlong handleValue) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle != nullptr && handle->viewer != nullptr) {
         handle->viewer->Pause();
@@ -213,7 +213,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativePause(JNIEnv*, jclass, jlong handleVa
 
 JNIEXPORT void JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeResume(JNIEnv*, jclass, jlong handleValue) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle != nullptr && handle->viewer != nullptr) {
         handle->viewer->Resume();
@@ -230,7 +230,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeSetModelPath(
     jlong handleValue,
     jstring pathModel
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle == nullptr || handle->viewer == nullptr) {
         return;
@@ -265,7 +265,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeSetAnimationState(
     jstring animationName,
     jboolean isLooping
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle == nullptr || handle->viewer == nullptr) {
         return;
@@ -307,7 +307,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeSetModelRotation(
     jfloat rotationY,
     jfloat rotationZ
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle != nullptr && handle->viewer != nullptr) {
         handle->viewer->SetModelRotation(rotationX, rotationY, rotationZ);
@@ -327,7 +327,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeSetCameraDistanceScale(
     jlong handleValue,
     jfloat scale
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle != nullptr && handle->viewer != nullptr) {
         handle->viewer->SetCameraDistanceScale(scale);
@@ -345,7 +345,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeSetCameraTargetHeight(
     jlong handleValue,
     jfloat height
 ) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     auto* handle = FromHandle(handleValue);
     if (handle != nullptr && handle->viewer != nullptr) {
         handle->viewer->SetCameraTargetHeight(height);

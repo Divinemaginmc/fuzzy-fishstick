@@ -1,7 +1,7 @@
 ---
 title: PR Check Android 构建与单测拆分
-repo: https://github.com/luojiaping/Operit
-upstream: https://github.com/AAswordman/Operit
+repo: https://github.com/luojiaping/Vexia
+upstream: https://github.com/AAswordman/Vexia
 status: verified
 ---
 

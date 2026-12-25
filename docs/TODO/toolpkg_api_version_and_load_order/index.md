@@ -11,14 +11,14 @@ ToolPkg manifest 目前只有包自身的 `version`，没有声明宿主 ToolPkg
 
 ## 修改意图
 
-为 ToolPkg 增加稳定、可识别的宿主 API 版本约定，并支持包声明必需包和加载顺序约束。缺少 `api_version` 的旧包按 `1.0.0` 解释；Operit 在 `1.12.1+4` 开始支持 `1.0.1`。
+为 ToolPkg 增加稳定、可识别的宿主 API 版本约定，并支持包声明必需包和加载顺序约束。缺少 `api_version` 的旧包按 `1.0.0` 解释；Vexia 在 `1.12.1+4` 开始支持 `1.0.1`。
 
 依赖与顺序只在宿主加载阶段解析，不把运行态或持久化状态引入 ToolPkg API。插件列表复用已有的拖动排序入口，排序结果参与没有 manifest 顺序约束时的加载顺序。
 
 ## 作用域
 
 - manifest API 版本字段与兼容性校验
-- Operit 版本对应的 ToolPkg API 支持声明
+- Vexia 版本对应的 ToolPkg API 支持声明
 - `requires` 对象列表、包版本约束和依赖加载顺序
 - ToolPkg 启动加载顺序解析与错误提示
 - 插件列表顺序保存与加载顺序接入

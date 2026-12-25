@@ -8,7 +8,7 @@ status: in_progress
 ## 原状
 
 - `sidebar_opencode` 已在 Linux 终端中安装 Node CLI，启动仅监听回环地址的 Web 服务，并在 ToolPkg WebView 中承载其原生 UI。
-- Operit 的 ToolPkg 不能直接解析 NPM/Cordis bundle，但终端运行时可以执行原始 Node 与 pnpm 依赖图。
+- Vexia 的 ToolPkg 不能直接解析 NPM/Cordis bundle，但终端运行时可以执行原始 Node 与 pnpm 依赖图。
 - DeepSeek Harness 以 NPM 包和 Cordis profile bundle 分发；当前接入目标为 `@deepseek-ai/dsh@latest`。
 
 ## 意图
@@ -34,7 +34,7 @@ status: in_progress
 
 ## 非目标
 
-- 不把 DSH bundle 接入 Operit 原生包管理器。
+- 不把 DSH bundle 接入 Vexia 原生包管理器。
 - 不翻译 Cordis/React 插件为 Compose DSL。
 - 不在此阶段实现 DSH bundle 管理页或离线 tarball 导入。
 

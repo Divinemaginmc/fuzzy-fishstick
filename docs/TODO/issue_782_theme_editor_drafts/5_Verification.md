@@ -26,7 +26,7 @@
 - Verified concurrent activation requests remain serialized and stale background failures cannot mutate the previous target
 - Verified reset commits retained AI avatar and custom chat title metadata with the visual reset
 - Verified WebChat resolves its requested chat before building theme and structured-render responses
-- Verified route mutations in `OperitApp` enter the shared leave gate
+- Verified route mutations in `VexiaApp` enter the shared leave gate
 - Verified removed manager-shaped editor APIs, duplicate identity-card resources, and immediate-save wrappers have no source references
 - Ran `git diff --check` successfully
 

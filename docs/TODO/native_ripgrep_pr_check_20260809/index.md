@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/tuxKOH/Operit
+fork: https://github.com/tuxKOH/Vexia
 branch: ci/prepare-native-ripgrep-for-jvm-checks
 ---
 
@@ -14,7 +14,7 @@ runs the Android JVM or full Android lane. The resource-only lane remains unchan
 
 Expected outcome:
 
-- Android JVM checks receive a non-empty `liboperit_ripgrep.so`
+- Android JVM checks receive a non-empty `libvexia_ripgrep.so`
 - full Android checks retain their existing native preparation
 - resource-only checks do not install the NDK or build the native library
 

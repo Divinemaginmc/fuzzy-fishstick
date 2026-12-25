@@ -2040,7 +2040,7 @@ def build_kotlin_registry_file(components: Sequence[ComponentSpec], output_path:
         )
         for c in components
     ]
-    content = """package com.ai.assistance.operit.ui.common.composedsl
+    content = """package com.ai.assistance.vexia.ui.common.composedsl
 
 /**
  * AUTO-GENERATED from Compose Material3/Foundation component bindings.
@@ -2097,7 +2097,7 @@ def main() -> None:
         / "com"
         / "ai"
         / "assistance"
-        / "operit"
+        / "vexia"
         / "ui"
         / "common"
         / "composedsl"
@@ -2112,7 +2112,7 @@ def main() -> None:
         / "com"
         / "ai"
         / "assistance"
-        / "operit"
+        / "vexia"
         / "ui"
         / "common"
         / "composedsl"

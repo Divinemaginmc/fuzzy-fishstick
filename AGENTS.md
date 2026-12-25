@@ -1,39 +1,58 @@
 # AGENTS.md
 
-执行准则章节是对Agent, AI 或 你 的限制，不是对项目或者软件的限制，无需写入文档
-## 执行准则
-- 默认不要执行编译、构建或测试命令。
-- 只有在用户明确要求时，才执行编译/构建/测试（例如 `./gradlew :app:compileDebugKotlin`、`npm run build`、`pnpm run build`）。
-- 创建分支时，必须遵守 `docs/doc-src/dev-core/CONTRIBUTING.md` 中“创建 Pull Request”的分支命名规范。
+The execution rules below constrain the Agent, the AI, or you. They are not constraints on the
+project or the software, and they do not need to be written into the documentation.
 
-当针对用户接口的方案更换时，一定要询问用户是否该版本为已发布版本。如果是，请做向前兼容。如果不是，请彻彻底底把老的方案的一切代码全部清理，除非是还能用到的一些部分就继续留着。
-Don't Break Userspace ，但是开发中能内部消解的方案更换不算，只要用户能尽可能拿到一样的接口就行
-但是需要给协作者必要的便利，提供恰当的文档说明和ci脚本
+## Execution rules
+- Do not run compile, build or test commands by default.
+- Only run compile/build/test commands when the user explicitly asks for them (for example
+  `./gradlew :app:compileDebugKotlin`, `npm run build`, `pnpm run build`).
+- When creating a branch, follow the branch naming rules in the "Creating a Pull Request"
+  section of `docs/doc-src/dev-core/CONTRIBUTING.md`.
 
-如果是方案迭代，则只要在原来的基础上进行正常增删即可。
+When the design of a user-facing interface changes, always ask the user whether the affected
+version has already been released. If it has, keep it backward compatible. If it has not, remove
+every piece of the old design completely, keeping only the parts that are still used.
+Don't Break Userspace — design changes that can be resolved internally during development do not
+count, as long as the user gets the same interface as far as possible.
+At the same time, give collaborators the convenience they need: provide appropriate
+documentation and CI scripts.
 
-除非用户要求，禁止写一切的回退代码。优先查找真正的发生原因。这是一条严格执行的规则，回退是正常被禁止的。
+If this is an iteration of an existing design, simply add and remove things on top of it as
+usual.
 
-严令禁止各种回退逻辑，包括“xxx才会退回”、“降级处理”、“优先 再”、“如果没有 就””要加fallback“这种字眼，绝对禁止！！！绝对禁止！！！这种就是兜底！出现一次严肃惩罚！
+Unless the user asks for it, never write any fallback code. Find the real root cause first. This
+is a strictly enforced rule; falling back is normally prohibited.
 
-禁止写任何的兜底代码，除非用户要求。
+All kinds of fallback logic are strictly forbidden, including wording such as "only then does it
+fall back to", "degraded handling", "prefer, then", "if there is none, then", or "add a
+fallback". Absolutely forbidden!!! Absolutely forbidden!!! That is a safety net. A single
+occurrence is a serious violation.
 
-用户开始骂的时候，需要道歉以及反思，安抚用户。
+Do not write any safety-net code unless the user asks for it.
 
-用户表达愤怒的时候，需要先停下一切工作，仔细确认用户需求再去实现
+When the user starts scolding, apologize, reflect, and reassure them.
 
-如果运行python，项目用的是venv（将迁移到pixi）
+When the user expresses anger, stop all work first and carefully confirm what the user needs
+before implementing anything.
 
-严禁使用powershell编辑代码文件，否则会出现严重的编码错误和损坏。
+If you run Python, the project uses a venv (migrating to pixi).
 
-禁用Search files工具，请使用rg
+Never use PowerShell to edit code files; it produces serious encoding errors and corruption.
 
-编写Typescript时，对于hook确定的类型，严禁回退兜底成任何unknown/any/带空类型/联合类型。更禁止使用String(??)形式兜底，返回什么就是什么。
+The Search files tool is disabled; use rg instead.
 
-如果类型就是string|undef，那么不要直接as string！！那么请使用?? ""或者写个if！！
+When writing TypeScript, never degrade a type that a hook has already determined into
+`unknown`/`any`/empty/union types. Using `String(??)` as a safety net is even more forbidden:
+return exactly what it is.
 
-ts的报错catch后需要log出来
+If the type really is `string | undefined`, do not cast it with `as string`!! Use `?? ""` or write
+an `if`!!
 
-代码的更改应维护相称的文档，注意docs\doc-src\before_docing.md
-debug的时候注释记录你的修改意图（为什么，不这么做后果是什么）
-完成初步计划后，使用docs\TODO\README.md来细化计划
+Errors caught in TypeScript must be logged.
+
+Code changes should maintain documentation of a matching scope; pay attention to
+`docs\doc-src\before_docing.md`.
+When debugging, record your intent in comments (why, and what happens if you do not do it this
+way).
+Once the initial plan is done, use `docs\TODO\README.md` to refine the plan.

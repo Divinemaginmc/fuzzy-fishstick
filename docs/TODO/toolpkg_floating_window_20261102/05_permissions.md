@@ -11,7 +11,7 @@
 
 ## 意图修正
 
-capabilities 反映 Android 真实能力；requestPermission 行为对齐 Operit2
+capabilities 反映 Android 真实能力；requestPermission 行为对齐 Vexia2
 （"打开宿主的 overlay 权限设置页，之后复查 capabilities"）。
 
 ## 期待的新实现
@@ -24,8 +24,8 @@ capabilities 反映 Android 真实能力；requestPermission 行为对齐 Operit
   - `positioning` / `alwaysOnTop` / `clickThrough` / `focusable` = `true`
 - `requestPermission()`：已授权直接返回 `true`；未授权跳系统设置页，
   返回 `true` 表示已发起跳转（插件应在设置返回后复查 capabilities，
-  与 Operit2 语义一致）
-- `open` 在未授权时抛错（信息含权限指引），与 Operit2 的
+  与 Vexia2 语义一致）
+- `open` 在未授权时抛错（信息含权限指引），与 Vexia2 的
   `permissionGranted` 语义对齐
 
 

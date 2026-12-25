@@ -1,7 +1,7 @@
 ---
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 status: device-smoke-passed
-related_pr: https://github.com/AAswordman/Operit/pull/1420
+related_pr: https://github.com/AAswordman/Vexia/pull/1420
 ---
 
 # 浏览器点击命中与导航结果
@@ -40,7 +40,7 @@ iframe 的命中测试包含边框与缩放映射，并在目标浏览上下文�
 () => {
     document.documentElement.style.scrollBehavior = "smooth";
     const button = document.createElement("button");
-    button.id = "operit-offscreen-probe";
+    button.id = "vexia-offscreen-probe";
     button.textContent = "Offscreen click probe";
     button.style.position = "absolute";
     button.style.top = "1600px";
@@ -58,8 +58,8 @@ iframe 的命中测试包含边框与缩放映射，并在目标浏览上下文�
         });
     });
     document.body.appendChild(button);
-    window.__operitOffscreenClicks = events;
-    return { selector: "#operit-offscreen-probe" };
+    window.__vexiaOffscreenClicks = events;
+    return { selector: "#vexia-offscreen-probe" };
 }
 ```
 

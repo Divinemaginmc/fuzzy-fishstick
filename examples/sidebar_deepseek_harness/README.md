@@ -22,7 +22,7 @@ Runtime installation must emit an explicit completion marker before the ToolPkg 
 
 ## Android Runtime Setup
 
-Upstream `node-pty@1.1.0` has no Linux ARM64 prebuild for Operit's Node 24 runtime. The ToolPkg resolves this by installing the Ubuntu `build-essential` package, compiling `pty.node` inside the DSH runtime, and converting the Android-container symlink output into a regular native file before DSH loads it. The compiler packages use about 113 MB of Linux container storage. This preserves DSH's subprocess, shell, and PTY capabilities.
+Upstream `node-pty@1.1.0` has no Linux ARM64 prebuild for Vexia's Node 24 runtime. The ToolPkg resolves this by installing the Ubuntu `build-essential` package, compiling `pty.node` inside the DSH runtime, and converting the Android-container symlink output into a regular native file before DSH loads it. The compiler packages use about 113 MB of Linux container storage. This preserves DSH's subprocess, shell, and PTY capabilities.
 
 ## Scope
 
@@ -30,4 +30,4 @@ This package provides the original DSH Web Runtime. DSH NPM bundles continue to 
 
 ## Attribution
 
-- `AAswordsman`、`luojiaping`、`空悲切`、`zjxdzh`: unified package co-authors.
+- `AAswordsman`, `luojiaping`, `Kongbeiqie`, `zjxdzh`: unified package co-authors.

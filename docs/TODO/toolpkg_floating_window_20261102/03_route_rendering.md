@@ -24,13 +24,13 @@
 - contextKey：`toolpkg_floating:<owner>:<windowId>`，走
   `acquireToolPkgExecutionEngine` / `releaseToolPkgExecutionEngine` 租约
 - route 脚本经 `PackageManager.getToolPkgComposeDslScript(owner, moduleId)`
-  获取；render 用 `executeComposeDslScript`（`__operit_render_compose_dsl`），
+  获取；render 用 `executeComposeDslScript`（`__vexia_render_compose_dsl`），
   state 更新用 `rerenderComposeDslTree`，动作回调用
   `dispatchComposeDslActionAsync`（对齐 `XmlRenderPluginRegistry` 用法）
 - 初始 state 来自 `open` 请求；`update` 浅合并后作为重渲染输入
 - 渲染参数注入对齐 `ToolPkgComposeDslScreen.buildActionRuntimeOptions()`：
-  `__operit_package_name` / `containerPackageName` / `toolPkgId` /
-  `__operit_ui_package_name` / `__operit_compose_execution_context_key`
+  `__vexia_package_name` / `containerPackageName` / `toolPkgId` /
+  `__vexia_ui_package_name` / `__vexia_compose_execution_context_key`
 - route 不存在（插件未注册该 id）→ open 报错，不建会话
 
 

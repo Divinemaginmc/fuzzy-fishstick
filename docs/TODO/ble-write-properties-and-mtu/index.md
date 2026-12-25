@@ -1,6 +1,6 @@
 ---
-fork: https://github.com/mvanhorn/Operit
-issue: https://github.com/AAswordman/Operit/issues/1431
+fork: https://github.com/mvanhorn/Vexia
+issue: https://github.com/AAswordman/Vexia/issues/1431
 status: implemented-awaiting-verification
 ---
 
@@ -31,7 +31,7 @@ Android 33 及以上写入固定使用 `WRITE_TYPE_DEFAULT`，旧版没有设置
    静态检查：`git diff --check` 通过。已检查两种 API 分支使用相同的写入模式，等待器在 `finally` 中清理，互斥锁覆盖分块与间隔；现有依赖已包含 Mockito 5 和 `kotlinx-coroutines-test`，未修改测试配置。尚未运行编译、构建或测试。待授权后运行：
 
    ```bash
-   ./gradlew :app:testDebugUnitTest --tests com.ai.assistance.operit.core.tools.defaultTool.standard.BluetoothSessionManagerTest
+   ./gradlew :app:testDebugUnitTest --tests com.ai.assistance.vexia.core.tools.defaultTool.standard.BluetoothSessionManagerTest
    ```
 
    上述 JVM 场景已编写测试，执行结果仍待验证。

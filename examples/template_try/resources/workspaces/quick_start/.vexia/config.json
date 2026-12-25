@@ -1,0 +1,28 @@
+{
+  "projectType": "template_try",
+  "title": "Template Try Workspace",
+  "description": "A minimal workspace that exercises the ToolPkg workspace template import path.",
+  "server": {
+    "enabled": false,
+    "port": 8093,
+    "autoStart": false
+  },
+  "preview": {
+    "type": "terminal",
+    "url": "",
+    "showPreviewButton": false,
+    "previewButtonLabel": ""
+  },
+  "commands": [
+    {
+      "id": "show_readme",
+      "label": "View the README",
+      "command": "cat README.md",
+      "workingDir": ".",
+      "shell": true
+    }
+  ],
+  "export": {
+    "enabled": false
+  }
+}

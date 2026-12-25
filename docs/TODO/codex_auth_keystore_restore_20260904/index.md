@@ -10,7 +10,7 @@ For_Agent: Codex OAuth encrypted prefs use Android Keystore and must not be rest
 
 ## 作用域
 
-- `app/src/main/java/com/ai/assistance/operit/data/preferences/CodexAuthPreferences.kt`
+- `app/src/main/java/com/ai/assistance/vexia/data/preferences/CodexAuthPreferences.kt`
 - `app/src/main/res/xml/backup_rules.xml`
 - `app/src/main/res/xml/data_extraction_rules.xml`
 

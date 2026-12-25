@@ -6,7 +6,7 @@ plan_scope: apk-v3-signing-rotation
 step: 2
 depends_on:
   - 01_NightlyAndReleaseDualSigning.md
-fork_repository: "https://github.com/AAswordman/Operit.git"
+fork_repository: "https://github.com/AAswordman/Vexia.git"
 last_reviewed: 2026-08-07
 ---
 
@@ -25,9 +25,9 @@ last_reviewed: 2026-08-07
 
 ## 预期的新实现情况
 
-- Debug 的 application ID 为 `com.ai.assistance.operit.debug`
+- Debug 的 application ID 为 `com.ai.assistance.vexia.debug`
 - Debug 使用 Android 默认 debug keystore
-- Debug 启动器名称为 `Operit Debug`
+- Debug 启动器名称为 `Vexia Debug`
 - Debug 快捷方式只打开 Debug 包
 - 正式版、Nightly 与 Debug 可以并行安装
 
@@ -46,10 +46,10 @@ last_reviewed: 2026-08-07
 
 ## 验收
 
-- Debug APK package 为 `com.ai.assistance.operit.debug`
+- Debug APK package 为 `com.ai.assistance.vexia.debug`
 - Debug 签名证书不同于正式发布证书
 - Debug 与正式版可同时安装
-- Debug 快捷方式指向 `com.ai.assistance.operit.debug`
+- Debug 快捷方式指向 `com.ai.assistance.vexia.debug`
 
 ## 完成记录
 

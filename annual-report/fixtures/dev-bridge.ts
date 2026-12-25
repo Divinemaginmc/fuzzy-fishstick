@@ -1,8 +1,8 @@
 // 开发时代替 AnnualReportActivity 注入的原生桥，只在 vite 开发服务器里加载。
 
-import type { OperitAnnualReportBridge } from '../src/bridge.ts';
+import type { VexiaAnnualReportBridge } from '../src/bridge.ts';
 
-const devBridge: OperitAnnualReportBridge = {
+const devBridge: VexiaAnnualReportBridge = {
   close() {
     console.info('[dev-bridge] close');
   },
@@ -17,4 +17,4 @@ const devBridge: OperitAnnualReportBridge = {
   },
 };
 
-window.OperitAnnualReport = devBridge;
+window.VexiaAnnualReport = devBridge;

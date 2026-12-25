@@ -2,11 +2,9 @@
 {
     "name": "linux_ssh",
     "display_name": {
-        "zh": "Linux SSH",
         "en": "Linux SSH"
     },
     "description": {
-        "zh": "基于 terminal 集成能力提供 Linux SSH 连接、tmux 长任务与远程文件操作。",
         "en": "Linux SSH tools powered by terminal integration, including tmux long jobs and remote file operations."
     },
     "enabledByDefault": true,
@@ -14,32 +12,32 @@
     "env": [
         {
             "name": "LINUX_SSH_HOST",
-            "description": { "zh": "SSH 主机地址", "en": "SSH host" },
+            "description": { "en": "SSH host" },
             "required": false
         },
         {
             "name": "LINUX_SSH_PORT",
-            "description": { "zh": "SSH 端口，默认 22", "en": "SSH port, default 22" },
+            "description": { "en": "SSH port, default 22" },
             "required": false
         },
         {
             "name": "LINUX_SSH_USERNAME",
-            "description": { "zh": "SSH 用户名", "en": "SSH username" },
+            "description": { "en": "SSH username" },
             "required": false
         },
         {
             "name": "LINUX_SSH_PASSWORD",
-            "description": { "zh": "SSH 密码（可选，使用密钥时可留空）", "en": "SSH password (optional when key auth is used)" },
+            "description": { "en": "SSH password (optional when key auth is used)" },
             "required": false
         },
         {
             "name": "LINUX_SSH_PRIVATE_KEY_PATH",
-            "description": { "zh": "SSH 私钥路径（可选）", "en": "SSH private key path (optional)" },
+            "description": { "en": "SSH private key path (optional)" },
             "required": false
         },
         {
             "name": "LINUX_SSH_TIMEOUT_MS",
-            "description": { "zh": "默认命令超时毫秒，默认 20000", "en": "Default timeout in ms, default 20000" },
+            "description": { "en": "Default timeout in ms, default 20000" },
             "required": false
         }
     ],
@@ -47,7 +45,6 @@
         {
             "name": "usage_advice",
             "description": {
-                "zh": "Linux SSH 使用建议：\\n- 长任务优先用 tmux（linux_ssh_tmux_run），不要直接前台阻塞。\\n- 先用 linux_ssh_configure 配置连接参数，后续工具不再接收认证参数。\\n- 修改远程文件前优先先读后改，避免覆盖错误。\\n- 避免破坏性命令（如 rm -rf /、强制重置），除非得到明确授权。",
                 "en": "Linux SSH usage advice:\\n- Prefer tmux for long-running tasks (linux_ssh_tmux_run).\\n- Configure SSH fields with linux_ssh_configure first; other tools no longer accept auth fields.\\n- Read-before-write when editing remote files.\\n- Avoid destructive commands unless explicitly authorized."
             },
             "parameters": [],
@@ -56,126 +53,125 @@
         {
             "name": "linux_ssh_configure",
             "description": {
-                "zh": "设置并持久化 Linux SSH 连接参数，可选测试连通性。",
                 "en": "Set and persist Linux SSH connection parameters, with optional connectivity test."
             },
             "parameters": [
-                { "name": "host", "description": { "zh": "主机地址", "en": "Host" }, "type": "string", "required": false },
-                { "name": "port", "description": { "zh": "端口，默认 22", "en": "Port, default 22" }, "type": "number", "required": false },
-                { "name": "username", "description": { "zh": "用户名", "en": "Username" }, "type": "string", "required": false },
-                { "name": "password", "description": { "zh": "密码（可选）", "en": "Password (optional)" }, "type": "string", "required": false },
-                { "name": "private_key_path", "description": { "zh": "私钥路径（可选）", "en": "Private key path (optional)" }, "type": "string", "required": false },
-                { "name": "timeout_ms", "description": { "zh": "默认超时毫秒（可选）", "en": "Default timeout ms (optional)" }, "type": "number", "required": false },
-                { "name": "test_connection", "description": { "zh": "是否立即测试连接", "en": "Whether to test connection immediately" }, "type": "boolean", "required": false }
+                { "name": "host", "description": { "en": "Host" }, "type": "string", "required": false },
+                { "name": "port", "description": { "en": "Port, default 22" }, "type": "number", "required": false },
+                { "name": "username", "description": { "en": "Username" }, "type": "string", "required": false },
+                { "name": "password", "description": { "en": "Password (optional)" }, "type": "string", "required": false },
+                { "name": "private_key_path", "description": { "en": "Private key path (optional)" }, "type": "string", "required": false },
+                { "name": "timeout_ms", "description": { "en": "Default timeout ms (optional)" }, "type": "number", "required": false },
+                { "name": "test_connection", "description": { "en": "Whether to test connection immediately" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "linux_ssh_test_connection",
-            "description": { "zh": "测试 SSH 连接并返回远端用户和主机信息。", "en": "Test SSH connection and return remote user/host info." },
+            "description": { "en": "Test SSH connection and return remote user/host info." },
             "parameters": [
-                { "name": "timeout_ms", "description": { "zh": "超时毫秒（可选）", "en": "Timeout ms (optional)" }, "type": "number", "required": false }
+                { "name": "timeout_ms", "description": { "en": "Timeout ms (optional)" }, "type": "number", "required": false }
             ]
         },
         {
             "name": "linux_ssh_exec",
-            "description": { "zh": "通过 SSH 在远程 Linux 执行一条命令。", "en": "Execute one command on remote Linux through SSH." },
+            "description": { "en": "Execute one command on remote Linux through SSH." },
             "parameters": [
-                { "name": "command", "description": { "zh": "要执行的命令", "en": "Command to execute" }, "type": "string", "required": true },
-                { "name": "timeout_ms", "description": { "zh": "超时毫秒（可选）", "en": "Timeout ms (optional)" }, "type": "number", "required": false }
+                { "name": "command", "description": { "en": "Command to execute" }, "type": "string", "required": true },
+                { "name": "timeout_ms", "description": { "en": "Timeout ms (optional)" }, "type": "number", "required": false }
             ]
         },
         {
             "name": "linux_ssh_ensure_tmux",
-            "description": { "zh": "在远程 Linux 自动安装并校验 tmux。", "en": "Auto install and verify tmux on remote Linux." },
+            "description": { "en": "Auto install and verify tmux on remote Linux." },
             "parameters": []
         },
         {
             "name": "linux_ssh_tmux_run",
-            "description": { "zh": "在远程 tmux 中启动长任务（断线不影响任务）。", "en": "Start a long-running task in remote tmux (survives disconnects)." },
+            "description": { "en": "Start a long-running task in remote tmux (survives disconnects)." },
             "parameters": [
-                { "name": "command", "description": { "zh": "要执行的长任务命令", "en": "Long-running command" }, "type": "string", "required": true },
-                { "name": "workdir", "description": { "zh": "远程工作目录（可选）", "en": "Remote working directory (optional)" }, "type": "string", "required": false },
-                { "name": "window_name", "description": { "zh": "tmux 窗口名（可选，不传则自动创建 task-N）", "en": "tmux window name (optional, auto-create task-N when omitted)" }, "type": "string", "required": false }
+                { "name": "command", "description": { "en": "Long-running command" }, "type": "string", "required": true },
+                { "name": "workdir", "description": { "en": "Remote working directory (optional)" }, "type": "string", "required": false },
+                { "name": "window_name", "description": { "en": "tmux window name (optional, auto-create task-N when omitted)" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "linux_ssh_tmux_capture",
-            "description": { "zh": "抓取远程 tmux 会话窗口输出。", "en": "Capture output from remote tmux session/window." },
+            "description": { "en": "Capture output from remote tmux session/window." },
             "parameters": [
-                { "name": "window_name", "description": { "zh": "tmux 窗口名（可选）", "en": "tmux window name (optional)" }, "type": "string", "required": false },
-                { "name": "max_lines", "description": { "zh": "最多抓取行数，默认 200", "en": "Max lines, default 200" }, "type": "number", "required": false }
+                { "name": "window_name", "description": { "en": "tmux window name (optional)" }, "type": "string", "required": false },
+                { "name": "max_lines", "description": { "en": "Max lines, default 200" }, "type": "number", "required": false }
             ]
         },
         {
             "name": "linux_ssh_tmux_list_windows",
-            "description": { "zh": "列出远程 tmux 会话中的窗口列表。", "en": "List windows in a remote tmux session." },
+            "description": { "en": "List windows in a remote tmux session." },
             "parameters": []
         },
         {
             "name": "linux_ssh_tmux_input",
-            "description": { "zh": "向远程 tmux 指定窗口发送文本或控制键。", "en": "Send text or control keys into a remote tmux window." },
+            "description": { "en": "Send text or control keys into a remote tmux window." },
             "parameters": [
-                { "name": "window_name", "description": { "zh": "tmux 窗口名", "en": "tmux window name" }, "type": "string", "required": true },
-                { "name": "input", "description": { "zh": "文本输入（可选）", "en": "Input text (optional)" }, "type": "string", "required": false },
-                { "name": "control", "description": { "zh": "控制键（如 enter/tab/ctrl+c）", "en": "Control key (e.g. enter/tab/ctrl+c)" }, "type": "string", "required": false }
+                { "name": "window_name", "description": { "en": "tmux window name" }, "type": "string", "required": true },
+                { "name": "input", "description": { "en": "Input text (optional)" }, "type": "string", "required": false },
+                { "name": "control", "description": { "en": "Control key (e.g. enter/tab/ctrl+c)" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "linux_ssh_tmux_close",
-            "description": { "zh": "关闭远程 tmux 指定窗口。", "en": "Close a remote tmux window." },
+            "description": { "en": "Close a remote tmux window." },
             "parameters": [
-                { "name": "window_name", "description": { "zh": "tmux 窗口名", "en": "tmux window name" }, "type": "string", "required": true }
+                { "name": "window_name", "description": { "en": "tmux window name" }, "type": "string", "required": true }
             ]
         },
         {
             "name": "linux_ssh_terminal_input",
-            "description": { "zh": "向交互 SSH 终端输入文本或控制键。", "en": "Write text/control keys into interactive SSH terminal." },
+            "description": { "en": "Write text/control keys into interactive SSH terminal." },
             "parameters": [
-                { "name": "input", "description": { "zh": "文本输入（可选）", "en": "Input text (optional)" }, "type": "string", "required": false },
-                { "name": "control", "description": { "zh": "控制键（如 enter/tab/ctrl）", "en": "Control key (e.g. enter/tab/ctrl)" }, "type": "string", "required": false }
+                { "name": "input", "description": { "en": "Input text (optional)" }, "type": "string", "required": false },
+                { "name": "control", "description": { "en": "Control key (e.g. enter/tab/ctrl)" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "linux_ssh_terminal_screen",
-            "description": { "zh": "获取交互 SSH 终端当前可见屏幕。", "en": "Get current visible screen of interactive SSH terminal." },
+            "description": { "en": "Get current visible screen of interactive SSH terminal." },
             "parameters": []
         },
         {
             "name": "linux_ssh_ls",
-            "description": { "zh": "列出远程目录。", "en": "List remote directory." },
+            "description": { "en": "List remote directory." },
             "parameters": [
-                { "name": "path", "description": { "zh": "目录路径，默认 ~", "en": "Directory path, default ~" }, "type": "string", "required": false }
+                { "name": "path", "description": { "en": "Directory path, default ~" }, "type": "string", "required": false }
             ]
         },
         {
             "name": "linux_ssh_read",
-            "description": { "zh": "读取远程文件（支持按行范围）。", "en": "Read remote file (supports line range)." },
+            "description": { "en": "Read remote file (supports line range)." },
             "parameters": [
-                { "name": "path", "description": { "zh": "文件路径", "en": "File path" }, "type": "string", "required": true },
-                { "name": "line_start", "description": { "zh": "起始行（可选）", "en": "Start line (optional)" }, "type": "number", "required": false },
-                { "name": "line_end", "description": { "zh": "结束行（可选）", "en": "End line (optional)" }, "type": "number", "required": false },
-                { "name": "sudo", "description": { "zh": "是否使用 sudo -n 读取，默认 false", "en": "Whether to read with sudo -n, default false" }, "type": "boolean", "required": false }
+                { "name": "path", "description": { "en": "File path" }, "type": "string", "required": true },
+                { "name": "line_start", "description": { "en": "Start line (optional)" }, "type": "number", "required": false },
+                { "name": "line_end", "description": { "en": "End line (optional)" }, "type": "number", "required": false },
+                { "name": "sudo", "description": { "en": "Whether to read with sudo -n, default false" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "linux_ssh_write",
-            "description": { "zh": "写入远程文件（默认覆盖，可选追加）。", "en": "Write remote file (overwrite by default, append optional)." },
+            "description": { "en": "Write remote file (overwrite by default, append optional)." },
             "parameters": [
-                { "name": "path", "description": { "zh": "文件路径", "en": "File path" }, "type": "string", "required": true },
-                { "name": "content", "description": { "zh": "写入内容", "en": "Content to write" }, "type": "string", "required": true },
-                { "name": "append", "description": { "zh": "是否追加，默认 false", "en": "Append mode, default false" }, "type": "boolean", "required": false },
-                { "name": "sudo", "description": { "zh": "是否使用 sudo -n 写入，默认 false", "en": "Whether to write with sudo -n, default false" }, "type": "boolean", "required": false }
+                { "name": "path", "description": { "en": "File path" }, "type": "string", "required": true },
+                { "name": "content", "description": { "en": "Content to write" }, "type": "string", "required": true },
+                { "name": "append", "description": { "en": "Append mode, default false" }, "type": "boolean", "required": false },
+                { "name": "sudo", "description": { "en": "Whether to write with sudo -n, default false" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "linux_ssh_edit",
-            "description": { "zh": "按精确字符串替换远程文件内容。", "en": "Edit remote file by exact string replacement." },
+            "description": { "en": "Edit remote file by exact string replacement." },
             "parameters": [
-                { "name": "path", "description": { "zh": "文件路径", "en": "File path" }, "type": "string", "required": true },
-                { "name": "old_text", "description": { "zh": "旧文本", "en": "Old text" }, "type": "string", "required": true },
-                { "name": "new_text", "description": { "zh": "新文本", "en": "New text" }, "type": "string", "required": true },
-                { "name": "expected_replacements", "description": { "zh": "期望替换次数，默认 1", "en": "Expected replacements, default 1" }, "type": "number", "required": false },
-                { "name": "sudo", "description": { "zh": "是否使用 sudo -n 读取和写回，默认 false", "en": "Whether to read and write back with sudo -n, default false" }, "type": "boolean", "required": false }
+                { "name": "path", "description": { "en": "File path" }, "type": "string", "required": true },
+                { "name": "old_text", "description": { "en": "Old text" }, "type": "string", "required": true },
+                { "name": "new_text", "description": { "en": "New text" }, "type": "string", "required": true },
+                { "name": "expected_replacements", "description": { "en": "Expected replacements, default 1" }, "type": "number", "required": false },
+                { "name": "sudo", "description": { "en": "Whether to read and write back with sudo -n, default false" }, "type": "boolean", "required": false }
             ]
         }
     ]
@@ -187,7 +183,7 @@ const linuxSshTools = (function () {
     const DEFAULT_TIMEOUT_MS = 20000;
     const DEFAULT_TERMINAL_SESSION_NAME = "linux_ssh_terminal";
     const DEFAULT_HIDDEN_EXECUTOR_NAME = "linux_ssh";
-    const DEFAULT_TMUX_SESSION_NAME = "operit_ai";
+    const DEFAULT_TMUX_SESSION_NAME = "vexia_ai";
     const MAX_INLINE_TERMINAL_OUTPUT_CHARS = 12000;
     const LARGE_OUTPUT_HINT = "Output is large and saved to file. Use read_file_part or grep_code to inspect it.";
     const ENV_KEYS = {
@@ -268,19 +264,19 @@ const linuxSshTools = (function () {
         if (outputStr.length <= MAX_INLINE_TERMINAL_OUTPUT_CHARS) {
             return data;
         }
-        await Tools.Files.mkdir(OPERIT_CLEAN_ON_EXIT_DIR, true);
+        await Tools.Files.mkdir(VEXIA_CLEAN_ON_EXIT_DIR, true);
         const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
         const rand = Math.floor(Math.random() * 1000000);
         const safeLabel = firstNonBlank(fileLabel, "linux_ssh_output")
             .replace(/[^a-zA-Z0-9._-]+/g, "_");
-        const filePath = `${OPERIT_CLEAN_ON_EXIT_DIR}/${safeLabel}_${timestamp}_${rand}.log`;
+        const filePath = `${VEXIA_CLEAN_ON_EXIT_DIR}/${safeLabel}_${timestamp}_${rand}.log`;
         await Tools.Files.write(filePath, outputStr, false);
         return {
             ...data,
             output: "(saved_to_file)",
             output_saved_to: filePath,
             output_chars: outputStr.length,
-            operit_clean_on_exit_dir: OPERIT_CLEAN_ON_EXIT_DIR,
+            vexia_clean_on_exit_dir: VEXIA_CLEAN_ON_EXIT_DIR,
             hint: LARGE_OUTPUT_HINT
         };
     }
@@ -293,7 +289,7 @@ const linuxSshTools = (function () {
             output: source.output,
             output_saved_to: source.output_saved_to,
             output_chars: source.output_chars,
-            operit_clean_on_exit_dir: source.operit_clean_on_exit_dir,
+            vexia_clean_on_exit_dir: source.vexia_clean_on_exit_dir,
             hint: source.hint || LARGE_OUTPUT_HINT
         };
     }
@@ -735,11 +731,11 @@ const linuxSshTools = (function () {
             "else",
             "  tmux new-session -d -s \"$session_name\" -n \"$window_name\"",
             "fi",
-            "printf '__OPERIT_TMUX_WINDOW_READY__\\n'",
+            "printf '__VEXIA_TMUX_WINDOW_READY__\\n'",
             "echo \"window=$window_name\""
         ].join("\n");
         const result = await runRemoteCommandHidden(config, buildRemoteShellCommand(script, [requestedWindowName], false), config.timeoutMs, "tmux");
-        const success = result.exitCode === 0 && !result.timedOut && result.output.includes("__OPERIT_TMUX_WINDOW_READY__");
+        const success = result.exitCode === 0 && !result.timedOut && result.output.includes("__VEXIA_TMUX_WINDOW_READY__");
         const windowName = extractOutputLineValue(result.output, "window=");
         return await persistResultOutputIfTooLong({
             success,
@@ -760,19 +756,19 @@ const linuxSshTools = (function () {
             "raw_path=\"$1\"",
             ...buildRemotePathResolveLines("raw_path", "resolved_path", { fallbackToHome: false }),
             "if [ ! -f \"$resolved_path\" ]; then",
-            "  echo '__OPERIT_FILE_NOT_FOUND__'",
+            "  echo '__VEXIA_FILE_NOT_FOUND__'",
             "  exit 4",
             "fi",
-            "printf '__OPERIT_BEGIN__\\n'",
+            "printf '__VEXIA_BEGIN__\\n'",
             readCmd,
-            "printf '\\n__OPERIT_END__\\n'"
+            "printf '\\n__VEXIA_END__\\n'"
         ].join("\n");
         const command = buildRemoteShellCommand(script, [path], useSudo);
         const result = await runRemoteCommandHidden(config, command, config.timeoutMs, "fs");
         if (result.exitCode !== 0 || result.timedOut) {
             throw new Error(`Failed to read remote file: ${result.output}`);
         }
-        const content = extractBlock(result.output, "__OPERIT_BEGIN__", "__OPERIT_END__");
+        const content = extractBlock(result.output, "__VEXIA_BEGIN__", "__VEXIA_END__");
         return {
             output: result.output,
             content
@@ -808,15 +804,15 @@ const linuxSshTools = (function () {
             const config = await resolveStoredSshConfig(params);
             const timeoutMs = params?.timeout_ms ?? config.timeoutMs;
             const command = [
-                "printf '__OPERIT_CONNECT_BEGIN__\\n'",
+                "printf '__VEXIA_CONNECT_BEGIN__\\n'",
                 "echo \"user=$(whoami)\"",
                 "echo \"host=$(hostname)\"",
                 "if command -v tmux >/dev/null 2>&1; then echo 'tmux=present'; else echo 'tmux=missing'; fi",
-                "printf '__OPERIT_CONNECT_END__\\n'"
+                "printf '__VEXIA_CONNECT_END__\\n'"
             ].join("\n");
             const result = await runRemoteCommandHidden(config, buildRemoteShellCommand(command, [], false), timeoutMs, "remote");
             const success = result.exitCode === 0 && !result.timedOut;
-            const block = extractBlock(result.output, "__OPERIT_CONNECT_BEGIN__", "__OPERIT_CONNECT_END__");
+            const block = extractBlock(result.output, "__VEXIA_CONNECT_BEGIN__", "__VEXIA_CONNECT_END__");
             return await persistToolResult("linux_ssh_test_connection_output", {
                 success,
                 timeoutMs,
@@ -924,12 +920,12 @@ const linuxSshTools = (function () {
                 "fi",
                 "tmux send-keys -t \"$target_window\" \"sh '$escaped_launcher_file'\" C-m",
                 "trap - EXIT INT TERM HUP",
-                "printf '__OPERIT_TMUX_RUN_OK__\\n'",
+                "printf '__VEXIA_TMUX_RUN_OK__\\n'",
                 `echo "session=${tmuxSessionName}"`,
                 `echo "window=${windowName}"`
             ].join("\n");
             const result = await runRemoteCommandWithLocalStdinHidden(config, command, buildRemoteShellCommand(script, [targetWindow, workdir], false), config.timeoutMs, "tmux", true);
-            const success = result.exitCode === 0 && !result.timedOut && result.output.includes("__OPERIT_TMUX_RUN_OK__");
+            const success = result.exitCode === 0 && !result.timedOut && result.output.includes("__VEXIA_TMUX_RUN_OK__");
             return await persistToolResult("linux_ssh_tmux_run_output", {
                 success,
                 tmuxSessionName,
@@ -964,14 +960,14 @@ const linuxSshTools = (function () {
             }
             const target = windowName ? `${tmuxSessionName}:${windowName}` : tmuxSessionName;
             const script = [
-                `tmux has-session -t ${shellQuote(tmuxSessionName)} 2>/dev/null || { echo '__OPERIT_TMUX_NOT_FOUND__'; exit 4; }`,
-                "printf '__OPERIT_TMUX_CAPTURE_BEGIN__\\n'",
+                `tmux has-session -t ${shellQuote(tmuxSessionName)} 2>/dev/null || { echo '__VEXIA_TMUX_NOT_FOUND__'; exit 4; }`,
+                "printf '__VEXIA_TMUX_CAPTURE_BEGIN__\\n'",
                 `tmux capture-pane -t ${shellQuote(target)} -p -S -${maxLines}`,
-                "printf '\\n__OPERIT_TMUX_CAPTURE_END__\\n'"
+                "printf '\\n__VEXIA_TMUX_CAPTURE_END__\\n'"
             ].join("\n");
             const result = await runRemoteCommandHidden(config, buildRemoteShellCommand(script, [], false), config.timeoutMs, "tmux");
             const success = result.exitCode === 0 && !result.timedOut;
-            const content = extractBlock(result.output, "__OPERIT_TMUX_CAPTURE_BEGIN__", "__OPERIT_TMUX_CAPTURE_END__");
+            const content = extractBlock(result.output, "__VEXIA_TMUX_CAPTURE_BEGIN__", "__VEXIA_TMUX_CAPTURE_END__");
             return await persistToolResult("linux_ssh_tmux_capture_output", {
                 success,
                 tmuxSessionName,
@@ -1003,15 +999,15 @@ const linuxSshTools = (function () {
                 }, tmuxReady);
             }
             const script = [
-                `tmux has-session -t ${shellQuote(tmuxSessionName)} 2>/dev/null || { echo '__OPERIT_TMUX_NOT_FOUND__'; exit 4; }`,
-                "printf '__OPERIT_TMUX_WINDOWS_BEGIN__\\n'",
+                `tmux has-session -t ${shellQuote(tmuxSessionName)} 2>/dev/null || { echo '__VEXIA_TMUX_NOT_FOUND__'; exit 4; }`,
+                "printf '__VEXIA_TMUX_WINDOWS_BEGIN__\\n'",
                 `tmux list-windows -t ${shellQuote(tmuxSessionName)} -F '#{window_index}:#{window_name}'`,
-                "printf '__OPERIT_TMUX_WINDOWS_END__\\n'"
+                "printf '__VEXIA_TMUX_WINDOWS_END__\\n'"
             ].join("; ");
             const result = await runRemoteCommandHidden(config, buildRemoteShellCommand(script, [], false), config.timeoutMs, "tmux");
-            const notFound = hasExactMarkerLine(result.output, "__OPERIT_TMUX_NOT_FOUND__");
+            const notFound = hasExactMarkerLine(result.output, "__VEXIA_TMUX_NOT_FOUND__");
             const success = result.exitCode === 0 && !result.timedOut && !notFound;
-            const block = extractBlock(result.output, "__OPERIT_TMUX_WINDOWS_BEGIN__", "__OPERIT_TMUX_WINDOWS_END__");
+            const block = extractBlock(result.output, "__VEXIA_TMUX_WINDOWS_BEGIN__", "__VEXIA_TMUX_WINDOWS_END__");
             const windows = block
                 .split(/\r?\n/)
                 .map((line) => asText(line).trim())
@@ -1096,9 +1092,9 @@ const linuxSshTools = (function () {
             if (controlKey) {
                 scriptLines.push(`tmux send-keys -t ${shellQuote(targetWindow)} ${shellQuote(controlKey)}`);
             }
-            scriptLines.push("printf '__OPERIT_TMUX_INPUT_OK__\\n'");
+            scriptLines.push("printf '__VEXIA_TMUX_INPUT_OK__\\n'");
             const result = await runRemoteCommandHidden(config, buildRemoteShellCommand(scriptLines.join("\n"), [], false), config.timeoutMs, "tmux");
-            const success = result.exitCode === 0 && !result.timedOut && result.output.includes("__OPERIT_TMUX_INPUT_OK__");
+            const success = result.exitCode === 0 && !result.timedOut && result.output.includes("__VEXIA_TMUX_INPUT_OK__");
             return await persistToolResult("linux_ssh_tmux_input_output", {
                 success,
                 tmuxSessionName,
@@ -1138,15 +1134,15 @@ const linuxSshTools = (function () {
                 }, tmuxReady);
             }
             const script = [
-                `tmux has-session -t ${shellQuote(tmuxSessionName)} 2>/dev/null || { echo '__OPERIT_TMUX_NOT_FOUND__'; exit 4; }`,
-                `tmux list-windows -t ${shellQuote(tmuxSessionName)} -F '#{window_name}' | grep -Fx -- ${shellQuote(windowName)} >/dev/null || { echo '__OPERIT_TMUX_WINDOW_NOT_FOUND__'; exit 5; }`,
+                `tmux has-session -t ${shellQuote(tmuxSessionName)} 2>/dev/null || { echo '__VEXIA_TMUX_NOT_FOUND__'; exit 4; }`,
+                `tmux list-windows -t ${shellQuote(tmuxSessionName)} -F '#{window_name}' | grep -Fx -- ${shellQuote(windowName)} >/dev/null || { echo '__VEXIA_TMUX_WINDOW_NOT_FOUND__'; exit 5; }`,
                 `tmux kill-window -t ${shellQuote(targetWindow)}`,
-                "printf '__OPERIT_TMUX_CLOSE_OK__\\n'"
+                "printf '__VEXIA_TMUX_CLOSE_OK__\\n'"
             ].join("\n");
             const result = await runRemoteCommandHidden(config, buildRemoteShellCommand(script, [], false), config.timeoutMs, "tmux");
-            const sessionExists = !hasExactMarkerLine(result.output, "__OPERIT_TMUX_NOT_FOUND__");
-            const windowExists = !hasExactMarkerLine(result.output, "__OPERIT_TMUX_WINDOW_NOT_FOUND__");
-            const success = result.exitCode === 0 && !result.timedOut && sessionExists && windowExists && result.output.includes("__OPERIT_TMUX_CLOSE_OK__");
+            const sessionExists = !hasExactMarkerLine(result.output, "__VEXIA_TMUX_NOT_FOUND__");
+            const windowExists = !hasExactMarkerLine(result.output, "__VEXIA_TMUX_WINDOW_NOT_FOUND__");
+            const success = result.exitCode === 0 && !result.timedOut && sessionExists && windowExists && result.output.includes("__VEXIA_TMUX_CLOSE_OK__");
             return await persistToolResult("linux_ssh_tmux_close_output", {
                 success,
                 tmuxSessionName,

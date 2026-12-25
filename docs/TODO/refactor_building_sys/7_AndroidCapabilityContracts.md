@@ -6,7 +6,7 @@ For_Agent: 未经用户明确授权，不执行编译、构建、测试或发布
 step: 7
 depends_on:
   - 6_PixiAndAssetPreparation.md
-fork_repository: "git@github.com:Nyashiiro/Operit-follow-up.git"
+fork_repository: "git@github.com:Nyashiiro/Vexia-follow-up.git"
 last_reviewed: 2026-07-14
 ---
 
@@ -34,9 +34,9 @@ last_reviewed: 2026-07-14
 
 计划修改：
 
-- `app/src/main/java/com/ai/assistance/operit/core/`
-- `app/src/main/java/com/ai/assistance/operit/ui/`
-- `app/src/main/java/com/ai/assistance/operit/util/FFmpegUtil.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/`
+- `app/src/main/java/com/ai/assistance/vexia/ui/`
+- `app/src/main/java/com/ai/assistance/vexia/util/FFmpegUtil.kt`
 - 语音服务、设置、导出流程与工具注册相关源码
 - 与能力边界对应的单元测试源码
 

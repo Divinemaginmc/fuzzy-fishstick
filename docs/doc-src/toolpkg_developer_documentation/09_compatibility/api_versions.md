@@ -20,12 +20,12 @@ status: complete
 兼容策略定义于 `ToolPkgApiCompatibility`：
 
 - ToolPkg API `1.0.0` 是旧版基线。
-- ToolPkg API `1.0.1` 从 Operit `1.12.1+4` 起支持。
+- ToolPkg API `1.0.1` 从 Vexia `1.12.1+4` 起支持。
 - ToolPkg API `1.1.0` 从包含悬浮窗能力的 `1.12.2` 构建起支持。
 - ToolPkg API `1.2.0` 从包含工具执行上下文、可取消 Java suspend 调用和子任务执行策略的 `1.12.2` 构建起支持。
 - 当前实现没有把其他 ToolPkg API 版本列入支持集合。
 
-支持集合按运行中的 `BuildConfig.VERSION_NAME` 计算。Operit 版本比较依次比较 major、minor、patch 和可选 build 数字；ToolPkg API 版本只接受严格的 `major.minor.patch` 三段格式，不接受前缀、后缀或缺段。
+支持集合按运行中的 `BuildConfig.VERSION_NAME` 计算。Vexia 版本比较依次比较 major、minor、patch 和可选 build 数字；ToolPkg API 版本只接受严格的 `major.minor.patch` 三段格式，不接受前缀、后缀或缺段。
 
 同为 `1.12.2` 的历史开发包不一定包含相同实现；旧二进制的支持集合没有 `1.2.0`。依赖本次执行策略的包应声明 `1.2.0`，由实际宿主的支持集合在加载时判断，不能只检查应用版本名。
 
@@ -35,7 +35,7 @@ status: complete
 
 1. 去除首尾空白；空值按 `1.0.0` 处理。
 2. 校验 `major.minor.patch` 格式并解析三段整数。
-3. 与当前 Operit 版本可用的 API 集合精确匹配。
+3. 与当前 Vexia 版本可用的 API 集合精确匹配。
 4. 不支持或格式错误时拒绝 ToolPkg 解析，不会静默把未知版本当成旧接口继续运行。
 
 开发者应在 `manifest.json` 中显式写出发布目标要求的 `api_version`，避免依赖缺省值而无意中声明为旧 API。
@@ -73,8 +73,8 @@ status: complete
 ## 给插件作者的兼容策略
 
 - 仅使用 `1.0.0` 成员的包声明 `api_version: "1.0.0"`。
-- 使用 `1.0.1` 新成员的包声明 `api_version: "1.0.1"`，并要求用户运行 Operit `1.12.1+4` 或更新版本。
-- 使用悬浮窗 API 的包声明 `api_version: "1.1.0"`。注意 Operit2 将同形接口标记为 `2.0.0` 且两宿主版本号相互独立：跨平台包在两端需分别满足各自门禁。
+- 使用 `1.0.1` 新成员的包声明 `api_version: "1.0.1"`，并要求用户运行 Vexia `1.12.1+4` 或更新版本。
+- 使用悬浮窗 API 的包声明 `api_version: "1.1.0"`。注意 Vexia2 将同形接口标记为 `2.0.0` 且两宿主版本号相互独立：跨平台包在两端需分别满足各自门禁。
 - 使用 `getToolExecutionContext()`、`getToolSessionId()` 或本次子任务执行策略的 ToolPkg 声明 `api_version: "1.2.0"`。这些运行时全局函数不是逐方法 facade 门禁，包的最低宿主要求由 manifest 声明和加载检查落实。
 - 不要用运行时探测未声明的新成员来代替版本声明；版本门禁依据 manifest，而不是包版本或市场来源。
 - 如果同一份源码需要面向不同 API 版本发布，应构建分别声明兼容版本的产物，并确保每个产物只注册该版本可用的成员。
@@ -90,10 +90,10 @@ status: complete
 
 ## 权威实现
 
-- `app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgApiVersion.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgParser.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsToolPkgApiRuntime.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsToolPkgRegistration.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgApiVersion.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgParser.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsToolPkgApiRuntime.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsToolPkgRegistration.kt`
 
 相关页面：[ToolPkg 注册 API](../03_runtime/registry.md)、[接口覆盖索引](./coverage.md)。

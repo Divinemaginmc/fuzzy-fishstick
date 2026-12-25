@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 branch: feat/annual-report
 status: accepted, sidebar entry unlocks 2027-01-03T00:00:00Z
 For_Agent: 指标口径以 1_data_contract.md 为准；开发方式见 docs/doc-src/dev-core/ANNUAL_REPORT.md
@@ -29,7 +29,7 @@ App 内没有年度回顾。用户侧数据分散在 Room 的 `chats`、`message
 ## 已确认的决定
 
 - 首发只支持中文
-- 不打包字体：数字、少量汉字和 `Operit` 用代码定义的手写字形绘制，其余文字用系统字体加代码效果做成艺术字
+- 不打包字体：数字、少量汉字和 `Vexia` 用代码定义的手写字形绘制，其余文字用系统字体加代码效果做成艺术字
 - 使用时长展示 AI 工作时长，也就是 AI 回复的等待与输出耗时，附活跃天数；不采用系统使用情况统计
 - 原创插件按市场数据中 `authorId` 等于 `publisherId` 判定
 - 项目数据随包快照，快照时刻放在发版同步之后
@@ -37,7 +37,7 @@ App 内没有年度回顾。用户侧数据分散在 Room 的 `chats`、`message
 - 贡献者名单只公开 GitHub 账号，按字母序排列，不做排名
 - 做个人化数据：stargazer 名次来自快照，插件市场作品来自市场发布者接口
 - 分享海报可以出现对话标题和角色名
-- 2027 年 1 月上线：侧边栏入口在 2027-01-03 00:00 UTC 解锁，开发测试入口是关于页连续点击 Operit 图标 10 次
+- 2027 年 1 月上线：侧边栏入口在 2027-01-03 00:00 UTC 解锁，开发测试入口是关于页连续点击 Vexia 图标 10 次
 
 ## 期待结果
 
@@ -57,7 +57,7 @@ annual-report/
 	scripts/
 	src/
 app/src/main/assets/annual-report/
-app/src/main/java/com/ai/assistance/operit/
+app/src/main/java/com/ai/assistance/vexia/
 	data/annualreport/
 	ui/features/annualreport/
 		entry/

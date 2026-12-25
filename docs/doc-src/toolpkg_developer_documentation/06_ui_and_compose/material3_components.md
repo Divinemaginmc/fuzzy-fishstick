@@ -122,6 +122,6 @@ PrimaryTabRow PrimaryScrollableTabRow SecondaryTabRow SecondaryScrollableTabRow 
 
 - `examples/types/compose-dsl.material3.generated.d.ts`
 - `tools/compose_dsl/generate_compose_dsl_artifacts.py`
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/ToolPkgComposeDslGeneratedRegistry.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/ToolPkgComposeDslGeneratedRenderers.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/ToolPkgComposeDslScreen.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/ToolPkgComposeDslGeneratedRegistry.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/ToolPkgComposeDslGeneratedRenderers.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/ToolPkgComposeDslScreen.kt`

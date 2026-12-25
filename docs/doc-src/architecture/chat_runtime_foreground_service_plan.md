@@ -339,17 +339,17 @@ enum class ChatSelectionMode {
 
 核心改动文件预计包括：
 
-- `app/src/main/java/com/ai/assistance/operit/api/chat/AIForegroundService.kt`
-- `app/src/main/java/com/ai/assistance/operit/services/ChatServiceCore.kt`
-- `app/src/main/java/com/ai/assistance/operit/services/core/ChatHistoryDelegate.kt`
-- `app/src/main/java/com/ai/assistance/operit/services/core/MessageProcessingDelegate.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/chat/viewmodel/ChatViewModel.kt`
-- `app/src/main/java/com/ai/assistance/operit/services/FloatingChatService.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/chat/viewmodel/FloatingWindowDelegate.kt`
+- `app/src/main/java/com/ai/assistance/vexia/api/chat/AIForegroundService.kt`
+- `app/src/main/java/com/ai/assistance/vexia/services/ChatServiceCore.kt`
+- `app/src/main/java/com/ai/assistance/vexia/services/core/ChatHistoryDelegate.kt`
+- `app/src/main/java/com/ai/assistance/vexia/services/core/MessageProcessingDelegate.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/chat/viewmodel/ChatViewModel.kt`
+- `app/src/main/java/com/ai/assistance/vexia/services/FloatingChatService.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/chat/viewmodel/FloatingWindowDelegate.kt`
 
 必要时可以新增一个很薄的 runtime holder，例如：
 
-- `app/src/main/java/com/ai/assistance/operit/api/chat/ChatRuntimeHolder.kt`
+- `app/src/main/java/com/ai/assistance/vexia/api/chat/ChatRuntimeHolder.kt`
 
 但它只能负责：
 

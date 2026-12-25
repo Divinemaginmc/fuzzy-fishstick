@@ -8,14 +8,14 @@ set -euo pipefail
 #   ./execute_js_dir.sh <suite_dir> [entry_js_rel_path] [function_name] [parameters_JSON|@params_file] [env_file_path]
 #
 # Examples:
-#   ./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/operit/util/ttscleaner/ttscleaner.js run '{}'
-#   ./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/operit/util/ttscleaner/ttscleaner.js run @params.json
+#   ./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/vexia/util/ttscleaner/ttscleaner.js run '{}'
+#   ./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/vexia/util/ttscleaner/ttscleaner.js run @params.json
 #
 # Notes:
 # - Inline JSON is written into a temp file then pushed to device.
 # - If env_file_path is omitted, tries <suite_dir>/.env.local
 # - Bundles the entry with esbuild first, so shared local modules work without app-side module loading.
-# - set OPERIT_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds
+# - set VEXIA_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds
 
 if [ -z "${1:-}" ]; then
   echo "Usage: $0 <suite_dir> [entry_js_rel_path] [function_name] [parameters_JSON|@params_file] [env_file_path]"
@@ -28,7 +28,7 @@ FUNCTION_NAME="${3:-run}"
 PARAMS_ARG="${4:-{}}"
 ENV_FILE_PATH="${5:-}"
 
-RESULT_WAIT_SECONDS="${OPERIT_RESULT_WAIT_SECONDS:-15}"
+RESULT_WAIT_SECONDS="${VEXIA_RESULT_WAIT_SECONDS:-15}"
 
 if [ ! -d "$SUITE_DIR" ]; then
   echo "Error: Suite directory does not exist - $SUITE_DIR"
@@ -47,29 +47,29 @@ fi
 
 resolve_app_package() {
   # Resolve the app before creating remote paths so directory execution targets the selected APK.
-  local configured_package="${OPERIT_APP_PACKAGE:-}"
+  local configured_package="${VEXIA_APP_PACKAGE:-}"
   local candidate
 
   if [ -n "$configured_package" ]; then
     case "$configured_package" in
-      com.ai.assistance.operit.debug|com.ai.assistance.operit)
+      com.ai.assistance.vexia.debug|com.ai.assistance.vexia)
         ;;
       *)
-        echo "Error: Unsupported Operit application package - $configured_package"
+        echo "Error: Unsupported Vexia application package - $configured_package"
         return 1
         ;;
     esac
     if ! adb -s "$DEVICE_SERIAL" shell pm list packages "$configured_package" |
       tr -d '\r' | grep -Fxq "package:$configured_package"; then
-      echo "Error: Operit application package is not installed - $configured_package"
+      echo "Error: Vexia application package is not installed - $configured_package"
       return 1
     fi
     APP_PACKAGE="$configured_package"
   else
     APP_PACKAGE=""
     for candidate in \
-      com.ai.assistance.operit.debug \
-      com.ai.assistance.operit
+      com.ai.assistance.vexia.debug \
+      com.ai.assistance.vexia
     do
       if adb -s "$DEVICE_SERIAL" shell pm list packages "$candidate" |
         tr -d '\r' | grep -Fxq "package:$candidate"; then
@@ -78,14 +78,14 @@ resolve_app_package() {
       fi
     done
     if [ -z "$APP_PACKAGE" ]; then
-      echo "Error: Neither supported Operit application package is installed"
+      echo "Error: Neither supported Vexia application package is installed"
       return 1
     fi
   fi
 
-  EXECUTE_JS_ACTION="com.ai.assistance.operit.EXECUTE_JS"
+  EXECUTE_JS_ACTION="com.ai.assistance.vexia.EXECUTE_JS"
   SCRIPT_EXECUTION_RECEIVER="${APP_PACKAGE}/.core.tools.javascript.ScriptExecutionReceiver"
-  echo "Using Operit application package: $APP_PACKAGE"
+  echo "Using Vexia application package: $APP_PACKAGE"
 }
 
 echo "Checking connected devices..."
@@ -128,7 +128,7 @@ SUITE_NAME="$(basename "$SUITE_DIR")"
 TARGET_BASE="/sdcard/Android/data/$APP_PACKAGE/js_temp"
 TARGET_SUITES_DIR="$TARGET_BASE/suites"
 TARGET_RESULT_FILE="$TARGET_BASE/${SUITE_NAME}_${FUNCTION_NAME}_$RANDOM.json"
-BUNDLED_FILE="$(mktemp "${TMPDIR:-/tmp}/operit_js_bundle.XXXXXX.js")"
+BUNDLED_FILE="$(mktemp "${TMPDIR:-/tmp}/vexia_js_bundle.XXXXXX.js")"
 
 npx esbuild "$SUITE_DIR/$ENTRY_REL" --bundle --format=cjs --platform=neutral --outfile="$BUNDLED_FILE" --log-level=error || {
   rm -f "$BUNDLED_FILE"
@@ -168,7 +168,7 @@ if [[ "$PARAMS_ARG" == @* ]]; then
   fi
 else
   PARAMS_LOCAL_TEMP=true
-  LOCAL_PARAMS_FILE="$(mktemp "${TMPDIR:-/tmp}/operit_js_params.XXXXXX.json")"
+  LOCAL_PARAMS_FILE="$(mktemp "${TMPDIR:-/tmp}/vexia_js_params.XXXXXX.json")"
   printf '%s' "$PARAMS_ARG" > "$LOCAL_PARAMS_FILE"
 fi
 

@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createContext, Script } from 'node:vm';
 
 const repositoryRoot = new URL('../../', import.meta.url);
-const jsDirectory = 'app/src/main/java/com/ai/assistance/operit/core/tools/javascript/';
+const jsDirectory = 'app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/';
 
 function kotlinScript(filename, functionName) {
     const source = readFileSync(new URL(jsDirectory + filename, repositoryRoot), 'utf8');
@@ -20,7 +20,7 @@ const bridgeSource = kotlinScript('JsJavaBridge.kt', 'buildJavaClassBridgeDefini
 const registrySource = kotlinScript('JsInitRuntimeScriptBuilder.kt', 'buildRuntimeCallRegistryScript');
 const preludeSource = kotlinScript('JsExecutionScriptBuilder.kt', 'buildExecutionPreludeSource');
 const runtimeSource = kotlinScript('JsExecutionScriptBuilder.kt', 'buildExecutionRuntimeBridgeScript')
-    .replaceAll('$TOOLPKG_EXECUTION_ENTRY_FUNCTION', '__operitExecuteScriptFunction')
+    .replaceAll('$TOOLPKG_EXECUTION_ENTRY_FUNCTION', '__vexiaExecuteScriptFunction')
     .replace('$preludeSource', JSON.stringify(preludeSource));
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
@@ -31,7 +31,7 @@ function harness() {
     const states = new Map();
     const sandbox = {
         console,
-        __operitGetCallState: (id) => states.get(id),
+        __vexiaGetCallState: (id) => states.get(id),
         NativeInterface: {
             javaClassExists: () => true,
             javaCallStaticSuspend: (className, method, argsJson, callbackId) =>
@@ -48,17 +48,17 @@ function harness() {
         }
     };
     sandbox.window = sandbox;
-    sandbox.__operitExpose = (name, value) => { sandbox[name] = value; };
+    sandbox.__vexiaExpose = (name, value) => { sandbox[name] = value; };
     const context = createContext(sandbox);
     new Script(bridgeSource, { filename: 'java-bridge.js' }).runInContext(context);
     return {
         sandbox, context, calls, outcomes, intermediate, states,
         bound(callId) {
             states.set(callId, { completed: false });
-            return sandbox.__operitJavaBridgeForCall(callId);
+            return sandbox.__vexiaJavaBridgeForCall(callId);
         },
         finish(call, value) {
-            return sandbox.__operitJavaBridgeInvokeJsObject(call.callbackId, '', [null, value]);
+            return sandbox.__vexiaJavaBridgeInvokeJsObject(call.callbackId, '', [null, value]);
         },
         installRuntime() {
             new Script(registrySource, { filename: 'call-registry.js' }).runInContext(context);
@@ -77,7 +77,7 @@ test('execution-bound static and returned instance calls retain the same exact o
     h.finish(opening, { __javaHandle: 'stream-a', __javaClass: 'ProbeStream' });
     const stream = await promise;
 
-    h.sandbox.__operitCurrentCallId = 'unrelated-execution';
+    h.sandbox.__vexiaCurrentCallId = 'unrelated-execution';
     const collection = stream.callSuspend('collect', 'argument');
     const collecting = h.calls[1];
     assert.equal(collecting.entry, 'instance-for-call');
@@ -132,13 +132,13 @@ test('ended execution callbacks cannot invoke their registered JavaScript implem
     await registered;
     h.states.get('execution-a').completed = true;
     assert.throws(
-        () => h.sandbox.__operitJavaBridgeInvokeJsObject(callback.__javaJsObjectId, 'emit', []),
+        () => h.sandbox.__vexiaJavaBridgeInvokeJsObject(callback.__javaJsObjectId, 'emit', []),
         /execution session has ended/u
     );
     assert.equal(invocations, 0);
-    h.sandbox.__operitJavaBridgeReleaseCallObjects('execution-a');
+    h.sandbox.__vexiaJavaBridgeReleaseCallObjects('execution-a');
     assert.throws(
-        () => h.sandbox.__operitJavaBridgeInvokeJsObject(callback.__javaJsObjectId, 'emit', []),
+        () => h.sandbox.__vexiaJavaBridgeInvokeJsObject(callback.__javaJsObjectId, 'emit', []),
         /js object not found/u
     );
 });
@@ -155,9 +155,9 @@ test('per-execution callback cleanup leaves other owners registered', async () =
     h.finish(h.calls[0], 'a registered');
     h.finish(h.calls[1], 'b registered');
     await Promise.all([firstRegistered, secondRegistered]);
-    h.sandbox.__operitJavaBridgeReleaseCallObjects('execution-a');
-    assert.throws(() => h.sandbox.__operitJavaBridgeInvokeJsObject(first.__javaJsObjectId, 'emit', []));
-    h.sandbox.__operitJavaBridgeInvokeJsObject(second.__javaJsObjectId, 'emit', []);
+    h.sandbox.__vexiaJavaBridgeReleaseCallObjects('execution-a');
+    assert.throws(() => h.sandbox.__vexiaJavaBridgeInvokeJsObject(first.__javaJsObjectId, 'emit', []));
+    h.sandbox.__vexiaJavaBridgeInvokeJsObject(second.__javaJsObjectId, 'emit', []);
     assert.deepEqual(invoked, ['b']);
 });
 
@@ -177,10 +177,10 @@ test('cached module calls capture independent context snapshots before their fir
             };
         };
     `;
-    const execute = (callId, suffix) => h.sandbox.__operitExecuteScriptFunction(callId, {
-        __operit_package_chat_id: `chat-${suffix}`,
-        __operit_package_caller_card_id: `card-${suffix}`,
-        __operit_package_lang: suffix
+    const execute = (callId, suffix) => h.sandbox.__vexiaExecuteScriptFunction(callId, {
+        __vexia_package_chat_id: `chat-${suffix}`,
+        __vexia_package_caller_card_id: `card-${suffix}`,
+        __vexia_package_lang: suffix
     }, source, 'run', null, null, null);
     execute('execution-a', 'a');
     execute('execution-b', 'b');

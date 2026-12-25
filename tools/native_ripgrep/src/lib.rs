@@ -46,7 +46,7 @@ struct FileMatch {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ai_assistance_operit_util_ripgrep_NativeRipgrep_searchJson(
+pub extern "system" fn Java_com_ai_assistance_vexia_util_ripgrep_NativeRipgrep_searchJson(
     mut env: JNIEnv,
     _class: JClass,
     path: JString,
@@ -228,8 +228,8 @@ fn build_exclude_globs() -> Result<GlobSet, String> {
     for pattern in [
         ".backup/**",
         "**/.backup/**",
-        ".operit/**",
-        "**/.operit/**",
+        ".vexia/**",
+        "**/.vexia/**",
         "backup/**",
         "**/backup/**",
     ] {
@@ -395,7 +395,7 @@ mod tests {
         fn write(total_lines: usize, match_line_numbers: &[usize]) -> TestFile {
             let seq = TEMP_FILE_SEQ.fetch_add(1, Ordering::Relaxed);
             let path = std::env::temp_dir().join(format!(
-                "operit_ripgrep_test_{}_{}.txt",
+                "vexia_ripgrep_test_{}_{}.txt",
                 std::process::id(),
                 seq
             ));
@@ -557,7 +557,7 @@ mod tests {
         let total_lines = 40;
         let seq = TEMP_FILE_SEQ.fetch_add(1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
-            "operit_ripgrep_clip_test_{}_{}.txt",
+            "vexia_ripgrep_clip_test_{}_{}.txt",
             std::process::id(),
             seq
         ));

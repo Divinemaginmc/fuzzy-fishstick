@@ -1,6 +1,6 @@
 ---
 title: Issue 1413 Gemini 空 Part 修复
-fork: https://github.com/yoruuuchan/Operit
+fork: https://github.com/yoruuuchan/Vexia
 status: complete
 ---
 

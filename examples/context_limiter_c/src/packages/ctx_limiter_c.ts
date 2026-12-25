@@ -2,11 +2,9 @@
 {
     "name": "ctx_limiter_c",
     "display_name": {
-        "zh": "楼层限制器",
         "en": "Context Limiter"
     },
     "description": {
-        "zh": "截取最近N层上下文，保留SYSTEM消息和最近N层USER/ASSISTANT，主要用于无缓存 API，效果不错。",
         "en": "Keep SYSTEM messages and only the latest N USER/ASSISTANT turns. Works especially well with non-cached APIs."
     },
     "enabledByDefault": true,
@@ -14,7 +12,6 @@
         {
             "name": "CTX_LIMITER_C_FLOOR_LIMIT",
             "description": {
-                "zh": "保留最近多少层对话，默认 5",
                 "en": "How many recent turns to keep, default 5"
             },
             "required": false
@@ -22,7 +19,6 @@
         {
             "name": "CTX_LIMITER_C_ENABLED",
             "description": {
-                "zh": "是否启用上下文限制器，true/false，默认 true",
                 "en": "Whether the limiter is enabled, true/false, default true"
             },
             "required": false
@@ -32,14 +28,12 @@
         {
             "name": "set_floor_limit",
             "description": {
-                "zh": "设置保留的最近楼层数",
                 "en": "Set how many recent turns to keep"
             },
             "parameters": [
                 {
                     "name": "n",
                     "description": {
-                        "zh": "保留最近N个楼层（默认5）",
                         "en": "Keep the latest N turns (default 5)"
                     },
                     "type": "number",
@@ -50,7 +44,6 @@
         {
             "name": "get_floor_limit",
             "description": {
-                "zh": "查看当前楼层数限制",
                 "en": "Get the current turn limit"
             },
             "parameters": []
@@ -73,7 +66,7 @@ function normalizeLimit(value: string | number | undefined): number {
 export function set_floor_limit(params: FloorLimitParams) {
   const limit = normalizeLimit(params.n);
   if (!Number.isFinite(limit) || limit < 1) {
-    complete({ success: false, error: "n 必须是大于 0 的整数" });
+    complete({ success: false, error: "n must be an integer greater than 0" });
     return;
   }
 
@@ -82,7 +75,7 @@ export function set_floor_limit(params: FloorLimitParams) {
       complete({
         success: true,
         floor_limit: limit,
-        message: `已设置保留最近 ${limit} 个楼层`,
+        message: `Now keeping the last ${limit} floors`,
       });
     })
     .catch((error: unknown) => {
@@ -106,6 +99,6 @@ export function get_floor_limit() {
   complete({
     success: true,
     floor_limit: current,
-    message: `当前保留最近 ${current} 个楼层`,
+    message: `Currently keeping the last ${current} floors`,
   });
 }
