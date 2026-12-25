@@ -10,6 +10,6 @@ Add a bridge registration method, decode and parse the payload in native Kotlin,
 
 ## Expected Result
 
-Only a valid Operit origin marker tied to the imported package is exposed to import callers. Existing packages without a marker continue to load normally.
+Only a valid Vexia origin marker tied to the imported package is exposed to import callers. Existing packages without a marker continue to load normally.
 
 [DONE]

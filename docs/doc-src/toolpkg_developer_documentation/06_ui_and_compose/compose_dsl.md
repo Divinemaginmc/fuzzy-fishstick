@@ -176,7 +176,7 @@ setter 只接受新值，不支持 React 风格的 updater function；如果把�
 
 ## API 版本
 
-`DialogProperties`、`AlertDialogProps`、`DialogProps`，以及 `UI.AlertDialog`、`UI.Dialog` 从 ToolPkg API `1.0.1` 起提供；其他本页 Compose 声明未标注更高 `@since`。API `1.0.1` 的 Operit 最低版本见[版本规则](../09_compatibility/api_versions.md)。
+`DialogProperties`、`AlertDialogProps`、`DialogProps`，以及 `UI.AlertDialog`、`UI.Dialog` 从 ToolPkg API `1.0.1` 起提供；其他本页 Compose 声明未标注更高 `@since`。API `1.0.1` 的 Vexia 最低版本见[版本规则](../09_compatibility/api_versions.md)。
 
 ## 相关页面
 
@@ -185,8 +185,8 @@ setter 只接受新值，不支持 React 风格的 updater function；如果把�
 - `examples/types/compose-dsl.d.ts`
 - `examples/types/compose-dsl.material3.generated.d.ts`
 - `tools/compose_dsl/generate_compose_dsl_artifacts.py`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsComposeDslBridge.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsComposeDslRuntimeScript.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/ToolPkgComposeDslScreen.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/ToolPkgComposeDslGeneratedRegistry.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/ToolPkgComposeDslGeneratedRenderers.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsComposeDslBridge.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsComposeDslRuntimeScript.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/ToolPkgComposeDslScreen.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/ToolPkgComposeDslGeneratedRegistry.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/ToolPkgComposeDslGeneratedRenderers.kt`

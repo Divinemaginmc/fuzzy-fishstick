@@ -2,7 +2,7 @@
 
 ## 旧实现
 
-旧版选择弹窗可进入内嵌 WebView，或用 `ACTION_VIEW` 打开外部浏览器。外部完成地址是 `operit://github-oauth-callback`，由 Activity 接收。
+旧版选择弹窗可进入内嵌 WebView，或用 `ACTION_VIEW` 打开外部浏览器。外部完成地址是 `vexia://github-oauth-callback`，由 Activity 接收。
 
 ## 意图修正
 

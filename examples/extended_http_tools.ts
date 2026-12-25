@@ -3,11 +3,9 @@
     "name": "extended_http_tools",
 
     "display_name": {
-        "zh": "增强 HTTP 工具",
         "en": "Extended HTTP Tools"
     },
     "description": {
-        "zh": "允许文件上传，以及 GET/POST 等网络直接访问操作。",
         "en": "Allows file uploads and direct network access operations such as GET/POST."
     },
     "enabledByDefault": true,
@@ -15,35 +13,35 @@
     "tools": [
         {
             "name": "http_request",
-            "description": { "zh": "发送 HTTP 请求。", "en": "Send an HTTP request." },
+            "description": { "en": "Send an HTTP request." },
             "parameters": [
-                { "name": "url", "description": { "zh": "请求 URL", "en": "Request URL" }, "type": "string", "required": true },
-                { "name": "method", "description": { "zh": "请求方法：GET/POST/PUT/DELETE", "en": "Method: GET/POST/PUT/DELETE" }, "type": "string", "required": true },
-                { "name": "headers", "description": { "zh": "可选：headers（JSON 对象字符串）", "en": "Optional: headers (JSON object string)" }, "type": "string", "required": false },
-                { "name": "body", "description": { "zh": "可选：请求体（字符串）", "en": "Optional: body (string)" }, "type": "string", "required": false },
-                { "name": "body_type", "description": { "zh": "可选：json/form/text/xml", "en": "Optional: json/form/text/xml" }, "type": "string", "required": false },
-                { "name": "ignore_ssl", "description": { "zh": "可选：是否忽略 HTTPS 证书校验（true/false）", "en": "Optional: ignore HTTPS certificate verification (true/false)" }, "type": "boolean", "required": false }
+                { "name": "url", "description": { "en": "Request URL" }, "type": "string", "required": true },
+                { "name": "method", "description": { "en": "Method: GET/POST/PUT/DELETE" }, "type": "string", "required": true },
+                { "name": "headers", "description": { "en": "Optional: headers (JSON object string)" }, "type": "string", "required": false },
+                { "name": "body", "description": { "en": "Optional: body (string)" }, "type": "string", "required": false },
+                { "name": "body_type", "description": { "en": "Optional: json/form/text/xml" }, "type": "string", "required": false },
+                { "name": "ignore_ssl", "description": { "en": "Optional: ignore HTTPS certificate verification (true/false)" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "multipart_request",
-            "description": { "zh": "上传文件（multipart）。", "en": "Upload files (multipart)." },
+            "description": { "en": "Upload files (multipart)." },
             "parameters": [
-                { "name": "url", "description": { "zh": "请求 URL", "en": "Request URL" }, "type": "string", "required": true },
-                { "name": "method", "description": { "zh": "请求方法：POST/PUT", "en": "Method: POST/PUT" }, "type": "string", "required": true },
-                { "name": "headers", "description": { "zh": "可选：headers（JSON 对象字符串）", "en": "Optional: headers (JSON object string)" }, "type": "string", "required": false },
-                { "name": "form_data", "description": { "zh": "可选：form_data（字符串）", "en": "Optional: form_data (string)" }, "type": "string", "required": false },
-                { "name": "files", "description": { "zh": "可选：files（JSON 数组字符串）", "en": "Optional: files (JSON array string)" }, "type": "string", "required": false },
-                { "name": "ignore_ssl", "description": { "zh": "可选：是否忽略 HTTPS 证书校验（true/false）", "en": "Optional: ignore HTTPS certificate verification (true/false)" }, "type": "boolean", "required": false }
+                { "name": "url", "description": { "en": "Request URL" }, "type": "string", "required": true },
+                { "name": "method", "description": { "en": "Method: POST/PUT" }, "type": "string", "required": true },
+                { "name": "headers", "description": { "en": "Optional: headers (JSON object string)" }, "type": "string", "required": false },
+                { "name": "form_data", "description": { "en": "Optional: form_data (string)" }, "type": "string", "required": false },
+                { "name": "files", "description": { "en": "Optional: files (JSON array string)" }, "type": "string", "required": false },
+                { "name": "ignore_ssl", "description": { "en": "Optional: ignore HTTPS certificate verification (true/false)" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "manage_cookies",
-            "description": { "zh": "管理 Cookies。", "en": "Manage cookies." },
+            "description": { "en": "Manage cookies." },
             "parameters": [
-                { "name": "action", "description": { "zh": "操作：get/set/clear", "en": "Action: get/set/clear" }, "type": "string", "required": true },
-                { "name": "domain", "description": { "zh": "可选：域名", "en": "Optional: domain" }, "type": "string", "required": false },
-                { "name": "cookies", "description": { "zh": "可选：cookies（字符串）", "en": "Optional: cookies (string)" }, "type": "string", "required": false }
+                { "name": "action", "description": { "en": "Action: get/set/clear" }, "type": "string", "required": true },
+                { "name": "domain", "description": { "en": "Optional: domain" }, "type": "string", "required": false },
+                { "name": "cookies", "description": { "en": "Optional: cookies (string)" }, "type": "string", "required": false }
             ]
         }
     ]
@@ -81,7 +79,7 @@ const ExtendedHttpTools = (function () {
 
         const contentStr = typeof result?.content === "string" ? result.content : "";
         if (contentStr.length > MAX_INLINE_HTTP_RESPONSE_CHARS) {
-            await Tools.Files.mkdir(OPERIT_CLEAN_ON_EXIT_DIR, true);
+            await Tools.Files.mkdir(VEXIA_CLEAN_ON_EXIT_DIR, true);
 
             const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
             const rand = Math.floor(Math.random() * 1_000_000);
@@ -92,7 +90,7 @@ const ExtendedHttpTools = (function () {
             else if (ct.includes("html")) ext = "html";
             else if (ct.includes("xml")) ext = "xml";
 
-            const filePath = `${OPERIT_CLEAN_ON_EXIT_DIR}/http_response_${timestamp}_${rand}.${ext}`;
+            const filePath = `${VEXIA_CLEAN_ON_EXIT_DIR}/http_response_${timestamp}_${rand}.${ext}`;
             await Tools.Files.write(filePath, contentStr, false);
 
             const resultMeta = {
@@ -107,16 +105,16 @@ const ExtendedHttpTools = (function () {
 
             return {
                 success,
-                message: `HTTP 请求完成；响应内容过大，已保存到文件：${filePath}。请使用 read_file_part 读取指定行范围，或用 grep_code 在该文件中检索关键字。`,
+                message: `HTTP request finished; the response was too large and has been saved to ${filePath}. Use read_file_part to read a line range, or grep_code to search inside that file.`,
                 data: {
                     result: resultMeta,
                     content_saved_to: filePath,
-                    operit_clean_on_exit_dir: OPERIT_CLEAN_ON_EXIT_DIR,
+                    vexia_clean_on_exit_dir: VEXIA_CLEAN_ON_EXIT_DIR,
                 },
             };
         }
 
-        return { success, message: 'HTTP 请求完成', data: result };
+        return { success, message: 'HTTP request finished', data: result };
     }
 
     async function multipart_request(params: {
@@ -138,7 +136,7 @@ const ExtendedHttpTools = (function () {
 
         const result = await toolCall({ name: "multipart_request", params: toolParams });
         const success = result.statusCode >= 200 && result.statusCode < 400;
-        return { success, message: '文件上传完成', data: result };
+        return { success, message: 'File upload finished', data: result };
     }
 
     async function manage_cookies(params: { action: string; domain?: string; cookies?: string }): Promise<ToolResponse> {
@@ -150,7 +148,7 @@ const ExtendedHttpTools = (function () {
 
         const result = await toolCall({ name: "manage_cookies", params: toolParams });
         const success = result.statusCode >= 200 && result.statusCode < 400;
-        return { success, message: 'Cookies 操作完成', data: result };
+        return { success, message: 'Cookie operation finished', data: result };
     }
 
     async function wrapToolExecution<P>(func: (params: P) => Promise<ToolResponse>, params: P) {
@@ -161,7 +159,7 @@ const ExtendedHttpTools = (function () {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `工具执行时发生意外错误: ${error.message}`,
+                message: `Unexpected error while running the tool: ${error.message}`,
             });
         }
     }
@@ -169,14 +167,14 @@ const ExtendedHttpTools = (function () {
     async function main() {
         const results: any[] = [];
 
-        // 这些工具可能对外发请求 / 写 cookies，默认不做自动化演示。
-        results.push({ tool: 'http_request', result: { success: null, message: '未测试（会对外发起网络请求）' } });
-        results.push({ tool: 'multipart_request', result: { success: null, message: '未测试（会上传文件/对外发起网络请求）' } });
-        results.push({ tool: 'manage_cookies', result: { success: null, message: '未测试（会读写 cookies）' } });
+        // These tools make outbound requests or write cookies, so the self-test leaves them alone.
+        results.push({ tool: 'http_request', result: { success: null, message: 'not tested, it would make an outbound request' } });
+        results.push({ tool: 'multipart_request', result: { success: null, message: 'not tested, it would upload a file and make an outbound request' } });
+        results.push({ tool: 'manage_cookies', result: { success: null, message: 'not tested, it would read and write cookies' } });
 
         complete({
             success: true,
-            message: "拓展 HTTP 工具包加载完成（未执行网络请求测试）",
+            message: "Extended HTTP tool package loaded; the network tests were skipped",
             data: { results }
         });
     }

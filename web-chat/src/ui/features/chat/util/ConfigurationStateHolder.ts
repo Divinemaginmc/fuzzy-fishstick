@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'operit-web-chat-token';
+const TOKEN_KEY = 'vexia-web-chat-token';
 
 export function readStoredToken() {
   if (typeof window === 'undefined') {

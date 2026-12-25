@@ -40,7 +40,7 @@ export function meetScene(user: UserReport, kicker: string): SceneSpec {
       const summary = el('div', 'meet-summary');
       const days = written(groupDigits(together), { size: 56, seed: 3020, ink: 'ink', prefix: sameYear ? '今年相遇，已经' : '一起走过', unit: '天' });
       const note = el('p', 'lead meet-note', [
-        sameYear ? `从 ${install.month} 月 ${install.day} 日第一次打开 Operit 开始` : `从 ${install.year} 年 ${install.month} 月 ${install.day} 日第一次打开 Operit 开始`,
+        sameYear ? `从 ${install.month} 月 ${install.day} 日第一次打开 Vexia 开始` : `从 ${install.year} 年 ${install.month} 月 ${install.day} 日第一次打开 Vexia 开始`,
       ]);
       note.style.opacity = '0';
       summary.append(days.el, note);

@@ -4,7 +4,6 @@ export function registerToolPkg(): boolean {
   ToolPkg.registerChatMessageMenuItem({
     id: "translate_message",
     title: {
-      zh: "翻译",
       en: "Translate",
     },
     icon: "translate",
@@ -13,7 +12,6 @@ export function registerToolPkg(): boolean {
     dialog: {
       screen: TRANSLATE_DIALOG_SCREEN,
       title: {
-        zh: "翻译消息",
         en: "Translate Message",
       },
     },

@@ -65,10 +65,10 @@ cmake --build "%SCRIPT_DIR%\build" --config Release
 if errorlevel 1 goto :error
 
 echo.
-echo [1/2] Build finished. The operit_shell_exec binary should be under the build directory.
+echo [1/2] Build finished. The vexia_shell_exec binary should be under the build directory.
 
 rem Copy binary into main app assets so it can be packaged with the APK
-set "BINARY=%SCRIPT_DIR%\build\operit_shell_exec"
+set "BINARY=%SCRIPT_DIR%\build\vexia_shell_exec"
 if not exist "%BINARY%" (
     echo [ERROR] Binary not found after build: %BINARY%
     goto :error
@@ -78,7 +78,7 @@ set "TARGET_ASSETS_DIR=%SCRIPT_DIR%\..\..\app\src\main\assets"
 if not exist "%TARGET_ASSETS_DIR%" (
     mkdir "%TARGET_ASSETS_DIR%"
 )
-set "TARGET_BIN=%TARGET_ASSETS_DIR%\operit_shell_exec"
+set "TARGET_BIN=%TARGET_ASSETS_DIR%\vexia_shell_exec"
 echo [2/2] Copying %BINARY% to %TARGET_BIN% ...
 copy /Y "%BINARY%" "%TARGET_BIN%" >nul
 if errorlevel 1 goto :error

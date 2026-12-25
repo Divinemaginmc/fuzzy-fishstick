@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "toolpkg_id": "com.vexia.remote_vexia_bundle",
+  "version": "0.1.0",
+  "api_version": "1.0.0",
+  "main": "dist/main.js",
+  "display_name": {
+    "en": "Remote Vexia Bundle"
+  },
+  "description": {
+    "en": "Let the current Vexia call another Vexia device over the LAN HTTP API."
+  },
+  "enabled_by_default": true,
+  "subpackages": [
+    {
+      "id": "remote_vexia",
+      "entry": "dist/packages/remote_vexia.js"
+    }
+  ]
+}

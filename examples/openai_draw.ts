@@ -3,19 +3,16 @@
   "name": "openai_draw",
 
   "display_name": {
-      "zh": "OpenAI 绘图",
       "en": "OpenAI Draw"
   },
   "description": {
-    "zh": "使用 OpenAI 格式图像接口生成或编辑图片，支持 GPT Image 2.6 GIF 动图。支持公网 URL 和本地参考图，保存原始图片或动图到 /sdcard/Download/Operit/plugins/draw/openai_draw/draws/，并返回 Markdown 图片提示。",
-    "en": "Generate or edit images with an OpenAI-compatible API, including animated GIFs with GPT Image 2.6. Accepts public URLs and local reference images. Saves original image or animation bytes to /sdcard/Download/Operit/plugins/draw/openai_draw/draws/ and returns a Markdown image reference."
+    "en": "Generate or edit images with an OpenAI-compatible API, including animated GIFs with GPT Image 2.6. Accepts public URLs and local reference images. Saves original image or animation bytes to /sdcard/Download/Vexia/plugins/draw/openai_draw/draws/ and returns a Markdown image reference."
   },
   "category": "Draw",
   "env": [
     {
       "name": "OPENAI_API_KEY",
       "description": {
-        "zh": "OpenAI API Key（必填）",
         "en": "OpenAI API key (required)"
       },
       "required": true
@@ -23,7 +20,6 @@
     {
       "name": "OPENAI_API_BASE_URL",
       "description": {
-        "zh": "OpenAI API Base URL（可选，不填则默认 https://api.openai.com ）",
         "en": "OpenAI API base URL (optional; defaults to https://api.openai.com)"
       },
       "required": false
@@ -31,7 +27,6 @@
     {
       "name": "OPENAI_IMAGE_MODEL",
       "description": {
-        "zh": "默认绘图模型（可选；当 draw_image 未传 model 时使用）。GPT Image 2.6：gpt-image-2.6-sunburst / gpt-image-2.6-flare；GIF 需要对应模型的动图访问权限",
         "en": "Default image model (optional; used when draw_image does not pass model). GPT Image 2.6: gpt-image-2.6-sunburst / gpt-image-2.6-flare. GIF output requires animation access for the selected model."
       },
       "required": false
@@ -41,23 +36,22 @@
     {
       "name": "draw_image",
       "description": {
-        "zh": "生成或编辑图片。使用 gpt-image-2.6-sunburst / gpt-image-2.6-flare 并设置 output_format=gif 可生成循环动图，提示词中描述动作和循环。image_urls / image_paths 提供参考图；结果保存到本地并返回 Markdown。",
         "en": "Generate or edit images. Use gpt-image-2.6-sunburst / gpt-image-2.6-flare with output_format=gif for animated loops; describe the motion and loop in the prompt. Supply reference images with image_urls / image_paths. Saves locally and returns Markdown."
       },
       "parameters": [
-        { "name": "prompt", "description": { "zh": "绘图或编辑提示词（英文或中文皆可）", "en": "Prompt for image generation or editing (Chinese or English)" }, "type": "string", "required": true },
-        { "name": "model", "description": { "zh": "模型名称（可选；不传则使用环境变量 OPENAI_IMAGE_MODEL，再不行使用默认值）", "en": "Model name (optional; falls back to env OPENAI_IMAGE_MODEL, then default)" }, "type": "string", "required": false },
-        { "name": "size", "description": { "zh": "图片或动图单帧尺寸，例如 1024x1024 或 auto。GIF 推荐 auto；自定义 GIF 宽高须为 16 的倍数，且符合模型总像素限制", "en": "Image or GIF frame size, e.g. 1024x1024 or auto. For GIF, auto is recommended; custom dimensions must be multiples of 16 and fit the model pixel budget." }, "type": "string", "required": false },
-        { "name": "quality", "description": { "zh": "图片质量（可选；不传则使用接口默认值）。GPT Image 支持 low / medium / high / auto，gpt-image-2.5 系列额外支持 xhigh / max", "en": "Image quality (optional; omitted means the API default). GPT Image supports low / medium / high / auto; the gpt-image-2.5 series also supports xhigh / max" }, "type": "string", "required": false },
-        { "name": "background", "description": { "zh": "背景（可选）：auto / opaque / transparent。transparent 仅用于支持透明背景的模型和 png / webp 输出", "en": "Background (optional): auto / opaque / transparent. transparent requires model support and png / webp output." }, "type": "string", "required": false },
-        { "name": "output_format", "description": { "zh": "输出格式：png / jpeg / webp / gif；默认 png。GPT Image 2.6 使用 gif 生成动图，保存文件扩展名与格式一致", "en": "Output format: png / jpeg / webp / gif; default png. Use gif with GPT Image 2.6 for animation. The saved extension matches the format." }, "type": "string", "required": false },
-        { "name": "frame_count", "description": { "zh": "仅用于 gif：2–16 帧的整数，不传则由接口使用默认 9 帧", "en": "GIF only: integer from 2 to 16; the API defaults to 9 frames when omitted." }, "type": "number", "required": false },
-        { "name": "frame_duration_ms", "description": { "zh": "仅用于 gif：每帧毫秒数，整数且至少 20；推荐 20–2000，接口默认 200，编码按 10 ms 取整", "en": "GIF only: integer milliseconds per frame, at least 20; recommended 20–2000. The API defaults to 200 and encodes delays rounded to 10 ms." }, "type": "number", "required": false },
-        { "name": "complexity", "description": { "zh": "GPT Image 2.6 规划复杂度：low / medium / high；与图片 quality 独立。不传使用模型默认值", "en": "GPT Image 2.6 planning complexity: low / medium / high, independent of rendering quality. Omit to use the model default." }, "type": "string", "required": false },
-        { "name": "image_urls", "description": { "zh": "参考图公网 URL 数组（可选；图生图用）。支持字符串数组、JSON 字符串或逗号分隔字符串", "en": "Public reference image URLs for image-to-image (optional). Accepts a string array, JSON string, or comma-separated string." }, "type": "array", "required": false },
-        { "name": "image_paths", "description": { "zh": "参考图本地路径数组（可选；图生图用，直接 multipart 上传，不必先上床）。支持字符串数组、JSON 字符串或逗号分隔字符串", "en": "Local reference image paths for image-to-image (optional; uploaded as multipart, no image host required). Accepts a string array, JSON string, or comma-separated string." }, "type": "array", "required": false },
-        { "name": "file_name", "description": { "zh": "自定义保存到本地的文件名（不含路径和扩展名）", "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
-        { "name": "api_base_url", "description": { "zh": "OpenAI API Base URL（不传则取环境变量 OPENAI_API_BASE_URL 或默认 https://api.openai.com ）", "en": "OpenAI API base URL (optional; falls back to env OPENAI_API_BASE_URL or https://api.openai.com)" }, "type": "string", "required": false }
+        { "name": "prompt", "description": { "en": "Prompt for image generation or editing (Chinese or English)" }, "type": "string", "required": true },
+        { "name": "model", "description": { "en": "Model name (optional; falls back to env OPENAI_IMAGE_MODEL, then default)" }, "type": "string", "required": false },
+        { "name": "size", "description": { "en": "Image or GIF frame size, e.g. 1024x1024 or auto. For GIF, auto is recommended; custom dimensions must be multiples of 16 and fit the model pixel budget." }, "type": "string", "required": false },
+        { "name": "quality", "description": { "en": "Image quality (optional; omitted means the API default). GPT Image supports low / medium / high / auto; the gpt-image-2.5 series also supports xhigh / max" }, "type": "string", "required": false },
+        { "name": "background", "description": { "en": "Background (optional): auto / opaque / transparent. transparent requires model support and png / webp output." }, "type": "string", "required": false },
+        { "name": "output_format", "description": { "en": "Output format: png / jpeg / webp / gif; default png. Use gif with GPT Image 2.6 for animation. The saved extension matches the format." }, "type": "string", "required": false },
+        { "name": "frame_count", "description": { "en": "GIF only: integer from 2 to 16; the API defaults to 9 frames when omitted." }, "type": "number", "required": false },
+        { "name": "frame_duration_ms", "description": { "en": "GIF only: integer milliseconds per frame, at least 20; recommended 20–2000. The API defaults to 200 and encodes delays rounded to 10 ms." }, "type": "number", "required": false },
+        { "name": "complexity", "description": { "en": "GPT Image 2.6 planning complexity: low / medium / high, independent of rendering quality. Omit to use the model default." }, "type": "string", "required": false },
+        { "name": "image_urls", "description": { "en": "Public reference image URLs for image-to-image (optional). Accepts a string array, JSON string, or comma-separated string." }, "type": "array", "required": false },
+        { "name": "image_paths", "description": { "en": "Local reference image paths for image-to-image (optional; uploaded as multipart, no image host required). Accepts a string array, JSON string, or comma-separated string." }, "type": "array", "required": false },
+        { "name": "file_name", "description": { "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
+        { "name": "api_base_url", "description": { "en": "OpenAI API base URL (optional; falls back to env OPENAI_API_BASE_URL or https://api.openai.com)" }, "type": "string", "required": false }
       ]
     }
   ]
@@ -82,7 +76,7 @@ const openaiDraw = (function () {
     function getApiKey(): string {
         const apiKey = getEnv("OPENAI_API_KEY");
         if (!apiKey) {
-            throw new Error("OPENAI_API_KEY 未配置，请在环境变量中设置 OpenAI 的 API Key。");
+            throw new Error("OPENAI_API_KEY is not set; configure the OpenAI API key in the environment.");
         }
         return apiKey;
     }
@@ -142,7 +136,7 @@ const openaiDraw = (function () {
             }
             return trimmed.split(",").map(item => item.trim()).filter(item => item.length > 0);
         }
-        throw new Error(`${fieldName} 必须是字符串数组、JSON 字符串或逗号分隔字符串。`);
+        throw new Error(`${fieldName} must be an array of strings, a JSON string, or a comma-separated string.`);
     }
 
     function isProbablyUrl(value: string): boolean {
@@ -188,10 +182,10 @@ const openaiDraw = (function () {
             try {
                 const result = await Tools.Files.mkdir(dir);
                 if (!result.successful) {
-                    console.warn(`创建目录失败(可能已存在): ${dir} -> ${result.details}`);
+                    console.warn(`Failed to create the directory (it may already exist): ${dir} -> ${result.details}`);
                 }
             } catch (e: any) {
-                console.warn(`创建目录异常: ${dir} -> ${e?.message || e}`);
+                console.warn(`Error while creating the directory: ${dir} -> ${e?.message || e}`);
             }
         }
     }
@@ -228,24 +222,24 @@ const openaiDraw = (function () {
     function validateOutputOptions(params: ImageOutputOptions, size?: string, background?: string): ImageOutputFormat {
         const format = params.output_format ?? "png";
         if (!["png", "jpeg", "webp", "gif"].includes(format)) {
-            throw new Error("output_format 必须是 png、jpeg、webp 或 gif。");
+            throw new Error("output_format must be png, jpeg, webp or gif.");
         }
         if (params.complexity !== undefined && !["low", "medium", "high"].includes(params.complexity)) {
-            throw new Error("complexity 必须是 low、medium 或 high。");
+            throw new Error("complexity must be low, medium or high.");
         }
         if (format !== "gif" && (params.frame_count !== undefined || params.frame_duration_ms !== undefined)) {
-            throw new Error("frame_count 和 frame_duration_ms 只能用于 output_format=gif。");
+            throw new Error("frame_count and frame_duration_ms only apply to output_format=gif.");
         }
         if (params.frame_count !== undefined &&
             (!Number.isInteger(params.frame_count) || params.frame_count < 2 || params.frame_count > 16)) {
-            throw new Error("frame_count 必须是 2–16 的整数。");
+            throw new Error("frame_count must be an integer between 2 and 16.");
         }
         if (params.frame_duration_ms !== undefined &&
             (!Number.isSafeInteger(params.frame_duration_ms) || params.frame_duration_ms < 20)) {
-            throw new Error("frame_duration_ms 必须是至少 20 的整数毫秒数。");
+            throw new Error("frame_duration_ms must be an integer of at least 20 milliseconds.");
         }
         if (background?.trim() === "transparent" && format !== "png" && format !== "webp") {
-            throw new Error("transparent 背景需要 png 或 webp 输出。");
+            throw new Error("A transparent background needs png or webp output.");
         }
         const requestedSize = size?.trim();
         if (format === "gif" && requestedSize && requestedSize !== "auto") {
@@ -254,7 +248,7 @@ const openaiDraw = (function () {
                 const edge = Number(value);
                 return !Number.isSafeInteger(edge) || edge <= 0 || edge % 16 !== 0;
             })) {
-                throw new Error("GIF size 必须是 auto 或宽高均为正数且为 16 倍数的 WIDTHxHEIGHT。");
+                throw new Error("GIF size must be auto, or WIDTHxHEIGHT with both sides positive multiples of 16.");
             }
         }
         return format;
@@ -278,16 +272,16 @@ const openaiDraw = (function () {
         try {
             parsed = JSON.parse(content);
         } catch (error) {
-            console.error("解析 OpenAI 图片响应失败:", error);
-            throw new Error("解析 OpenAI 响应失败，请检查接口返回格式。");
+            console.error("Failed to parse the OpenAI image response:", error);
+            throw new Error("Failed to parse the OpenAI response; check the format the API returns.");
         }
 
         const item = parsed?.data?.[0];
         if (!item) {
-            throw new Error("OpenAI 响应中未找到 data[0]，请检查接口返回格式。");
+            throw new Error("No data[0] in the OpenAI response; check the format the API returns.");
         }
         if (parsed.output_format !== undefined && parsed.output_format !== outputFormat) {
-            throw new Error(`接口返回格式 ${parsed.output_format} 与请求的 ${outputFormat} 不一致。`);
+            throw new Error(`The API returned ${parsed.output_format} but ${outputFormat} was requested.`);
         }
 
         if (typeof item.b64_json === "string" && item.b64_json.trim().length > 0) {
@@ -305,19 +299,19 @@ const openaiDraw = (function () {
             const tmpPath = `${DRAWS_DIR}/${tmpName}.${outputFormat}`;
             const downloadResult = await Tools.Files.download(item.url, tmpPath);
             if (!downloadResult.successful) {
-                throw new Error(`下载图片失败: ${downloadResult.details}`);
+                throw new Error(`Image download failed: ${downloadResult.details}`);
             }
 
             const readBinary = await Tools.Files.readBinary(tmpPath);
             const contentBase64 = readBinary.contentBase64;
             if (contentBase64.trim().length === 0) {
-                throw new Error("读取下载图片失败: contentBase64 为空");
+                throw new Error("Failed to read the downloaded image: contentBase64 is empty");
             }
 
             try {
                 await Tools.Files.deleteFile(tmpPath);
             } catch (error) {
-                console.error(`清理 OpenAI 下载图片临时文件失败: ${tmpPath}`, error);
+                console.error(`Failed to clean up the temporary OpenAI download: ${tmpPath}`, error);
             }
 
             return {
@@ -329,7 +323,7 @@ const openaiDraw = (function () {
             };
         }
 
-        throw new Error("OpenAI 响应中未找到 b64_json 或 url，请检查模型/参数以及接口兼容性。");
+        throw new Error("The OpenAI response has neither b64_json nor url; check the model, the parameters and endpoint compatibility.");
     }
 
     async function callOpenAIImageApi(params: {
@@ -360,13 +354,13 @@ const openaiDraw = (function () {
 
         for (const url of imageUrls) {
             if (!isProbablyUrl(url)) {
-                throw new Error(`image_urls 中包含无效链接: ${url}`);
+                throw new Error(`image_urls contains an invalid link: ${url}`);
             }
         }
         for (const filePath of imagePaths) {
             const existsResult = await Tools.Files.exists(filePath);
             if (!existsResult.exists) {
-                throw new Error(`参考图文件不存在: ${filePath}`);
+                throw new Error(`Reference image not found: ${filePath}`);
             }
         }
 
@@ -380,12 +374,12 @@ const openaiDraw = (function () {
             const tempFiles: string[] = [];
             try {
                 const files: Array<{ field_name: string; file_path: string; content_type?: string; file_name?: string }> = [];
-                // OpenAI 图片编辑接口只接受 multipart 文件；远程参考图也必须先下载再作为 image[] 上传。
+                // The OpenAI image edit endpoint only accepts multipart files; remote references must be downloaded and uploaded as image[].
                 for (let index = 0; index < imageUrls.length; index += 1) {
                     const tempPath = `${DRAWS_DIR}/openai_ref_${Date.now()}_${index}.png`;
                     const downloadResult = await Tools.Files.download(imageUrls[index], tempPath);
                     if (!downloadResult.successful) {
-                        throw new Error(`下载参考图失败: ${downloadResult.details}`);
+                        throw new Error(`Reference image download failed: ${downloadResult.details}`);
                     }
                     tempFiles.push(tempPath);
                     files.push({
@@ -409,7 +403,7 @@ const openaiDraw = (function () {
                     prompt: params.prompt,
                     ...imageFields
                 };
-                // multipart 字段必须是文本；JSON 生成请求中的帧参数则保持数字类型。
+                // Multipart fields must be text; the frame parameters in a JSON generation request stay numeric.
                 if (params.frame_count !== undefined) formData.frame_count = params.frame_count.toString();
                 if (params.frame_duration_ms !== undefined) formData.frame_duration_ms = params.frame_duration_ms.toString();
                 const response = await Tools.Net.uploadFile({
@@ -420,7 +414,7 @@ const openaiDraw = (function () {
                     files
                 });
                 if (response.statusCode < 200 || response.statusCode >= 300) {
-                    throw new Error(`OpenAI 图片编辑 API 调用失败: ${response.statusCode} - ${response.content}`);
+                    throw new Error(`The OpenAI image edit API call failed: ${response.statusCode} - ${response.content}`);
                 }
                 return parseOpenAIImageResponse(response.content, effectiveModel, referenceCount, outputFormat);
             } finally {
@@ -428,15 +422,15 @@ const openaiDraw = (function () {
                     try {
                         await Tools.Files.deleteFile(tempPath);
                     } catch (error: any) {
-                        console.error(`清理 OpenAI 临时参考图失败: ${tempPath}`, error);
+                        console.error(`Failed to clean up the temporary OpenAI reference: ${tempPath}`, error);
                     }
                 }
             }
         }
 
         const endpoint = getImageEndpoint(apiBaseUrl, "generations");
-        // 不发送 response_format：GPT Image 系列会以 400 Unknown parameter 拒绝该参数，
-        // 且固定返回 b64_json；返回 url 的模型由 parseOpenAIImageResponse 下载保存。
+        // response_format is not sent: the GPT Image family rejects it with 400 Unknown parameter,
+        // and always returns b64_json; models that return a url are downloaded by parseOpenAIImageResponse.
         const body = {
             model: effectiveModel,
             prompt: params.prompt,
@@ -459,7 +453,7 @@ const openaiDraw = (function () {
         const response = await request.build().execute();
 
         if (!response.isSuccessful()) {
-            throw new Error(`OpenAI 图片 API 调用失败: ${response.statusCode} - ${response.content}`);
+            throw new Error(`The OpenAI image API call failed: ${response.statusCode} - ${response.content}`);
         }
 
         return parseOpenAIImageResponse(response.content, effectiveModel, 0, outputFormat);
@@ -477,7 +471,7 @@ const openaiDraw = (function () {
         api_base_url?: string;
     } & ImageOutputOptions) {
         if (!params || !params.prompt || params.prompt.trim().length === 0) {
-            throw new Error("参数 prompt 不能为空。");
+            throw new Error("prompt must not be empty.");
         }
 
         const prompt = params.prompt.trim();
@@ -502,29 +496,29 @@ const openaiDraw = (function () {
         const baseName = buildFileName(prompt, params.file_name);
         const filePath = `${DRAWS_DIR}/${baseName}.${apiResult.output_format}`;
         const imageBase64 = normalizeBase64(apiResult.b64_json);
-        // 保留 GIF 原始帧；拒绝把代理返回的静态图片以 .gif 命名并宣称动图成功。
+        // Keep the original GIF frames; never name a static proxy response .gif and claim an animation.
         if (apiResult.output_format === "gif" &&
             !imageBase64.startsWith("R0lGODdh") && !imageBase64.startsWith("R0lGODlh")) {
-            throw new Error("请求了 GIF 动图，但接口返回的数据不是 GIF 文件。");
+            throw new Error("A GIF animation was requested, but the API did not return a GIF file.");
         }
 
         const writeResult = await Tools.Files.writeBinary(filePath, imageBase64);
         if (!writeResult.successful) {
-            throw new Error(`保存图片失败: ${writeResult.details}`);
+            throw new Error(`Failed to save the image: ${writeResult.details}`);
         }
 
         const fileUri = `file://${filePath}`;
-        const mediaLabel = apiResult.output_format === "gif" ? "动图" : "图片";
-        const markdown = `![AI生成的${mediaLabel}](${fileUri})`;
+        const mediaLabel = apiResult.output_format === "gif" ? "animation" : "image";
+        const markdown = `![AI generated ${mediaLabel}](${fileUri})`;
 
         const hintLines: string[] = [];
-        hintLines.push(`${mediaLabel}已生成并保存在本地 ${DRAWS_DIR}。`);
+        hintLines.push(`The ${mediaLabel} was generated and saved locally in ${DRAWS_DIR}.`);
         if (apiResult.reference_count > 0) {
-            hintLines.push(`本次使用了 ${apiResult.reference_count} 张参考图。`);
+            hintLines.push(`${apiResult.reference_count} reference images were used.`);
         }
-        hintLines.push(`本地路径: ${filePath}`);
+        hintLines.push(`Local path: ${filePath}`);
         hintLines.push("");
-        hintLines.push(`在后续回答中，请直接输出下面这一行 Markdown 来展示这张${mediaLabel}：`);
+        hintLines.push(`In your next reply, output exactly this Markdown line to display the ${mediaLabel}:`);
         hintLines.push("");
         hintLines.push(markdown);
 
@@ -556,14 +550,14 @@ const openaiDraw = (function () {
             const result = await draw_image(params);
             complete({
                 success: true,
-                message: `图片生成成功，已保存到 ${DRAWS_DIR}，并返回 Markdown 图片提示。`,
+                message: `Image generated and saved to ${DRAWS_DIR}; the Markdown image hint is returned.`,
                 data: result
             });
         } catch (error: any) {
-            console.error("draw_image 执行失败:", error);
+            console.error("draw_image failed:", error);
             complete({
                 success: false,
-                message: `图片生成失败: ${error?.message || error}`,
+                message: `Image generation failed: ${error?.message || error}`,
                 error_stack: error?.stack
             });
         }

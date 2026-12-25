@@ -58,7 +58,7 @@ Wifi WifiOff Work ZoomIn ZoomOut
 
 ## 运行时来源
 
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsLibraries.kt` 中的 `Icons` Proxy
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsLibraries.kt` 中的 `Icons` Proxy
 - `examples/types/material-icons.d.ts`
 - [Compose DSL](./compose_dsl.md)
 - [Material 3 组件](./material3_components.md)

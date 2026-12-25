@@ -8,7 +8,7 @@ exports.writeWorldBookEntries = writeWorldBookEntries;
 exports.getWorldBookGroupsFile = getWorldBookGroupsFile;
 exports.readWorldBookGroups = readWorldBookGroups;
 exports.writeWorldBookGroups = writeWorldBookGroups;
-const LEGACY_WORLD_BOOK_DIR = "/sdcard/Download/Operit/worldbook";
+const LEGACY_WORLD_BOOK_DIR = "/sdcard/Download/Vexia/worldbook";
 const LEGACY_WORLD_BOOK_FILE = `${LEGACY_WORLD_BOOK_DIR}/entries.json`;
 function getWorldBookDir() {
     return ToolPkg.getConfigDir();
@@ -82,11 +82,11 @@ async function readWorldBookGroups() {
     await ensureWorldBookStorage();
     const fileResult = await Tools.Files.read(getWorldBookGroupsFile());
     if (fileResult?.content == null) {
-        throw new Error("世界书分组文件读取失败");
+        throw new Error("Failed to read the world book group file");
     }
     const parsed = JSON.parse(fileResult.content);
     if (!Array.isArray(parsed)) {
-        throw new Error("世界书分组文件格式无效");
+        throw new Error("The world book group file has an invalid format");
     }
     return parsed;
 }

@@ -2,25 +2,25 @@
 
 ## 1. 简介
 
-本文档旨在为开发者提供关于如何编写、构建和维护自动化脚本的全面指南。**这些脚本旨在作为强大的工具，被导入到 Operit AI 智能助手中，并由 AI 根据用户指令进行调用，从而极大地扩展应用的功能边界。** 这些脚本基于一个强大的框架，提供了一系列用于设备控制、UI自动化、网络请求和文件操作的工具。
+本文档旨在为开发者提供关于如何编写、构建和维护自动化脚本的全面指南。**这些脚本旨在作为强大的工具，被导入到 Vexia AI 智能助手中，并由 AI 根据用户指令进行调用，从而极大地扩展应用的功能边界。** 这些脚本基于一个强大的框架，提供了一系列用于设备控制、UI自动化、网络请求和文件操作的工具。
 
 脚本主要使用 **TypeScript** 编写，以利用其强大的类型系统，但也可以使用原生 JavaScript (ES6+)。
 
 ## 2. 先确定开发场景
 
-不要把“开发插件”和“修改 Operit 主仓”混为一件事。两者使用不同的目录、资料和调试路径。
+不要把“开发插件”和“修改 Vexia 主仓”混为一件事。两者使用不同的目录、资料和调试路径。
 
 ### 应用内 AI 协作开发
 
-这是普通 Sandbox Package 作者的默认流程。先更新并运行 `SandboxPackage_DEV` 安装脚本，再在 `/sdcard/Download/Operit/dev_package/{packageId}/` 中开发。宿主类型放在同级的 `/sdcard/Download/Operit/dev_package/types/`，具体步骤以安装后的 `SKILL.md` 为准。
+这是普通 Sandbox Package 作者的默认流程。先更新并运行 `SandboxPackage_DEV` 安装脚本，再在 `/sdcard/Download/Vexia/dev_package/{packageId}/` 中开发。宿主类型放在同级的 `/sdcard/Download/Vexia/dev_package/types/`，具体步骤以安装后的 `SKILL.md` 为准。
 
 ### 独立插件作者
 
 独立插件作者可在发布页面选择两条路线：直接上传当前本地包，或引用自己 GitHub Release 中的资产。单独 Git 仓库适合需要独立维护源码、构建脚本、版本与 Release 的插件；它不是市场发布的前提。
 
-### Operit 源码贡献者
+### Vexia 源码贡献者
 
-只有需要修改 Operit 应用本身、内置示例或 Android 宿主能力时，才进入主仓开发流程。这要求克隆主仓、安装依赖并使用 ADB 调试工具，不能把它当作普通插件作者的默认起点。
+只有需要修改 Vexia 应用本身、内置示例或 Android 宿主能力时，才进入主仓开发流程。这要求克隆主仓、安装依赖并使用 ADB 调试工具，不能把它当作普通插件作者的默认起点。
 
 ---
 
@@ -28,8 +28,8 @@
 
 市场发布支持两条路线，它们对应不同的开发维护方式：
 
-1. 直接上传当前本地包。适合只发布当前构建产物的作者。完成代码、打包和包内容核对后，在 Operit 发布页面选择本地包并直接上传；不需要创建或维护 Git 仓库。Operit 会在当前 GitHub 账号的 `OperitForge` 仓库创建或更新 Release，并登记市场。
-2. 引用 GitHub Release 资产。适合长期维护插件仓库的作者。仓库应持续保存源码、manifest、构建脚本和依赖清单，并维护 `.gitignore` 以排除依赖目录、编辑器文件和设备临时文件。作者自行决定公开程度与许可证；公开仓库可以独立分享、被 clone、获得协作和 star，市场只是其中一个分发入口。每次发布由作者构建资产、更新版本、整理提交与 tag、创建 GitHub Release，再在 Operit 中登记市场。
+1. 直接上传当前本地包。适合只发布当前构建产物的作者。完成代码、打包和包内容核对后，在 Vexia 发布页面选择本地包并直接上传；不需要创建或维护 Git 仓库。Vexia 会在当前 GitHub 账号的 `VexiaForge` 仓库创建或更新 Release，并登记市场。
+2. 引用 GitHub Release 资产。适合长期维护插件仓库的作者。仓库应持续保存源码、manifest、构建脚本和依赖清单，并维护 `.gitignore` 以排除依赖目录、编辑器文件和设备临时文件。作者自行决定公开程度与许可证；公开仓库可以独立分享、被 clone、获得协作和 star，市场只是其中一个分发入口。每次发布由作者构建资产、更新版本、整理提交与 tag、创建 GitHub Release，再在 Vexia 中登记市场。
 
 引用 GitHub Release 资产时，按下面顺序操作：
 
@@ -38,7 +38,7 @@
 3. 填写作者仓库链接，加载后选择 Release 和对应资产。
 4. 填写插件名称、介绍、分类、版本和支持的软件版本，确认市场登记。
 
-Operit 会核对 Release 资产与本地所选文件是否相同，并由市场服务确认该 Release 的创建者就是当前登录的 GitHub 作者。Release 正文只保留作者自己的发布说明，不需要添加 Operit 标记、校验文本或其他额外内容。
+Vexia 会核对 Release 资产与本地所选文件是否相同，并由市场服务确认该 Release 的创建者就是当前登录的 GitHub 作者。Release 正文只保留作者自己的发布说明，不需要添加 Vexia 标记、校验文本或其他额外内容。
 
 发布页面会自动保存未提交的表单草稿，并在市场登记成功后清空对应草稿。ToolPkg 的发布版本来自包内 manifest，识别后发布页不允许手动修改登记版本号。被审核打回后的修改版能否提交由市场服务在提交时判定，客户端只展示服务端返回的结果。
 
@@ -46,16 +46,16 @@ Operit 会核对 Release 资产与本地所选文件是否相同，并由市场�
 
 ---
 
-### Operit 源码贡献者：在项目中开发
+### Vexia 源码贡献者：在项目中开发
 
-本节只面向需要改动 Operit 主仓的贡献者。普通插件作者请使用前述应用内 Skill 工作流或自己的独立插件仓库。
+本节只面向需要改动 Vexia 主仓的贡献者。普通插件作者请使用前述应用内 Skill 工作流或自己的独立插件仓库。
 
 **步骤 1: 克隆项目并安装依赖**
 
 ```bash
 # 克隆项目仓库
-git clone https://github.com/AAswordman/Operit.git
-cd Operit
+git clone https://github.com/AAswordman/Vexia.git
+cd Vexia
 
 # 安装项目依赖 (主要是TypeScript编译器)
 npm install
@@ -106,7 +106,7 @@ const MyFirstScript = (function () {
 
     // 这是你工具的具体实现
     async function hello_world(params: { name: string }): Promise<any> {
-        const message = `你好, ${params.name}! 欢迎来到 Operit 脚本世界。`;
+        const message = `你好, ${params.name}! 欢迎来到 Vexia 脚本世界。`;
         await Tools.System.sleep(500); // 调用内置API
         return { success: true, message: message };
     }
@@ -256,7 +256,7 @@ npm install
 **关键配置解释:**
 -   `"target": "es2020"`: 将代码编译为 ES2020 版本的 JavaScript，以匹配 QuickJS 运行时可用的现代语法能力。
 -   `"module": "commonjs"`: 使用 CommonJS 模块系统，这是脚本执行环境所要求的。
--   `"lib": ["es2020"]`: 以 ECMAScript 标准库为基础，不默认引入浏览器 DOM 类型。Operit 的脚本运行在 QuickJS 宿主中，不是网页环境；`console`、timer 等宿主能力由平台兼容层单独提供。
+-   `"lib": ["es2020"]`: 以 ECMAScript 标准库为基础，不默认引入浏览器 DOM 类型。Vexia 的脚本运行在 QuickJS 宿主中，不是网页环境；`console`、timer 等宿主能力由平台兼容层单独提供。
 -   `"typeRoots": ["./types"]`: 指定了类型定义文件 (`.d.ts`) 的存放目录。你需要手动在项目中创建一个 `types` 文件夹，并将平台提供的核心类型定义文件 (`index.d.ts`, `files.d.ts` 等) 放进去，这样才能获得 `Tools` 等全局对象的智能提示。
 -   `"include": ["**/*.ts", "**/*.d.ts"]`: 告诉编译器同时纳入脚本源码和补充的宿主类型声明文件。
 
@@ -302,7 +302,7 @@ my-script-project/
 
 ### 3.1. 脚本元数据 (METADATA)
 
-每个脚本文件的开头都必须包含一个 `/* METADATA ... */` 注释块。这个块定义了脚本的名称、描述、分类以及最重要的——它所提供的工具。**这块元数据是 Operit AI 理解并调用你所编写功能的唯一途径。AI 会解析 `METADATA` 中的信息，将其作为可用的“工具”呈现给大语言模型（LLM），从而实现通过自然语言指令来执行复杂脚本的能力。**
+每个脚本文件的开头都必须包含一个 `/* METADATA ... */` 注释块。这个块定义了脚本的名称、描述、分类以及最重要的——它所提供的工具。**这块元数据是 Vexia AI 理解并调用你所编写功能的唯一途径。AI 会解析 `METADATA` 中的信息，将其作为可用的“工具”呈现给大语言模型（LLM），从而实现通过自然语言指令来执行复杂脚本的能力。**
 
 **示例：** (`examples/automatic_bilibili_assistant.ts`)
 
@@ -317,7 +317,7 @@ METADATA
         "en": "Bilibili Assistant"
     },
     "description": "高级B站智能助手，通过UI自动化技术实现B站应用交互...",
-    "author": ["Operit Team"],
+    "author": ["Vexia Team"],
     "category": "UI_AUTOMATION",
     "env": ["BILIBILI_SESSDATA"],
     "tools": [
@@ -649,7 +649,7 @@ console.log(parsed.data); // 42
 `callSuspend` 用于调用 Kotlin `suspend` 方法，始终返回 `Promise`。
 
 ```typescript
-const EnhancedAIService = Java.com.ai.assistance.operit.api.chat.EnhancedAIService;
+const EnhancedAIService = Java.com.ai.assistance.vexia.api.chat.EnhancedAIService;
 
 // Promise 形式
 const service = await EnhancedAIService.callSuspend(
@@ -837,7 +837,7 @@ if (loginButton) {
 -   使用 `console.log()`、`console.error()` 等函数输出日志。日志信息可以在执行环境中查看。
 -   将复杂的逻辑拆分成小函数，并为每个函数添加清晰的日志输出。
 -   在执行UI操作后，加入适当的 `Tools.System.sleep()` 来等待UI更新，避免操作过快导致失败。
--   如果你对某段代码本身是否可运行、某个 API 的返回值、Java bridge 行为或小片段语法不够确定，不要直接把猜测写进正式包里；可以先用 `operit_editor` 包里的 `debug_run_sandbox_script` 工具执行一小段 sandbox script 做快速验证。
+-   如果你对某段代码本身是否可运行、某个 API 的返回值、Java bridge 行为或小片段语法不够确定，不要直接把猜测写进正式包里；可以先用 `vexia_editor` 包里的 `debug_run_sandbox_script` 工具执行一小段 sandbox script 做快速验证。
 -   这种小片段测试特别适合验证：
     -   某个 `Tools.*` 接口是否存在、参数怎么传
     -   某个 Java 类型/方法在当前宿主里能否正常调用
@@ -856,18 +856,18 @@ TypeScript 脚本 (`.ts`) 需要被编译成 JavaScript (`.js`)才能被执行�
 
 - **Android SDK (ADB)**: 确保你已经安装了 Android SDK，并且 `adb` 命令在你的系统路径中可用。
 - **安卓设备**: 连接一台开启了“USB调试”功能的安卓设备，并已授权电脑进行调试。
-- **Operit 应用程序**: 确保 `com.ai.assistance.operit.debug` 或 `com.ai.assistance.operit` 已经安装并在目标设备上运行。脚本会优先选择已安装的 Debug 包；也可以通过 `OPERIT_APP_PACKAGE` 指定其中一个。脚本的执行依赖于应用内的 `ScriptExecutionReceiver` 来接收和处理来自 ADB 的命令。
+- **Vexia 应用程序**: 确保 `com.ai.assistance.vexia.debug` 或 `com.ai.assistance.vexia` 已经安装并在目标设备上运行。脚本会优先选择已安装的 Debug 包；也可以通过 `VEXIA_APP_PACKAGE` 指定其中一个。脚本的执行依赖于应用内的 `ScriptExecutionReceiver` 来接收和处理来自 ADB 的命令。
 
-如果 Debug 和 Release APK 同时安装，默认使用 `com.ai.assistance.operit.debug`。想调试 Release APK 时，在启动脚本前设置：
+如果 Debug 和 Release APK 同时安装，默认使用 `com.ai.assistance.vexia.debug`。想调试 Release APK 时，在启动脚本前设置：
 
 ```cmd
-set OPERIT_APP_PACKAGE=com.ai.assistance.operit
+set VEXIA_APP_PACKAGE=com.ai.assistance.vexia
 ```
 
 Linux/macOS 使用：
 
 ```bash
-export OPERIT_APP_PACKAGE=com.ai.assistance.operit
+export VEXIA_APP_PACKAGE=com.ai.assistance.vexia
 ```
 
 脚本会输出实际选择的 applicationId，并据此生成临时目录、广播 action 和 receiver。
@@ -910,7 +910,7 @@ tools\\adb\\execute_js.bat examples\\my_new_script.js hello_world "{\\"name\\":\
 如果脚本执行时间比较长，可以通过环境变量调整等待时间：
 
 ```bash
-OPERIT_RESULT_WAIT_SECONDS=30 ./tools/adb/execute_js.sh examples/my_script.js main '{}'
+VEXIA_RESULT_WAIT_SECONDS=30 ./tools/adb/execute_js.sh examples/my_script.js main '{}'
 ```
 
 这样就完成了一个从编写到设备上测试的完整开发循环。 

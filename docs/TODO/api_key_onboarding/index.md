@@ -1,6 +1,6 @@
 ---
 title: API Key 首次引导修复
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 branch: fix/api-key-onboarding
 status: complete
 ---

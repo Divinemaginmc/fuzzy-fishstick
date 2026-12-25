@@ -6,11 +6,11 @@
 
 ToolPkg manifest 可以使用 `api_version` 声明包依赖的宿主 API 版本。该字段严格使用 `major.minor.patch` 格式；历史包省略该字段时按 `1.0.0` 解释。
 
-`1.12.1+4` 之前的 Operit 只支持 `1.0.0`，`1.12.1+4` 及之后支持 `1.0.0` 和 `1.0.1`。使用较新 API 的包应在 manifest 中声明对应版本，这样宿主可以在包加载阶段明确提示版本不匹配。
+`1.12.1+4` 之前的 Vexia 只支持 `1.0.0`，`1.12.1+4` 及之后支持 `1.0.0` 和 `1.0.1`。使用较新 API 的包应在 manifest 中声明对应版本，这样宿主可以在包加载阶段明确提示版本不匹配。
 
 `1.0.1` 包含 `1.12.1+4` 之后新增的 ToolPkg 公开能力，目前包括聊天运行态 Hook、消息长按菜单注册、Compose DSL 弹窗组件和 `Tools.Chat.call` 功能模型调用。
 
-`1.1.0` 引入插件悬浮窗 API `ToolPkg.ui.floatingWindows`，需要包含该能力的 `1.12.2` 或更新构建。接口形状与 Operit2 v2 类型中的同名定义同形；但 Operit2 将该能力标记为 `2.0.0`，两个宿主的版本号相互独立——Operit 未实现 v2 的其余接口，声明 `2.0.0` 的包无法在 Operit 加载，跨平台包需要按两端各自的 `api_version` 门禁声明。
+`1.1.0` 引入插件悬浮窗 API `ToolPkg.ui.floatingWindows`，需要包含该能力的 `1.12.2` 或更新构建。接口形状与 Vexia2 v2 类型中的同名定义同形；但 Vexia2 将该能力标记为 `2.0.0`，两个宿主的版本号相互独立——Vexia 未实现 v2 的其余接口，声明 `2.0.0` 的包无法在 Vexia 加载，跨平台包需要按两端各自的 `api_version` 门禁声明。
 
 `examples/types/toolpkg.d.ts` 保持一份最新版声明，并用 `@since ToolPkg API x.y.z` 标注公开能力的引入版本。使用这些能力时，manifest 的 `api_version` 需要不低于对应版本。
 
@@ -616,7 +616,7 @@ const jarPath = await ToolPkg.readResource('apktool_lib_jar', 'apktool-lib.jar')
 
 ## ToolPkg.ui.floatingWindows 悬浮窗
 
-`@since ToolPkg API 1.1.0`。插件可以在系统 overlay 层打开自己注册的 Compose UI 路由作为悬浮窗，行为契约与 Operit2 对齐：
+`@since ToolPkg API 1.1.0`。插件可以在系统 overlay 层打开自己注册的 Compose UI 路由作为悬浮窗，行为契约与 Vexia2 对齐：
 
 - `capabilities()` 查询宿主能力，不弹权限提示；`requestPermission()` 跳系统 overlay 权限设置页，返回后复查 capabilities
 - `open({ id, route, state?, options? })` 建立窗口会话；`route` 必须是本包经 `registerUiRoute` 注册的 Compose DSL 路由，`state` 作为初始状态传入渲染会话

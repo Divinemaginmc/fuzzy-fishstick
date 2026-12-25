@@ -16,8 +16,7 @@ def _repo_root() -> str:
 
 def _default_files(repo_root: str) -> dict:
     return {
-        "zh": os.path.join(repo_root, "app", "src", "main", "res", "values", "strings.xml"),
-        "en": os.path.join(repo_root, "app", "src", "main", "res", "values-en", "strings.xml"),
+        "en": os.path.join(repo_root, "app", "src", "main", "res", "values", "strings.xml"),
     }
 
 
@@ -32,7 +31,7 @@ def _iter_strings(file_path: str):
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="search_string.py")
-    parser.add_argument("--lang", choices=["zh", "en"], help="target language file")
+    parser.add_argument("--lang", choices=["en"], help="target language file")
     parser.add_argument("--file", help="explicit strings.xml path")
     parser.add_argument("--name", help="match key (substring, case-insensitive)")
     parser.add_argument("--value", help="match value (substring, case-insensitive)")
@@ -51,7 +50,7 @@ def main() -> int:
     elif args.lang:
         file_paths = [defaults[args.lang]]
     else:
-        file_paths = [defaults["zh"], defaults["en"]]
+        file_paths = [defaults["en"]]
 
     name_q = (args.name or "").lower()
     value_q = (args.value or "").lower()

@@ -75,7 +75,7 @@ ToolPkg.registerChatInputHook({
 
 ## 超时与错误
 
-一次 ToolPkg chat-input bridge 分发创建一个共享总预算，而不是为每个 Hook 重置完整时限。预算设置位于 Operit“显示与行为”配置，允许 1 至 60 秒，默认 10 秒。每个 Hook 获得当前剩余毫秒数。
+一次 ToolPkg chat-input bridge 分发创建一个共享总预算，而不是为每个 Hook 重置完整时限。预算设置位于 Vexia“显示与行为”配置，允许 1 至 60 秒，默认 10 秒。每个 Hook 获得当前剩余毫秒数。
 
 - 总预算耗尽后停止后续 Hook。
 - 对 `submit_requested`，超时会允许当前累积文本继续发送，并设置通知信息指出具体包和 Hook；输入变化类通知超时只记录日志。

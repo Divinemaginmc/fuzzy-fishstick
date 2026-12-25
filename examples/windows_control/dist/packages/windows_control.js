@@ -2,34 +2,32 @@
 {
     "name": "windows_control",
     "display_name": {
-        "zh": "Windows 控制",
         "en": "Windows Control"
     },
     "description": {
-        "zh": "通过 HTTP 调用 Operit PC Agent 控制 Windows 电脑，支持执行 PowerShell/CMD 命令并返回输出。",
-        "en": "Control a Windows PC through Operit PC Agent over HTTP, execute PowerShell/CMD commands, and return output."
+        "en": "Control a Windows PC through Vexia PC Agent over HTTP, execute PowerShell/CMD commands, and return output."
     },
     "enabledByDefault": false,
     "category": "System",
     "env": [
         {
             "name": "WINDOWS_AGENT_BASE_URL",
-            "description": { "zh": "Operit PC Agent 地址，例如 http://192.168.1.8:58321", "en": "Operit PC Agent URL, e.g. http://192.168.1.8:58321" },
+            "description": { "en": "Vexia PC Agent URL, e.g. http://192.168.1.8:58321" },
             "required": true
         },
         {
             "name": "WINDOWS_AGENT_TOKEN",
-            "description": { "zh": "Agent API 令牌（必填）", "en": "Agent API token (required)" },
+            "description": { "en": "Agent API token (required)" },
             "required": true
         },
         {
             "name": "WINDOWS_AGENT_DEFAULT_SHELL",
-            "description": { "zh": "默认 shell：powershell/pwsh/cmd，默认 powershell", "en": "Default shell: powershell/pwsh/cmd, default powershell" },
+            "description": { "en": "Default shell: powershell/pwsh/cmd, default powershell" },
             "required": false
         },
         {
             "name": "WINDOWS_AGENT_TIMEOUT_MS",
-            "description": { "zh": "默认命令超时毫秒数，默认 30000", "en": "Default command timeout in ms, default 30000" },
+            "description": { "en": "Default command timeout in ms, default 30000" },
             "required": false
         }
     ],
@@ -37,7 +35,6 @@
         {
             "name": "usage_advice",
             "description": {
-                "zh": "Windows 控制建议：\\n- 查找优先使用快速工具（如 rg），其次使用 PowerShell 原生命令。\\n- 修改文件优先使用文件工具（read/edit/write），采用小步、可追踪修改。\\n- 不做破坏性操作（如 git reset --hard、强制回滚），除非你明确授权。\\n- 涉及权限风险或越界操作时，先申请授权再执行。",
                 "en": "Windows control advice:\\n- Prefer fast search tools first (e.g., rg), then PowerShell native commands.\\n- For file changes, prefer file tools (read/edit/write) with small, traceable steps.\\n- Do not perform destructive operations (e.g., git reset --hard or forced rollback) unless explicitly authorized.\\n- For permission-risk or out-of-bound actions, request authorization before execution."
             },
             "parameters": [],
@@ -46,25 +43,24 @@
         {
             "name": "windows_exec",
             "description": {
-                "zh": "通过 Operit PC Agent 的 HTTP 接口在 Windows 上执行命令。",
-                "en": "Execute commands on Windows via Operit PC Agent HTTP API."
+                "en": "Execute commands on Windows via Vexia PC Agent HTTP API."
             },
             "parameters": [
                 {
                     "name": "command",
-                    "description": { "zh": "要执行的命令内容", "en": "Command content to execute" },
+                    "description": { "en": "Command content to execute" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "shell",
-                    "description": { "zh": "shell：powershell/pwsh/cmd，默认读取环境变量或 powershell", "en": "Shell: powershell/pwsh/cmd, default from env or powershell" },
+                    "description": { "en": "Shell: powershell/pwsh/cmd, default from env or powershell" },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次命令超时毫秒数（可选）", "en": "Timeout for this command in ms (optional)" },
+                    "description": { "en": "Timeout for this command in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -73,31 +69,30 @@
         {
             "name": "windows_process_start",
             "description": {
-                "zh": "启动一个可持续交互的 Windows 进程会话，可用于长时间命令（如 codex）。",
                 "en": "Start a persistent interactive Windows process session for long-running commands (e.g., codex)."
             },
             "parameters": [
                 {
                     "name": "command",
-                    "description": { "zh": "启动后立即执行的命令（可选，不传则仅打开 shell 会话）", "en": "Command to run immediately after start (optional; if omitted, opens shell session only)." },
+                    "description": { "en": "Command to run immediately after start (optional; if omitted, opens shell session only)." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "shell",
-                    "description": { "zh": "shell：powershell/pwsh/cmd，默认读取环境变量或 powershell", "en": "Shell: powershell/pwsh/cmd, default from env or powershell" },
+                    "description": { "en": "Shell: powershell/pwsh/cmd, default from env or powershell" },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "max_runtime_ms",
-                    "description": { "zh": "会话最大运行毫秒数（可选，不传表示不主动超时）", "en": "Max session runtime in ms (optional; no forced timeout if omitted)." },
+                    "description": { "en": "Max session runtime in ms (optional; no forced timeout if omitted)." },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次 API 调用超时毫秒数（可选）", "en": "Timeout for this API call in ms (optional)" },
+                    "description": { "en": "Timeout for this API call in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -106,37 +101,36 @@
         {
             "name": "windows_process_read",
             "description": {
-                "zh": "按偏移增量读取进程会话输出（stdout/stderr），适合轮询长任务输出。",
                 "en": "Read process session stdout/stderr incrementally by offsets, suitable for polling long-running output."
             },
             "parameters": [
                 {
                     "name": "session_id",
-                    "description": { "zh": "会话 ID", "en": "Process session ID" },
+                    "description": { "en": "Process session ID" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "stdout_offset",
-                    "description": { "zh": "stdout 读取偏移（字符）", "en": "Read offset for stdout (characters)" },
+                    "description": { "en": "Read offset for stdout (characters)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "stderr_offset",
-                    "description": { "zh": "stderr 读取偏移（字符）", "en": "Read offset for stderr (characters)" },
+                    "description": { "en": "Read offset for stderr (characters)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "max_chars",
-                    "description": { "zh": "单次返回的最大字符数（每个流）", "en": "Maximum characters returned per stream in one call" },
+                    "description": { "en": "Maximum characters returned per stream in one call" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次 API 调用超时毫秒数（可选）", "en": "Timeout for this API call in ms (optional)" },
+                    "description": { "en": "Timeout for this API call in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -145,37 +139,36 @@
         {
             "name": "windows_process_write",
             "description": {
-                "zh": "向进程会话写入输入（stdin）。通常应先发送一次 input，再紧跟一次 control=enter 提交内容；如果 control 和 input 同时传入，则按组合键处理（例如 control=ctrl, input=c 表示 Ctrl+C）。",
                 "en": "Write input to a process session (stdin). In normal usage, send input first, then send control=enter to submit. If control and input are provided together, they are treated as a key combination (for example, control=ctrl with input=c means Ctrl+C)."
             },
             "parameters": [
                 {
                     "name": "session_id",
-                    "description": { "zh": "会话 ID", "en": "Process session ID" },
+                    "description": { "en": "Process session ID" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "input",
-                    "description": { "zh": "要写入的文本（可包含换行）", "en": "Text to write (can include newlines)" },
+                    "description": { "en": "Text to write (can include newlines)" },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "control",
-                    "description": { "zh": "控制键或修饰键。单独传可发送控制键（如 enter/tab/esc/up/down）；与 input 同传时按组合键处理（如 control=ctrl, input=c）。", "en": "Control key or modifier. Used alone, it sends a control key (e.g. enter/tab/esc/up/down). When sent together with input, it is treated as a key combination (e.g. control=ctrl with input=c)." },
+                    "description": { "en": "Control key or modifier. Used alone, it sends a control key (e.g. enter/tab/esc/up/down). When sent together with input, it is treated as a key combination (e.g. control=ctrl with input=c)." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "repeat",
-                    "description": { "zh": "将本次输入重复 N 次（1..1000）", "en": "Repeat this write payload N times (1..1000)" },
+                    "description": { "en": "Repeat this write payload N times (1..1000)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次 API 调用超时毫秒数（可选）", "en": "Timeout for this API call in ms (optional)" },
+                    "description": { "en": "Timeout for this API call in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -184,25 +177,24 @@
         {
             "name": "windows_process_terminate",
             "description": {
-                "zh": "终止进程会话，可选移除会话记录。",
                 "en": "Terminate a process session, with optional session removal."
             },
             "parameters": [
                 {
                     "name": "session_id",
-                    "description": { "zh": "会话 ID", "en": "Process session ID" },
+                    "description": { "en": "Process session ID" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "remove",
-                    "description": { "zh": "是否在终止后移除会话记录，默认 false", "en": "Whether to remove session record after termination, default false" },
+                    "description": { "en": "Whether to remove session record after termination, default false" },
                     "type": "boolean",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次 API 调用超时毫秒数（可选）", "en": "Timeout for this API call in ms (optional)" },
+                    "description": { "en": "Timeout for this API call in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -211,19 +203,18 @@
         {
             "name": "windows_process_list",
             "description": {
-                "zh": "列出进程会话。",
                 "en": "List process sessions."
             },
             "parameters": [
                 {
                     "name": "include_exited",
-                    "description": { "zh": "是否包含已退出会话，默认 true", "en": "Whether to include exited sessions, default true" },
+                    "description": { "en": "Whether to include exited sessions, default true" },
                     "type": "boolean",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次 API 调用超时毫秒数（可选）", "en": "Timeout for this API call in ms (optional)" },
+                    "description": { "en": "Timeout for this API call in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -232,13 +223,12 @@
         {
             "name": "windows_test_connection",
             "description": {
-                "zh": "测试 Agent HTTP 连通性，并执行 whoami 预设验证命令通道。",
                 "en": "Test Agent HTTP connectivity and run whoami preset to verify command channel."
             },
             "parameters": [
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次测试超时毫秒数（可选）", "en": "Timeout for this test in ms (optional)" },
+                    "description": { "en": "Timeout for this test in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -247,49 +237,48 @@
         {
             "name": "read",
             "description": {
-                "zh": "读取 Windows 文件。支持整文件读取、按 offset/length 字节分段读取、按 line_start/line_end 行范围读取。",
                 "en": "Read a file on Windows. Supports full read, byte-range read by offset/length, and line-range read by line_start/line_end."
             },
             "parameters": [
                 {
                     "name": "path",
-                    "description": { "zh": "文件路径（绝对路径或相对 Agent 工作目录）", "en": "File path (absolute path or relative to agent working directory)" },
+                    "description": { "en": "File path (absolute path or relative to agent working directory)" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "encoding",
-                    "description": { "zh": "文本编码：utf8/utf16le/ascii/latin1，默认 utf8", "en": "Text encoding: utf8/utf16le/ascii/latin1, default utf8" },
+                    "description": { "en": "Text encoding: utf8/utf16le/ascii/latin1, default utf8" },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "offset",
-                    "description": { "zh": "分段读取起始字节偏移（可选）", "en": "Start byte offset for segmented read (optional)" },
+                    "description": { "en": "Start byte offset for segmented read (optional)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "length",
-                    "description": { "zh": "分段读取长度（字节，可选）", "en": "Segment length in bytes (optional)" },
+                    "description": { "en": "Segment length in bytes (optional)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "line_start",
-                    "description": { "zh": "按行读取时的起始行号（从 1 开始，可选）", "en": "Start line number for line-range read (1-based, optional)" },
+                    "description": { "en": "Start line number for line-range read (1-based, optional)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "line_end",
-                    "description": { "zh": "按行读取时的结束行号（包含该行，可选）", "en": "End line number for line-range read (inclusive, optional)" },
+                    "description": { "en": "End line number for line-range read (inclusive, optional)" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次操作超时毫秒数（可选）", "en": "Timeout for this operation in ms (optional)" },
+                    "description": { "en": "Timeout for this operation in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -298,43 +287,42 @@
         {
             "name": "edit",
             "description": {
-                "zh": "读取文件后执行精确字符串替换，再覆盖写回。默认要求只替换 1 处。",
                 "en": "Read file, perform exact string replacement, and overwrite the file. Default expects exactly 1 replacement."
             },
             "parameters": [
                 {
                     "name": "path",
-                    "description": { "zh": "文件路径", "en": "File path" },
+                    "description": { "en": "File path" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "old_text",
-                    "description": { "zh": "待替换的原始文本（精确匹配）", "en": "Original text to replace (exact match)" },
+                    "description": { "en": "Original text to replace (exact match)" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "new_text",
-                    "description": { "zh": "替换后的文本", "en": "Replacement text" },
+                    "description": { "en": "Replacement text" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "expected_replacements",
-                    "description": { "zh": "期望替换次数，默认 1", "en": "Expected number of replacements, default 1" },
+                    "description": { "en": "Expected number of replacements, default 1" },
                     "type": "number",
                     "required": false
                 },
                 {
                     "name": "encoding",
-                    "description": { "zh": "文本编码，默认 utf8", "en": "Text encoding, default utf8" },
+                    "description": { "en": "Text encoding, default utf8" },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次操作超时毫秒数（可选）", "en": "Timeout for this operation in ms (optional)" },
+                    "description": { "en": "Timeout for this operation in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -343,31 +331,30 @@
         {
             "name": "write",
             "description": {
-                "zh": "覆盖写入文件内容（会替换原文件全部内容）。",
                 "en": "Overwrite file content (replaces the entire file)."
             },
             "parameters": [
                 {
                     "name": "path",
-                    "description": { "zh": "文件路径", "en": "File path" },
+                    "description": { "en": "File path" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "content",
-                    "description": { "zh": "写入内容", "en": "Content to write" },
+                    "description": { "en": "Content to write" },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "encoding",
-                    "description": { "zh": "文本编码，默认 utf8", "en": "Text encoding, default utf8" },
+                    "description": { "en": "Text encoding, default utf8" },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "timeout_ms",
-                    "description": { "zh": "本次操作超时毫秒数（可选）", "en": "Timeout for this operation in ms (optional)" },
+                    "description": { "en": "Timeout for this operation in ms (optional)" },
                     "type": "number",
                     "required": false
                 }
@@ -392,7 +379,7 @@ const windowsControl = (function () {
     function buildVersionMismatchMessage(remoteVersion) {
         return [
             `Version mismatch: package=${WINDOWS_CONTROL_PACKAGE_VERSION}, agent=${remoteVersion || "unknown"}.`,
-            "请前往 Windows 一键配置，重新上传最新 operit-pc-agent.zip 到电脑并运行，然后再粘贴最新配置。"
+            "Open the Windows one-click setup, upload the latest vexia-pc-agent.zip to the PC, run it, then paste the fresh configuration again."
         ].join(" ");
     }
     function readEnv(name) {
@@ -527,7 +514,7 @@ const windowsControl = (function () {
         }
         const remoteVersion = asText(health.version || health.agentVersion).trim();
         if (!remoteVersion) {
-            throw new Error("Agent version is missing. 请前往 Windows 一键配置重新部署电脑端。");
+            throw new Error("Agent version is missing. Re-deploy the PC agent from the Windows one-click setup.");
         }
         if (remoteVersion !== WINDOWS_CONTROL_PACKAGE_VERSION) {
             throw new Error(buildVersionMismatchMessage(remoteVersion));
@@ -585,10 +572,10 @@ const windowsControl = (function () {
         if (outputChars <= MAX_INLINE_WINDOWS_EXEC_OUTPUT_CHARS) {
             return null;
         }
-        await Tools.Files.mkdir(OPERIT_CLEAN_ON_EXIT_DIR, true);
+        await Tools.Files.mkdir(VEXIA_CLEAN_ON_EXIT_DIR, true);
         const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
         const rand = Math.floor(Math.random() * 1000000);
-        const filePath = `${OPERIT_CLEAN_ON_EXIT_DIR}/windows_exec_output_${timestamp}_${rand}.log`;
+        const filePath = `${VEXIA_CLEAN_ON_EXIT_DIR}/windows_exec_output_${timestamp}_${rand}.log`;
         const content = [
             `command: ${command}`,
             `shell: ${shell}`,
@@ -615,7 +602,7 @@ const windowsControl = (function () {
             stderr: "(saved_to_file)",
             outputSavedTo: filePath,
             outputChars,
-            operitCleanOnExitDir: OPERIT_CLEAN_ON_EXIT_DIR,
+            vexiaCleanOnExitDir: VEXIA_CLEAN_ON_EXIT_DIR,
             hint: "Output is large and saved to file. Use read_file_part or grep_code to inspect it.",
             packageVersion: WINDOWS_CONTROL_PACKAGE_VERSION,
             agentVersion: versionCheck.remoteVersion,

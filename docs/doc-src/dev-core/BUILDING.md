@@ -1,10 +1,10 @@
-# **Android 项目 Operit 编译指南（Linux/Ubuntu）**
+# **Android 项目 Vexia 编译指南（Linux/Ubuntu）**
 
-本指南详细介绍了在 Linux 环境下（推荐 Ubuntu/Debian）编译 Android 项目 **Operit** 所需的全部环境配置和步骤。
+本指南详细介绍了在 Linux 环境下（推荐 Ubuntu/Debian）编译 Android 项目 **Vexia** 所需的全部环境配置和步骤。
 
-## **关于 Operit**
+## **关于 Vexia**
 
-**Operit AI** 是移动端首个功能完备的 AI 智能助手应用，它**完全独立运行**于您的 Android 设备上，拥有强大的**工具调用能力**。本项目旨在为开发者提供一个可深度定制和扩展的 AI 助手框架。
+**Vexia AI** 是移动端首个功能完备的 AI 智能助手应用，它**完全独立运行**于您的 Android 设备上，拥有强大的**工具调用能力**。本项目旨在为开发者提供一个可深度定制和扩展的 AI 助手框架。
 
 在开始编译之前，请确保您已了解本项目的功能和目标。更多信息请参考项目主页的 [README.md](../../../README.md)。
 
@@ -114,7 +114,7 @@ yes | sdkmanager --licenses
 ```
 
 2. 安装平台工具、SDK 平台和构建工具:  
-Operit 项目依赖于 android-34 平台和 34.0.0 构建工具。  
+Vexia 项目依赖于 android-34 平台和 34.0.0 构建工具。  
 ```bash
 sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 ```
@@ -148,22 +148,22 @@ org.gradle.parallel=true
 请根据需要选择以下两种克隆方式（项目包含 Git 子模块）：
 
 **推荐：先 Fork 后克隆你的仓库**  
-在 GitHub 打开上游仓库并点击 Fork： [AAswordman/Operit](https://github.com/AAswordman/Operit)  
+在 GitHub 打开上游仓库并点击 Fork： [AAswordman/Vexia](https://github.com/AAswordman/Vexia)  
 克隆你的 Fork，并只初始化公开构建依赖 `terminal`：
 ```bash
-git clone https://github.com/<你的 GitHub 用户名>/Operit.git
-cd Operit
+git clone https://github.com/<你的 GitHub 用户名>/Vexia.git
+cd Vexia
 git submodule update --init --recursive terminal
 ```  
 （可选）添加上游仓库以便同步更新：  
 ```bash
-git remote add upstream https://github.com/AAswordman/Operit.git
+git remote add upstream https://github.com/AAswordman/Vexia.git
 ```  
 
 **备选：不 Fork，直接克隆上游仓库（只读）**  
 ```bash
-git clone https://github.com/AAswordman/Operit.git
-cd Operit
+git clone https://github.com/AAswordman/Vexia.git
+cd Vexia
 git submodule update --init --recursive terminal
 ```  
 
@@ -171,7 +171,7 @@ git submodule update --init --recursive terminal
 ```bash
 git submodule update --init --recursive terminal
 ```  
-其中 DragonBonesCPP、`ufbx`、`Bullet3`、`Saba`、`ncnn`、`sherpa-ncnn`、WAMR、`llama.cpp`、QuickJS、MNN 和 MNN 使用的 KleidiAI 由 CMake 通过 `FetchContent` 获取。CMake 会先解析远端 ref 的 commit，再下载对应 GitHub archive，因此不会拉取完整 Git 历史；默认跟随各自上游主分支、固定提交或上游工程声明的 tag。如需覆盖某个 ref，可在 CMake 参数中设置 `OPERIT_DRAGONBONES_CPP_GIT_REF`、`OPERIT_UFBX_GIT_REF`、`OPERIT_BULLET3_GIT_REF`、`OPERIT_SABA_GIT_REF`、`OPERIT_NCNN_GIT_REF`、`OPERIT_SHERPA_NCNN_GIT_REF`、`OPERIT_WAMR_GIT_REF`、`OPERIT_LLAMA_CPP_GIT_REF`、`OPERIT_QUICKJS_GIT_REF`、`OPERIT_MNN_GIT_REF` 或 `OPERIT_KLEIDIAI_GIT_REF`。
+其中 DragonBonesCPP、`ufbx`、`Bullet3`、`Saba`、`ncnn`、`sherpa-ncnn`、WAMR、`llama.cpp`、QuickJS、MNN 和 MNN 使用的 KleidiAI 由 CMake 通过 `FetchContent` 获取。CMake 会先解析远端 ref 的 commit，再下载对应 GitHub archive，因此不会拉取完整 Git 历史；默认跟随各自上游主分支、固定提交或上游工程声明的 tag。如需覆盖某个 ref，可在 CMake 参数中设置 `VEXIA_DRAGONBONES_CPP_GIT_REF`、`VEXIA_UFBX_GIT_REF`、`VEXIA_BULLET3_GIT_REF`、`VEXIA_SABA_GIT_REF`、`VEXIA_NCNN_GIT_REF`、`VEXIA_SHERPA_NCNN_GIT_REF`、`VEXIA_WAMR_GIT_REF`、`VEXIA_LLAMA_CPP_GIT_REF`、`VEXIA_QUICKJS_GIT_REF`、`VEXIA_MNN_GIT_REF` 或 `VEXIA_KLEIDIAI_GIT_REF`。
 
 MNN 的 Android CMake 配置会在加入 MNN 子项目前，使用 MNN 自带的 FlatBuffers 源码编译一个宿主机 `flatc`，并从同一份 `schema/default/*.fbs` 重新生成 `schema/current/*.h`。因此构建机除了 Android NDK 和 CMake，还必须提供可用的宿主机 C/C++ 编译器；Linux 构建明确使用 `gcc` 和 `g++`，生成器不会使用 Android ABI 编译，也不会依赖工作区外的预生成头文件。
 

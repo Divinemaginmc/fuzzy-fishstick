@@ -30,8 +30,8 @@
 | 提交数 | 默认分支 `main` 上作者时间落在窗口内的非合并提交 | GitHub Commits API |
 | 提交分布 | 按月计数，星期与小时的二维计数，0 点到 5 点的深夜提交数，提交最多的一天 | 同上 |
 | 增删行数 | GitHub 对默认分支统计的每周增删行数，取周起点落在窗口内的周求和 | `stats/code_frequency` |
-| 正式版 | 窗口内发布的正式 Release，不含草稿和预发布 | `AAswordman/Operit` Releases |
-| 补丁版本 | 补丁仓库里 tag 为 `vX.Y.Z+N` 且发布在窗口内的 Release | `AAswordman/OperitNightlyRelease` Releases |
+| 正式版 | 窗口内发布的正式 Release，不含草稿和预发布 | `AAswordman/Vexia` Releases |
+| 补丁版本 | 补丁仓库里 tag 为 `vX.Y.Z+N` 且发布在窗口内的 Release | `AAswordman/VexiaNightlyRelease` Releases |
 | 贡献者 | 窗口内在 `main` 上有提交、且提交关联到 GitHub 账号的人，不含机器人账号 | Commits API 的 `author.login` |
 | 新贡献者 | 上述账号中，首次提交落在窗口内的账号，按字母序排列 | 同上 |
 | 合并 PR 与 Issue | 窗口内合并的 PR 数、新建与关闭的 Issue 数 | Search API |

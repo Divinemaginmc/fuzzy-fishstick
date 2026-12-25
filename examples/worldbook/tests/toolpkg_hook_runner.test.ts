@@ -31,7 +31,7 @@ test("toolpkg_hook_runner invokes worldbook system prompt hook with prepared sto
       timestamp: 1710000000000,
       content:
         "<UpdateVariable><Analysis>ok</Analysis><JSONPatch>" +
-        "[{\"op\":\"delta\",\"path\":\"/心理/羁绊值\",\"value\":9}]" +
+        "[{\"op\":\"delta\",\"path\":\"/psychology/bond\",\"value\":9}]" +
         "</JSONPatch></UpdateVariable>"
     }
   ]);
@@ -39,14 +39,14 @@ test("toolpkg_hook_runner invokes worldbook system prompt hook with prepared sto
 
   const runnerTempDir = path.join(process.cwd(), "temp", "worldbook_hook_runner_cli");
   fs.rmSync(runnerTempDir, { recursive: true, force: true });
-  fs.mkdirSync(path.join(runnerTempDir, "com.operit.worldbook"), { recursive: true });
+  fs.mkdirSync(path.join(runnerTempDir, "com.vexia.worldbook"), { recursive: true });
   fs.copyFileSync(
     path.join(runtime.packageConfigDir, "entries.json"),
-    path.join(runnerTempDir, "com.operit.worldbook", "entries.json")
+    path.join(runnerTempDir, "com.vexia.worldbook", "entries.json")
   );
   fs.copyFileSync(
     path.join(runtime.packageConfigDir, "variables.json"),
-    path.join(runnerTempDir, "com.operit.worldbook", "variables.json")
+    path.join(runnerTempDir, "com.vexia.worldbook", "variables.json")
   );
 
   const fixturesPath = path.join(runnerTempDir, "fixtures.json");
@@ -76,7 +76,7 @@ test("toolpkg_hook_runner invokes worldbook system prompt hook with prepared sto
             {
               sender: "assistant",
               timestamp: 1710000000000,
-              content: "<UpdateVariable><JSONPatch>[{\"op\":\"delta\",\"path\":\"/心理/羁绊值\",\"value\":9}]</JSONPatch></UpdateVariable>"
+              content: "<UpdateVariable><JSONPatch>[{\"op\":\"delta\",\"path\":\"/psychology/bond\",\"value\":9}]</JSONPatch></UpdateVariable>"
             }
           ]
         }
@@ -125,10 +125,10 @@ test("toolpkg_hook_runner invokes worldbook system prompt hook with prepared sto
   );
   const parsed = JSON.parse(outputText);
 
-  assert.equal(parsed.packageId, "com.operit.worldbook");
+  assert.equal(parsed.packageId, "com.vexia.worldbook");
   assert.equal(parsed.kind, "system_prompt");
   assert.equal(parsed.hookCount, 1);
   assert.equal(parsed.results[0].id, "worldbook_always_active");
   assert.match(String(parsed.results[0].result.systemPrompt || ""), /BASE_SYSTEM_PROMPT/);
-  assert.match(String(parsed.results[0].result.systemPrompt || ""), /羁绊值: 9/);
+  assert.match(String(parsed.results[0].result.systemPrompt || ""), /bond: 9/);
 });

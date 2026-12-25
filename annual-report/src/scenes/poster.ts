@@ -27,7 +27,7 @@ function personaFor(user: UserReport): { name: string; line: string } {
 function statsFor(project: ProjectReport, user: UserReport): PosterStat[] {
   if (user.messages.user === 0 && user.tokens.total === 0) {
     return [
-      { value: groupDigits(project.commits.total), label: 'Operit 的提交' },
+      { value: groupDigits(project.commits.total), label: 'Vexia 的提交' },
       { value: groupDigits(project.stars.atEnd), label: 'GitHub Stars' },
       { value: groupDigits(project.releases.formal.length + project.releases.patchCount), label: '次版本更新' },
       { value: compactCount(project.market.downloads), label: '次插件下载' },
@@ -86,7 +86,7 @@ export function posterScene(project: ProjectReport, user: UserReport, deck: Deck
       if (topModel !== undefined) lines.append(el('p', '', ['最常找的模型 ', el('strong', '', [topModel.model])]));
       if (user.longestChat !== null) lines.append(el('p', '', ['聊得最久 ', el('strong', '', [`「${user.longestChat.title}」`])]));
       if (user.topCharacter !== null) lines.append(el('p', '', ['最常陪你的 ', el('strong', '', [user.topCharacter.name])]));
-      const foot = el('div', 'poster-foot', [el('span', '', [`和 Operit 一起走过 ${groupDigits(together)} 天`]), el('span', 'poster-brand', ['OPERIT'])]);
+      const foot = el('div', 'poster-foot', [el('span', '', [`和 Vexia 一起走过 ${groupDigits(together)} 天`]), el('span', 'poster-brand', ['VEXIA'])]);
       const decor = svgRoot(300, 60, 'poster-decor');
       decor.append(sparkle(20, 20, 8, 'yellow', 4120), star(270, 30, 9, 'coral', 4121), sparkle(240, 12, 5, 'lavender', 4122));
       poster.append(posterTape, decor, head, personaName, personaLine, grid, lines, foot);

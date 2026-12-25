@@ -32,7 +32,7 @@ class ToolPkgRuntimeFilesTest(unittest.TestCase):
             (package / "manifest.json").write_text(
                 json.dumps(
                     {
-                        "toolpkg_id": "com.operit.test",
+                        "toolpkg_id": "com.vexia.test",
                         "main": "main.js",
                         "wasm_modules": [{"id": "core", "path": "modules/core.wasm"}],
                     }
@@ -54,7 +54,7 @@ class ToolPkgRuntimeFilesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             package = Path(directory)
             (package / "manifest.json").write_text(
-                json.dumps({"toolpkg_id": "com.operit.test", "main": "dist/main.js"}),
+                json.dumps({"toolpkg_id": "com.vexia.test", "main": "dist/main.js"}),
                 encoding="utf-8",
             )
 
@@ -65,7 +65,7 @@ class ToolPkgRuntimeFilesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             package = Path(directory)
             (package / "manifest.json").write_text(
-                json.dumps({"toolpkg_id": "com.operit.test", "main": "../outside.js"}),
+                json.dumps({"toolpkg_id": "com.vexia.test", "main": "../outside.js"}),
                 encoding="utf-8",
             )
 
@@ -81,7 +81,7 @@ class ToolPkgRuntimeFilesTest(unittest.TestCase):
             outside.write_text("outside\n", encoding="utf-8")
             (package / "main.js").symlink_to(outside)
             (package / "manifest.json").write_text(
-                json.dumps({"toolpkg_id": "com.operit.test", "main": "main.js"}),
+                json.dumps({"toolpkg_id": "com.vexia.test", "main": "main.js"}),
                 encoding="utf-8",
             )
 

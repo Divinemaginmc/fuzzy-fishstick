@@ -1,6 +1,6 @@
 ---
-fork: https://github.com/luojiaping/Operit
-issue: https://github.com/AAswordman/Operit/issues/741
+fork: https://github.com/luojiaping/Vexia
+issue: https://github.com/AAswordman/Vexia/issues/741
 branch: fix/issue-741-interrupted-turn-stats
 ---
 

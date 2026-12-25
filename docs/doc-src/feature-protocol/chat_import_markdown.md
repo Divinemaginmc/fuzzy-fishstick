@@ -3,9 +3,9 @@ based_on: test_example/chat_import_markdown_example.md
 ---
 # Markdown 聊天记录导入格式说明
 
-本文档介绍 Operit 应用支持的新版 Markdown 格式聊天记录导入规范。
+本文档介绍 Vexia 应用支持的新版 Markdown 格式聊天记录导入规范。
 
-> **注意**：Operit 采用了简洁的基于 HTML 注释的解析模式。**每个 Markdown 文件对应一个独立的对话**。不再支持在单个文件中使用 `---` 分割多个对话。
+> **注意**：Vexia 采用了简洁的基于 HTML 注释的解析模式。**每个 Markdown 文件对应一个独立的对话**。不再支持在单个文件中使用 `---` 分割多个对话。
 
 ## 📋 格式概述
 
@@ -95,7 +95,7 @@ based_on: test_example/chat_import_markdown_example.md
 
 ## 📦 批量导入/导出 (Zip)
 
-Operit 支持通过 **Zip 压缩包** 来管理多个对话。
+Vexia 支持通过 **Zip 压缩包** 来管理多个对话。
 
 ### 导出
 当导出多个对话为 Markdown 格式时，系统会生成一个 `.zip` 文件。

@@ -1,7 +1,7 @@
 ---
-fork_repository: https://github.com/yoruuuchan/Operit.git
+fork_repository: https://github.com/yoruuuchan/Vexia.git
 branch: fix/issue-1307-a2a-streaming-final
-issue: https://github.com/AAswordman/Operit/issues/1307
+issue: https://github.com/AAswordman/Vexia/issues/1307
 ---
 
 # A2A 流式事件去掉 schema 外的 final 字段

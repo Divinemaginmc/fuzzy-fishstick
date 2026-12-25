@@ -7,7 +7,6 @@ export function registerToolPkg() {
     screen: toolboxUI,
     params: {},
     title: {
-      zh: "Linux SSH 管理",
       en: "Linux SSH Manager",
     },
   });

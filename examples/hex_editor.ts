@@ -2,11 +2,9 @@
 {
     "name": "hex_editor",
     "display_name": {
-        "zh": "十六进制编辑器",
         "en": "Hex Editor"
     },
     "description": {
-        "zh": "一个面向二进制文件的轻量十六进制查看与修改工具包，支持查看指定偏移的 hex 窗口、按偏移写入字节序列，以及搜索指定 hex 模式。",
         "en": "A lightweight binary hex inspection and patching toolkit. It can read hex windows at offsets, write byte sequences at offsets, and search for hex patterns."
     },
     "enabledByDefault": false,
@@ -15,40 +13,37 @@
         {
             "name": "read_hex_window",
             "description": {
-                "zh": "读取二进制文件在指定偏移附近的十六进制窗口，并附带 ASCII 预览，便于快速定位和人工核对。",
                 "en": "Read a hex window from a binary file at a specific offset, including an ASCII preview for quick inspection."
             },
             "parameters": [
-                { "name": "file_path", "description": { "zh": "目标文件路径。", "en": "Target file path." }, "type": "string", "required": true },
-                { "name": "offset", "description": { "zh": "起始偏移，可写十进制或 0x 开头的十六进制。", "en": "Start offset in decimal or 0x-prefixed hexadecimal." }, "type": "string", "required": true },
-                { "name": "length", "description": { "zh": "读取字节数，默认 128，最大 4096。", "en": "Number of bytes to read. Default 128, max 4096." }, "type": "number", "required": false },
-                { "name": "environment", "description": { "zh": "文件环境：android 或 linux，默认 android。", "en": "File environment: android or linux. Defaults to android." }, "type": "string", "required": false }
+                { "name": "file_path", "description": { "en": "Target file path." }, "type": "string", "required": true },
+                { "name": "offset", "description": { "en": "Start offset in decimal or 0x-prefixed hexadecimal." }, "type": "string", "required": true },
+                { "name": "length", "description": { "en": "Number of bytes to read. Default 128, max 4096." }, "type": "number", "required": false },
+                { "name": "environment", "description": { "en": "File environment: android or linux. Defaults to android." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "write_hex_bytes",
             "description": {
-                "zh": "把给定的 hex 字节序列直接写入文件指定偏移。该工具会原地修改文件，不会自动生成回退文件。",
                 "en": "Write a hex byte sequence directly into a file at the specified offset. This patches the file in place and does not create rollback files."
             },
             "parameters": [
-                { "name": "file_path", "description": { "zh": "目标文件路径。", "en": "Target file path." }, "type": "string", "required": true },
-                { "name": "offset", "description": { "zh": "写入起始偏移，可写十进制或 0x 开头的十六进制。", "en": "Write offset in decimal or 0x-prefixed hexadecimal." }, "type": "string", "required": true },
-                { "name": "hex_bytes", "description": { "zh": "要写入的 hex 字节序列，例如 'DE AD BE EF' 或 'deadbeef'。", "en": "Hex bytes to write, for example 'DE AD BE EF' or 'deadbeef'." }, "type": "string", "required": true },
-                { "name": "environment", "description": { "zh": "文件环境：android 或 linux，默认 android。", "en": "File environment: android or linux. Defaults to android." }, "type": "string", "required": false }
+                { "name": "file_path", "description": { "en": "Target file path." }, "type": "string", "required": true },
+                { "name": "offset", "description": { "en": "Write offset in decimal or 0x-prefixed hexadecimal." }, "type": "string", "required": true },
+                { "name": "hex_bytes", "description": { "en": "Hex bytes to write, for example 'DE AD BE EF' or 'deadbeef'." }, "type": "string", "required": true },
+                { "name": "environment", "description": { "en": "File environment: android or linux. Defaults to android." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "find_hex_pattern",
             "description": {
-                "zh": "在二进制文件中搜索指定的 hex 模式，返回命中偏移以及每个命中点附近的十六进制窗口。",
                 "en": "Search a binary file for a hex pattern and return matched offsets with nearby hex windows."
             },
             "parameters": [
-                { "name": "file_path", "description": { "zh": "目标文件路径。", "en": "Target file path." }, "type": "string", "required": true },
-                { "name": "hex_bytes", "description": { "zh": "要搜索的 hex 模式，例如 '50 4B 03 04'。", "en": "Hex pattern to search for, for example '50 4B 03 04'." }, "type": "string", "required": true },
-                { "name": "max_results", "description": { "zh": "最多返回多少个命中，默认 20，最大 100。", "en": "Maximum number of matches to return. Default 20, max 100." }, "type": "number", "required": false },
-                { "name": "environment", "description": { "zh": "文件环境：android 或 linux，默认 android。", "en": "File environment: android or linux. Defaults to android." }, "type": "string", "required": false }
+                { "name": "file_path", "description": { "en": "Target file path." }, "type": "string", "required": true },
+                { "name": "hex_bytes", "description": { "en": "Hex pattern to search for, for example '50 4B 03 04'." }, "type": "string", "required": true },
+                { "name": "max_results", "description": { "en": "Maximum number of matches to return. Default 20, max 100." }, "type": "number", "required": false },
+                { "name": "environment", "description": { "en": "File environment: android or linux. Defaults to android." }, "type": "string", "required": false }
             ]
         }
     ]
@@ -90,7 +85,7 @@ const hexEditorPackage = (function () {
     function normalizeEnvironment(environment?: string): FileEnvironment {
         const value = String(environment || "android").trim().toLowerCase();
         if (value !== "android" && value !== "linux") {
-            throw new Error("environment 只能是 android 或 linux。");
+            throw new Error("environment must be android or linux.");
         }
         return value as FileEnvironment;
     }
@@ -165,7 +160,7 @@ const hexEditorPackage = (function () {
     function parseOffset(value: string): number {
         const trimmed = String(value || "").trim().toLowerCase();
         if (!trimmed) {
-            throw new Error("offset 不能为空。");
+            throw new Error("offset must not be empty.");
         }
 
         let parsed = NaN;
@@ -174,11 +169,11 @@ const hexEditorPackage = (function () {
         } else if (/^\d+$/.test(trimmed)) {
             parsed = parseInt(trimmed, 10);
         } else {
-            throw new Error("offset 必须是十进制数字或 0x 开头的十六进制。");
+            throw new Error("offset must be decimal or hex with a 0x prefix.");
         }
 
         if (!Number.isFinite(parsed) || parsed < 0) {
-            throw new Error("offset 必须是大于等于 0 的整数。");
+            throw new Error("offset must be an integer greater than or equal to 0.");
         }
         return parsed;
     }
@@ -186,7 +181,7 @@ const hexEditorPackage = (function () {
     function clampPositiveInteger(value: number | undefined, defaultValue: number, maxValue: number, fieldName: string): number {
         const actual = value == null ? defaultValue : Math.floor(value);
         if (!Number.isFinite(actual) || actual <= 0) {
-            throw new Error(`${fieldName} 必须是大于 0 的整数。`);
+            throw new Error(`${fieldName} must be an integer greater than 0.`);
         }
         return Math.min(actual, maxValue);
     }
@@ -194,15 +189,15 @@ const hexEditorPackage = (function () {
     function normalizeHexBytesInput(value: string): string {
         const trimmed = String(value || "").trim();
         if (!trimmed) {
-            throw new Error("hex_bytes 不能为空。");
+            throw new Error("hex_bytes must not be empty.");
         }
         const withoutPrefix = trimmed.replace(/^0x/i, "");
         const normalized = withoutPrefix.replace(/[^0-9a-fA-F]/g, "").toLowerCase();
         if (!normalized) {
-            throw new Error("hex_bytes 中没有可用的十六进制字符。");
+            throw new Error("hex_bytes contains no hex digits.");
         }
         if (normalized.length % 2 !== 0) {
-            throw new Error("hex_bytes 必须包含偶数个十六进制字符。");
+            throw new Error("hex_bytes must contain an even number of hex digits.");
         }
         return normalized;
     }
@@ -265,10 +260,10 @@ const hexEditorPackage = (function () {
     async function ensureFileExists(path: string, environment: FileEnvironment): Promise<void> {
         const exists = await Tools.Files.exists(path, environment);
         if (!exists.exists) {
-            throw new Error(`文件不存在: ${path}`);
+            throw new Error(`File not found: ${path}`);
         }
         if (exists.isDirectory) {
-            throw new Error(`目标路径是目录，不是文件: ${path}`);
+            throw new Error(`The target path is a directory, not a file: ${path}`);
         }
     }
 
@@ -289,7 +284,7 @@ const hexEditorPackage = (function () {
 
     function collectWindow(bytes: number[], offset: number, length: number): { window: number[]; actualLength: number } {
         if (offset > bytes.length) {
-            throw new Error(`offset 超出文件范围。文件大小为 ${bytes.length} 字节。`);
+            throw new Error(`offset is past the end of the file. The file is ${bytes.length} bytes.`);
         }
         const end = Math.min(bytes.length, offset + length);
         const window = bytes.slice(offset, end);
@@ -329,7 +324,7 @@ const hexEditorPackage = (function () {
         const file = await readFileBytes(params.file_path, environment);
 
         if (offset + patchBytes.length > file.bytes.length) {
-            throw new Error(`写入范围超出文件大小。文件大小 ${file.bytes.length} 字节，尝试写入到 ${offset + patchBytes.length}。`);
+            throw new Error(`The write range is past the end of the file. The file is ${file.bytes.length} bytes, the write ends at ${offset + patchBytes.length}.`);
         }
 
         const beforeBytes = file.bytes.slice(offset, offset + patchBytes.length);
@@ -432,9 +427,9 @@ const hexEditorPackage = (function () {
     }
 
     return {
-        read_hex_window: (params: ReadHexWindowParams) => wrap(read_hex_window, params, "Hex 窗口读取成功。", "Hex 窗口读取失败"),
-        write_hex_bytes: (params: WriteHexBytesParams) => wrap(write_hex_bytes, params, "Hex 字节写入成功。", "Hex 字节写入失败"),
-        find_hex_pattern: (params: FindHexPatternParams) => wrap(find_hex_pattern, params, "Hex 模式搜索成功。", "Hex 模式搜索失败")
+        read_hex_window: (params: ReadHexWindowParams) => wrap(read_hex_window, params, "Hex window read.", "Failed to read the hex window"),
+        write_hex_bytes: (params: WriteHexBytesParams) => wrap(write_hex_bytes, params, "Hex bytes written.", "Failed to write the hex bytes"),
+        find_hex_pattern: (params: FindHexPatternParams) => wrap(find_hex_pattern, params, "Hex pattern search finished.", "Hex pattern search failed")
     };
 })();
 

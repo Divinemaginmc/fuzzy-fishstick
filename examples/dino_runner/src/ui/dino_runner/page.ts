@@ -67,9 +67,9 @@ export function resolveArcadePathname(url: string): string | null {
 export function buildScoreCsv(): string {
   return [
     "lane,score,combo,rank",
-    "大厅试玩,18,7,B",
-    "第一关,29,11,A",
-    "Boss 冲刺,41,14,S",
+    "Lobby demo,18,7,B",
+    "Stage one,29,11,A",
+    "Boss rush,41,14,S",
   ].join("\n");
 }
 
@@ -150,13 +150,13 @@ export function buildArcadeNoticeHtml(title: string, message: string): string {
   </head>
   <body>
     <section class="panel">
-      <div class="eyebrow">小游戏浏览器</div>
+      <div class="eyebrow">Mini-game browser</div>
       <h1>${escapeHtml(title)}</h1>
       <p>${escapeHtml(message)}</p>
       <nav class="nav">
-        <a href="${ARCADE_ROUTES.lobby}">回到大厅</a>
-        <a href="${ARCADE_ROUTES.legacyStage}">试试旧入口改写</a>
-        <a href="${ARCADE_ROUTES.externalHub}">去外部站点</a>
+        <a href="${ARCADE_ROUTES.lobby}">Back to the lobby</a>
+        <a href="${ARCADE_ROUTES.legacyStage}">Try the legacy route rewrite</a>
+        <a href="${ARCADE_ROUTES.externalHub}">Go to the external site</a>
       </nav>
     </section>
   </body>
@@ -175,7 +175,7 @@ export function buildInlineBattleHtml(interfaceName: string): string {
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>加时挑战页</title>
+    <title>Overtime challenge page</title>
     <style>
       :root {
         color-scheme: dark;
@@ -267,17 +267,17 @@ export function buildInlineBattleHtml(interfaceName: string): string {
   </head>
   <body>
     <section class="panel">
-      <div class="eyebrow">加时挑战</div>
-      <h1>这一页是通过 loadHtml 临时插进来的</h1>
+      <div class="eyebrow">Overtime challenge</div>
+      <h1>This page was injected on the fly through loadHtml</h1>
       <p>
-        它不走资源目录里的主页面文件，但仍然能继续使用同一个宿主注入对象。
+        It does not come from the main page file in the resource directory, yet it still uses the same injected host object.
       </p>
-      <textarea id="noteInput" placeholder="记一句加时赛笔记，比如“中路补刀最稳”。"></textarea>
+      <textarea id="noteInput" placeholder="Jot a note about the overtime round, e.g. the mid lane is the safest farm."></textarea>
       <div class="row">
-        <button id="saveButton">把战报发给宿主</button>
-        <button id="pingButton" class="alt">同步一条页面日志</button>
+        <button id="saveButton">Send the report to the host</button>
+        <button id="pingButton" class="alt">Sync a page log line</button>
       </div>
-      <pre id="resultBox">还没有触发任何加时页动作。</pre>
+      <pre id="resultBox">No overtime page action has fired yet.</pre>
     </section>
     <script>
       (function() {
@@ -305,7 +305,7 @@ export function buildInlineBattleHtml(interfaceName: string): string {
             return error.message;
           }
           var text = String(error || "").trim();
-          return text || "未知错误";
+          return text || "Unknown error";
         }
 
         function resolveHost() {
@@ -326,27 +326,27 @@ export function buildInlineBattleHtml(interfaceName: string): string {
           var noteLength =
             noteInput && "value" in noteInput ? String(noteInput.value || "").length : 0;
           return {
-            lane: "加时挑战页",
+            lane: "Overtime challenge page",
             noteLength: noteLength
           };
         }
 
         setResult(
           hasHostApi(resolveHost())
-            ? "宿主对象已注入，可直接调用方法。"
-            : "宿主对象暂不可用"
+            ? "The host object is injected, its methods can be called directly."
+            : "The host object is not available yet"
         );
 
         document.getElementById("saveButton")?.addEventListener("click", function() {
           var activeHost = resolveHost();
           if (!activeHost || typeof activeHost.savePlayerNote !== "function") {
-            setResult("宿主对象不可用");
+            setResult("The host object is not available");
             return;
           }
           try {
             setResult(
               activeHost.savePlayerNote({
-                lane: "加时挑战页",
+                lane: "Overtime challenge page",
                 note: noteInput && "value" in noteInput ? String(noteInput.value || "") : ""
               })
             );
@@ -358,13 +358,13 @@ export function buildInlineBattleHtml(interfaceName: string): string {
         document.getElementById("pingButton")?.addEventListener("click", function() {
           var activeHost = resolveHost();
           if (!activeHost || typeof activeHost.pageLog !== "function") {
-            setResult("宿主对象不可用");
+            setResult("The host object is not available");
             return;
           }
           try {
             setResult(
               activeHost.pageLog({
-                  lane: "加时挑战页",
+                  lane: "Overtime challenge page",
                   noteLength: noteInput && "value" in noteInput ? String(noteInput.value || "").length : 0
                 })
             );

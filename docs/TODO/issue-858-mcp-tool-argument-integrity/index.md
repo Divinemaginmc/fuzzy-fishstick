@@ -1,6 +1,6 @@
 ---
 fork_repository: local main
-issue: https://github.com/AAswordman/Operit/issues/858
+issue: https://github.com/AAswordman/Vexia/issues/858
 ---
 
 # Issue 858 MCP 工具参数完整性
@@ -21,7 +21,7 @@ issue: https://github.com/AAswordman/Operit/issues/858
 
 ## 作用域
 
-- `app/src/main/java/com/ai/assistance/operit/core/tools/mcp/MCPToolExecutor.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/mcp/MCPToolExecutor.kt`
 - 本目录中的排查与完成记录
 
 ## PR

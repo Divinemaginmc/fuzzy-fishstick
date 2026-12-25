@@ -81,16 +81,16 @@ export async function onInputMenuToggle(
       toggles: [
         {
           id: TOGGLE_IDS.limiter,
-          title: "楼层限制器",
+          title: "Floor Limiter",
           description: limiterEnabled
-            ? `已开启 · 保留最近 ${floorLimit} 层`
-            : "已关闭",
+            ? `On - keeping the last ${floorLimit} floors`
+            : "Off",
           isChecked: limiterEnabled,
         },
         {
           id: TOGGLE_IDS.adjust,
-          title: `调节楼层数 ▶ ${floorLimit}`,
-          description: `点击切换: ${FLOOR_OPTIONS.join("/")}`,
+          title: `Adjust floors ▶ ${floorLimit}`,
+          description: `Tap to cycle: ${FLOOR_OPTIONS.join("/")}`,
           isChecked: true,
         },
       ],

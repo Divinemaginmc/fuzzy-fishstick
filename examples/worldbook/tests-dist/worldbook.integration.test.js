@@ -20,40 +20,40 @@ const importFixturePath = node_path_1.default.resolve(process.cwd(), "examples",
     strict_1.default.equal(importResult.imported_count, 6);
     const entries = await storage.readWorldBookEntries();
     strict_1.default.equal(entries.length, 6);
-    const variableListEntry = entries.find((entry) => String(entry.name || "").includes("变量列表"));
-    const stageEntry = entries.find((entry) => String(entry.name || "").includes("宿主发展阶段"));
+    const variableListEntry = entries.find((entry) => String(entry.name || "").includes("variable list"));
+    const stageEntry = entries.find((entry) => String(entry.name || "").includes("host development stage"));
     strict_1.default.ok(variableListEntry);
     strict_1.default.ok(stageEntry);
     runtime.setMessages("chat_1", []);
     const initialContext = await variables.syncWorldBookVariableContext("chat_1", entries, "card_1");
-    strict_1.default.equal(initialContext.localVariables.stat_data.心理.羁绊值, 0);
-    strict_1.default.equal(initialContext.localVariables.stat_data.系统.积分, 0);
+    strict_1.default.equal(initialContext.localVariables.stat_data.psychology.bond, 0);
+    strict_1.default.equal(initialContext.localVariables.stat_data.system.points, 0);
     const initialVariableText = variables.renderWorldBookContent(String(variableListEntry.content || ""), initialContext);
     const initialStageText = variables.renderWorldBookContent(String(stageEntry.content || ""), initialContext);
-    strict_1.default.match(initialVariableText, /羁绊值: 0/);
-    strict_1.default.match(initialVariableText, /积分: 0/);
-    strict_1.default.match(initialStageText, /associated_variable: 羁绊值 \(0\)/);
+    strict_1.default.match(initialVariableText, /bond: 0/);
+    strict_1.default.match(initialVariableText, /points: 0/);
+    strict_1.default.match(initialStageText, /associated_variable: bond \(0\)/);
     runtime.setMessages("chat_1", [
         {
             sender: "assistant",
             timestamp: 1710000000000,
             content: "<UpdateVariable><Analysis>ok</Analysis><JSONPatch>" +
-                "[{\"op\":\"delta\",\"path\":\"/心理/羁绊值\",\"value\":12}," +
-                "{\"op\":\"replace\",\"path\":\"/系统/积分\",\"value\":77}]" +
+                "[{\"op\":\"delta\",\"path\":\"/psychology/bond\",\"value\":12}," +
+                "{\"op\":\"replace\",\"path\":\"/system/points\",\"value\":77}]" +
                 "</JSONPatch></UpdateVariable>"
         }
     ]);
     const updatedContext = await variables.syncWorldBookVariableContext("chat_1", entries, "card_1");
-    strict_1.default.equal(updatedContext.localVariables.stat_data.心理.羁绊值, 12);
-    strict_1.default.equal(updatedContext.localVariables.stat_data.系统.积分, 77);
+    strict_1.default.equal(updatedContext.localVariables.stat_data.psychology.bond, 12);
+    strict_1.default.equal(updatedContext.localVariables.stat_data.system.points, 77);
     const updatedVariableText = variables.renderWorldBookContent(String(variableListEntry.content || ""), updatedContext);
     const updatedStageText = variables.renderWorldBookContent(String(stageEntry.content || ""), updatedContext);
-    strict_1.default.match(updatedVariableText, /羁绊值: 12/);
-    strict_1.default.match(updatedVariableText, /积分: 77/);
-    strict_1.default.match(updatedStageText, /associated_variable: 羁绊值 \(12\)/);
+    strict_1.default.match(updatedVariableText, /bond: 12/);
+    strict_1.default.match(updatedVariableText, /points: 77/);
+    strict_1.default.match(updatedStageText, /associated_variable: bond \(12\)/);
     const repeatedContext = await variables.syncWorldBookVariableContext("chat_1", entries, "card_1");
-    strict_1.default.equal(repeatedContext.localVariables.stat_data.心理.羁绊值, 12);
-    strict_1.default.equal(repeatedContext.localVariables.stat_data.系统.积分, 77);
+    strict_1.default.equal(repeatedContext.localVariables.stat_data.psychology.bond, 12);
+    strict_1.default.equal(repeatedContext.localVariables.stat_data.system.points, 77);
     const hookResult = await main.systemPromptHook({
         event: "after_compose_system_prompt",
         eventName: "after_compose_system_prompt",
@@ -65,11 +65,11 @@ const importFixturePath = node_path_1.default.resolve(process.cwd(), "examples",
     });
     strict_1.default.ok(hookResult);
     strict_1.default.match(String(hookResult.systemPrompt || ""), /BASE_SYSTEM_PROMPT/);
-    strict_1.default.match(String(hookResult.systemPrompt || ""), /羁绊值: 12/);
+    strict_1.default.match(String(hookResult.systemPrompt || ""), /bond: 12/);
     strict_1.default.match(String(hookResult.systemPrompt || ""), /<worldbook>/);
     const persistedVariables = JSON.parse(runtime.readPackageFile("variables.json"));
-    strict_1.default.equal(persistedVariables.chats.chat_1.local_variables.stat_data.心理.羁绊值, 12);
-    strict_1.default.equal(persistedVariables.chats.chat_1.local_variables.stat_data.系统.积分, 77);
+    strict_1.default.equal(persistedVariables.chats.chat_1.local_variables.stat_data.psychology.bond, 12);
+    strict_1.default.equal(persistedVariables.chats.chat_1.local_variables.stat_data.system.points, 77);
 });
 (0, node_test_1.test)("supports prepend, append, and at_depth injection positions", async () => {
     (0, mock_runtime_js_1.installMockRuntime)({ rootDirName: "worldbook_injection_position_test" });

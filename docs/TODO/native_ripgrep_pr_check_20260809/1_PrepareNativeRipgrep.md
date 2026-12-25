@@ -3,7 +3,7 @@
 ## Existing behavior
 
 `pr-check.yml` runs `:app:testDebugUnitTest` when `android_jvm` is enabled.
-Gradle requires `liboperit_ripgrep.so` before its pre-build phase. The workflow
+Gradle requires `libvexia_ripgrep.so` before its pre-build phase. The workflow
 installs the NDK and builds that library only when `android_full` is enabled,
 so test-only Android pull requests fail before their test suite executes.
 

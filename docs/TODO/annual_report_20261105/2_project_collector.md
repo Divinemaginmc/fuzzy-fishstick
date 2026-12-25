@@ -11,8 +11,8 @@
 数据全部取自线上，任何人用同一个快照时刻运行都能得到相同的结果：
 
 - GitHub REST API：Commits、Releases、Stargazers、Search 与 `stats/code_frequency`
-- 补丁仓库 `AAswordman/OperitNightlyRelease` 的 Releases
-- 插件市场静态接口：`https://static.operit.app/market/v2/lists/type/<type>/updated/page-<n>.json`，按首页给出的总数算出页数逐页拉取，拉到的条数必须等于总数
+- 补丁仓库 `AAswordman/VexiaNightlyRelease` 的 Releases
+- 插件市场静态接口：`https://static.vexia.app/market/v2/lists/type/<type>/updated/page-<n>.json`，按首页给出的总数算出页数逐页拉取，拉到的条数必须等于总数
 
 运行方式：
 

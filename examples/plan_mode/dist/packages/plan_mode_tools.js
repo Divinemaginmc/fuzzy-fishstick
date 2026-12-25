@@ -3,11 +3,9 @@
 {
     "name": "plan_mode_tools",
     "display_name": {
-        "zh": "计划模式工具",
         "en": "Plan Mode Tools"
     },
     "description": {
-        "zh": "读取和完成当前计划内容。",
         "en": "Read and complete the current plan content."
     },
     "enabledByDefault": true,
@@ -15,7 +13,6 @@
         {
             "name": "get_plan",
             "description": {
-                "zh": "读取当前计划内容。",
                 "en": "Read the current plan content."
             },
             "parameters": []
@@ -23,7 +20,6 @@
         {
             "name": "complete_plan",
             "description": {
-                "zh": "在所有计划项都真正完成后，完成当前计划。",
                 "en": "Complete the current plan after every planned item is truly done."
             },
             "parameters": []

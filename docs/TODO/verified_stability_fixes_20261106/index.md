@@ -1,7 +1,7 @@
 ---
 title: 已验收稳定性修复集成
 status: ready-for-review
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 branch: fix/pr-stability-and-review-fixes
 date: 2026-11-06
 ---
@@ -27,7 +27,7 @@ date: 2026-11-06
 
 ## 终端依赖
 
-`terminal` 指向公开提交 `fcdc73da7ddb93dd7bb49da4ae3fee3baaee0b8d`，对应 [TerminalCore PR #14](https://github.com/AAswordman/OperitTerminalCore/pull/14)。该 PR 保留 #13 的原作者提交，并增加三秒输入写入期限、中断绕开文本 writer 和取消未完成输入的修正。
+`terminal` 指向公开提交 `fcdc73da7ddb93dd7bb49da4ae3fee3baaee0b8d`，对应 [TerminalCore PR #14](https://github.com/AAswordman/VexiaTerminalCore/pull/14)。该 PR 保留 #13 的原作者提交，并增加三秒输入写入期限、中断绕开文本 writer 和取消未完成输入的修正。
 已从上游仓库地址的空白浅仓库按 SHA 成功获取该提交；其 tree 为 `0037f7a139cde8985228f1de97a085528866af76`。主仓库的子模块检出不依赖终端 PR 先合并；终端 PR 仍需由其仓库维护者审查。
 
 ## 验证边界

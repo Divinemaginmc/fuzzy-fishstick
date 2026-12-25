@@ -1,6 +1,6 @@
 ---
-fork: https://github.com/AAswordman/Operit.git
-issue: https://github.com/AAswordman/Operit/issues/853
+fork: https://github.com/AAswordman/Vexia.git
+issue: https://github.com/AAswordman/Vexia/issues/853
 ---
 
 # 队列状态归属

@@ -61,7 +61,7 @@ bool ReadBinaryFile(const std::string& path, std::vector<std::uint8_t>* outData)
 }
 
 bool LoadBinaryResource(const std::string& path, std::vector<std::uint8_t>* outData) {
-    if (operit::androidbridge::ReadBinaryAsset(path, outData)) {
+    if (vexia::androidbridge::ReadBinaryAsset(path, outData)) {
         return true;
     }
     return ReadBinaryFile(path, outData);
@@ -438,8 +438,8 @@ bool LoadTextureFromPathImpl(const GLTextureObject& tex, const std::string& file
         return LoadTextureBytes(tex, bytes, filename, genMipMap, rgba);
     }
 
-    const std::string builtinAssetPath = operit::androidbridge::ResolveBuiltinAssetPath(filename);
-    if (builtinAssetPath != filename && operit::androidbridge::ReadBinaryAsset(builtinAssetPath, &bytes)) {
+    const std::string builtinAssetPath = vexia::androidbridge::ResolveBuiltinAssetPath(filename);
+    if (builtinAssetPath != filename && vexia::androidbridge::ReadBinaryAsset(builtinAssetPath, &bytes)) {
         return LoadTextureBytes(tex, bytes, builtinAssetPath, genMipMap, rgba);
     }
 

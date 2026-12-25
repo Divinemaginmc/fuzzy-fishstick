@@ -1,7 +1,7 @@
 {
-    "name": "operit-typescript-project",
+    "name": "vexia-typescript-project",
     "version": "1.0.0",
-    "description": "TypeScript project created with Operit",
+    "description": "TypeScript project created with Vexia",
     "main": "dist/index.js",
     "scripts": {
         "build": "tsc",
@@ -10,7 +10,7 @@
         "clean": "rm -rf dist"
     },
     "keywords": [
-        "operit",
+        "vexia",
         "typescript"
     ],
     "author": "",

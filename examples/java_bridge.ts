@@ -1,5 +1,5 @@
 /**
- * Operit Java Bridge Tester
+ * Vexia Java Bridge Tester
  *
  * Focused test suite for the new Java/Kotlin bridge runtime:
  * - Java package-chain sugar / Java.use / Java.importClass / Kotlin
@@ -268,7 +268,7 @@ function caseAndroidBridgeDirect(): any {
     const Version = Java.android.os.Build.VERSION;
     const Process = Java.android.os.Process;
     const SystemClock = Java.android.os.SystemClock;
-    const ActivityLifecycleManager = Java.com.ai.assistance.operit.core.application.ActivityLifecycleManager;
+    const ActivityLifecycleManager = Java.com.ai.assistance.vexia.core.application.ActivityLifecycleManager;
     const AlertDialogBuilder = Java.android.app.AlertDialog.Builder;
 
     const manufacturer = String(Build.MANUFACTURER || "");

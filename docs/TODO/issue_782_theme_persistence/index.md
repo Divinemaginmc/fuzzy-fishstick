@@ -1,6 +1,6 @@
 ---
 title: Issue 782 Character Theme Persistence
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 branch: fix/issue-782-character-theme-persistence
 status: superseded
 ---

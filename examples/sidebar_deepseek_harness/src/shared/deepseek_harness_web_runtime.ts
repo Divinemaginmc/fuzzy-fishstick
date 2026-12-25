@@ -9,8 +9,8 @@ const DSH_HOME_DIR = `${LINUX_RUNTIME_DIR}/dsh-home`;
 const LINUX_LOG_PATH = `${LINUX_RUNTIME_DIR}/deepseek-harness-web.log`;
 const LINUX_PID_PATH = `${LINUX_RUNTIME_DIR}/deepseek-harness-web.pid`;
 const DSH_PACKAGE_MANIFEST_PATH = `${LINUX_RUNTIME_DIR}/node_modules/${DSH_PACKAGE_NAME}/package.json`;
-const DSH_PROCESS_MARKER = "operit_deepseek_harness_web";
-const DSH_PROCESS_MARKER_ENV = `OPERIT_DSH_PROCESS_MARKER=${DSH_PROCESS_MARKER}`;
+const DSH_PROCESS_MARKER = "vexia_deepseek_harness_web";
+const DSH_PROCESS_MARKER_ENV = `VEXIA_DSH_PROCESS_MARKER=${DSH_PROCESS_MARKER}`;
 const LINUX_PNPM_HOME = "/root/.local/share/pnpm";
 const PNPM_WORKSPACE_PATH = `${LINUX_RUNTIME_DIR}/pnpm-workspace.yaml`;
 const DSH_ALLOWED_BUILD_PACKAGES = [
@@ -312,7 +312,7 @@ async function executeRuntimeCommandStreaming(
         if (runtimeEvent.type === "install_progress") {
           reportProgress(onProgress, runtimeEvent.message, runtimeEvent.progress);
         } else if (runtimeEvent.type === "install_output") {
-          reportProgress(onProgress, "正在安装 DeepSeek Harness", 55, runtimeEvent.output);
+          reportProgress(onProgress, "Installing DeepSeek Harness", 55, runtimeEvent.output);
         }
       }
     },
@@ -406,7 +406,7 @@ async function readInstalledDshVersion(): Promise<string | undefined> {
   } catch (error) {
     console.error("DeepSeek Harness installed version read failed", error);
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`无法读取已安装的 DeepSeek Harness 版本：${message}`);
+    throw new Error(`Could not read the installed DeepSeek Harness version: ${message}`);
   }
 }
 
@@ -498,24 +498,24 @@ function buildInstallDiagnostic(output: string): string {
       details.push(installResult.message);
     }
     if (installResult.command !== undefined) {
-      details.push(`执行命令: ${installResult.command}`);
+      details.push(`Command: ${installResult.command}`);
     }
     if (installResult.exitCode !== undefined) {
-      details.push(`命令退出码: ${installResult.exitCode}`);
+      details.push(`Exit code: ${installResult.exitCode}`);
     }
     if (recentOutput) {
-      details.push(`命令输出:\n${recentOutput}`);
+      details.push(`Command output:\n${recentOutput}`);
     }
     return details.join("\n\n");
   }
   const rawOutput = output.trim();
   if (rawOutput) {
     return [
-      "安装命令未返回结构化结果。以下是终端原始输出：",
+      "The install command returned no structured result. Raw terminal output follows:",
       rawOutput.split(/\r?\n/).slice(-20).join("\n"),
     ].join("\n\n");
   }
-  return "安装命令未返回结构化结果，并且终端没有产生输出。";
+  return "The install command returned no structured result and the terminal produced no output.";
 }
 
 function installCompleted(
@@ -569,7 +569,7 @@ async function waitForHealth(
   const deadline = Date.now() + STARTUP_HEALTH_WAIT_MS;
   let latest = await readHealth();
   while (!latest.ok && Date.now() < deadline) {
-    reportProgress(onProgress, "正在等待 DeepSeek Harness Web", 88);
+    reportProgress(onProgress, "Waiting for DeepSeek Harness Web", 88);
     await sleep(1000);
     latest = await readHealth();
   }
@@ -617,29 +617,29 @@ export async function readDeepSeekHarnessWebServerStatus(): Promise<DeepSeekHarn
 export async function inspectDeepSeekHarnessRuntime(
   params: DeepSeekHarnessRuntimeInspectionParams = {}
 ): Promise<DeepSeekHarnessRuntimeInspection> {
-  reportProgress(params.onProgress, "正在检查本地 DeepSeek Harness", 8);
+  reportProgress(params.onProgress, "Checking the local DeepSeek Harness", 8);
   try {
     const installedVersion = await readInstalledDshVersion();
     if (installedVersion === undefined) {
       return {
         status: "uninitialized",
-        message: "DeepSeek Harness 尚未初始化。",
+        message: "DeepSeek Harness has not been initialised yet.",
       };
     }
 
-    reportProgress(params.onProgress, "正在检查 DeepSeek Harness 更新", 20);
+    reportProgress(params.onProgress, "Checking for DeepSeek Harness updates", 20);
     const latestVersion = await readLatestDshVersion();
     if (installedVersion === latestVersion) {
       return {
         status: "ready",
-        message: `DeepSeek Harness ${installedVersion} 已是最新版本。`,
+        message: `DeepSeek Harness ${installedVersion} is up to date.`,
         installedVersion,
         latestVersion,
       };
     }
     return {
       status: "update_available",
-      message: `发现 DeepSeek Harness ${latestVersion}。`,
+      message: `DeepSeek Harness ${latestVersion} is available.`,
       installedVersion,
       latestVersion,
     };
@@ -648,7 +648,7 @@ export async function inspectDeepSeekHarnessRuntime(
     const diagnostic = error instanceof Error ? error.message : String(error);
     return {
       status: "failed",
-      message: "无法完成 DeepSeek Harness 版本检查。",
+      message: "The DeepSeek Harness version check could not complete.",
       diagnostic,
     };
   }
@@ -680,7 +680,7 @@ function buildNodePtySetupScript(): string {
     "  runtime_fail 16 'node-pty native module build did not produce build/Release/pty.node.' 'test -f node-pty/build/Release/pty.node'",
     "fi",
     "if [ -L \"$node_pty_release_path\" ]; then",
-    "  node_pty_copy_path=\"$node_pty_release_path.operit-copy\"",
+    "  node_pty_copy_path=\"$node_pty_release_path.vexia-copy\"",
     "  if ! cp -L \"$node_pty_release_path\" \"$node_pty_copy_path\"; then",
     "    runtime_fail 16 'node-pty native module copy failed.' 'cp -L node-pty/build/Release/pty.node'",
     "  fi",
@@ -688,7 +688,7 @@ function buildNodePtySetupScript(): string {
     "    runtime_fail 16 'node-pty native module replacement failed.' 'rm -f node-pty/build/Release/pty.node'",
     "  fi",
     "  if ! mv \"$node_pty_copy_path\" \"$node_pty_release_path\"; then",
-    "    runtime_fail 16 'node-pty native module finalization failed.' 'mv node-pty/build/Release/pty.node.operit-copy node-pty/build/Release/pty.node'",
+    "    runtime_fail 16 'node-pty native module finalization failed.' 'mv node-pty/build/Release/pty.node.vexia-copy node-pty/build/Release/pty.node'",
     "  fi",
     "fi",
     // find returns node_pty_dir relative to the runtime directory. Node treats a
@@ -721,15 +721,15 @@ function buildNativeBuildToolsPreparationScript(): string {
   return [
     "if ! command -v gcc >/dev/null 2>&1 || ! command -v g++ >/dev/null 2>&1 || ! command -v make >/dev/null 2>&1; then",
     "  export DEBIAN_FRONTEND=noninteractive",
-    "  runtime_progress 35 '正在配置 Linux 软件包'",
+    "  runtime_progress 35 'configuring the Linux packages'",
     "  if ! dpkg --configure -a 2>&1 | runtime_output; then",
     "    runtime_fail 23 'Linux package configuration failed before DeepSeek Harness installation.' 'dpkg --configure -a'",
     "  fi",
-    "  runtime_progress 40 '正在更新 Linux 软件包索引'",
+    "  runtime_progress 40 'updating the Linux package index'",
     "  if ! apt-get update 2>&1 | runtime_output; then",
     "    runtime_fail 23 'Linux package index update failed before DeepSeek Harness installation.' 'apt-get update'",
     "  fi",
-    "  runtime_progress 46 '正在安装 Linux 编译工具'",
+    "  runtime_progress 46 'installing the Linux build tools'",
     "  if ! apt-get install -y --no-install-recommends build-essential 2>&1 | runtime_output; then",
     "    runtime_fail 23 'build-essential installation failed before DeepSeek Harness installation.' 'apt-get install -y --no-install-recommends build-essential'",
     "  fi",
@@ -765,25 +765,25 @@ async function installRuntime(
     "set -o pipefail",
     "runtime_progress() { runtime_event install_progress \"$1\" \"$2\"; }",
     "runtime_fail() { runtime_event install_result failed \"$2\" \"$3\" \"$1\"; exit \"$1\"; }",
-    "runtime_progress 20 '正在检查 Node.js 与 pnpm'",
+    "runtime_progress 20 'checking Node.js and pnpm'",
     "if ! command -v pnpm >/dev/null 2>&1; then",
     "  runtime_fail 12 'pnpm is required in the Linux runtime.' 'command -v pnpm'",
     "fi",
     `cd ${shellQuote(LINUX_RUNTIME_DIR)}`,
     buildNativeBuildToolsPreparationScript(),
-    "runtime_progress 52 '正在配置 pnpm 依赖构建策略'",
+    "runtime_progress 52 'configuring the pnpm dependency build policy'",
     buildPnpmBuildApprovalScript(),
     "if [ ! -f package.json ]; then",
-    "  runtime_progress 56 '正在创建 DeepSeek Harness 运行时'",
+    "  runtime_progress 56 'creating the DeepSeek Harness runtime'",
     "  if ! pnpm init 2>&1 | runtime_output; then",
     "    runtime_fail 20 'DeepSeek Harness runtime package initialization failed.' 'pnpm init'",
     "  fi",
     "fi",
-    "runtime_progress 64 '正在下载 DeepSeek Harness'",
+    "runtime_progress 64 'downloading DeepSeek Harness'",
     `if ! pnpm add --prod ${DSH_PACKAGE_SPEC} --reporter=append-only 2>&1 | runtime_output; then`,
     `  runtime_fail 21 'Failed to install ${DSH_PACKAGE_SPEC}.' 'pnpm add --prod ${DSH_PACKAGE_SPEC} --reporter=append-only'`,
     "fi",
-    "runtime_progress 76 '正在执行依赖构建脚本'",
+    "runtime_progress 76 'running the dependency build scripts'",
     "if ! pnpm install --prod --reporter=append-only 2>&1 | runtime_output; then",
     "  runtime_fail 22 'Failed to run approved DeepSeek Harness dependency build scripts.' 'pnpm install --prod --reporter=append-only'",
     "fi",
@@ -796,9 +796,9 @@ async function installRuntime(
     "if [ -z \"$installed_version\" ]; then",
     "  runtime_fail 14 'Installed DeepSeek Harness version is empty.' 'test -n installed_version'",
     "fi",
-    "runtime_progress 86 '正在准备 node-pty 原生模块'",
+    "runtime_progress 86 'preparing the node-pty native module'",
     buildNodePtySetupScript(),
-    "runtime_progress 96 '正在验证 DeepSeek Harness'",
+    "runtime_progress 96 'validating DeepSeek Harness'",
     "if ! ./node_modules/.bin/dsh --version 2>&1 | runtime_output; then",
     "  runtime_fail 19 'DeepSeek Harness CLI could not be executed.' './node_modules/.bin/dsh --version'",
     "fi",
@@ -810,19 +810,19 @@ async function installRuntime(
 export async function installDeepSeekHarnessRuntime(
   params: DeepSeekHarnessRuntimeInspectionParams = {}
 ): Promise<DeepSeekHarnessRuntimeInstallResult> {
-  reportProgress(params.onProgress, "正在准备 DeepSeek Harness 安装", 12);
+  reportProgress(params.onProgress, "Preparing the DeepSeek Harness install", 12);
   try {
     const installResult = await installRuntime(params.onProgress);
     if (installCompleted(installResult.exitCode, installResult.timedOut, installResult.output)) {
       return {
         success: true,
-        message: "DeepSeek Harness 已安装。",
+        message: "DeepSeek Harness is installed.",
       };
     }
     const structuredResult = readInstallResultEvent(parseRuntimeEvents(installResult.output));
     return {
       success: false,
-      message: "DeepSeek Harness 安装失败。",
+      message: "The DeepSeek Harness install failed.",
       executedCommand: structuredResult?.command ?? installResult.command,
       installExitCode: installResult.exitCode,
       installTimedOut: installResult.timedOut,
@@ -834,7 +834,7 @@ export async function installDeepSeekHarnessRuntime(
     const diagnostic = error instanceof Error ? error.message : String(error);
     return {
       success: false,
-      message: "DeepSeek Harness 安装命令无法执行。",
+      message: "The DeepSeek Harness install command could not run.",
       diagnostic,
     };
   }
@@ -883,9 +883,9 @@ function buildResult(
 export async function startDeepSeekHarnessWebServer(
   params: DeepSeekHarnessWebServerStartParams = {}
 ): Promise<DeepSeekHarnessWebServerResult> {
-  reportProgress(params.onProgress, "正在检查 DeepSeek Harness Web", 40);
+  reportProgress(params.onProgress, "Checking DeepSeek Harness Web", 40);
   if (!(await isDshRuntimeInstalled())) {
-    return buildResult(false, "failed", "DeepSeek Harness 尚未初始化。");
+    return buildResult(false, "failed", "DeepSeek Harness has not been initialised yet.");
   }
   const existingHealth = await readHealth();
   if (existingHealth.ok && !params.forceRestart) {
@@ -893,12 +893,12 @@ export async function startDeepSeekHarnessWebServer(
   }
 
   if (params.forceRestart) {
-    reportProgress(params.onProgress, "正在停止 DeepSeek Harness Web", 50);
+    reportProgress(params.onProgress, "Stopping DeepSeek Harness Web", 50);
     await stopRuntime();
   } else {
     const existingPid = await readRuntimePid();
     if (await isRuntimeProcessRunning(existingPid)) {
-      reportProgress(params.onProgress, "正在等待 DeepSeek Harness Web", 80);
+      reportProgress(params.onProgress, "Waiting for DeepSeek Harness Web", 80);
       const health = await waitForHealth(params.onProgress);
       if (health.ok) {
         return buildResult(true, "running", health.message);
@@ -911,7 +911,7 @@ export async function startDeepSeekHarnessWebServer(
     }
   }
 
-  reportProgress(params.onProgress, "正在启动 DeepSeek Harness Web", 80);
+  reportProgress(params.onProgress, "Starting DeepSeek Harness Web", 80);
   const sessionId = await startRuntime();
   const health = await waitForHealth(params.onProgress);
   if (!health.ok) {

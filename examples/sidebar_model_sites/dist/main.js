@@ -15,7 +15,6 @@ function registerToolPkg() {
         screen: index_ui_js_1.default,
         params: {},
         title: {
-            zh: "网站聚合",
             en: "Model Sites",
         },
     });
@@ -26,7 +25,6 @@ function registerToolPkg() {
         screen: index_ui_js_2.default,
         params: {},
         title: {
-            zh: "站点浏览",
             en: "Site Viewer",
         },
     });
@@ -35,10 +33,9 @@ function registerToolPkg() {
         route: site_catalog_js_1.MODEL_SITES_LIST_ROUTE,
         surface: "main_sidebar_plugins",
         title: {
-            zh: "网站聚合",
             en: "Model Sites",
         },
-        icon: "Language",
+        icon: Icons.Language,
         order: 136,
     });
     return true;

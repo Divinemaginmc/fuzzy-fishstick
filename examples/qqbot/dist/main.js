@@ -19,7 +19,6 @@ function registerToolPkg() {
         screen: index_ui_js_1.default,
         params: {},
         title: {
-            zh: "QQ Bot 设置",
             en: "QQ Bot Settings",
         },
     });

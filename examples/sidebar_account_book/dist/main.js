@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerToolPkg = registerToolPkg;
 const index_ui_js_1 = __importDefault(require("./ui/bookkeeping_dashboard/index.ui.js"));
-const ACCOUNT_BOOK_ROUTE = "toolpkg:com.operit.sidebar_account_book:ui:bookkeeping_dashboard";
+const ACCOUNT_BOOK_ROUTE = "toolpkg:com.vexia.sidebar_account_book:ui:bookkeeping_dashboard";
 function registerToolPkg() {
     ToolPkg.registerUiRoute({
         id: "bookkeeping_dashboard",
@@ -14,7 +14,6 @@ function registerToolPkg() {
         screen: index_ui_js_1.default,
         params: {},
         title: {
-            zh: "记账本",
             en: "Account Book",
         },
     });
@@ -23,10 +22,9 @@ function registerToolPkg() {
         route: ACCOUNT_BOOK_ROUTE,
         surface: "main_sidebar_plugins",
         title: {
-            zh: "记账本",
             en: "Account Book",
         },
-        icon: "Book",
+        icon: Icons.Book,
         order: 120,
     });
     return true;

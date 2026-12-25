@@ -2,7 +2,7 @@
 
 ## Previous Behavior
 
-`UserPreferencesManager` copied the active character or group theme prefix into global keys. `OperitTheme` and chat surfaces observed those global keys, so the projection was a second mutable representation of the active target theme.
+`UserPreferencesManager` copied the active character or group theme prefix into global keys. `VexiaTheme` and chat surfaces observed those global keys, so the projection was a second mutable representation of the active target theme.
 
 ## Change
 

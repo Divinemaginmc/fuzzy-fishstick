@@ -10,7 +10,7 @@
   `invokeToolPkgIpcAsync`（`JsEngine.kt` 1744-1779，线程执行）→
   `sendToolPkgIpcResult` 生成回调脚本经 `launchQuickJsEvaluation` 回填。
 - 属主身份：`resolveCurrentToolPkgTarget()`（params 注入链
-  `__operit_ui_package_name` → `toolPkgId` → ...）。
+  `__vexia_ui_package_name` → `toolPkgId` → ...）。
 
 ## 意图修正
 
@@ -22,7 +22,7 @@
 - bridge 脚本（`buildToolPkgRegistrationBridgeScript`）新增 `ui` 成员：
   `floatingWindows: { capabilities, requestPermission, open, update, show,
   hide, close, list }`，每个方法 `toolPkgApi.method().since('1.1.0', ...)`
-- 每方法：生成 `__operit_toolpkg_float_<ts>_<rand>` callbackId，挂
+- 每方法：生成 `__vexia_toolpkg_float_<ts>_<rand>` callbackId，挂
   `root[callbackId]`，调 `NativeInterface.invokeToolPkgFloatingWindowCommand(
   callbackId, ownerPackage, op, argsJson)`；owner 由
   `resolveCurrentToolPkgTarget()` 解析，解析失败直接 reject

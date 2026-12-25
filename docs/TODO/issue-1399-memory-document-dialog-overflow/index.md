@@ -1,7 +1,7 @@
 ---
-fork: https://github.com/yoruuuchan/Operit
+fork: https://github.com/yoruuuchan/Vexia
 branch: fix/issue-1399-memory-document-dialog-overflow
-issue: https://github.com/AAswordman/Operit/issues/1399
+issue: https://github.com/AAswordman/Vexia/issues/1399
 status: completed
 ---
 

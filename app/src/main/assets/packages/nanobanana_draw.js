@@ -3,12 +3,10 @@
   "name": "nanobanana_draw",
 
   "display_name": {
-      "zh": "Nanobanana 绘图",
       "en": "Nanobanana Draw"
   },
   "description": {
-    "zh": "使用 Nano Banana API (基于Grsai的api服务/https://grsai.com/) 根据提示词画图，支持文生图和图生图（可传入参考图片URL或本地图片路径；本地图片会先上传到图床以获得公网URL），将图片保存到本地 /sdcard/Download/Operit/plugins/draw/nanobanana_draw/draws/ 目录，并返回 Markdown 图片提示。",
-    "en": "Generate images using the Nano Banana API (via Grsai service / https://grsai.com/). Supports text-to-image and image-to-image (you can provide reference image URLs or local image paths; local images will be uploaded first to get public URLs). Saves images to /sdcard/Download/Operit/plugins/draw/nanobanana_draw/draws/ and returns a Markdown image reference."
+    "en": "Generate images using the Nano Banana API (via Grsai service / https://grsai.com/). Supports text-to-image and image-to-image (you can provide reference image URLs or local image paths; local images will be uploaded first to get public URLs). Saves images to /sdcard/Download/Vexia/plugins/draw/nanobanana_draw/draws/ and returns a Markdown image reference."
   },
   "env": [
     "NANOBANANA_API_KEY",
@@ -20,20 +18,19 @@
     {
       "name": "draw_image",
       "description": {
-        "zh": "根据提示词调用 Nano Banana API 生成图片（支持文生图和图生图），保存到本地并返回 Markdown 图片提示。",
         "en": "Generate an image via the Nano Banana API using a prompt (supports text-to-image and image-to-image), save locally, and return a Markdown image reference."
       },
       "parameters": [
-        { "name": "prompt", "description": { "zh": "绘图提示词（英文或中文皆可）", "en": "Image prompt (Chinese or English)" }, "type": "string", "required": true },
-        { "name": "model", "description": { "zh": "Nano Banana 模型名称（优先级最高）。可填 nano-banana-pro（约1800积分）或 nano-banana（约400积分）", "en": "Nano Banana model name (highest priority). e.g. nano-banana-pro (~1800 credits) or nano-banana (~400 credits)." }, "type": "string", "required": false },
-        { "name": "model_variant", "description": { "zh": "模型档位（二选一，可选）：pro（约1800积分）或 nano（约400积分）。未传时默认 pro", "en": "Model tier (optional): pro (~1800 credits) or nano (~400 credits). Defaults to pro." }, "type": "string", "required": false },
-        { "name": "aspect_ratio", "description": { "zh": "输出图像比例，如 '1:1', '16:9', 'auto' 等，可选", "en": "Output aspect ratio, e.g. '1:1', '16:9', 'auto' (optional)" }, "type": "string", "required": false },
-        { "name": "image_size", "description": { "zh": "输出图像大小，仅 nano-banana-pro 支持，如 '1K', '2K', '4K'，可选", "en": "Output image size (only supported by nano-banana-pro), e.g. '1K', '2K', '4K' (optional)" }, "type": "string", "required": false },
-        { "name": "image_urls", "description": { "zh": "参考图URL数组（图生图），支持格式：字符串数组['https://...'] 或 JSON字符串'[\"https://...\"]' 或逗号分隔'url1,url2'，可选", "en": "Reference image URL list for img2img. Accepts: string array ['https://...'], or JSON string '[\"https://...\"]', or comma-separated 'url1,url2' (optional)." }, "type": "array", "required": false },
-        { "name": "image_paths", "description": { "zh": "参考图本地路径数组（图生图，会先上传图床再进行生成），支持格式：字符串数组['/sdcard/...'] 或 JSON字符串 或 逗号分隔，可选", "en": "Reference local image path list for img2img (will be uploaded first). Accepts: string array ['/sdcard/...'], or JSON string, or comma-separated list (optional)." }, "type": "array", "required": false },
-        { "name": "file_name", "description": { "zh": "自定义保存到本地的文件名（不含路径和扩展名）", "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
-        { "name": "poll_interval_ms", "description": { "zh": "轮询间隔（毫秒），默认 5000", "en": "Polling interval (milliseconds), default 5000" }, "type": "number", "required": false },
-        { "name": "max_wait_time_ms", "description": { "zh": "最长等待时间（毫秒）。默认 10 分钟", "en": "Max wait time (milliseconds). Default 10 minutes." }, "type": "number", "required": false }
+        { "name": "prompt", "description": { "en": "Image prompt (Chinese or English)" }, "type": "string", "required": true },
+        { "name": "model", "description": { "en": "Nano Banana model name (highest priority). e.g. nano-banana-pro (~1800 credits) or nano-banana (~400 credits)." }, "type": "string", "required": false },
+        { "name": "model_variant", "description": { "en": "Model tier (optional): pro (~1800 credits) or nano (~400 credits). Defaults to pro." }, "type": "string", "required": false },
+        { "name": "aspect_ratio", "description": { "en": "Output aspect ratio, e.g. '1:1', '16:9', 'auto' (optional)" }, "type": "string", "required": false },
+        { "name": "image_size", "description": { "en": "Output image size (only supported by nano-banana-pro), e.g. '1K', '2K', '4K' (optional)" }, "type": "string", "required": false },
+        { "name": "image_urls", "description": { "en": "Reference image URL list for img2img. Accepts: string array ['https://...'], or JSON string '[\"https://...\"]', or comma-separated 'url1,url2' (optional)." }, "type": "array", "required": false },
+        { "name": "image_paths", "description": { "en": "Reference local image path list for img2img (will be uploaded first). Accepts: string array ['/sdcard/...'], or JSON string, or comma-separated list (optional)." }, "type": "array", "required": false },
+        { "name": "file_name", "description": { "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
+        { "name": "poll_interval_ms", "description": { "en": "Polling interval (milliseconds), default 5000" }, "type": "number", "required": false },
+        { "name": "max_wait_time_ms", "description": { "en": "Max wait time (milliseconds). Default 10 minutes." }, "type": "number", "required": false }
       ]
     }
   ]
@@ -46,20 +43,20 @@ const nanobananaDraw = (function () {
         .writeTimeout(HTTP_TIMEOUT_MS)
         .build();
     const BEEIMG_UPLOAD_ENDPOINT = "https://beeimg.com/api/upload/file/json/";
-    // API配置
+    // API configuration
     const DEFAULT_API_BASE_URL = "https://grsai.dakka.com.cn";
     const DRAW_API_PATH = "v1/draw/nano-banana";
     const RESULT_API_PATH = "v1/draw/result";
     const MODEL_PRO = "nano-banana-pro";
     const MODEL_NANO = "nano-banana";
     const DEFAULT_MODEL = MODEL_PRO;
-    // Android 实际路径为 /sdcard/Download，对应系统中文名"下载"
+    // On Android this really is /sdcard/Download, whose system folder name is "Download"
     const DRAW_ROOT_DIR = getPluginConfigDir("draw");
     const STORAGE_DIR = `${DRAW_ROOT_DIR}/nanobanana_draw`;
     const DRAWS_DIR = `${STORAGE_DIR}/draws`;
-    // 轮询配置
-    const POLL_INTERVAL = 5000; // 每5秒查询一次
-    const MAX_WAIT_TIME = 600000; // 最多等待10分钟
+    // Polling configuration
+    const POLL_INTERVAL = 5000; // poll once every 5 seconds
+    const MAX_WAIT_TIME = 600000; // wait at most 10 minutes
     function isRecord(value) {
         return typeof value === "object" && value !== null;
     }
@@ -87,7 +84,7 @@ const nanobananaDraw = (function () {
         if (normalizedVariant === "nano") {
             return MODEL_NANO;
         }
-        throw new Error("参数 model_variant 仅支持 'pro' 或 'nano'。");
+        throw new Error("model_variant must be 'pro' or 'nano'.");
     }
     function normalizePositiveInt(value, fallback) {
         if (value === undefined || value === null) {
@@ -102,7 +99,7 @@ const nanobananaDraw = (function () {
     function getApiKey() {
         const apiKey = getEnv("NANOBANANA_API_KEY");
         if (!apiKey) {
-            throw new Error("NANOBANANA_API_KEY 未配置，请在环境变量中设置 Nano Banana 的 API Key。");
+            throw new Error("NANOBANANA_API_KEY is not set; configure the Nano Banana API key in the environment.");
         }
         return apiKey;
     }
@@ -260,11 +257,11 @@ const nanobananaDraw = (function () {
     async function uploadImageToBeeimg(filePath) {
         const exists = await Tools.Files.exists(filePath);
         if (!exists.exists) {
-            throw new Error(`参考图文件不存在: ${filePath}`);
+            throw new Error(`Reference image not found: ${filePath}`);
         }
         const apiKey = getBeeimgApiKey();
         if (!apiKey) {
-            throw new Error("使用 image_paths 需要配置 BEEIMG_API_KEY（用于把本地图片上传到图床以获得公网URL）。");
+            throw new Error("image_paths requires BEEIMG_API_KEY, which uploads local images to an image host to obtain a public URL.");
         }
         const resp = await Tools.Net.uploadFile({
             url: BEEIMG_UPLOAD_ENDPOINT,
@@ -281,20 +278,20 @@ const nanobananaDraw = (function () {
             ]
         });
         if (resp.statusCode < 200 || resp.statusCode >= 300) {
-            throw new Error(`BeeIMG 上传失败: HTTP ${resp.statusCode} - ${resp.content}`);
+            throw new Error(`BeeIMG upload failed: HTTP ${resp.statusCode} - ${resp.content}`);
         }
         let parsed;
         try {
             parsed = safeJsonParseLoose(resp.content);
         }
         catch (e) {
-            throw new Error(`BeeIMG 上传响应解析失败: ${getErrorMessage(e)}`);
+            throw new Error(`Failed to parse the BeeIMG upload response: ${getErrorMessage(e)}`);
         }
         const files = isRecord(parsed) && isRecord(parsed["files"]) ? parsed["files"] : null;
         const ok = !!files && (files["status"] === "Success" || files["code"] === "200" || files["code"] === 200);
         const url = files ? files["url"] : undefined;
         if (!ok || (typeof url !== "string" && typeof url !== "number") || String(url).trim().length === 0) {
-            throw new Error(`BeeIMG 上传失败: ${resp.content}`);
+            throw new Error(`BeeIMG upload failed: ${resp.content}`);
         }
         return String(url);
     }
@@ -320,35 +317,35 @@ const nanobananaDraw = (function () {
             try {
                 const result = await Tools.Files.mkdir(dir);
                 if (!result.successful) {
-                    console.warn(`创建目录失败(可能已存在): ${dir} -> ${result.details}`);
+                    console.warn(`Failed to create the directory (it may already exist): ${dir} -> ${result.details}`);
                 }
             }
             catch (e) {
-                console.warn(`创建目录异常: ${dir} -> ${getErrorMessage(e)}`);
+                console.warn(`Error while creating the directory: ${dir} -> ${getErrorMessage(e)}`);
             }
         }
     }
     async function callNanobananaApi(params) {
         const apiKey = getApiKey();
         const endpoint = getDrawEndpoint(getApiBaseUrl());
-        // 构建请求体 - 使用异步模式（webHook: "-1"）
+        // Build the request body in async mode (webHook: "-1")
         const body = {
             model: params.model,
             prompt: params.prompt,
-            webHook: "-1", // 关键：立即返回任务ID
+            webHook: "-1", // important: return the task id immediately
             shutProgress: false
         };
-        // 添加可选参数
+        // Add the optional parameters
         if (params.aspect_ratio && params.aspect_ratio.trim().length > 0) {
             body.aspectRatio = params.aspect_ratio.trim();
         }
         if (params.image_size && params.image_size.trim().length > 0) {
             body.imageSize = params.image_size.trim();
         }
-        // 图生图：添加参考图URL数组
-        // 支持格式：['https://example.com/1.jpg', 'https://example.com/2.jpg']
-        // 或 JSON字符串："[\"https://...\"]"
-        // 或 逗号分隔："url1,url2"
+        // Image-to-image: add the reference image URL array
+        // Accepted forms: ['https://example.com/1.jpg', 'https://example.com/2.jpg']
+        // or a JSON string: "[\"https://...\"]"
+        // or comma separated: "url1,url2"
         if (params.image_urls && Array.isArray(params.image_urls) && params.image_urls.length > 0) {
             body.urls = params.image_urls.filter(url => url && url.trim().length > 0);
         }
@@ -363,33 +360,33 @@ const nanobananaDraw = (function () {
             .method("POST")
             .headers(headers)
             .body(JSON.stringify(body), "json");
-        console.log("步骤1/2: 提交绘图任务...");
+        console.log("Step 1/2: submitting the drawing task...");
         const response = await request.build().execute();
         if (!response.isSuccessful()) {
-            throw new Error(`Nano Banana API 调用失败: ${response.statusCode} - ${response.content}`);
+            throw new Error(`Nano Banana API call failed: ${response.statusCode} - ${response.content}`);
         }
         let parsed;
         try {
             parsed = JSON.parse(response.content);
         }
         catch (e) {
-            throw new Error(`解析 Nano Banana 响应失败: ${getErrorMessage(e)}`);
+            throw new Error(`Failed to parse the Nano Banana response: ${getErrorMessage(e)}`);
         }
         if (!isRecord(parsed)) {
-            throw new Error("API响应不是合法对象，请检查参数是否正确。响应: " + response.content);
+            throw new Error("The API response is not a valid object; check the parameters. Response: " + response.content);
         }
         if (!isApiSuccessResponse(parsed)) {
-            throw new Error(`Nano Banana API 返回错误: ${extractMessage(parsed, response.content)}`);
+            throw new Error(`Nano Banana API returned an error: ${extractMessage(parsed, response.content)}`);
         }
         const payload = extractTaskPayload(parsed);
         if (!payload || typeof payload["id"] !== "string") {
-            throw new Error("API响应中未找到任务ID，请检查参数是否正确。响应: " + JSON.stringify(parsed));
+            throw new Error("No task id in the API response; check the parameters. Response: " + JSON.stringify(parsed));
         }
         const taskId = payload["id"];
-        console.log(`任务提交成功! ID: ${taskId}`);
+        console.log(`Task submitted! id: ${taskId}`);
         const pollIntervalMs = params.poll_interval_ms ?? POLL_INTERVAL;
         const maxWaitTimeMs = params.max_wait_time_ms ?? MAX_WAIT_TIME;
-        console.log(`步骤2/2: 等待任务完成（轮询中，每${pollIntervalMs / 1000}秒查询一次，最长等待${Math.ceil(maxWaitTimeMs / 60000)}分钟）...`);
+        console.log(`Step 2/2: waiting for the task (polling every ${pollIntervalMs / 1000}s, up to ${Math.ceil(maxWaitTimeMs / 60000)} minutes)...`);
         return taskId;
     }
     async function pollForResult(taskId, options = {}) {
@@ -404,7 +401,7 @@ const nanobananaDraw = (function () {
         };
         while (Date.now() - startTime < maxWaitTimeMs) {
             attempt++;
-            console.log(`第${attempt}次查询任务状态...`);
+            console.log(`Polling the task status, attempt ${attempt}...`);
             try {
                 const request = client
                     .newRequest()
@@ -418,7 +415,7 @@ const nanobananaDraw = (function () {
                     .body(JSON.stringify({ id: taskId }), "json");
                 const response = await request.build().execute();
                 if (!response.isSuccessful()) {
-                    console.warn(`⚠️ 查询请求未成功 (HTTP ${response.statusCode}): ${response.content}，将重试...`);
+                    console.warn(`⚠️ poll request failed (HTTP ${response.statusCode}): ${response.content}, retrying...`);
                     await doSleep(pollIntervalMs);
                     continue;
                 }
@@ -427,55 +424,55 @@ const nanobananaDraw = (function () {
                     parsed = JSON.parse(response.content);
                 }
                 catch (_error) {
-                    console.warn("⚠️ 解析结果响应失败，将重试");
+                    console.warn("⚠️ failed to parse the result response, retrying");
                     await doSleep(pollIntervalMs);
                     continue;
                 }
                 if (!isRecord(parsed)) {
-                    console.warn(`查询响应异常: ${JSON.stringify(parsed)}`);
+                    console.warn(`Unexpected poll response: ${JSON.stringify(parsed)}`);
                     await doSleep(pollIntervalMs);
                     continue;
                 }
                 if (parsed["code"] === -22 || parsed["code"] === "-22") {
-                    console.log("任务排队/处理中... (等待服务器生成)");
+                    console.log("Task queued or running... (waiting for the server)");
                     await doSleep(pollIntervalMs);
                     continue;
                 }
                 if (!isApiSuccessResponse(parsed)) {
-                    console.warn(`⚠️ API 返回异常状态，将重试: ${JSON.stringify(parsed)}`);
+                    console.warn(`⚠️ the API returned an unexpected state, retrying: ${JSON.stringify(parsed)}`);
                     await doSleep(pollIntervalMs);
                     continue;
                 }
                 const data = extractTaskPayload(parsed);
                 if (!data) {
-                    console.warn(`查询响应异常 (无有效数据): ${JSON.stringify(parsed)}`);
+                    console.warn(`Unexpected poll response (no usable data): ${JSON.stringify(parsed)}`);
                     await doSleep(pollIntervalMs);
                     continue;
                 }
                 const progress = normalizeProgress(data["progress"]);
                 const status = normalizeStatus(data["status"]);
                 const imageUrl = extractImageUrlFromPayload(data);
-                console.log(`当前进度: ${progress}% | 状态: ${status || "unknown"}`);
+                console.log(`Progress: ${progress}% | status: ${status || "unknown"}`);
                 if (isSuccessStatus(status) || (progress >= 100 && imageUrl.length > 0)) {
-                    console.log("✅ 任务完成!");
+                    console.log("✅ Task finished!");
                     if (imageUrl.length === 0) {
-                        throw new Error("任务完成但响应中未找到图片URL: " + JSON.stringify(data));
+                        throw new Error("The task finished but the response has no image URL: " + JSON.stringify(data));
                     }
                     return imageUrl;
                 }
                 if (isFailureStatus(status)) {
-                    throw new Error(`任务执行失败: ${JSON.stringify(data)}`);
+                    throw new Error(`Task failed: ${JSON.stringify(data)}`);
                 }
                 if ((status === "running" || status === "processing") && progress > 0) {
-                    console.log(`生成中... 进度: ${progress}%`);
+                    console.log(`Generating... progress: ${progress}%`);
                 }
             }
             catch (error) {
-                console.log(`⚠️ 第${attempt}次查询发生不可预知的异常: ${getErrorMessage(error)}，程序将自动进行下一次尝试...`);
+                console.log(`⚠️ unexpected error on poll attempt ${attempt}: ${getErrorMessage(error)}, trying again...`);
             }
             await doSleep(pollIntervalMs);
         }
-        throw new Error(`任务超时: 等待超过${Math.ceil(maxWaitTimeMs / 60000)}分钟仍未完成`);
+        throw new Error(`Task timed out after more than ${Math.ceil(maxWaitTimeMs / 60000)} minutes`);
     }
     function guessExtensionFromUrl(url) {
         const match = url.match(/\.(png|jpg|jpeg|webp|gif)(?:\?|#|$)/i);
@@ -486,26 +483,26 @@ const nanobananaDraw = (function () {
     }
     async function draw_image(params) {
         if (!params || !params.prompt || params.prompt.trim().length === 0) {
-            throw new Error("参数 prompt 不能为空。");
+            throw new Error("prompt must not be empty.");
         }
         const prompt = params.prompt.trim();
         const resolvedModel = resolveModel(params.model, params.model_variant);
         if (params.image_size && params.image_size.trim().length > 0 && resolvedModel !== MODEL_PRO) {
-            throw new Error("参数 image_size 仅支持 pro 模型（model_variant='pro' 或 model='nano-banana-pro'）。");
+            throw new Error("image_size is only supported by the pro model (model_variant='pro' or model='nano-banana-pro').");
         }
         const pollIntervalMs = normalizePositiveInt(params.poll_interval_ms, POLL_INTERVAL);
         const normalizedImageSize = params.image_size ? params.image_size.trim().toUpperCase() : "";
         const defaultMaxWaitTimeMs = normalizedImageSize === "4K" ? 600000 : MAX_WAIT_TIME;
         const maxWaitTimeMs = normalizePositiveInt(params.max_wait_time_ms, defaultMaxWaitTimeMs);
-        // 添加辅助函数来解析URL数组
+        // Helper that parses the URL array
         function parseImageUrls(image_urls) {
-            // 如果已经是数组，直接过滤空值返回
+            // Already an array: drop the empty values and return it
             if (Array.isArray(image_urls)) {
                 return image_urls.filter(url => url && url.trim().length > 0);
             }
-            // 如果是字符串，尝试解析
+            // A string: try to parse it
             if (typeof image_urls === "string") {
-                // 方法一：尝试JSON解析
+                // First: try JSON
                 try {
                     const parsed = JSON.parse(image_urls);
                     if (Array.isArray(parsed)) {
@@ -513,9 +510,9 @@ const nanobananaDraw = (function () {
                     }
                 }
                 catch (e) {
-                    // 解析失败继续方法二
+                    // If that fails, fall through to the second approach
                 }
-                // 方法二：按逗号分割（支持 "url1,url2" 格式）
+                // Second: split on commas, which handles "url1,url2"
                 const splitUrls = image_urls.split(",")
                     .map(url => url.trim())
                     .filter(url => url.length > 0);
@@ -548,31 +545,31 @@ const nanobananaDraw = (function () {
             }
             return [];
         }
-        // 替换原有的验证逻辑
+        // Replaces the previous validation logic
         let imageUrlsArray = [];
         if (params.image_urls) {
             imageUrlsArray = parseImageUrls(params.image_urls);
             if (imageUrlsArray.length === 0) {
-                throw new Error("参数 image_urls 必须是有效的URL数组。");
+                throw new Error("image_urls must be a valid array of URLs.");
             }
         }
         let imagePathsArray = [];
         if (params.image_paths) {
             imagePathsArray = parseImagePaths(params.image_paths);
             if (imagePathsArray.length === 0) {
-                throw new Error("参数 image_paths 必须是有效的本地路径数组。");
+                throw new Error("image_paths must be a valid array of local paths.");
             }
         }
         if (imagePathsArray.length > 0) {
-            console.log(`检测到 ${imagePathsArray.length} 张本地参考图，开始上传以获得公网URL...`);
+            console.log(`Found ${imagePathsArray.length} local reference images, uploading them to obtain public URLs...`);
             for (const p of imagePathsArray) {
                 const url = await uploadImageToBeeimg(p);
                 imageUrlsArray.push(url);
             }
-            console.log("本地参考图上传完成。");
+            console.log("Local reference images uploaded.");
         }
         await ensureDirectories();
-        // 步骤1: 提交任务并获取任务ID
+        // Step 1: submit the task and read the task id
         const taskId = await callNanobananaApi({
             prompt,
             model: resolvedModel,
@@ -582,22 +579,22 @@ const nanobananaDraw = (function () {
             poll_interval_ms: pollIntervalMs,
             max_wait_time_ms: maxWaitTimeMs
         });
-        // 步骤2: 轮询等待任务完成
+        // Step 2: poll until the task finishes
         const imageUrl = await pollForResult(taskId, { poll_interval_ms: pollIntervalMs, max_wait_time_ms: maxWaitTimeMs });
         const ext = guessExtensionFromUrl(imageUrl);
         const baseName = buildFileName(prompt, params.file_name ?? null);
         const filePath = `${DRAWS_DIR}/${baseName}.${ext}`;
         const downloadResult = await Tools.Files.download(imageUrl, filePath);
         if (!downloadResult.successful) {
-            throw new Error(`下载图片失败: ${downloadResult.details}`);
+            throw new Error(`Image download failed: ${downloadResult.details}`);
         }
         const fileUri = `file://${filePath}`;
-        const markdown = `![AI生成的图片](${fileUri})`;
+        const markdown = `![AI generated image](${fileUri})`;
         const hintLines = [];
-        hintLines.push(`图片已生成并保存在本地 ${DRAWS_DIR}。`);
-        hintLines.push(`本地路径: ${filePath}`);
+        hintLines.push(`The image was generated and saved locally in ${DRAWS_DIR}.`);
+        hintLines.push(`Local path: ${filePath}`);
         hintLines.push("");
-        hintLines.push("在后续回答中，请直接输出下面这一行 Markdown 来展示这张图片：");
+        hintLines.push("In your next reply, output exactly this Markdown line to display the image:");
         hintLines.push("");
         hintLines.push(markdown);
         return {
@@ -618,15 +615,15 @@ const nanobananaDraw = (function () {
             const result = await draw_image(params);
             complete({
                 success: true,
-                message: `图片生成成功，已保存到 ${DRAWS_DIR}，并返回 Markdown 图片提示。`,
+                message: `Image generated and saved to ${DRAWS_DIR}; the Markdown image hint is returned.`,
                 data: result
             });
         }
         catch (error) {
-            console.error("draw_image 执行失败:", error);
+            console.error("draw_image failed:", error);
             complete({
                 success: false,
-                message: `图片生成失败: ${getErrorMessage(error)}`,
+                message: `Image generation failed: ${getErrorMessage(error)}`,
                 error_stack: getErrorStack(error)
             });
         }

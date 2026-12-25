@@ -1,6 +1,6 @@
 ---
-fork: https://github.com/AAswordman/Operit.git
-issue: https://github.com/AAswordman/Operit/issues/853
+fork: https://github.com/AAswordman/Vexia.git
+issue: https://github.com/AAswordman/Vexia/issues/853
 ---
 
 # Issue 853 待发送消息队列
@@ -23,9 +23,9 @@ issue: https://github.com/AAswordman/Operit/issues/853
 
 ## 作用域
 
-- `app/src/main/java/com/ai/assistance/operit/ui/features/chat/viewmodel/`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/chat/screens/AIChatScreen.kt`
-- `app/src/test/java/com/ai/assistance/operit/ui/features/chat/viewmodel/`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/chat/viewmodel/`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/chat/screens/AIChatScreen.kt`
+- `app/src/test/java/com/ai/assistance/vexia/ui/features/chat/viewmodel/`
 - 本目录中的实施记录
 
 ## PR

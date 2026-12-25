@@ -156,7 +156,7 @@ sendMessageStreaming(
 
 ### `call(options)`
 
-ToolPkg API `1.0.1` 起可用，Operit 最低版本和 manifest 声明要求见[API 版本规则](../09_compatibility/api_versions.md)。
+ToolPkg API `1.0.1` 起可用，Vexia 最低版本和 manifest 声明要求见[API 版本规则](../09_compatibility/api_versions.md)。
 
 ```ts
 call(options: ChatCallOptions): Promise<ChatCallResultData>

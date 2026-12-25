@@ -5,7 +5,7 @@ const SandboxPackageDevInstallerState = {
 const SandboxPackageDevInstaller = (function () {
   const ENVIRONMENT = "android";
   const SKILL_NAME = "SandboxPackage_DEV";
-  const SKILL_ROOT = `/sdcard/Download/Operit/skills/${SKILL_NAME}`;
+  const SKILL_ROOT = `/sdcard/Download/Vexia/skills/${SKILL_NAME}`;
   const REFERENCES_DIR = `${SKILL_ROOT}/references`;
   const TYPES_DIR = `${SKILL_ROOT}/types`;
   const DOCS_DIR = `${REFERENCES_DIR}/toolpkg_developer_documentation`;
@@ -13,8 +13,8 @@ const SandboxPackageDevInstaller = (function () {
   const EXAMPLES_DIR = `${SKILL_ROOT}/examples`;
   const EXAMPLE_PACKAGES_DIR = `${EXAMPLES_DIR}/packages`;
   const BUILTIN_PACKAGES_ASSET_DIR = "packages";
-  const CDN_BASE = "https://cdn.jsdelivr.net/gh/AAswordman/Operit@main";
-  const DOCS_CDN_BASE = "https://cdn.jsdelivr.net/gh/3316891527/OperitAI-Toolpkg-Dev-Docs@2cd7f35d842b4d121592ec406de946b85f0ecfd0";
+  const CDN_BASE = "https://cdn.jsdelivr.net/gh/AAswordman/Vexia@main";
+  const DOCS_CDN_BASE = "https://cdn.jsdelivr.net/gh/3316891527/VexiaAI-Toolpkg-Dev-Docs@2cd7f35d842b4d121592ec406de946b85f0ecfd0";
   const MAX_DOWNLOAD_CONCURRENCY = 8;
   const TYPE_FILES = [
     "android.d.ts",
@@ -189,7 +189,7 @@ const SandboxPackageDevInstaller = (function () {
 
   function syncBuiltInPackageExamples() {
     const File = Java.type("java.io.File");
-    const AssetCopyUtils = Java.type("com.ai.assistance.operit.util.AssetCopyUtils");
+    const AssetCopyUtils = Java.type("com.ai.assistance.vexia.util.AssetCopyUtils");
     const context = Java.getApplicationContext();
     const outputDir = new File(EXAMPLE_PACKAGES_DIR);
     const copiedFiles = [];
@@ -208,7 +208,7 @@ const SandboxPackageDevInstaller = (function () {
 
   async function run() {
     logStep(`Preparing skill root -> ${SKILL_ROOT}`);
-    await makeDirectory("/sdcard/Download/Operit/skills");
+    await makeDirectory("/sdcard/Download/Vexia/skills");
     await makeDirectory(SKILL_ROOT);
     await makeDirectory(REFERENCES_DIR);
     await makeDirectory(TYPES_DIR);

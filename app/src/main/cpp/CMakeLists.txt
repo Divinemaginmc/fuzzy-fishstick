@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project(streamnative)
 
-include("${CMAKE_CURRENT_LIST_DIR}/../../../../cmake/operit_git_source.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/../../../../cmake/vexia_git_source.cmake")
 
 function(force_release_flags_for_debug target_name)
     if(TARGET ${target_name})
@@ -37,17 +37,17 @@ endfunction()
 
 if(ANDROID)
     # Build sherpa-ncnn as part of Android Studio externalNativeBuild.
-    operit_prepare_git_source(
-            OPERIT_SHERPA_NCNN_SOURCE_DIR
-            OPERIT_SHERPA_NCNN_BINARY_DIR
+    vexia_prepare_git_source(
+            VEXIA_SHERPA_NCNN_SOURCE_DIR
+            VEXIA_SHERPA_NCNN_BINARY_DIR
             sherpa_ncnn
             "https://github.com/k2-fsa/sherpa-ncnn.git"
             "master"
     )
 
     list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
-    list(APPEND CMAKE_MODULE_PATH "${OPERIT_SHERPA_NCNN_SOURCE_DIR}/cmake")
-    include_directories("${OPERIT_SHERPA_NCNN_SOURCE_DIR}")
+    list(APPEND CMAKE_MODULE_PATH "${VEXIA_SHERPA_NCNN_SOURCE_DIR}/cmake")
+    include_directories("${VEXIA_SHERPA_NCNN_SOURCE_DIR}")
 
     set(SHERPA_NCNN_ENABLE_PORTAUDIO OFF CACHE BOOL "" FORCE)
     set(SHERPA_NCNN_ENABLE_BINARY OFF CACHE BOOL "" FORCE)
@@ -63,8 +63,8 @@ if(ANDROID)
     set(NCNN_OPENMP OFF CACHE BOOL "" FORCE)
 
     add_subdirectory(
-            "${OPERIT_SHERPA_NCNN_SOURCE_DIR}"
-            "${OPERIT_SHERPA_NCNN_BINARY_DIR}"
+            "${VEXIA_SHERPA_NCNN_SOURCE_DIR}"
+            "${VEXIA_SHERPA_NCNN_BINARY_DIR}"
     )
 
     force_release_flags_for_debug(ncnn)
@@ -101,15 +101,15 @@ find_library(
 
 if(ANDROID)
     resolve_wamr_android_target(TOOLPKG_WAMR_BUILD_TARGET)
-    operit_prepare_git_source(
-            OPERIT_WAMR_SOURCE_DIR
-            OPERIT_WAMR_BINARY_DIR
+    vexia_prepare_git_source(
+            VEXIA_WAMR_SOURCE_DIR
+            VEXIA_WAMR_BINARY_DIR
             wamr
             "https://github.com/bytecodealliance/wasm-micro-runtime.git"
             "main"
     )
 
-    set(WAMR_ROOT_DIR "${OPERIT_WAMR_SOURCE_DIR}")
+    set(WAMR_ROOT_DIR "${VEXIA_WAMR_SOURCE_DIR}")
     set(WAMR_BUILD_PLATFORM "android")
     set(WAMR_BUILD_TARGET "${TOOLPKG_WAMR_BUILD_TARGET}")
     set(WAMR_BUILD_INTERP 1)

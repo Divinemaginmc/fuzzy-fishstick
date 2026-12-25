@@ -10,7 +10,7 @@ The Worker queries the selected GitHub Release and requires `release.author.id` 
 
 ## Verification
 
-- A publisher-created release is accepted without an Operit marker in its body.
+- A publisher-created release is accepted without an Vexia marker in its body.
 - A release created by another GitHub account is rejected.
 - Direct local publication never calls `publishProof` or updates a Release after asset upload.
 - The Worker test suite covers accepted and rejected artifact publication.

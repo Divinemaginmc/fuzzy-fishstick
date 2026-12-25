@@ -35,7 +35,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
   const [deployProgress, setDeployProgress] = ctx.useState("deployProgress", 0);
   const [statusDetail, setStatusDetail] = ctx.useState(
     "statusDetail",
-    "正在准备记账本"
+    "Preparing the account book"
   );
 
   function clampProgress(value: number): number {
@@ -49,7 +49,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     const text = String(raw ?? "")
       .replace(/\s+/g, " ")
       .trim();
-    return text || "正在处理中";
+    return text || "Working...";
   }
 
   function buildOverallProgress(): number {
@@ -65,7 +65,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     setPageLoading(false);
     setPageProgress(0);
     setDeployProgress(4);
-    setStatusDetail("检查运行环境并拉起记账本网页服务");
+    setStatusDetail("Checking the runtime and starting the account book web service");
     try {
       const result = parseToolResult<EnsureServerResult>(
         await ensureAccountBookWebServer({
@@ -79,14 +79,14 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
         })
       );
       if (!result?.success || !result?.url) {
-        const message = result?.message || "本地网页服务启动失败";
+        const message = result?.message || "The local web service did not start";
         setErrorText(message);
         setStatusDetail(message);
         return;
       }
       setServerUrl(result.url);
       setReloadToken(String(Date.now()));
-      setStatusDetail("正在连接网页并准备渲染界面");
+      setStatusDetail("Connecting to the page and preparing the view");
       setDeployProgress(90);
       setPageLoading(true);
     } catch (error) {
@@ -210,19 +210,19 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
               setPageLoading(true);
               setPageProgress(0);
               setDeployProgress(90);
-              setStatusDetail("页面已打开，正在请求资源");
+              setStatusDetail("Page opened, requesting resources");
             },
             onProgressChanged: (event) => {
               const nextProgress = clampProgress(Number(event?.progress ?? 0));
               setPageProgress(nextProgress);
               setStatusDetail(
-                nextProgress > 0 ? "页面资源加载中" : "正在建立页面连接"
+                nextProgress > 0 ? "Loading page resources" : "Opening the page connection"
               );
             },
             onPageFinished: () => {
               setPageProgress(100);
               setDeployProgress(100);
-              setStatusDetail("正在显示记账页面");
+              setStatusDetail("Showing the account book page");
               setPageLoading(false);
             },
             onReceivedError: () => {},

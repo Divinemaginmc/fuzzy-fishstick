@@ -26,7 +26,7 @@ bool ReadTextFile(const std::string& path, std::string* outText) {
 }
 
 bool ReadShaderText(const std::string& path, std::string* outText) {
-    if (operit::androidbridge::ReadTextAsset(path, outText)) {
+    if (vexia::androidbridge::ReadTextAsset(path, outText)) {
         return true;
     }
     return ReadTextFile(path, outText);

@@ -1,7 +1,7 @@
 # ADB JavaScript 执行与调试说明
 
 这套 ADB JS 脚本不是单纯的“把一个文件推到手机上跑一下”。
-在 Operit 仓库里，它们是主要的 **安卓端 JavaScript 运行、调试与验证入口**。
+在 Vexia 仓库里，它们是主要的 **安卓端 JavaScript 运行、调试与验证入口**。
 
 它们适合用于：
 
@@ -22,7 +22,7 @@
 作用：
 
 - 把一个 JS 文件临时推到设备
-- 在 Operit 的 Android JS runtime 里调用某个导出函数
+- 在 Vexia 的 Android JS runtime 里调用某个导出函数
 - 返回结构化结果
 
 适合：
@@ -78,11 +78,11 @@
 
 典型目录：
 
-- [bridge_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/bridge_contract)
-- [bridge_edges](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/bridge_edges)
-- [script_mode_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/javascript/script_mode_contract)
-- [browser main.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/core/tools/defaultTool/standard/browser/main.js)
-- [ttscleaner.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/operit/util/ttscleaner/ttscleaner.js)
+- [bridge_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/bridge_contract)
+- [bridge_edges](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/bridge_edges)
+- [script_mode_contract](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/javascript/script_mode_contract)
+- [browser main.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/core/tools/defaultTool/standard/browser/main.js)
+- [ttscleaner.js](/d:/Code/prog/assistance/app/src/androidTest/js/com/ai/assistance/vexia/util/ttscleaner/ttscleaner.js)
 
 ## 先记结论
 
@@ -92,7 +92,7 @@
 - 入口文件依赖同目录其他模块，或者你在跑 `app/src/androidTest/js` 里的目录化测试，用 `execute_js_dir.*`
 - 想验证顶层 script mode 行为，不想写导出函数，用 `run_sandbox_script.*`
 - 你改的是 `examples/` 里的 package / toolpkg，想热更新到设备里的包系统，再去 UI 或包管理里验证，用 `tools/example_packages/sync_example_packages.py`
-- 你改的是 `examples/` 里的 toolpkg 调试工具，例如 `operit_editor` 的 `debug_install_toolpkg`，通常是先 `tools/example_packages/sync_example_packages.py`，再用 `execute_js.bat` 去调这个工具
+- 你改的是 `examples/` 里的 toolpkg 调试工具，例如 `vexia_editor` 的 `debug_install_toolpkg`，通常是先 `tools/example_packages/sync_example_packages.py`，再用 `execute_js.bat` 去调这个工具
 
 ## 快速开始
 
@@ -105,7 +105,7 @@ tools\adb\execute_js.bat path\to\your\script.js functionName @params.json
 示例：
 
 ```cmd
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 ### Linux/macOS：执行单文件导出函数
@@ -119,14 +119,14 @@ tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params
 Windows：
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\defaultTool\standard\browser\main.js run "{}"
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\defaultTool\standard\browser\main.js run "{}"
 ```
 
 Linux/macOS：
 
 ```bash
-./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/operit/core/tools/javascript/bridge_contract/bridge_contract_runner.js run @params.json
+./tools/adb/execute_js_dir.sh app/src/androidTest/js com/ai/assistance/vexia/core/tools/javascript/bridge_contract/bridge_contract_runner.js run @params.json
 ```
 
 ### 执行顶层 sandbox script
@@ -159,30 +159,30 @@ Linux/macOS：
 可以通过下面的环境变量调整等待超时：
 
 ```cmd
-set OPERIT_RESULT_WAIT_SECONDS=30
+set VEXIA_RESULT_WAIT_SECONDS=30
 tools\adb\execute_js.bat examples\my_script.js main @params.json
 ```
 
 ### Debug / Release 双包选择
 
-这四个 ADB 执行脚本会同时支持以下两个 Operit applicationId：
+这四个 ADB 执行脚本会同时支持以下两个 Vexia applicationId：
 
-- `com.ai.assistance.operit.debug`
-- `com.ai.assistance.operit`
+- `com.ai.assistance.vexia.debug`
+- `com.ai.assistance.vexia`
 
-未设置配置时，脚本会查询设备上的已安装包并优先选择 Debug 包；只安装 Release 包时会使用 Release 包。每次执行都会打印最终选择的 applicationId，文件目录和 receiver 都会跟随该值变化。JS 执行 action 固定为 `com.ai.assistance.operit.EXECUTE_JS`，因为它是 Receiver 的跨构建协议，不随 applicationId 追加 `.debug`。
+未设置配置时，脚本会查询设备上的已安装包并优先选择 Debug 包；只安装 Release 包时会使用 Release 包。每次执行都会打印最终选择的 applicationId，文件目录和 receiver 都会跟随该值变化。JS 执行 action 固定为 `com.ai.assistance.vexia.EXECUTE_JS`，因为它是 Receiver 的跨构建协议，不随 applicationId 追加 `.debug`。
 
 如果两种 APK 同时安装，可以显式指定：
 
 ```cmd
-set OPERIT_APP_PACKAGE=com.ai.assistance.operit.debug
+set VEXIA_APP_PACKAGE=com.ai.assistance.vexia.debug
 tools\adb\execute_js.bat examples\my_script.js main @params.json
 ```
 
 Linux/macOS：
 
 ```bash
-OPERIT_APP_PACKAGE=com.ai.assistance.operit.debug ./tools/adb/execute_js.sh examples/my_script.js main '{}'
+VEXIA_APP_PACKAGE=com.ai.assistance.vexia.debug ./tools/adb/execute_js.sh examples/my_script.js main '{}'
 ```
 
 ToolPkg 调试安装器支持同样的环境变量，也支持 `--app-package <applicationId>`；示例包热更新脚本支持同名参数。指定的包必须已经安装在所选设备上。
@@ -199,7 +199,7 @@ ToolPkg 调试安装器支持同样的环境变量，也支持 `--app-package <a
 - 一个导出函数名
 - 一份 JSON 参数
 
-它就会把这个文件放到设备上，在 Operit 的 JS runtime 里直接调用这个函数。
+它就会把这个文件放到设备上，在 Vexia 的 JS runtime 里直接调用这个函数。
 
 适合：
 
@@ -211,7 +211,7 @@ ToolPkg 调试安装器支持同样的环境变量，也支持 `--app-package <a
 最常见调用：
 
 ```cmd
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 你在写新脚本时，最小可运行要求就是：
@@ -248,7 +248,7 @@ exports.main = main;
 最常见调用：
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
 ```
 
 调用格式：
@@ -426,7 +426,7 @@ tools\adb\execute_js.bat path\to\script.js main @params.json
 2. 运行 `tools/example_packages/sync_example_packages.py --include <目录名>`
 3. 让它把目录打成 `.toolpkg`
 4. 让它把生成物同步到 assets 和设备
-5. 再用 `operit_editor` 的 `debug_install_toolpkg` 或相关调试入口验证安装结果
+5. 再用 `vexia_editor` 的 `debug_install_toolpkg` 或相关调试入口验证安装结果
 
 这样测到的是完整链路：
 
@@ -435,20 +435,20 @@ tools\adb\execute_js.bat path\to\script.js main @params.json
 - debug install 是否能识别这个包
 - 包刷新后是否真的进入加载列表
 
-### 场景 4：你改的是 `operit_editor` 这类调试工具本身
+### 场景 4：你改的是 `vexia_editor` 这类调试工具本身
 
 推荐顺序：
 
-1. 先 `tools/example_packages/sync_example_packages.py` 更新 `operit_editor` 自己
+1. 先 `tools/example_packages/sync_example_packages.py` 更新 `vexia_editor` 自己
 2. 再准备一个待安装的 package / toolpkg
-3. 用 `execute_js.bat` 调 `operit_editor.js` 的调试函数
+3. 用 `execute_js.bat` 调 `vexia_editor.js` 的调试函数
 4. 看结构化结果里的成功、失败和相关告警
 
 例如：
 
 ```cmd
-d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include operit_editor --include sidebar_bing_action
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include vexia_editor --include sidebar_bing_action
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 这适合验证：
@@ -468,7 +468,7 @@ tools\adb\execute_js.bat examples\my_script.js main @params.json
 ### 2. 跑一个 `androidTest/js` 目录测试入口
 
 ```cmd
-tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\operit\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
+tools\adb\execute_js_dir.bat app\src\androidTest\js com\ai\assistance\vexia\core\tools\javascript\bridge_contract\bridge_contract_runner.js run @params.json
 ```
 
 ### 3. 跑一个顶层 script mode 探针
@@ -486,8 +486,8 @@ d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\e
 ### 5. 同步后再调用调试安装工具
 
 ```cmd
-d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include operit_editor --include sidebar_bing_action
-tools\adb\execute_js.bat examples\operit_editor.js debug_install_toolpkg @params.json
+d:\Code\prog\assistance\.venv\Scripts\python.exe d:\Code\prog\assistance\tools\example_packages\sync_example_packages.py --include vexia_editor --include sidebar_bing_action
+tools\adb\execute_js.bat examples\vexia_editor.js debug_install_toolpkg @params.json
 ```
 
 ## Script Mode 注意事项
@@ -555,8 +555,8 @@ exports.myFunction = myFunction;
 
 相关接收器：
 
-- [ScriptExecutionReceiver.kt](/d:/Code/prog/assistance/app/src/main/java/com/ai/assistance/operit/core/tools/javascript/ScriptExecutionReceiver.kt)
-- [ToolPkgDebugInstallReceiver.kt](/d:/Code/prog/assistance/app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgDebugInstallReceiver.kt)
+- [ScriptExecutionReceiver.kt](/d:/Code/prog/assistance/app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/ScriptExecutionReceiver.kt)
+- [ToolPkgDebugInstallReceiver.kt](/d:/Code/prog/assistance/app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgDebugInstallReceiver.kt)
 
 ## 故障排查
 

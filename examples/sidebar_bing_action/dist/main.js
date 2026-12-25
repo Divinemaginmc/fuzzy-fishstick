@@ -8,10 +8,9 @@ function registerToolPkg() {
         id: "open_bing_with_action",
         surface: "main_sidebar_plugins",
         title: {
-            zh: "打开 Bing",
             en: "Open Bing",
         },
-        icon: "Language",
+        icon: Icons.Language,
         order: 100,
         action: openBingFromSidebar,
     });

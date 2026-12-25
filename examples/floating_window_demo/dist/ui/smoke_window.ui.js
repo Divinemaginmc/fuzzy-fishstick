@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = Screen;
 /**
- * 悬浮窗内容页。count 的初值来自 open({ state: { count } }) 注入的
- * 窗口 state；update(id, options, state) 浅合并后重渲染会反映到本页。
+ * Floating window content page. The initial count comes from the window state passed
+ * in open({ state: { count } }); after update(id, options, state) shallow-merges, the re-render shows here.
  */
 function Screen(ctx) {
     const { UI } = ctx;
@@ -15,7 +15,7 @@ function Screen(ctx) {
         spacing: 8,
     }, [
         UI.Text({
-            text: "悬浮窗示例",
+            text: "Floating window example",
             style: "titleMedium",
             color: colors.onSurface,
         }),
@@ -25,7 +25,7 @@ function Screen(ctx) {
             color: colors.primary,
         }),
         UI.Button({
-            text: "窗口内自增 +1",
+            text: "Increment inside the window +1",
             onClick: () => {
                 setCount(count + 1);
             },

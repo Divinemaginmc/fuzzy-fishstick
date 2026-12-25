@@ -12,6 +12,6 @@
 - `requiresAppManagedInstallation`：在上一条基础上排除 `npx`、`uvx`、`uv`。
 - `resolveWorkingDirectory`：显式 `cwd` 优先，其次外部绝对入口所在目录，最后 `~/mcp_plugins/<shortName>`。
 
-预期结果：用户写 `"cwd": "/root/project"`、`"args": ["/root/project/dist/index.js"]` 或只有绝对 command 时，Operit 不再要求 Android 侧插件目录，也不会把工作目录改回 `~/mcp_plugins`；`"command": "/usr/bin/node", "args": ["dist/index.js"]` 仍会部署，因为相对入口必须落在托管目录里。
+预期结果：用户写 `"cwd": "/root/project"`、`"args": ["/root/project/dist/index.js"]` 或只有绝对 command 时，Vexia 不再要求 Android 侧插件目录，也不会把工作目录改回 `~/mcp_plugins`；`"command": "/usr/bin/node", "args": ["dist/index.js"]` 仍会部署，因为相对入口必须落在托管目录里。
 
 [DONE]

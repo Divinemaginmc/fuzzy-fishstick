@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-namespace operit::androidbridge {
+namespace vexia::androidbridge {
 
 void SetAssetManager(AAssetManager* assetManager);
 AAssetManager* GetAssetManager();

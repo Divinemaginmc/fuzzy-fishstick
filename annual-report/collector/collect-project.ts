@@ -21,12 +21,12 @@ import type {
 } from '../src/data/types.ts';
 
 const OWNER = 'AAswordman';
-const REPO = 'Operit';
-const PATCH_REPO = 'OperitNightlyRelease';
+const REPO = 'Vexia';
+const PATCH_REPO = 'VexiaNightlyRelease';
 const DEFAULT_BRANCH = 'main';
 const TIME_ZONE = 'Asia/Shanghai';
 const ZONE_OFFSET = '+08:00';
-const MARKET_BASE = 'https://static.operit.app/market/v2';
+const MARKET_BASE = 'https://static.vexia.app/market/v2';
 const MARKET_TYPES: MarketType[] = ['script', 'package', 'skill', 'mcp'];
 const PATCH_TAG = /^v\d+\.\d+\.\d+\+\d+$/;
 const TRANSPORT_ATTEMPTS = 4;
@@ -100,7 +100,7 @@ class GitHubClient {
     return {
       Accept: accept,
       Authorization: `Bearer ${this.token}`,
-      'User-Agent': 'operit-annual-report-collector',
+      'User-Agent': 'vexia-annual-report-collector',
       'X-GitHub-Api-Version': '2022-11-28',
     };
   }
@@ -401,7 +401,7 @@ interface MarketListEntry {
 
 async function fetchMarketPage(type: MarketType, page: number): Promise<MarketListPage> {
   const url = `${MARKET_BASE}/lists/type/${type}/updated/page-${page}.json`;
-  const response = await fetchWithTransportRetry(url, { headers: { 'User-Agent': 'operit-annual-report-collector' } });
+  const response = await fetchWithTransportRetry(url, { headers: { 'User-Agent': 'vexia-annual-report-collector' } });
   const text = await response.text();
   if (response.status !== 200) throw new Error(`市场接口 ${response.status} ${url}`);
   const body = JSON.parse(text) as MarketListPage;

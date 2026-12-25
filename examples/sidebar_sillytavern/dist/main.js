@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerToolPkg = registerToolPkg;
 const index_ui_js_1 = __importDefault(require("./ui/sillytavern_dashboard/index.ui.js"));
-const SILLYTAVERN_ROUTE = "toolpkg:com.operit.sidebar_sillytavern:ui:sillytavern_dashboard";
+const SILLYTAVERN_ROUTE = "toolpkg:com.vexia.sidebar_sillytavern:ui:sillytavern_dashboard";
 function registerToolPkg() {
     ToolPkg.registerUiRoute({
         id: "sillytavern_dashboard",
@@ -15,7 +15,6 @@ function registerToolPkg() {
         params: {},
         keepAlive: true,
         title: {
-            zh: "酒馆",
             en: "SillyTavern",
         },
     });
@@ -24,10 +23,9 @@ function registerToolPkg() {
         route: SILLYTAVERN_ROUTE,
         surface: "main_sidebar_plugins",
         title: {
-            zh: "酒馆",
             en: "SillyTavern",
         },
-        icon: "Chat",
+        icon: Icons.Chat,
         order: 122,
     });
     return true;

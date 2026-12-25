@@ -4,32 +4,31 @@ METADATA
     "name": "super_admin",
 
     "display_name": {
-        "zh": "超级管理员",
         "en": "Super Admin"
     },
-    "description": { "zh": "超级管理员工具集，提供终端命令和Shell操作的高级功能。terminal工具运行在Ubuntu环境中（已正确挂载sdcard和storage），shell工具通过Shizuku/Root直接执行Android系统命令。适合需要进行底层系统管理和命令行操作的场景。", "en": "Super admin toolkit providing advanced terminal and shell capabilities. The terminal tool runs in an Ubuntu environment (with sdcard/storage mounted). The shell tool executes Android system commands directly via Shizuku/Root. Useful for low-level system administration and CLI operations." },
+    "description": { "en": "Super admin toolkit providing advanced terminal and shell capabilities. The terminal tool runs in an Ubuntu environment (with sdcard/storage mounted). The shell tool executes Android system commands directly via Shizuku/Root. Useful for low-level system administration and CLI operations." },
     "enabledByDefault": true,
     "category": "System",
     "tools": [
         {
             "name": "terminal",
-            "description": { "zh": "在Ubuntu环境中执行命令并收集输出结果。运行环境：完整的Ubuntu系统，已正确挂载sdcard和storage目录，可访问Android存储空间。所有命令将会在相同的会话执行且上下文连贯。强烈建议每次都显式传 timeoutMs，避免命令卡住。禁止使用 `set -e`、`set -o errexit` 等会改变 shell 退出行为的命令，这会导致终端会话直接退出并卡死。若未传，前台默认15秒超时；background=true 时不使用该默认超时。命令超时时会取消当前命令并保留终端会话。", "en": "Execute commands in an Ubuntu environment and collect output. Environment: full Ubuntu system with sdcard/storage mounted, allowing access to Android storage. Automatically preserves working-directory context. Strongly recommend explicitly passing timeoutMs every time to avoid hangs. Do not use commands such as `set -e` or `set -o errexit` that change shell exit behavior, because they can cause the terminal session to exit and hang. If omitted, foreground mode defaults to 15s timeout; background=true does not use this default timeout. When a command times out, the current command is cancelled and the terminal session is kept." },
+            "description": { "en": "Execute commands in an Ubuntu environment and collect output. Environment: full Ubuntu system with sdcard/storage mounted, allowing access to Android storage. Automatically preserves working-directory context. Strongly recommend explicitly passing timeoutMs every time to avoid hangs. Do not use commands such as `set -e` or `set -o errexit` that change shell exit behavior, because they can cause the terminal session to exit and hang. If omitted, foreground mode defaults to 15s timeout; background=true does not use this default timeout. When a command times out, the current command is cancelled and the terminal session is kept." },
             "parameters": [
                 {
                     "name": "command",
-                    "description": { "zh": "要执行的命令", "en": "Command to execute." },
+                    "description": { "en": "Command to execute." },
                     "type": "string",
                     "required": true
                 },
                 {
                     "name": "background",
-                    "description": { "zh": "是否在后台运行命令,\"true\" 表示后台执行并立即返回,适合启动服务器等长时间运行的任务（AI 不会收到该命令的输出结果），\"false\" 或未提供则前台执行并等待并返回命令结果", "en": "Run command in background. 'true' runs in background and returns immediately (good for long-running tasks like servers; AI will not receive output). 'false' or omitted runs in foreground and returns the command result." },
+                    "description": { "en": "Run command in background. 'true' runs in background and returns immediately (good for long-running tasks like servers; AI will not receive output). 'false' or omitted runs in foreground and returns the command result." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "timeoutMs",
-                    "description": { "zh": "可选超时（毫秒，最低3000ms）。强烈建议显式传入；未传时前台默认15000ms，background=true时不使用默认超时。", "en": "Optional timeout (ms, minimum 3000ms). Strongly recommended to pass explicitly; if omitted, foreground defaults to 15000ms, and background=true does not use the default timeout." },
+                    "description": { "en": "Optional timeout (ms, minimum 3000ms). Strongly recommended to pass explicitly; if omitted, foreground defaults to 15000ms, and background=true does not use the default timeout." },
                     "type": "string",
                     "required": false
                 }
@@ -37,17 +36,17 @@ METADATA
         },
         {
             "name": "terminal_wait",
-            "description": { "zh": "等待同一终端会话中的上一条命令执行完成。与 sleep 不同，本工具会在命令实际完成时提前返回，而不是固定睡眠。超时时会取消当前执行中的命令并保留终端会话。", "en": "Wait until the previous command in the same terminal session finishes. Unlike sleep, this tool can return early as soon as the command actually completes. On timeout, the currently executing command is cancelled and the terminal session is kept." },
+            "description": { "en": "Wait until the previous command in the same terminal session finishes. Unlike sleep, this tool can return early as soon as the command actually completes. On timeout, the currently executing command is cancelled and the terminal session is kept." },
             "parameters": [
                 {
                     "name": "sessionId",
-                    "description": { "zh": "可选目标会话ID。不传则使用当前工具会话的默认终端；子代理按每次任务隔离，无工具会话上下文时为 super_admin_default_session。", "en": "Optional target session ID. If omitted, uses the current tool session's default terminal; subagent runs are isolated, and calls without a tool-session context use super_admin_default_session." },
+                    "description": { "en": "Optional target session ID. If omitted, uses the current tool session's default terminal; subagent runs are isolated, and calls without a tool-session context use super_admin_default_session." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "timeoutMs",
-                    "description": { "zh": "可选超时（毫秒，最低3000ms）。未传时默认300000ms（5分钟）。", "en": "Optional timeout (ms, minimum 3000ms). Defaults to 300000ms (5 minutes) if omitted." },
+                    "description": { "en": "Optional timeout (ms, minimum 3000ms). Defaults to 300000ms (5 minutes) if omitted." },
                     "type": "string",
                     "required": false
                 }
@@ -55,11 +54,11 @@ METADATA
         },
         {
             "name": "terminal_getscreen",
-            "description": { "zh": "获取目标终端会话可见屏幕内容（仅一屏，不包含历史滚动缓冲）。可通过 sessionId 指定会话；不传则使用当前对话的默认会话。", "en": "Get the visible screen content for the target terminal session (single screen only, no scrollback history). Pass sessionId to target a session; if omitted, uses the current chat's default session." },
+            "description": { "en": "Get the visible screen content for the target terminal session (single screen only, no scrollback history). Pass sessionId to target a session; if omitted, uses the current chat's default session." },
             "parameters": [
                 {
                     "name": "sessionId",
-                    "description": { "zh": "可选目标会话ID。不传则使用当前工具会话的默认终端；子代理按每次任务隔离，无工具会话上下文时为 super_admin_default_session。", "en": "Optional target session ID. If omitted, uses the current tool session's default terminal; subagent runs are isolated, and calls without a tool-session context use super_admin_default_session." },
+                    "description": { "en": "Optional target session ID. If omitted, uses the current tool session's default terminal; subagent runs are isolated, and calls without a tool-session context use super_admin_default_session." },
                     "type": "string",
                     "required": false
                 }
@@ -67,23 +66,23 @@ METADATA
         },
         {
             "name": "terminal_input",
-            "description": { "zh": "向目标终端会话写入输入。可通过 sessionId 指定会话；不传则使用当前对话的默认会话。input 与 control 至少传一个。常见用法：先写 input，再写 control=enter 提交；control=ctrl 且 input=c 可发送 Ctrl+C。", "en": "Write input to the target terminal session. Pass sessionId to target a session; if omitted, uses the current chat's default session. Provide at least one of input or control. Typical usage: send input first, then control=enter to submit; use control=ctrl with input=c for Ctrl+C." },
+            "description": { "en": "Write input to the target terminal session. Pass sessionId to target a session; if omitted, uses the current chat's default session. Provide at least one of input or control. Typical usage: send input first, then control=enter to submit; use control=ctrl with input=c for Ctrl+C." },
             "parameters": [
                 {
                     "name": "sessionId",
-                    "description": { "zh": "可选目标会话ID。不传则使用当前工具会话的默认终端；子代理按每次任务隔离，无工具会话上下文时为 super_admin_default_session。", "en": "Optional target session ID. If omitted, uses the current tool session's default terminal; subagent runs are isolated, and calls without a tool-session context use super_admin_default_session." },
+                    "description": { "en": "Optional target session ID. If omitted, uses the current tool session's default terminal; subagent runs are isolated, and calls without a tool-session context use super_admin_default_session." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "input",
-                    "description": { "zh": "写入终端的文本", "en": "Text to write to terminal." },
+                    "description": { "en": "Text to write to terminal." },
                     "type": "string",
                     "required": false
                 },
                 {
                     "name": "control",
-                    "description": { "zh": "控制键，例如 enter / tab / esc / ctrl", "en": "Control key, e.g. enter / tab / esc / ctrl." },
+                    "description": { "en": "Control key, e.g. enter / tab / esc / ctrl." },
                     "type": "string",
                     "required": false
                 }
@@ -91,11 +90,11 @@ METADATA
         },
         {
             "name": "shell",
-            "description": { "zh": "通过Shizuku/Root权限直接在Android系统中执行Shell命令。运行环境：直接访问Android系统，具有系统级权限，适用于需要操作Android系统底层的场景（如pm、am等系统命令）。", "en": "Execute shell commands directly on Android with Shizuku/Root. Environment: direct Android system access with system-level privileges, suitable for low-level commands such as pm/am." },
+            "description": { "en": "Execute shell commands directly on Android with Shizuku/Root. Environment: direct Android system access with system-level privileges, suitable for low-level commands such as pm/am." },
             "parameters": [
                 {
                     "name": "command",
-                    "description": { "zh": "要执行的Shell命令", "en": "Shell command to execute." },
+                    "description": { "en": "Shell command to execute." },
                     "type": "string",
                     "required": true
                 }
@@ -164,10 +163,10 @@ const superAdmin = (function () {
         if (outputStr.length <= MAX_INLINE_TERMINAL_OUTPUT_CHARS) {
             return null;
         }
-        await Tools.Files.mkdir(OPERIT_CLEAN_ON_EXIT_DIR, true);
+        await Tools.Files.mkdir(VEXIA_CLEAN_ON_EXIT_DIR, true);
         const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
         const rand = Math.floor(Math.random() * 1000000);
-        const filePath = `${OPERIT_CLEAN_ON_EXIT_DIR}/terminal_output_${timestamp}_${rand}.log`;
+        const filePath = `${VEXIA_CLEAN_ON_EXIT_DIR}/terminal_output_${timestamp}_${rand}.log`;
         await Tools.Files.write(filePath, outputStr, false);
         return {
             command,
@@ -179,34 +178,34 @@ const superAdmin = (function () {
             context_preserved: result.sessionAlive,
             output_saved_to: filePath,
             output_chars: outputStr.length,
-            operit_clean_on_exit_dir: OPERIT_CLEAN_ON_EXIT_DIR,
+            vexia_clean_on_exit_dir: VEXIA_CLEAN_ON_EXIT_DIR,
             hint: "Output is large and saved to file. Use read_file_part or grep_code to inspect it.",
         };
     }
     /**
-     * 在Ubuntu环境中执行终端命令并收集输出结果
-     * 运行环境：完整的Ubuntu系统，已正确挂载sdcard和storage目录
-     * 禁止使用 set -e / set -o errexit 等会改变 shell 退出行为的命令，否则可能导致终端会话退出并卡死
-     * @param command - 要执行的命令
-     * @param background - 是否后台运行（"true" 为后台执行并立即返回，适合启动服务器等长时间运行任务，AI 不会收到该命令的输出结果）
-     * @param timeoutMs - 可选的超时时间（毫秒，最低 3000ms）。强烈建议显式传入；前台未传时默认 15000ms，后台模式不应用该默认值。
+     * Run a terminal command in the Ubuntu environment and collect the output
+     * Runtime: a full Ubuntu system with sdcard and storage mounted
+     * Do not use set -e / set -o errexit or anything that changes shell exit behaviour; it can kill the terminal session and hang it
+     * @param command - the command to run
+     * @param background - run in the background ("true" returns immediately, suited to long-lived tasks such as starting a server; the AI does not receive the output of that command)
+     * @param timeoutMs - optional timeout in milliseconds, minimum 3000. Pass it explicitly when you can; foreground calls default to 15000ms and background mode ignores that default.
      */
     async function terminal(params) {
         try {
             if (!params.command) {
-                throw new Error("命令不能为空");
+                throw new Error("The command must not be empty");
             }
             const command = params.command;
             const background = params.background;
             const timeoutMs = params.timeoutMs;
-            console.log(`执行终端命令: ${command}`);
+            console.log(`Running terminal command: ${command}`);
             const isBackground = background === "true";
             let timeout;
             if (!isBackground) {
                 if (timeoutMs !== undefined) {
                     const parsedTimeout = parseInt(timeoutMs, 10);
                     if (!Number.isFinite(parsedTimeout) || parsedTimeout < MIN_TIMEOUT_MS) {
-                        throw new Error(`timeoutMs必须是整数且不少于${MIN_TIMEOUT_MS}毫秒`);
+                        throw new Error(`timeoutMs must be an integer of at least ${MIN_TIMEOUT_MS} milliseconds`);
                     }
                     timeout = parsedTimeout;
                 }
@@ -217,13 +216,13 @@ const superAdmin = (function () {
             if (isBackground) {
                 const session = await Tools.System.terminal.create(getBackgroundTerminalSessionName());
                 const sessionId = session.sessionId;
-                // 调用系统工具执行终端命令
+                // Run the command through the system tool
                 (async () => {
                     try {
                         await Tools.System.terminal.exec(sessionId, command);
                     }
                     catch (error) {
-                        console.error(`[terminal/background] 错误: ${error.message}`);
+                        console.error(`[terminal/background] error: ${error.message}`);
                         console.error(error.stack);
                     }
                 })();
@@ -234,10 +233,10 @@ const superAdmin = (function () {
                     started: true
                 };
             }
-            // 创建或获取一个默认会话
+            // Create or reuse the default session
             const session = await Tools.System.terminal.create(getDefaultTerminalSessionName());
             const sessionId = session.sessionId;
-            // 调用系统工具执行终端命令
+            // Run the command through the system tool
             const execution = await executeTerminalWithDetails(sessionId, command, timeout);
             const result = execution.result;
             const timedOut = result.timedOut === true;
@@ -266,7 +265,7 @@ const superAdmin = (function () {
             return terminalResult;
         }
         catch (error) {
-            console.error(`[terminal] 错误: ${error.message}`);
+            console.error(`[terminal] error: ${error.message}`);
             console.error(error.stack);
             throw error;
         }
@@ -275,10 +274,10 @@ const superAdmin = (function () {
         return terminal(params);
     }
     /**
-     * 等待同一终端会话中的上一条命令执行完成
-     * 原理：向同会话追加一个内部 marker 命令。由于会话按序执行，marker 开始执行即代表前序命令已完成。
-     * @param sessionId - 可选会话ID；不传时使用当前工具会话的默认会话，无工具会话上下文时为 super_admin_default_session
-     * @param timeoutMs - 可选超时（毫秒，最低 3000ms）；未传默认 300000ms
+     * Wait until the previous command in the same terminal session has finished
+     * How it works: append an internal marker command to the session. Sessions run in order, so once the marker starts the earlier commands have finished.
+     * @param sessionId - optional session id; defaults to the current tool session, or super_admin_default_session outside a tool session
+     * @param timeoutMs - optional timeout in milliseconds, minimum 3000; defaults to 300000
      */
     async function terminal_wait(params = {}) {
         try {
@@ -287,7 +286,7 @@ const superAdmin = (function () {
             if (timeoutMs !== undefined) {
                 const parsedTimeout = parseInt(timeoutMs, 10);
                 if (!Number.isFinite(parsedTimeout) || parsedTimeout < MIN_TIMEOUT_MS) {
-                    throw new Error(`timeoutMs必须是整数且不少于${MIN_TIMEOUT_MS}毫秒`);
+                    throw new Error(`timeoutMs must be an integer of at least ${MIN_TIMEOUT_MS} milliseconds`);
                 }
                 timeout = parsedTimeout;
             }
@@ -295,7 +294,7 @@ const superAdmin = (function () {
                 ? { sessionId: params.sessionId }
                 : await Tools.System.terminal.create(getDefaultTerminalSessionName());
             const sessionId = session.sessionId;
-            const marker = `__OPERIT_TERMINAL_WAIT_DONE_${Date.now()}_${Math.floor(Math.random() * 1000000)}__`;
+            const marker = `__VEXIA_TERMINAL_WAIT_DONE_${Date.now()}_${Math.floor(Math.random() * 1000000)}__`;
             const waitCommand = `printf '${marker}\\n'`;
             const startedAt = Date.now();
             const execution = await executeTerminalWithDetails(sessionId, waitCommand, timeout);
@@ -329,24 +328,24 @@ const superAdmin = (function () {
             return waitResult;
         }
         catch (error) {
-            console.error(`[terminal_wait] 错误: ${error.message}`);
+            console.error(`[terminal_wait] error: ${error.message}`);
             console.error(error.stack);
             throw error;
         }
     }
     /**
-     * 通过Shizuku/Root权限在Android系统中执行Shell命令
-     * 运行环境：直接访问Android系统，具有系统级权限
-     * @param command - 要执行的Shell命令
+     * Run a shell command on Android through Shizuku or root
+     * Runtime: direct access to Android with system-level privileges
+     * @param command - the shell command to run
      */
     async function shell(params) {
         try {
             if (!params.command) {
-                throw new Error("命令不能为空");
+                throw new Error("The command must not be empty");
             }
             const command = params.command;
-            console.log(`执行Shell命令: ${command}`);
-            // 通过Shizuku/Root权限执行shell操作
+            console.log(`Running shell command: ${command}`);
+            // Run the shell operation through Shizuku or root
             const result = await Tools.System.shell(`${command}`);
             return {
                 command: command,
@@ -355,14 +354,14 @@ const superAdmin = (function () {
             };
         }
         catch (error) {
-            console.error(`[shell] 错误: ${error.message}`);
+            console.error(`[shell] error: ${error.message}`);
             console.error(error.stack);
             throw error;
         }
     }
     /**
-     * 获取目标终端会话可见屏幕内容（仅一屏，不包含历史）
-     * @param sessionId - 可选会话ID；不传时使用当前工具会话的默认会话，无工具会话上下文时为 super_admin_default_session
+     * Read what the target terminal session shows (one screen, no history)
+     * @param sessionId - optional session id; defaults to the current tool session, or super_admin_default_session outside a tool session
      */
     async function terminal_getscreen(params = {}) {
         try {
@@ -379,21 +378,21 @@ const superAdmin = (function () {
             };
         }
         catch (error) {
-            console.error(`[terminal_getscreen] 错误: ${error.message}`);
+            console.error(`[terminal_getscreen] error: ${error.message}`);
             console.error(error.stack);
             throw error;
         }
     }
     /**
-     * 向目标终端会话写入输入
-     * @param sessionId - 可选会话ID；不传时使用当前工具会话的默认会话，无工具会话上下文时为 super_admin_default_session
-     * @param input - 文本输入
-     * @param control - 控制键
+     * Write input into the target terminal session
+     * @param sessionId - optional session id; defaults to the current tool session, or super_admin_default_session outside a tool session
+     * @param input - text input
+     * @param control - control key
      */
     async function terminal_input(params = {}) {
         try {
             if (params.input === undefined && params.control === undefined) {
-                throw new Error("input和control至少需要提供一个");
+                throw new Error("Provide at least one of input or control");
             }
             const session = params.sessionId
                 ? { sessionId: params.sessionId }
@@ -411,7 +410,7 @@ const superAdmin = (function () {
             };
         }
         catch (error) {
-            console.error(`[terminal_input] 错误: ${error.message}`);
+            console.error(`[terminal_input] error: ${error.message}`);
             console.error(error.stack);
             throw error;
         }
@@ -425,7 +424,7 @@ const superAdmin = (function () {
         shell
     };
 })();
-// 逐个导出
+// Exported one by one
 exports.terminal = superAdmin.terminal;
 exports.bash = superAdmin.bash;
 exports.terminal_wait = superAdmin.terminal_wait;

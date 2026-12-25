@@ -8,7 +8,7 @@ if [ -z "${1:-}" ]; then
     echo "Example: $0 example.js main '{\"name\":\"John\"}'"
     echo "Example: $0 example.js main @params.json"
     echo "Example: $0 example.js main '{}' .env.local"
-    echo "Note: set OPERIT_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds"
+    echo "Note: set VEXIA_RESULT_WAIT_SECONDS to customize result wait, default is 15 seconds"
     exit 1
 fi
 
@@ -29,10 +29,10 @@ else
     fi
 fi
 
-if [ -z "${OPERIT_RESULT_WAIT_SECONDS:-}" ]; then
+if [ -z "${VEXIA_RESULT_WAIT_SECONDS:-}" ]; then
     RESULT_WAIT_SECONDS=15
 else
-    RESULT_WAIT_SECONDS="$OPERIT_RESULT_WAIT_SECONDS"
+    RESULT_WAIT_SECONDS="$VEXIA_RESULT_WAIT_SECONDS"
 fi
 
 # Check if file exists
@@ -51,29 +51,29 @@ fi
 resolve_app_package() {
     # The receiver and js_temp directory are application-scoped; a fixed Release id breaks
     # execution against the Debug APK even when both APKs are installed.
-    local configured_package="${OPERIT_APP_PACKAGE:-}"
+    local configured_package="${VEXIA_APP_PACKAGE:-}"
     local candidate
 
     if [ -n "$configured_package" ]; then
         case "$configured_package" in
-            com.ai.assistance.operit.debug|com.ai.assistance.operit)
+            com.ai.assistance.vexia.debug|com.ai.assistance.vexia)
                 ;;
             *)
-                echo "Error: Unsupported Operit application package - $configured_package"
+                echo "Error: Unsupported Vexia application package - $configured_package"
                 return 1
                 ;;
         esac
         if ! adb -s "$DEVICE_SERIAL" shell pm list packages "$configured_package" |
             tr -d '\r' | grep -Fxq "package:$configured_package"; then
-            echo "Error: Operit application package is not installed - $configured_package"
+            echo "Error: Vexia application package is not installed - $configured_package"
             return 1
         fi
         APP_PACKAGE="$configured_package"
     else
         APP_PACKAGE=""
         for candidate in \
-            com.ai.assistance.operit.debug \
-            com.ai.assistance.operit
+            com.ai.assistance.vexia.debug \
+            com.ai.assistance.vexia
         do
             if adb -s "$DEVICE_SERIAL" shell pm list packages "$candidate" |
                 tr -d '\r' | grep -Fxq "package:$candidate"; then
@@ -82,14 +82,14 @@ resolve_app_package() {
             fi
         done
         if [ -z "$APP_PACKAGE" ]; then
-            echo "Error: Neither supported Operit application package is installed"
+            echo "Error: Neither supported Vexia application package is installed"
             return 1
         fi
     fi
 
-    EXECUTE_JS_ACTION="com.ai.assistance.operit.EXECUTE_JS"
+    EXECUTE_JS_ACTION="com.ai.assistance.vexia.EXECUTE_JS"
     SCRIPT_EXECUTION_RECEIVER="${APP_PACKAGE}/.core.tools.javascript.ScriptExecutionReceiver"
-    echo "Using Operit application package: $APP_PACKAGE"
+    echo "Using Vexia application package: $APP_PACKAGE"
 }
 
 # Device detection
@@ -150,7 +150,7 @@ prepare_params_file() {
         return
     fi
 
-    LOCAL_PARAMS_FILE="$(mktemp "${TMPDIR:-/tmp}/operit_js_params.XXXXXX.json")"
+    LOCAL_PARAMS_FILE="$(mktemp "${TMPDIR:-/tmp}/vexia_js_params.XXXXXX.json")"
     PARAMS_LOCAL_TEMP=true
     printf '%s' "${PARAMS_ARG:-{}}" > "$LOCAL_PARAMS_FILE"
 }

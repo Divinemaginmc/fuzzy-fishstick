@@ -5,8 +5,8 @@ For_Agent: 性能分析界面计划
 # 性能分析界面（设置）
 
 ## 现状
-- 设置页各子界面以密封类 `Screen` + 回调导航组织（`OperitScreens.kt` / `SettingsScreen.kt`），无 NavHost
-- 插件运行在主进程内的 QuickJS 线程（`OperitQuickJsRuntime`）上，`ToolPkgManager` 维护 contextKey → 引擎的映射，但引擎与内核线程 ID 的对应关系没有暴露
+- 设置页各子界面以密封类 `Screen` + 回调导航组织（`VexiaScreens.kt` / `SettingsScreen.kt`），无 NavHost
+- 插件运行在主进程内的 QuickJS 线程（`VexiaQuickJsRuntime`）上，`ToolPkgManager` 维护 contextKey → 引擎的映射，但引擎与内核线程 ID 的对应关系没有暴露
 - 终端会话通过 `:terminal` 模块的 `Pty.start` fork 出独立 PTY 子进程，JNI 已返回 pid 但 `Pty` 没有保存
 - 项目内没有任何 CPU / 网络采样代码；内存仅有 `ActivityManager.MemoryInfo`（设备级）和 QuickJS 分配量（插件级）
 - 已有 Canvas 图表先例：`ui/features/tokenstats/TokenStatsCharts.kt`

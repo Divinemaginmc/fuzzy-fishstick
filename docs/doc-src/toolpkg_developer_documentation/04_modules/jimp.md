@@ -13,8 +13,8 @@ Jimp
 实现位于：
 
 - `app/src/main/assets/js/Jimp.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsNativeInterfaceDelegates.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsNativeInterfaceDelegates.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
 
 ## `JimpWrapper`
 
@@ -158,6 +158,6 @@ await canvas.release();
 
 - `examples/types/jimp.d.ts`
 - `app/src/main/assets/js/Jimp.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsNativeInterfaceDelegates.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsLibraries.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsNativeInterfaceDelegates.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsLibraries.kt`

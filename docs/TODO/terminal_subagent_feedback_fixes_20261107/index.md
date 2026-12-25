@@ -1,13 +1,13 @@
 ---
 title: 终端与子代理反馈修正
 status: terminal_wrapper_verified_sdk_subagent_pending
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 date: 2026-11-07
 ---
 
 # 终端与子代理反馈修正
 
-[返回总计划](../README.md) · [主仓库 PR #1469](https://github.com/AAswordman/Operit/pull/1469) · [终端配套 PR #15](https://github.com/AAswordman/OperitTerminalCore/pull/15)
+[返回总计划](../README.md) · [主仓库 PR #1469](https://github.com/AAswordman/Vexia/pull/1469) · [终端配套 PR #15](https://github.com/AAswordman/VexiaTerminalCore/pull/15)
 
 ## 问题与范围
 
@@ -33,7 +33,7 @@ GitHub 贡献不包含 CNB 专有配置或历史，.gitmodules 的 URL 没有改
 ## 验证证据与边界
 
 - TypeScript 5.9.3 已编译子代理与 super_admin；source/dist、两份内置 JS 和接口文档同步。
-- [Release 构建](https://cnb.cool/luojiaping/Operit/-/build/logs/cnb-0h8-1k6p83nvq)成功，Gradle 用时 12 分 9 秒，APK V2/V3 签名通过。已核对 APK 内置脚本、DEX 和原生库包含本轮实现。
+- [Release 构建](https://cnb.cool/luojiaping/Vexia/-/build/logs/cnb-0h8-1k6p83nvq)成功，Gradle 用时 12 分 9 秒，APK V2/V3 签名通过。已核对 APK 内置脚本、DEX 和原生库包含本轮实现。
 - 维护者提供的 14 条普通终端／后台等待记录均符合预期：退出码 1／7／3／0 如实返回，超时保留部分输出、同一会话及 /tmp／环境变量，退出后的会话状态为 false，新建会话使用新的 ID。
 - 形似提示符的文本、引号和无换行输出完整保留；后台等待本次为 3024 毫秒，第二次等待为 17 毫秒。这是单次设备记录，不是统一的延迟保证。
 - 其余第三批项目按维护者此前整体反馈记为基本通过；悬浮窗关闭与隔离按指定的代码审阅方式通过。

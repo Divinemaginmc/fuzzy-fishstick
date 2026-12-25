@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/AAswordman/Operit
+fork: https://github.com/AAswordman/Vexia
 ---
 
 # 动态思考选项

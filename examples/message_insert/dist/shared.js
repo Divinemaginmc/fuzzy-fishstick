@@ -38,139 +38,6 @@ exports.MAX_INJECTION_TIMEOUT_SECONDS = 120;
 const DEFAULT_INJECTION_TIMEOUT_SECONDS = 8;
 // Weather is a pre-send injection path, so the shared Hook deadline bounds its location and HTTP work.
 const WEATHER_INJECTION_STEP_TIMEOUT_SECONDS = 5;
-const ZH_CN_I18N = {
-    menuTitle: "额外信息注入",
-    menuDescription: "发送消息时自动附加时间、电量、天气、位置、通知、记忆等额外信息，并与设置页开关同步",
-    toolboxTitle: "额外信息注入",
-    toolboxSubtitle: "把时间、电量、天气、位置、通知、记忆作为显性附件注入到用户消息里，并可单独控制是否随聊天记录一起保存。",
-    toolboxBanner: "这里的开关和输入菜单里的“额外信息注入”是同一个状态；你可以分别控制注入项目、是否落盘保存，以及记忆检索是否允许重复命中。",
-    masterSectionTitle: "注入开关",
-    masterToggleTitle: "额外信息注入",
-    masterToggleDescription: "和输入菜单里的“额外信息注入”开关完全同步，切一个地方，另一个地方会一起变化。",
-    persistToggleTitle: "注入内容随消息保存",
-    persistToggleDescription: "关闭后，额外信息只在发送给模型时注入，不写入聊天记录。",
-    itemsSectionTitle: "注入项目",
-    timeToggleTitle: "注入时间",
-    timeToggleDescription: "每次发送消息时都插入当前时间附件。",
-    batteryToggleTitle: "注入电量",
-    batteryToggleDescription: "每次发送消息时都插入当前电量与充电状态。",
-    weatherToggleTitle: "注入天气",
-    weatherToggleDescription: "每次发送消息时都插入当前天气信息。",
-    locationToggleTitle: "注入位置",
-    locationToggleDescription: "每次发送消息时都插入当前定位信息与地址。",
-    preciseLocationToggleTitle: "精确定位",
-    preciseLocationToggleDescription: "仅在注入位置时生效；开启后使用高精度定位，可能更慢也更耗电。",
-    currentScreenAppToggleTitle: "注入当前屏幕应用",
-    currentScreenAppToggleDescription: "每次发送消息时都插入当前屏幕所属应用与 Activity。",
-    recentAppUsageToggleTitle: "注入前几个应用使用时长",
-    recentAppUsageToggleDescription: "每次发送消息时都插入最近 24 小时内前几个应用的前台使用时长。",
-    screenTextToggleTitle: "注入屏幕文本",
-    screenTextToggleDescription: "截图当前屏幕后调用 OCR 提取文本，并作为附件插入。",
-    notificationsToggleTitle: "注入通知",
-    notificationsToggleDescription: "每次发送消息时都插入最近通知摘要。",
-    memoryToggleTitle: "注入记忆",
-    memoryToggleDescription: "每次发送消息时根据当前输入自动分词检索记忆，并把命中的记忆摘要附加进去。",
-    memoryConfigTitle: "记忆检索设置",
-    memoryConfigDescription: "记忆搜索会直接使用软件内的记忆搜索设置；这里仅控制同会话去重和每次最多注入多少条。默认会复用当前会话 id 的前六位作为快照 id；开启“允许重复命中”后，将不再复用快照，同一条记忆后续还可以再次被检索到。",
-    memoryRepeatToggleTitle: "允许重复命中同一记忆",
-    memoryRepeatToggleDescription: "开启后，每次都会使用新的记忆查询快照，不再排除本会话里之前命中过的记忆。",
-    memoryLimitFieldLabel: "记忆上限",
-    memoryLimitFieldDescription: "默认 3。控制每次最多注入多少条记忆。",
-    memoryLimitFieldPlaceholder: "例如 3",
-    memoryConfigApplyButton: "保存记忆设置",
-    invalidMemoryLimitMessage: "记忆上限必须是大于等于 1 的整数",
-    injectionTimeoutFieldLabel: "注入超时",
-    injectionTimeoutFieldDescription: "整轮额外信息采集的最长等待时间，单位为秒。超时项目会标注 timeout。范围为 1 到 120 秒。",
-    injectionTimeoutFieldPlaceholder: "例如 8",
-    injectionTimeoutApplyButton: "保存超时设置",
-    invalidInjectionTimeoutMessage: "注入超时必须是 1 到 120 之间的整数秒",
-    summarySectionTitle: "当前规则",
-    summaryMasterEnabled: "额外信息注入：已开启",
-    summaryMasterDisabled: "额外信息注入：已关闭",
-    summaryPersistEnabled: "保存策略：注入内容会随消息一起落盘",
-    summaryPersistDisabled: "保存策略：注入内容只发送给模型，不写入聊天记录",
-    summaryTimeEnabled: "时间：每次发送都注入",
-    summaryTimeDisabled: "时间：已关闭",
-    summaryBatteryEnabled: "电量：每次发送都注入",
-    summaryBatteryDisabled: "电量：已关闭",
-    summaryWeatherEnabled: "天气：每次发送都注入",
-    summaryWeatherDisabled: "天气：已关闭",
-    summaryLocationEnabled: "位置：每次发送都注入",
-    summaryLocationDisabled: "位置：已关闭",
-    summaryPreciseLocationEnabled: "精确定位：注入位置时使用高精度定位",
-    summaryPreciseLocationDisabled: "精确定位：已关闭",
-    summaryCurrentScreenAppEnabled: "当前屏幕应用：每次发送都注入",
-    summaryCurrentScreenAppDisabled: "当前屏幕应用：已关闭",
-    summaryRecentAppUsageEnabled: "应用使用时长：每次发送都注入前几个应用的使用时长",
-    summaryRecentAppUsageDisabled: "应用使用时长：已关闭",
-    summaryScreenTextEnabled: "屏幕文本：每次发送都会截图并执行 OCR",
-    summaryScreenTextDisabled: "屏幕文本：已关闭",
-    summaryNotificationsEnabled: "通知：每次发送都注入",
-    summaryNotificationsDisabled: "通知：已关闭",
-    summaryMemoryEnabled: "记忆：已开启，按当前输入自动分词检索",
-    summaryMemoryDisabled: "记忆：已关闭",
-    summaryMemoryRepeatEnabled: "记忆去重：允许重复命中",
-    summaryMemoryRepeatDisabled: "记忆去重：默认排除本会话已命中的记忆",
-    summaryInjectionTimeout: "注入超时：{seconds} 秒",
-    summaryRulesHint: "这些设置会直接影响用户消息中显性附件的生成规则。",
-    saveErrorPrefix: "保存失败：",
-    attachmentTimeTitle: "【当前时间】",
-    attachmentBatteryTitle: "【当前电量】",
-    attachmentWeatherTitle: "【当前天气】",
-    attachmentLocationTitle: "【当前位置】",
-    attachmentCurrentScreenAppTitle: "【当前屏幕应用】",
-    attachmentRecentAppUsageTitle: "【应用使用时长】",
-    attachmentScreenTextTitle: "【屏幕文本】",
-    attachmentNotificationsTitle: "【最近通知】",
-    attachmentMemoryTitle: "【相关记忆】",
-    timeZoneLabel: "时区",
-    weekdayLabel: "星期",
-    batteryLevelLabel: "电量",
-    batteryStatusLabel: "状态",
-    batteryCharging: "充电中",
-    batteryNotCharging: "未充电",
-    batteryFull: "已充满",
-    weatherLocationLabel: "地点",
-    weatherConditionLabel: "天气",
-    weatherTemperatureLabel: "温度",
-    weatherFeelsLikeLabel: "体感",
-    weatherHumidityLabel: "湿度",
-    weatherWindLabel: "风速",
-    weatherSourceLabel: "来源",
-    locationAddressLabel: "地址",
-    locationCoordinatesLabel: "坐标",
-    locationAccuracyLabel: "精度",
-    locationProviderLabel: "定位源",
-    locationTimestampLabel: "时间",
-    currentScreenAppLabel: "应用",
-    currentScreenPackageLabel: "包名",
-    currentScreenActivityLabel: "Activity",
-    appUsageWindowLabel: "统计窗口",
-    appUsageDurationLabel: "使用时长",
-    appUsageLastUsedLabel: "最近使用",
-    appUsageEmpty: "当前没有可注入的应用使用时长数据",
-    screenTextScreenshotPathLabel: "截图路径",
-    screenTextLineCountLabel: "文本行数",
-    screenTextEmpty: "当前屏幕未识别到可用文本",
-    notificationCountLabel: "通知数量",
-    notificationAppLabel: "应用",
-    notificationTextLabel: "内容",
-    notificationTimeLabel: "时间",
-    notificationsEmpty: "当前没有可注入的通知",
-    memoryQueryLabel: "查询",
-    memorySnapshotLabel: "快照",
-    memoryLimitLabel: "上限",
-    memoryResultCountLabel: "命中数量",
-    memoryTitleLabel: "标题",
-    memoryContentLabel: "内容",
-    memorySourceLabel: "来源",
-    memoryCreatedAtLabel: "时间",
-    memoryTagsLabel: "标签",
-    memoryChunkInfoLabel: "分块",
-    memoryEmpty: "当前没有命中的记忆",
-    memorySnapshotUnavailable: "当前会话 id 不可用，无法生成记忆快照",
-    errorLabel: "错误",
-};
 const EN_US_I18N = {
     menuTitle: "Extra Info Injection",
     menuDescription: "Automatically attach time, battery, weather, location, notifications, memories, and other extra info when sending messages, synced with the settings switch",
@@ -345,22 +212,9 @@ function describeEnabledItems(settings) {
     ].filter((item) => Boolean(item));
     return items.join(",");
 }
-function normalizeLocale(locale) {
-    const value = String(locale || "").trim().toLowerCase();
-    if (!value) {
-        return "zh-CN";
-    }
-    if (value.startsWith("en")) {
-        return "en-US";
-    }
-    if (value.startsWith("zh")) {
-        return "zh-CN";
-    }
-    return "zh-CN";
-}
-function resolveExtraInfoI18n(locale) {
-    const rawLocale = locale ?? (typeof getLang === "function" ? getLang() : "");
-    return normalizeLocale(rawLocale) === "en-US" ? EN_US_I18N : ZH_CN_I18N;
+function resolveExtraInfoI18n(_locale) {
+    // English is the only locale kept in this package.
+    return EN_US_I18N;
 }
 function getAppContext() {
     if (typeof Java.getApplicationContext !== "function") {
@@ -503,8 +357,8 @@ async function readLocationSnapshot(highAccuracy = false, timeoutSeconds = 8, in
         addressParts: buildLocationParts(location),
     };
 }
-function resolveWeatherLanguage(locale) {
-    return normalizeLocale(locale) === "en-US" ? "en" : "zh";
+function resolveWeatherLanguage(_locale) {
+    return "en";
 }
 function buildCombinedAttachmentFileName(timestampMs) {
     const SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
@@ -572,7 +426,7 @@ function buildTimeoutContent(title) {
 }
 function isTimeoutError(error) {
     const message = error instanceof Error ? error.message : String(error || "");
-    return /timeout|timed out|超时/i.test(message);
+    return /timeout|timed out/i.test(message);
 }
 async function buildOptionalContent(item, title, build, deadlineAt) {
     const startedAt = Date.now();
@@ -655,9 +509,7 @@ async function buildWeatherContent() {
     const payload = await fetchWeatherPayload(locationSnapshot.latitude, locationSnapshot.longitude, locale);
     const current = Array.isArray(payload?.current_condition) ? payload.current_condition[0] : null;
     const locationText = formatCoordinates(locationSnapshot.latitude, locationSnapshot.longitude);
-    const weatherDesc = normalizeLocale(locale) === "en-US"
-        ? String(current?.weatherDesc?.[0]?.value || "").trim()
-        : String(current?.lang_zh?.[0]?.value || "").trim();
+    const weatherDesc = String(current?.weatherDesc?.[0]?.value || "").trim();
     const tempC = String(current?.temp_C || "").trim();
     const feelsLikeC = String(current?.FeelsLikeC || "").trim();
     const humidity = String(current?.humidity || "").trim();
@@ -787,7 +639,7 @@ async function readScreenTextFromScreenshot(screenshotPath) {
     }
     const FileClass = Java.java.io.File;
     const UriClass = Java.android.net.Uri;
-    const OCRUtils = Java.com.ai.assistance.operit.util.OCRUtils;
+    const OCRUtils = Java.com.ai.assistance.vexia.util.OCRUtils;
     const screenshotUri = UriClass.fromFile(new FileClass(normalizedPath));
     return String(await OCRUtils.callSuspend("recognizeText", context, screenshotUri, OCRUtils.Quality.HIGH)).trim();
 }

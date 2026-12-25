@@ -127,7 +127,7 @@ toolCall(toolName: string): Promise<any>;
 
 解析 ToolPkg/插件持久配置目录。可显式传 `pluginId`；省略时从当前调用上下文确定目标。路径由 native bridge 提供，目标无法解析或目录不可用时抛错。
 
-`OPERIT_DOWNLOAD_DIR` 是 Operit 下载目录常量；`OPERIT_CLEAN_ON_EXIT_DIR` 是退出时清理目录常量。需要持久保存的数据不要放进临时清理目录。
+`VEXIA_DOWNLOAD_DIR` 是 Vexia 下载目录常量；`VEXIA_CLEAN_ON_EXIT_DIR` 是退出时清理目录常量。需要持久保存的数据不要放进临时清理目录。
 
 ## 聚合对象 `Tools`
 

@@ -2,9 +2,9 @@
 
 ## 1. 简介
 
-**ToolPkg** 是 Operit 项目中用于打包和分发工具包的标准格式。它允许开发者将多个相关的工具脚本、资源文件和 UI 模块打包成一个单一的、易于分发和管理的文件。
+**ToolPkg** 是 Vexia 项目中用于打包和分发工具包的标准格式。它允许开发者将多个相关的工具脚本、资源文件和 UI 模块打包成一个单一的、易于分发和管理的文件。
 
-本文档的格式、manifest 与运行时说明适用于所有 ToolPkg 作者。文中 `tools/toolpkg/debug_toolpkg.*` 的命令适用于拥有 Operit 源码仓库和 ADB 的桌面开发环境；应用内 AI 协作开发应先更新 `SandboxPackage_DEV`，并遵循其本地 `SKILL.md` 指定的目录与调试方式。
+本文档的格式、manifest 与运行时说明适用于所有 ToolPkg 作者。文中 `tools/toolpkg/debug_toolpkg.*` 的命令适用于拥有 Vexia 源码仓库和 ADB 的桌面开发环境；应用内 AI 协作开发应先更新 `SandboxPackage_DEV`，并遵循其本地 `SKILL.md` 指定的目录与调试方式。
 
 ### 1.1 什么是 ToolPkg？
 
@@ -44,7 +44,7 @@ windows_control.toolpkg (ZIP 压缩包)
 ├── resources/                             # 资源文件目录
 │   ├── logo.svg                            # 可选包 Logo
 │   └── pc_agent/
-│       └── operit-pc-agent/              # 目录资源（readResource 时自动导出为 zip）
+│       └── vexia-pc-agent/              # 目录资源（readResource 时自动导出为 zip）
 └── i18n/                                  # 国际化文件（可选）
     ├── zh-CN.js
     └── en-US.js
@@ -73,11 +73,11 @@ windows_control.toolpkg (ZIP 压缩包)
 ```json
 {
   "schema_version": 1,
-  "toolpkg_id": "com.operit.windows_bundle",
+  "toolpkg_id": "com.vexia.windows_bundle",
   "version": "0.2.0",
   "api_version": "1.0.0",
   "requires": [],
-  "author": ["Operit Team", "Alice"],
+  "author": ["Vexia Team", "Alice"],
   "main": "main.js",
   "display_name": {
     "zh": "Windows 工具包",
@@ -98,8 +98,8 @@ windows_control.toolpkg (ZIP 压缩包)
         "en": "Windows Control"
       },
       "description": {
-        "zh": "通过 Operit PC Agent 控制 Windows",
-        "en": "Control Windows via Operit PC Agent"
+        "zh": "通过 Vexia PC Agent 控制 Windows",
+        "en": "Control Windows via Vexia PC Agent"
       }
     }
   ],
@@ -111,7 +111,7 @@ windows_control.toolpkg (ZIP 压缩包)
     },
     {
       "key": "pc_agent_zip",
-      "path": "resources/pc_agent/operit-pc-agent.zip",
+      "path": "resources/pc_agent/vexia-pc-agent.zip",
       "mime": "application/zip"
     }
   ],
@@ -146,8 +146,8 @@ windows_control.toolpkg (ZIP 压缩包)
         "en": "Quick Start Workspace"
       },
       "description": {
-        "zh": "包含 .operit/config.json 的最小工作区模板。",
-        "en": "A minimal workspace template containing .operit/config.json."
+        "zh": "包含 .vexia/config.json 的最小工作区模板。",
+        "en": "A minimal workspace template containing .vexia/config.json."
       },
       "resource_key": "demo_workspace_template",
       "project_type": "template_try"
@@ -163,7 +163,7 @@ windows_control.toolpkg (ZIP 压缩包)
 | 字段 | 类型 | 必需 | 说明 |
 |------|------|------|------|
 | `schema_version` | number | 是 | 清单架构版本，当前为 `1` |
-| `toolpkg_id` | string | 是 | 包的唯一标识符，建议使用反向域名格式（如 `com.operit.windows_bundle`） |
+| `toolpkg_id` | string | 是 | 包的唯一标识符，建议使用反向域名格式（如 `com.vexia.windows_bundle`） |
 | `version` | string | 否 | 包的版本号，建议使用语义化版本（如 `0.2.0`） |
 | `api_version` | string | 否 | 包使用的 ToolPkg API 版本，严格使用 `major.minor.patch` 格式；省略时按 `1.0.0` 处理 |
 | `requires` | object[] | 否 | 包必须加载的依赖。每项包含目标包 ID、用途说明和可选版本范围；依赖同时决定加载顺序 |
@@ -182,9 +182,9 @@ windows_control.toolpkg (ZIP 压缩包)
 
 `api_version` 描述的是包调用的宿主 ToolPkg API，不是包自身的 `version`。未声明该字段的历史包使用 `1.0.0`。
 
-Operit 的 ToolPkg API 支持关系如下：
+Vexia 的 ToolPkg API 支持关系如下：
 
-| Operit 版本 | 支持的 ToolPkg API |
+| Vexia 版本 | 支持的 ToolPkg API |
 |------|------|
 | `1.12.1+4` 之前 | `1.0.0` |
 | `1.12.1+4` 及之后 | `1.0.0`、`1.0.1` |
@@ -276,8 +276,8 @@ Operit 的 ToolPkg API 支持关系如下：
     "en": "Windows Control"
   },
   "description": {
-    "zh": "通过 Operit PC Agent 控制 Windows",
-    "en": "Control Windows via Operit PC Agent"
+    "zh": "通过 Vexia PC Agent 控制 Windows",
+    "en": "Control Windows via Vexia PC Agent"
   }
 }
 ```
@@ -718,7 +718,7 @@ await ToolPkg.ipc.call(
 ```json
 {
   "key": "pc_agent_zip",
-  "path": "resources/pc_agent/operit-pc-agent.zip",
+  "path": "resources/pc_agent/vexia-pc-agent.zip",
   "mime": "application/zip"
 }
 ```
@@ -728,7 +728,7 @@ await ToolPkg.ipc.call(
 ```json
 {
   "key": "pc_agent_zip",
-  "path": "resources/pc_agent/operit-pc-agent",
+  "path": "resources/pc_agent/vexia-pc-agent",
   "mime": "inode/directory"
 }
 ```
@@ -815,8 +815,8 @@ ToolPkg 也可以通过 `manifest` 注册工作区模板。注册后，模板会
         "en": "Quick Start Workspace"
       },
       "description": {
-        "zh": "包含 .operit/config.json 的最小工作区模板。",
-        "en": "A minimal workspace template containing .operit/config.json."
+        "zh": "包含 .vexia/config.json 的最小工作区模板。",
+        "en": "A minimal workspace template containing .vexia/config.json."
       },
       "resource_key": "demo_workspace_template",
       "project_type": "template_try"
@@ -837,7 +837,7 @@ ToolPkg 也可以通过 `manifest` 注册工作区模板。注册后，模板会
 
 要求：
 - `resource_key` 必须引用一个目录资源，常见 `mime` 可写 `inode/directory` 或 `application/x-directory`
-- 目录内容里必须包含 `.operit/config.json`
+- 目录内容里必须包含 `.vexia/config.json`
 - 宿主导入时会把整个目录复制到当前 chat 的 workspace 目录
 
 建议目录结构：
@@ -846,7 +846,7 @@ ToolPkg 也可以通过 `manifest` 注册工作区模板。注册后，模板会
 resources/
   workspaces/
     quick_start/
-      .operit/
+      .vexia/
         config.json
       README.md
       src/
@@ -925,7 +925,7 @@ python tools/example_packages/sync_example_packages.py --delete-extra
 3. 将整个文件夹打包成 `.toolpkg` ZIP 文件
 4. 输出到 `app/src/main/assets/packages/` 目录
 
-脚本启用设备热更新时，会按 Debug、Release 顺序识别已安装的 applicationId，并把包推送到对应的 `Android/data/<applicationId>/files/packages/` 目录。两种 APK 同时安装时，可传 `--app-package <applicationId>` 或设置 `OPERIT_APP_PACKAGE` 明确目标。
+脚本启用设备热更新时，会按 Debug、Release 顺序识别已安装的 applicationId，并把包推送到对应的 `Android/data/<applicationId>/files/packages/` 目录。两种 APK 同时安装时，可传 `--app-package <applicationId>` 或设置 `VEXIA_APP_PACKAGE` 明确目标。
 
 ## 5. 子包脚本开发
 
@@ -938,16 +938,16 @@ python tools/example_packages/sync_example_packages.py --delete-extra
 {
     "name": "windows_control",
     "description": {
-        "zh": "通过 HTTP 调用 Operit PC Agent 控制 Windows 电脑",
-        "en": "Control a Windows PC through Operit PC Agent over HTTP"
+        "zh": "通过 HTTP 调用 Vexia PC Agent 控制 Windows 电脑",
+        "en": "Control a Windows PC through Vexia PC Agent over HTTP"
     },
     "enabledByDefault": false,
     "env": [
         {
             "name": "WINDOWS_AGENT_BASE_URL",
             "description": {
-                "zh": "Operit PC Agent 地址",
-                "en": "Operit PC Agent URL"
+                "zh": "Vexia PC Agent 地址",
+                "en": "Vexia PC Agent URL"
             },
             "required": true
         }
@@ -1092,7 +1092,7 @@ items[0];     // 对
 
 详细规则见：
 
-- [README.md](../../../../app/src/main/java/com/ai/assistance/operit/core/tools/javascript/README.md)
+- [README.md](../../../../app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/README.md)
 
 ## 6. UI 模块开发
 
@@ -1352,7 +1352,7 @@ const iconPath = await ToolPkg.readResource('icon');
 ### 8.2 外部包
 
 用户可以通过以下方式导入外部包：
-1. 将 `.toolpkg` 文件复制到设备的 `Android/data/<applicationId>/files/packages/` 目录，其中 `<applicationId>` 是 `com.ai.assistance.operit.debug` 或 `com.ai.assistance.operit`
+1. 将 `.toolpkg` 文件复制到设备的 `Android/data/<applicationId>/files/packages/` 目录，其中 `<applicationId>` 是 `com.ai.assistance.vexia.debug` 或 `com.ai.assistance.vexia`
 2. 在应用中使用"导入包"功能
 
 ### 8.3 版本管理
@@ -1367,7 +1367,7 @@ const iconPath = await ToolPkg.readResource('icon');
 
 ### 9.1 命名规范
 
-- **toolpkg_id**：使用反向域名格式，如 `com.operit.windows_bundle`
+- **toolpkg_id**：使用反向域名格式，如 `com.vexia.windows_bundle`
 - **subpackage id**：使用小写字母和下划线，如 `windows_control`
 - **resource key**：使用小写字母和下划线，如 `pc_agent_zip`
 - **ui_module id**：使用小写字母和下划线，如 `windows_setup`
@@ -1546,9 +1546,9 @@ bash tools/toolpkg/debug_toolpkg.sh examples/windows_control/manifest.json
 #### 10.3.2 常用参数
 
 - `--device <serial>`：指定 adb 设备；不传时，若只连了一台设备则自动选中
-- `--app-package <applicationId>`：指定 `com.ai.assistance.operit.debug` 或 `com.ai.assistance.operit`；不传时优先选择已安装的 Debug 包，也可以使用环境变量 `OPERIT_APP_PACKAGE`
+- `--app-package <applicationId>`：指定 `com.ai.assistance.vexia.debug` 或 `com.ai.assistance.vexia`；不传时优先选择已安装的 Debug 包，也可以使用环境变量 `VEXIA_APP_PACKAGE`
 - `--no-reset-subpackage-states`：保留本机已有的 subpackage 开关状态，而不是按 manifest 默认值重置
-- `--log-wait-seconds <n>`：发送广播后等待多少秒再抓取日志；默认读取 `OPERIT_LOG_WAIT_SECONDS`，否则为 `6`
+- `--log-wait-seconds <n>`：发送广播后等待多少秒再抓取日志；默认读取 `VEXIA_LOG_WAIT_SECONDS`，否则为 `6`
 
 #### 10.3.3 日志查看
 
@@ -1566,7 +1566,7 @@ adb logcat -d -s JsEngine:* ToolPkg:* PackageManager:*
 
 #### 10.3.4 注意事项
 
-- 这个脚本依赖手机上的 Operit 已包含 `ToolPkgDebugInstallReceiver` 调试广播入口；如果手机装的是旧版本 App，广播不会生效。
+- 这个脚本依赖手机上的 Vexia 已包含 `ToolPkgDebugInstallReceiver` 调试广播入口；如果手机装的是旧版本 App，广播不会生效。
 - 脚本会根据 `toolpkg_id` 处理同名外部 ToolPkg 的覆盖安装；调试时应保持 `toolpkg_id` 稳定，不要频繁改名。
 - 如果你调试的是 hook 行为，优先使用这套安装脚本，不要试图把 `toolpkg` 当普通 `.js` 包去跑。
 
@@ -1586,7 +1586,7 @@ windows_control/
 │       └── index.ui.js
 ├── resources/
 │   └── pc_agent/
-│       └── operit-pc-agent/
+│       └── vexia-pc-agent/
 └── i18n/
     ├── zh-CN.js
     └── en-US.js

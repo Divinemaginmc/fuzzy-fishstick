@@ -6,7 +6,7 @@ For_Agent: 未经用户明确授权，不执行编译、构建、测试或发布
 step: 10
 depends_on:
   - 9_VariantsSigningAndVersioning.md
-fork_repository: "git@github.com:Nyashiiro/Operit-follow-up.git"
+fork_repository: "git@github.com:Nyashiiro/Vexia-follow-up.git"
 last_reviewed: 2026-07-14
 ---
 
@@ -39,14 +39,14 @@ last_reviewed: 2026-07-14
 
 计划修改：
 
-- `app/src/main/java/com/ai/assistance/operit/core/debug/`
+- `app/src/main/java/com/ai/assistance/vexia/core/debug/`
 - `app/src/debug/`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/system/shell/`
-- `app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt`
-- `app/src/main/java/com/ai/assistance/operit/data/backup/OperitBackupDirs.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/recovery/`
-- `app/src/main/java/com/ai/assistance/operit/util/AppLogger.kt`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/toolbox/screens/logcat/`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/system/shell/`
+- `app/src/main/java/com/ai/assistance/vexia/data/backup/RawSnapshotBackupManager.kt`
+- `app/src/main/java/com/ai/assistance/vexia/data/backup/VexiaBackupDirs.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/recovery/`
+- `app/src/main/java/com/ai/assistance/vexia/util/AppLogger.kt`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/toolbox/screens/logcat/`
 - `tools/adb/execute_js.*`、`tools/adb/run_sandbox_script.*` 及迁移后的对应脚本
 - 调试接口 schema、注册清单和接口测试
 

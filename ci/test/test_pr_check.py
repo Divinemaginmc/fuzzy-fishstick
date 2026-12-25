@@ -49,7 +49,7 @@ class ScopeClassificationTest(unittest.TestCase):
         self.assertFalse(plan.android_full)
 
     def test_native_change_uses_full_lane(self) -> None:
-        plan = classify_paths(["cmake/operit_git_source.cmake"])
+        plan = classify_paths(["cmake/vexia_git_source.cmake"])
 
         self.assertFalse(plan.android_resources)
         self.assertFalse(plan.android_jvm)

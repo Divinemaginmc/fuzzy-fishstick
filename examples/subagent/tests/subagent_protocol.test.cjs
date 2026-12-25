@@ -162,7 +162,7 @@ function installRuntime(hostOutcome, options = {}) {
   global.getCallerCardId = () => "parent-card";
   global.getLang = () => "en";
   global.sendIntermediateResult = value => state.intermediate.push(value);
-  global.OPERIT_CLEAN_ON_EXIT_DIR = "/evidence";
+  global.VEXIA_CLEAN_ON_EXIT_DIR = "/evidence";
   const packagePath = path.resolve(__dirname, "../dist/packages/subagent.js");
   delete require.cache[packagePath];
   return { state, run: require(packagePath).subagent_run };
@@ -225,7 +225,7 @@ test("interleaved entries keep the identity, language and Java facade captured b
   const firstGate = new Promise(resolve => { releaseFirst = resolve; });
   const first = installRuntime(outcome(), { chatId: "first-chat", language: "en", beforeConfigReturn: () => firstGate });
   const firstResultPromise = first.run({ task: "first calculation" });
-  const second = installRuntime(outcome(), { chatId: "second-chat", language: "zh" });
+  const second = installRuntime(outcome(), { chatId: "second-chat", language: "fr" });
   const secondResult = await second.run({ task: "second calculation" });
   releaseFirst();
   const firstResult = await firstResultPromise;
@@ -235,7 +235,8 @@ test("interleaved entries keep the identity, language and Java facade captured b
   assert.equal(second.state.sendOptions.chatId, "second-chat");
   assert.equal(first.state.contextCaptures, 1);
   assert.equal(second.state.contextCaptures, 1);
-  assert.ok(first.state.intermediate.every(xml => !xml.includes("正在")));
-  assert.ok(second.state.intermediate.some(xml => xml.includes("正在")));
+  // English is the only locale now, so a non-English chat language still renders ASCII-only strings.
+  assert.ok(first.state.intermediate.every(xml => /^[\x00-\x7F]*$/.test(xml)));
+  assert.ok(second.state.intermediate.every(xml => /^[\x00-\x7F]*$/.test(xml)));
   assert.notEqual(renderer.parseSubagentProtocol(firstResult).runId, renderer.parseSubagentProtocol(secondResult).runId);
 });

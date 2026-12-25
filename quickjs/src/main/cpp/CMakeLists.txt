@@ -2,11 +2,11 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project(quickjsjni)
 
-include("${CMAKE_CURRENT_LIST_DIR}/../../../../cmake/operit_git_source.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/../../../../cmake/vexia_git_source.cmake")
 
-operit_prepare_git_source(
+vexia_prepare_git_source(
     QUICKJS_DIR
-    OPERIT_QUICKJS_BINARY_DIR
+    VEXIA_QUICKJS_BINARY_DIR
     quickjs
     "https://github.com/bellard/quickjs.git"
     "master"
@@ -15,10 +15,10 @@ operit_prepare_git_source(
 file(READ "${QUICKJS_DIR}/VERSION" QUICKJS_VERSION_RAW)
 string(STRIP "${QUICKJS_VERSION_RAW}" QUICKJS_VERSION)
 
-set(OPERIT_QUICKJS_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
-file(MAKE_DIRECTORY "${OPERIT_QUICKJS_GENERATED_DIR}")
+set(VEXIA_QUICKJS_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
+file(MAKE_DIRECTORY "${VEXIA_QUICKJS_GENERATED_DIR}")
 file(WRITE
-    "${OPERIT_QUICKJS_GENERATED_DIR}/operit_quickjs.h"
+    "${VEXIA_QUICKJS_GENERATED_DIR}/vexia_quickjs.h"
     "#pragma once\n#include \"${QUICKJS_DIR}/quickjs.h\"\n"
 )
 
@@ -60,7 +60,7 @@ target_compile_options(
 target_include_directories(
     quickjsjni
     PRIVATE
-    "${OPERIT_QUICKJS_GENERATED_DIR}"
+    "${VEXIA_QUICKJS_GENERATED_DIR}"
 )
 
 set_target_properties(

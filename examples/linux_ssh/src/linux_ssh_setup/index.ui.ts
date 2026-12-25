@@ -1,7 +1,7 @@
 import { resolveLinuxSshSetupI18n, type LinuxSshSetupI18n } from "../i18n";
 
 const LINUX_SSH_PACKAGE_NAME = "linux_ssh";
-const DEFAULT_TMUX_SESSION_NAME = "operit_ai";
+const DEFAULT_TMUX_SESSION_NAME = "vexia_ai";
 
 const ENV_KEYS = {
     host: "LINUX_SSH_HOST",
@@ -30,7 +30,7 @@ type TmuxTab = {
 function resolveText(): LinuxSshSetupI18n {
     const rawLocale = getLang();
     const locale = String(rawLocale || "").trim().toLowerCase();
-    const preferredLocale = locale.startsWith("en") ? "en-US" : "zh-CN";
+    const preferredLocale = "en-US";
     return resolveLinuxSshSetupI18n(preferredLocale);
 }
 
@@ -88,11 +88,11 @@ function getToolOutputText(result: unknown): string {
     const rawOutput = asText(record.rawOutput || "");
     const error = asText(record.error || "");
 
-    const captureFromOutput = extractMarkedBlock(output, "__OPERIT_TMUX_CAPTURE_BEGIN__", "__OPERIT_TMUX_CAPTURE_END__");
+    const captureFromOutput = extractMarkedBlock(output, "__VEXIA_TMUX_CAPTURE_BEGIN__", "__VEXIA_TMUX_CAPTURE_END__");
     if (captureFromOutput) {
         return captureFromOutput;
     }
-    const captureFromRaw = extractMarkedBlock(rawOutput, "__OPERIT_TMUX_CAPTURE_BEGIN__", "__OPERIT_TMUX_CAPTURE_END__");
+    const captureFromRaw = extractMarkedBlock(rawOutput, "__VEXIA_TMUX_CAPTURE_BEGIN__", "__VEXIA_TMUX_CAPTURE_END__");
     if (captureFromRaw) {
         return captureFromRaw;
     }
@@ -523,7 +523,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             ]),
 
             ...(() => {
-                // 配置卡片
+                // configuration card
                 const configCard = ctx.UI.Card({
                     fillMaxWidth: true,
                     shape: { cornerRadius: 12 },
@@ -532,7 +532,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                     elevation: 1
                 }, [
                     ctx.UI.Column({ padding: { horizontal: 16, vertical: 12 }, spacing: configExpandedState.value ? 12 : 0 }, [
-                        // 标题行
+                        // title row
                         ctx.UI.Row({
                             fillMaxWidth: true,
                             horizontalArrangement: "spaceBetween",
@@ -555,9 +555,9 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                             })
                         ]),
 
-                        // 可折叠内容
+                        // collapsible content
                         configExpandedState.value ? ctx.UI.Column({ spacing: 12 }, [
-                            // 信息横幅
+                            // info banner
                             ctx.UI.Surface({
                                 fillMaxWidth: true,
                                 shape: { cornerRadius: 8 },
@@ -574,7 +574,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                                 ])
                             ]),
 
-                            // 输入字段
+                            // input fields
                             ctx.UI.Surface({
                                 fillMaxWidth: true,
                                 shape: { cornerRadius: 10 },
@@ -760,7 +760,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                 const tmuxPreviewLines = tmuxPreviewLinesRaw.length > 0 ? tmuxPreviewLinesRaw : [text.tmuxPreviewTapHint];
                 const tmuxPreviewHeight = Math.min(280, Math.max(120, tmuxPreviewLines.length * 18 + 16));
 
-                // tmux 配置卡片
+                // tmux configuration card
                 const tmuxCard = ctx.UI.Card({
                     fillMaxWidth: true,
                     shape: { cornerRadius: 12 },
@@ -1004,7 +1004,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                 return [tmuxCard, configCard];
             })(),
 
-            // 状态卡片
+            // status card
             ctx.UI.Card({
                 fillMaxWidth: true,
                 shape: { cornerRadius: 12 },

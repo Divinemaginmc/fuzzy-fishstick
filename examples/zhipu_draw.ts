@@ -2,18 +2,15 @@
 {
   "name": "zhipu_draw",
   "display_name": {
-    "zh": "智谱生图",
     "en": "Zhipu Draw"
   },
   "description": {
-    "zh": "使用智谱AI图像生成API根据提示词画图（当前官方云端接口仅支持文生图，不支持传入参考图）。将图片保存到本地 /sdcard/Download/Operit/plugins/draw/zhipu_draw/draws/ 目录，并返回 Markdown 图片提示。",
-    "en": "Generate images via Zhipu AI image generation API from a prompt (the official cloud API currently supports text-to-image only, not image-to-image). Saves to /sdcard/Download/Operit/plugins/draw/zhipu_draw/draws/ and returns a Markdown image reference."
+    "en": "Generate images via Zhipu AI image generation API from a prompt (the official cloud API currently supports text-to-image only, not image-to-image). Saves to /sdcard/Download/Vexia/plugins/draw/zhipu_draw/draws/ and returns a Markdown image reference."
   },
   "env": [
     {
       "name": "ZHIPU_API_KEY",
       "description": {
-        "zh": "智谱API Key（必填）",
         "en": "Zhipu API key (required)"
       },
       "required": true
@@ -21,7 +18,6 @@
     {
       "name": "ZHIPU_IMAGE_MODEL",
       "description": {
-        "zh": "默认绘图模型（可选；当 draw_image 未传 model 时使用）",
         "en": "Default image model (optional; used when draw_image doesn't pass model)"
       },
       "required": false
@@ -32,14 +28,13 @@
     {
       "name": "draw_image",
       "description": {
-        "zh": "根据提示词调用智谱AI图像生成接口生成图片（仅文生图，官方云端接口暂不支持参考图）。保存到本地并返回 Markdown 图片提示。",
         "en": "Generate an image via Zhipu AI image generation API using a prompt (text-to-image only; the official cloud API does not currently accept reference images). Saves locally and returns a Markdown image reference."
       },
       "parameters": [
-        { "name": "prompt", "description": { "zh": "绘图提示词（中文或英文）", "en": "Prompt for image generation (Chinese or English)" }, "type": "string", "required": true },
-        { "name": "size", "description": { "zh": "图片尺寸，例如 '1024x1024' 或 '1280x1280'（可选，默认1024x1024）", "en": "Image size, e.g. '1024x1024' or '1280x1280' (optional, default 1024x1024)" }, "type": "string", "required": false },
-        { "name": "file_name", "description": { "zh": "自定义保存到本地的文件名（不含路径和扩展名）", "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
-        { "name": "model", "description": { "zh": "模型名称（可选；不传则使用环境变量 ZHIPU_IMAGE_MODEL，否则默认glm-image）", "en": "Model name (optional; falls back to env ZHIPU_IMAGE_MODEL)" }, "type": "string", "required": false }
+        { "name": "prompt", "description": { "en": "Prompt for image generation (Chinese or English)" }, "type": "string", "required": true },
+        { "name": "size", "description": { "en": "Image size, e.g. '1024x1024' or '1280x1280' (optional, default 1024x1024)" }, "type": "string", "required": false },
+        { "name": "file_name", "description": { "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
+        { "name": "model", "description": { "en": "Model name (optional; falls back to env ZHIPU_IMAGE_MODEL)" }, "type": "string", "required": false }
       ]
     }
   ]
@@ -93,7 +88,7 @@ const zhipuDraw = (function () {
     function getApiKey(): string {
         const apiKey = getEnv("ZHIPU_API_KEY");
         if (!apiKey) {
-            throw new Error("ZHIPU_API_KEY 未配置，请在环境变量中设置智谱的 API Key。");
+            throw new Error("ZHIPU_API_KEY is not set; configure the Zhipu API key in the environment.");
         }
         return apiKey;
     }
@@ -122,10 +117,10 @@ const zhipuDraw = (function () {
             try {
                 const result = await Tools.Files.mkdir(dir);
                 if (!result.successful) {
-                    console.warn(`创建目录失败(可能已存在): ${dir} -> ${result.details}`);
+                    console.warn(`Failed to create the directory (it may already exist): ${dir} -> ${result.details}`);
                 }
             } catch (e: unknown) {
-                console.warn(`创建目录异常: ${dir} -> ${getErrorMessage(e)}`);
+                console.warn(`Error while creating the directory: ${dir} -> ${getErrorMessage(e)}`);
             }
         }
     }
@@ -162,19 +157,19 @@ const zhipuDraw = (function () {
         const response = await request.build().execute();
 
         if (!response.isSuccessful()) {
-            throw new Error(`智谱图片 API 调用失败: ${response.statusCode} - ${response.content}`);
+            throw new Error(`The Zhipu image API call failed: ${response.statusCode} - ${response.content}`);
         }
 
         let parsed: unknown;
         try {
             parsed = JSON.parse(response.content) as unknown;
         } catch (e: unknown) {
-            throw new Error(`解析智谱响应失败: ${getErrorMessage(e)}`);
+            throw new Error(`Failed to parse the Zhipu response: ${getErrorMessage(e)}`);
         }
 
         const first = (parsed as any)?.data?.[0];
         if (!first || !first.url) {
-            throw new Error("智谱响应中未找到有效的图片数据，请检查API返回格式");
+            throw new Error("No usable image data in the Zhipu response; check the format the API returns");
         }
 
         const result: ZhipuImageApiResult = {
@@ -191,7 +186,7 @@ const zhipuDraw = (function () {
 
     async function draw_image(params: DrawImageParams): Promise<DrawImageResult> {
         if (!params || !params.prompt || params.prompt.trim().length === 0) {
-            throw new Error("参数 prompt 不能为空。");
+            throw new Error("prompt must not be empty.");
         }
 
         const prompt = params.prompt.trim();
@@ -203,7 +198,7 @@ const zhipuDraw = (function () {
         const apiResult = await callZhipuImageAPI({ prompt, size, model });
 
         if (!apiResult.url || !apiResult.url.trim()) {
-            throw new Error("API响应中未包含图片URL");
+            throw new Error("The API response contains no image URL");
         }
 
         const baseName = buildFileName(prompt, params.file_name);
@@ -211,19 +206,19 @@ const zhipuDraw = (function () {
 
         const downloadResult = await Tools.Files.download(apiResult.url, filePath);
         if (!downloadResult.successful) {
-            throw new Error(`下载图片失败: ${downloadResult.details}`);
+            throw new Error(`Image download failed: ${downloadResult.details}`);
         }
 
         const fileUri = `file://${filePath}`;
-        const markdown = `![AI生成的图片](${fileUri})`;
+        const markdown = `![AI generated image](${fileUri})`;
 
         const hintLines: string[] = [];
-        hintLines.push(`图片已生成并保存在本地 ${DRAWS_DIR}。`);
-        hintLines.push(`本地路径: ${filePath}`);
-        hintLines.push(`提示词: ${prompt}`);
-        hintLines.push(`模型: ${apiResult.model || "glm-image"}`);
+        hintLines.push(`The image was generated and saved locally in ${DRAWS_DIR}.`);
+        hintLines.push(`Local path: ${filePath}`);
+        hintLines.push(`Prompt: ${prompt}`);
+        hintLines.push(`Model: ${apiResult.model || "glm-image"}`);
         hintLines.push("");
-        hintLines.push("在后续回答中，请直接输出下面这一行 Markdown 来展示这张图片：");
+        hintLines.push("In your next reply, output exactly this Markdown line to display the image:");
         hintLines.push("");
         hintLines.push(markdown);
 
@@ -241,14 +236,14 @@ const zhipuDraw = (function () {
             const result = await draw_image(params);
             complete({
                 success: true,
-                message: `图片生成成功，已保存到 ${DRAWS_DIR}，并返回 Markdown 图片提示。`,
+                message: `Image generated and saved to ${DRAWS_DIR}; the Markdown image hint is returned.`,
                 data: result
             });
         } catch (error: unknown) {
-            console.error("draw_image 执行失败:", error);
+            console.error("draw_image failed:", error);
             complete({
                 success: false,
-                message: `图片生成失败: ${getErrorMessage(error)}`,
+                message: `Image generation failed: ${getErrorMessage(error)}`,
                 error_stack: getErrorStack(error)
             });
         }

@@ -1,36 +1,35 @@
 /*
 METADATA
 {
-    // Bilibili 智能助手包
+    // Bilibili assistant package
     name: Automatic_bilibili_assistant
 
     display_name: {
-      zh: "Bilibili自动化助手"
       en: "Bilibili Automation Assistant"
-    }description: { zh: "高级B站智能助手，通过UI自动化技术实现B站应用交互，支持视频搜索播放、评论互动、用户关注等功能，为AI赋予B站社交和内容消费能力。适用于自动追番、视频推荐、社交互动等场景。", en: "Advanced Bilibili assistant powered by UI automation. Supports video search/playback, commenting, and following uploaders, enabling AI-driven content consumption and social interaction on Bilibili." }
+    }description: { en: "Advanced Bilibili assistant powered by UI automation. Supports video search/playback, commenting, and following uploaders, enabling AI-driven content consumption and social interaction on Bilibili." }
 
     // Tools in this package
     category: "Automatic"
     tools: [
         {
             name: workflow_guide
-            description: { zh: "B站助手工具使用流程指南。要完成复杂任务，请按以下顺序组合使用工具：\n1. **搜索视频**: 使用 `search_video` 查找视频，这是所有操作的起点。\n2. **播放视频**: 从搜索结果中，使用 `play_video` 播放指定视频。\n3. **视频内互动**: 视频播放后，可执行 `get_video_info`, `like_video`, `collect_video`, `follow_uploader`, `send_comment`, `browse_comments` 等操作。\n4. **返回列表**: 要播放另一个视频，必须先用 `return_to_video_list` 返回搜索列表，再调用 `play_video`。\n- **随时导航**: `navigate_to_home` 等导航工具可在多数情况下使用。", en: "Workflow guide for the Bilibili assistant:\n1. **Search videos**: use `search_video` as the entry point for most tasks.\n2. **Play a video**: use `play_video` to open a specific result.\n3. **Interact**: while on the video page you can run `get_video_info`, `like_video`, `collect_video`, `follow_uploader`, `send_comment`, `browse_comments`, etc.\n4. **Back to list**: to play another video, call `return_to_video_list` first, then `play_video`.\n- **Navigation**: tools like `navigate_to_home` can often be used at any time." }
+            description: { en: "Workflow guide for the Bilibili assistant:\n1. **Search videos**: use `search_video` as the entry point for most tasks.\n2. **Play a video**: use `play_video` to open a specific result.\n3. **Interact**: while on the video page you can run `get_video_info`, `like_video`, `collect_video`, `follow_uploader`, `send_comment`, `browse_comments`, etc.\n4. **Back to list**: to play another video, call `return_to_video_list` first, then `play_video`.\n- **Navigation**: tools like `navigate_to_home` can often be used at any time." }
             parameters: []
             advice: true
         },
         {
             name: search_video
-            description: { zh: "在B站搜索视频内容", en: "Search videos on Bilibili." }
+            description: { en: "Search videos on Bilibili." }
             parameters: [
                 {
                     name: keyword
-                    description: { zh: "搜索关键词", en: "Search keyword." }
+                    description: { en: "Search keyword." }
                     type: string
                     required: true
                 },
                 {
                     name: filter_type
-                    description: { zh: "搜索结果过滤类型：comprehensive(综合)、new(最新)、hot(最多播放)、danmaku(最多弹幕)", en: "Result filter: comprehensive, new, hot (most played), danmaku (most danmaku)." }
+                    description: { en: "Result filter: comprehensive, new, hot (most played), danmaku (most danmaku)." }
                     type: string
                     required: false
                 }
@@ -38,17 +37,17 @@ METADATA
         },
         {
             name: play_video
-            description: { zh: "播放指定的视频，可以通过标题或位置选择", en: "Play a specific video by title keyword or by index." }
+            description: { en: "Play a specific video by title keyword or by index." }
             parameters: [
                 {
                     name: video_title
-                    description: { zh: "要播放的视频标题关键词", en: "Keyword to match the video title." }
+                    description: { en: "Keyword to match the video title." }
                     type: string
                     required: false
                 },
                 {
                     name: video_index
-                    description: { zh: "要播放的视频在搜索结果中的索引位置（从1开始）", en: "Index of the video in the search results (1-based)." }
+                    description: { en: "Index of the video in the search results (1-based)." }
                     type: number
                     required: false
                 }
@@ -56,16 +55,16 @@ METADATA
         },
         {
             name: return_to_video_list
-            description: { zh: "从视频播放界面返回到视频列表界面", en: "Return from the video player page back to the video list." }
+            description: { en: "Return from the video player page back to the video list." }
             parameters: []
         },
         {
             name: send_comment
-            description: { zh: "在当前视频下发送评论", en: "Post a comment under the current video." }
+            description: { en: "Post a comment under the current video." }
             parameters: [
                 {
                     name: comment_text
-                    description: { zh: "要发送的评论内容", en: "Comment text to send." }
+                    description: { en: "Comment text to send." }
                     type: string
                     required: true
                 }
@@ -73,16 +72,16 @@ METADATA
         },
         {
             name: like_video
-            description: { zh: "给当前视频点赞", en: "Like the current video." }
+            description: { en: "Like the current video." }
             parameters: []
         },
         {
             name: collect_video
-            description: { zh: "收藏当前视频", en: "Save (favorite) the current video." }
+            description: { en: "Save (favorite) the current video." }
             parameters: [
                 {
                     name: folder_name
-                    description: { zh: "收藏夹名称，留空则使用默认收藏夹", en: "Favorite folder name (leave empty to use the default folder)." }
+                    description: { en: "Favorite folder name (leave empty to use the default folder)." }
                     type: string
                     required: false
                 }
@@ -90,21 +89,21 @@ METADATA
         },
         {
             name: follow_uploader
-            description: { zh: "关注当前视频的UP主", en: "Follow the uploader (UP) of the current video." }
+            description: { en: "Follow the uploader (UP) of the current video." }
             parameters: []
         },
         {
             name: get_video_info
-            description: { zh: "获取当前视频的详细信息，包括标题、UP主、播放量、评论数等", en: "Get detailed info of the current video (title, uploader, views, comments, etc.)." }
+            description: { en: "Get detailed info of the current video (title, uploader, views, comments, etc.)." }
             parameters: []
         },
         {
             name: browse_comments
-            description: { zh: "浏览当前视频的评论，获取热门评论内容", en: "Browse comments of the current video and retrieve popular comments." }
+            description: { en: "Browse comments of the current video and retrieve popular comments." }
             parameters: [
                 {
                     name: comment_count
-                    description: { zh: "获取的评论数量，默认为5条", en: "Number of comments to fetch (default: 5)." }
+                    description: { en: "Number of comments to fetch (default: 5)." }
                     type: number
                     required: false
                 }
@@ -112,31 +111,31 @@ METADATA
         },
         {
             name: navigate_to_home
-            description: { zh: "导航到B站首页", en: "Navigate to the Bilibili home page." }
+            description: { en: "Navigate to the Bilibili home page." }
             parameters: []
         },
         {
             name: navigate_to_following
-            description: { zh: "导航到关注页面，查看关注的UP主动态", en: "Navigate to the Following page to view updates from followed uploaders." }
+            description: { en: "Navigate to the Following page to view updates from followed uploaders." }
             parameters: []
         },
         {
             name: navigate_to_history
-            description: { zh: "导航到观看历史页面", en: "Navigate to the watch history page." }
+            description: { en: "Navigate to the watch history page." }
             parameters: []
         },
         {
             name: toggle_fullscreen
-            description: { zh: "切换视频全屏/非全屏状态", en: "Toggle fullscreen / windowed mode." }
+            description: { en: "Toggle fullscreen / windowed mode." }
             parameters: []
         },
         {
             name: adjust_playback_speed
-            description: { zh: "调整视频播放速度", en: "Adjust video playback speed." }
+            description: { en: "Adjust video playback speed." }
             parameters: [
                 {
                     name: speed
-                    description: { zh: "播放速度：0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x", en: "Playback speed: 0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x." }
+                    description: { en: "Playback speed: 0.5x, 0.75x, 1.0x, 1.25x, 1.5x, 2.0x." }
                     type: string
                     required: true
                 }
@@ -144,6 +143,15 @@ METADATA
         }
     ]
 }*/
+/*
+  NOTE ON THE CHINESE LITERALS IN THIS FILE
+  Bilibili is a Chinese-language app. The remaining Chinese strings are the labels the app itself
+  renders and are matched against the live UI ("综合" = comprehensive, "最新" = newest, "最多播放" = most
+  viewed, "最多弹幕" = most danmaku, "直播" = live, "发送" = send, "评论" = comments, "关注" = following,
+  "历史"/"观看历史" = history, "全屏" = fullscreen, "倍速" = playback speed). Translating them would
+  break every tool in this package. Comments, logs and result messages are English.
+*/
+
 
 interface Array<T> {
     at(index: number): T | undefined;
@@ -151,7 +159,7 @@ interface Array<T> {
 
 const BilibiliAssistant = (function () {
 
-    // 添加 Array.prototype.at 支持
+    // Add Array.prototype.at support
     Array.prototype.at = function (index: number) {
         if (index < 0) {
             index = this.length + index;
@@ -159,7 +167,7 @@ const BilibiliAssistant = (function () {
         return this[index];
     }
 
-    // B站应用包名和主要Activity
+    // Bilibili package name and main Activity
     const BILIBILI_PACKAGE = "tv.danmaku.bili";
     const MAIN_ACTIVITY = "tv.danmaku.bili.MainActivityV2";
     const VIDEO_ACTIVITY = "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity";
@@ -239,13 +247,13 @@ const BilibiliAssistant = (function () {
     }
 
     async function navigateToSearch(): Promise<boolean> {
-        console.log("导航到搜索页面");
-        // 确保在主页面
+        console.log("Navigating to the search page");
+        // Make sure we start on the home page
         if (!await ensureMain()) {
             return false;
         }
 
-        // 点击搜索框容器（正确的搜索区域）
+        // Tap the search box container (the real search area)
         const page = await UINode.getCurrentPage();
         const searchContainer = page.findById('expand_search');
         if (searchContainer) {
@@ -272,47 +280,47 @@ const BilibiliAssistant = (function () {
     async function search_video(params: { keyword: string; filter_type?: string; count?: number }): Promise<any> {
         const { keyword, filter_type, count = 20 } = params; // Default count to 20
 
-        console.log(`搜索视频: ${keyword}, 过滤类型: ${filter_type}`);
+        console.log(`Searching videos: ${keyword}, filter: ${filter_type}`);
 
-        // 导航到搜索页面
+        // Navigate to the search page
         if (!await navigateToSearch()) {
-            return createResponse(false, "无法进入搜索页面", { keyword: keyword });
+            return createResponse(false, "Could not open the search page", { keyword: keyword });
         }
 
         await Tools.System.sleep(1000);
 
-        // 输入搜索关键词
+        // Type the search keyword
         const searchInput = (await UINode.getCurrentPage()).findById('search_plate');
         if (searchInput) {
             await Tools.UI.setText(keyword);
             await Tools.System.sleep(500);
         } else {
-            // 如果没找到输入框，直接输入文本
+            // Type the text directly when the input box is not found
             await Tools.UI.setText(keyword);
             await Tools.System.sleep(500);
         }
 
-        // 点击搜索按钮
+        // Tap the search button
         const searchButton = (await UINode.getCurrentPage()).findById('action_search');
         if (searchButton) {
             await searchButton.click();
         } else {
-            // 尝试按回车键搜索
+            // Try the enter key instead
             await Tools.UI.pressKey("KEYCODE_ENTER");
         }
 
-        await Tools.System.sleep(4000); // 等待搜索结果加载
+        await Tools.System.sleep(4000); // wait for the results to load
 
         // Apply filter if specified
         if (filter_type) {
             await applySearchFilter(filter_type);
         }
 
-        // 获取搜索结果
+        // Collect the search results
         const results = await getSearchResults(count);
         lastSearchResults = results; // Cache the results
 
-        return createResponse(true, `搜索到 ${results.length} 条有效视频结果`, {
+        return createResponse(true, `Found ${results.length} usable video results`, {
             keyword: keyword,
             filter_type: filter_type,
             results: results.map(({ element, ...rest }) => rest), // Exclude element from response
@@ -351,7 +359,7 @@ const BilibiliAssistant = (function () {
             return results;
         }
 
-        // 不再滚动到顶部，直接从当前位置开始处理，避免触发下拉刷新
+        // Do not scroll back to the top: start from here to avoid triggering pull-to-refresh
         let lastResultCount = -1;
         const maxScrolls = 10; // Safety break to prevent infinite loops
         let scrollCount = 0;
@@ -432,10 +440,10 @@ const BilibiliAssistant = (function () {
         const { video_title, video_index } = params;
 
         if (!video_title && !video_index) {
-            return createResponse(false, "请提供视频标题或索引。");
+            return createResponse(false, "Provide a video title or an index.");
         }
 
-        console.log(`尝试播放视频 - 标题: "${video_title}", 索引: ${video_index}`);
+        console.log(`Trying to play the video - title: "${video_title}", index: ${video_index}`);
 
         let page = await UINode.getCurrentPage();
         const seenTitles = new Set<string>();
@@ -447,12 +455,12 @@ const BilibiliAssistant = (function () {
         // Ensure we are on search results page by checking for the recycler view
         const initialContainer = page.findById('tv.danmaku.bili:id/recycler_view');
         if (!initialContainer) {
-            return createResponse(false, "似乎不在搜索结果页面，无法播放视频。");
+            return createResponse(false, "This does not look like the search results page, cannot play a video.");
         }
 
-        // 不再滚动到顶部，直接从当前位置开始查找，避免触发下拉刷新
+        // Do not scroll to the top: search from here to avoid triggering pull-to-refresh
         let lastSeenCount = -1;
-        let scrollCount = 0; // 记录向下滚动的次数
+        let scrollCount = 0; // how many times we scrolled down
 
         for (let i = 0; i < maxScrolls; i++) {
             page = await UINode.getCurrentPage();
@@ -533,12 +541,12 @@ const BilibiliAssistant = (function () {
             // Scroll down to load more
             await Tools.UI.swipe(540, 1500, 540, 800);
             await Tools.System.sleep(1500);
-            scrollCount++; // 记录滚动次数
+            scrollCount++; // one more scroll
         }
 
-        // 如果没找到视频，滚动回去
+        // Scroll back when the video was not found
         if (!videoFoundAndClicked && scrollCount > 0) {
-            console.log(`未找到视频，滚动回去 ${scrollCount} 次`);
+            console.log(`Video not found, scrolling back ${scrollCount} times`);
             for (let i = 0; i < scrollCount; i++) {
                 await Tools.UI.swipe(540, 800, 540, 1550);
                 await Tools.System.sleep(1000);
@@ -546,9 +554,9 @@ const BilibiliAssistant = (function () {
         }
 
         if (videoFoundAndClicked) {
-            return createResponse(true, `成功开始播放视频: "${foundVideoTitle}"`, { video_title, video_index });
+            return createResponse(true, `Started playing the video: "${foundVideoTitle}"`, { video_title, video_index });
         } else {
-            return createResponse(false, "未找到指定的视频", { video_title, video_index });
+            return createResponse(false, "The requested video was not found", { video_title, video_index });
         }
     }
 
@@ -556,32 +564,32 @@ const BilibiliAssistant = (function () {
         const commentText = params.comment_text || "";
 
         if (!await switch_to_comment_activity()) {
-            return createResponse(false, "不在视频页面");
+            return createResponse(false, "Not on a video page");
         }
 
-        console.log(`发送评论: ${commentText}`);
+        console.log(`Posting a comment: ${commentText}`);
 
         const page = await UINode.getCurrentPage();
-        // 查找评论区域
+        // Find the comment area
         let commentArea = page.findById("input");
         if (commentArea) {
             await commentArea.click();
             await Tools.System.sleep(1000);
 
-            // 输入评论内容
+            // Type the comment
             await Tools.UI.setText(commentText);
             await Tools.System.sleep(500);
 
-            // 查找发送按钮
+            // Find the send button
             const sendButton = page.findByText("发送");
             if (sendButton) {
                 await sendButton.click();
                 await Tools.System.sleep(1000);
 
-                return createResponse(true, "评论发送成功", { comment_text: commentText });
+                return createResponse(true, "Comment posted", { comment_text: commentText });
             }
         } else {
-            return createResponse(false, "未找到评论输入框", { comment_text: commentText });
+            return createResponse(false, "Comment input box not found", { comment_text: commentText });
         }
     }
     async function is_in_video_activity(): Promise<boolean> {
@@ -620,7 +628,7 @@ const BilibiliAssistant = (function () {
         if (!await is_in_video_activity()) {
             return false;
         }
-        console.log("切换到评论页面");
+        console.log("Switching to the comments");
         await findAndClickByText("评论");
         await Tools.System.sleep(1000);
         return true;
@@ -628,50 +636,50 @@ const BilibiliAssistant = (function () {
 
     async function like_video(params: {}): Promise<any> {
         if (!await is_in_video_activity()) {
-            return createResponse(false, "不在视频页面");
+            return createResponse(false, "Not on a video page");
         }
-        console.log("给视频点赞");
+        console.log("Liking the video");
 
         if (await findAndClick(async () => (await UINode.getCurrentPage()).findById("frame_like"))) {
-            return createResponse(true, "点赞成功");
+            return createResponse(true, "Video liked");
         } else {
-            return createResponse(false, "未找到点赞按钮");
+            return createResponse(false, "Like button not found");
         }
     }
 
     async function collect_video(params: { folder_name?: string }): Promise<any> {
         if (!await is_in_video_activity()) {
-            return createResponse(false, "不在视频页面");
+            return createResponse(false, "Not on a video page");
         }
         const { folder_name: folderName } = params;
-        console.log(`开始收藏视频, 文件夹: ${folderName}`);
+        console.log(`Saving the video to the folder: ${folderName}`);
 
         if (await findAndClick(async () => (await UINode.getCurrentPage()).findById("frame_fav"))) {
-            return createResponse(true, "收藏成功", { folder_name: folderName });
+            return createResponse(true, "Video saved", { folder_name: folderName });
         } else {
-            return createResponse(false, "未找到收藏按钮", { folder_name: folderName });
+            return createResponse(false, "Save button not found", { folder_name: folderName });
         }
     }
 
     async function follow_uploader(params: {}): Promise<any> {
         if (!await is_in_video_activity()) {
-            return createResponse(false, "不在视频页面");
+            return createResponse(false, "Not on a video page");
         }
-        console.log("开始关注UP主");
+        console.log("Following the uploader");
 
         if (await findAndClick(async () => (await UINode.getCurrentPage()).findAllById("follow"))) {
-            return createResponse(true, "关注成功");
+            return createResponse(true, "Uploader followed");
         } else {
-            return createResponse(false, "未找到关注按钮或已经关注");
+            return createResponse(false, "Follow button not found or already following");
         }
     }
 
     async function get_video_info(params: {}): Promise<any> {
         if (!await is_in_video_activity()) {
-            return createResponse(false, "不在视频页面");
+            return createResponse(false, "Not on a video page");
         }
 
-        console.log("获取视频信息");
+        console.log("Reading the video information");
 
         const page = await UINode.getCurrentPage();
         const videoInfo = {
@@ -685,75 +693,75 @@ const BilibiliAssistant = (function () {
             forward_count: ""
         };
 
-        // 获取视频标题
+        // Video title
         const titleElement = page.findById('title');
         if (titleElement && titleElement.text) {
             videoInfo.title = titleElement.text;
         }
-        // 获取视频点赞数量
+        // Like count
         const likeElement = page.findById('frame_like');
         if (likeElement && likeElement.contentDesc) {
             videoInfo.like_count = likeElement.contentDesc;
         }
-        // 获取视频收藏数量
+        // Save count
         const collectElement = page.findById('frame_fav');
         if (collectElement && collectElement.contentDesc) {
             videoInfo.collect_count = collectElement.contentDesc;
         }
-        // 获取视频投币数量
+        // Coin count
         const coinElement = page.findById('frame_coin');
         if (coinElement && coinElement.contentDesc) {
             videoInfo.coin_count = coinElement.contentDesc;
         }
 
-        //获取视频转发数量
+        // Share count
         const forwardElement = page.findById('frame_share');
         if (forwardElement && forwardElement.contentDesc) {
             videoInfo.forward_count = forwardElement.contentDesc;
         }
 
-        // 获取UP主名称
+        // Uploader name
         const uploaderElements = page.findAllById("author_name");
         if (uploaderElements.length > 0) {
             videoInfo.uploader = uploaderElements.map(u => u.text).join("/");
         }
 
 
-        return createResponse(true, "获取视频信息成功", { video_info: videoInfo });
+        return createResponse(true, "Video information read", { video_info: videoInfo });
     }
 
     async function browse_comments(params: { comment_count?: number }): Promise<any> {
         const commentCount = params.comment_count || 5;
         if (!await switch_to_comment_activity()) {
-            return createResponse(false, "不在视频页面");
+            return createResponse(false, "Not on a video page");
         }
 
-        console.log(`浏览评论，获取${commentCount}条`);
+        console.log(`Reading up to ${commentCount} comments`);
 
         const page = await UINode.getCurrentPage();
 
-        // 滚动到评论区域
+        // Scroll to the comment area
         await Tools.UI.swipe(540, 1500, 540, 800);
         await Tools.System.sleep(2000);
 
-        // 查找评论列表
+        // Find the comment list
         const commentList = page.allTexts();
 
-        return createResponse(true, "获取评论成功", { "all_texts": commentList });
+        return createResponse(true, "Comments read", { "all_texts": commentList });
     }
 
     async function navigate_to_home(params: {}): Promise<any> {
-        console.log("导航到首页");
+        console.log("Navigating to the home page");
 
         if (await ensureMain()) {
-            return createResponse(true, "已导航到首页");
+            return createResponse(true, "Navigated to the home page");
         } else {
-            return createResponse(false, "无法导航到首页");
+            return createResponse(false, "Could not navigate to the home page");
         }
     }
 
     async function navigate_to_following(params: {}): Promise<any> {
-        console.log("导航到关注页面");
+        console.log("Navigating to the following page");
 
         const page = await UINode.getCurrentPage();
 
@@ -762,18 +770,18 @@ const BilibiliAssistant = (function () {
             await followingTab.click();
             await Tools.System.sleep(2000);
 
-            return createResponse(true, "已导航到关注页面");
+            return createResponse(true, "Navigated to the following page");
         } else {
-            return createResponse(false, "未找到关注标签");
+            return createResponse(false, "Following tab not found");
         }
     }
 
     async function navigate_to_history(params: {}): Promise<any> {
-        console.log("导航到历史页面");
+        console.log("Navigating to the history page");
 
         const page = await UINode.getCurrentPage();
 
-        // 查找历史按钮（通常在个人中心或侧边栏）
+        // Find the history entry, usually in the profile or the side bar
         let historyButton = page.findByText("历史");
         if (!historyButton) {
             historyButton = page.findByText("观看历史");
@@ -783,22 +791,22 @@ const BilibiliAssistant = (function () {
             await historyButton.click();
             await Tools.System.sleep(2000);
 
-            return createResponse(true, "已导航到历史页面");
+            return createResponse(true, "Navigated to the history page");
         } else {
-            return createResponse(false, "未找到历史按钮");
+            return createResponse(false, "History entry not found");
         }
     }
 
     async function toggle_fullscreen(params: {}): Promise<any> {
-        console.log("切换全屏状态");
+        console.log("Toggling fullscreen");
 
-        // 点击视频中央来显示控制栏
+        // Tap the centre of the video to show the controls
         await Tools.UI.tap(540, 960);
         await Tools.System.sleep(1000);
 
         const page = await UINode.getCurrentPage();
 
-        // 查找全屏按钮
+        // Find the fullscreen button
         let fullscreenButton = page.findByContentDesc("全屏");
         if (!fullscreenButton) {
             fullscreenButton = page.findByText("全屏");
@@ -811,24 +819,24 @@ const BilibiliAssistant = (function () {
             await fullscreenButton.click();
             await Tools.System.sleep(1000);
 
-            return createResponse(true, "全屏状态切换成功");
+            return createResponse(true, "Fullscreen toggled");
         } else {
-            return createResponse(false, "未找到全屏按钮");
+            return createResponse(false, "Fullscreen button not found");
         }
     }
 
     async function adjust_playback_speed(params: { speed: string }): Promise<any> {
         const speed = params.speed || "1.0x";
 
-        console.log(`调整播放速度为: ${speed}`);
+        console.log(`Setting the playback speed to ${speed}`);
 
-        // 点击视频中央来显示控制栏
+        // Tap the centre of the video to show the controls
         await Tools.UI.tap(540, 960);
         await Tools.System.sleep(1000);
 
         const page = await UINode.getCurrentPage();
 
-        // 查找速度设置按钮
+        // Find the speed button
         let speedButton = page.findByText("倍速");
         if (!speedButton) {
             speedButton = page.findByText("1.0x");
@@ -841,24 +849,24 @@ const BilibiliAssistant = (function () {
             await speedButton.click();
             await Tools.System.sleep(1000);
 
-            // 选择目标速度
+            // Pick the target speed
             const targetSpeedButton = page.findByText(speed);
             if (targetSpeedButton) {
                 await targetSpeedButton.click();
                 await Tools.System.sleep(1000);
 
-                return createResponse(true, `播放速度已调整为 ${speed}`, { speed: speed });
+                return createResponse(true, `Playback speed set to ${speed}`, { speed: speed });
             } else {
-                return createResponse(false, `未找到 ${speed} 速度选项`, { speed: speed });
+                return createResponse(false, `The ${speed} speed option was not found`, { speed: speed });
             }
         } else {
-            return createResponse(false, "未找到速度设置按钮", { speed: speed });
+            return createResponse(false, "Speed button not found", { speed: speed });
         }
     }
 
     async function main() {
-        console.log("=== B站智能助手测试 ===");
-        console.log(await search_video({ "keyword": "原神" }));
+        console.log("=== Bilibili assistant self-test ===");
+        console.log(await search_video({ "keyword": "Genshin" }));
         await play_video({ "video_index": 4 });
         console.log(await get_video_info({}));
         console.log(await browse_comments({}));
@@ -876,7 +884,7 @@ const BilibiliAssistant = (function () {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `工具执行时发生意外错误: ${error.message}`,
+                message: `Unexpected error while running the tool: ${error.message}`,
             });
         }
     }
@@ -900,7 +908,7 @@ const BilibiliAssistant = (function () {
     };
 })();
 
-// 逐个导出
+// Exported one by one
 exports.search_video = BilibiliAssistant.search_video;
 exports.play_video = BilibiliAssistant.play_video;
 exports.return_to_video_list = BilibiliAssistant.return_to_video_list;

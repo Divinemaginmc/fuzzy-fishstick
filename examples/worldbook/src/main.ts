@@ -8,7 +8,7 @@ import {
 
 declare function getCallerCardId(): string | undefined;
 
-const WORLDBOOK_ROUTE = "toolpkg:com.operit.worldbook:ui:worldbook_manager";
+const WORLDBOOK_ROUTE = "toolpkg:com.vexia.worldbook:ui:worldbook_manager";
 
 interface WorldBookEntry {
   id: string;
@@ -405,7 +405,6 @@ export function registerToolPkg() {
     screen: worldbookManagerScreen,
     params: {},
     title: {
-      zh: "世界书管理",
       en: "World Book Manager"
     }
   });
@@ -415,7 +414,6 @@ export function registerToolPkg() {
     route: WORLDBOOK_ROUTE,
     surface: "toolbox",
     title: {
-      zh: "世界书管理",
       en: "World Book Manager"
     },
     icon: Icons.Book,

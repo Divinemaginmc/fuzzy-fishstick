@@ -1,29 +1,28 @@
 /*
 METADATA
 {
-    // 百度地图智能助手
+    // Baidu Maps assistant
     name: "Automatic_baiduMap_assistant",
     display_name: {
-      zh: "百度地图自动化助手"
       en: "Baidu Map Automation Assistant"
-    }description: { zh: "高级百度地图智能助手，通过UI自动化技术实现地图交互，支持地点搜索、路线规划、周边查询等功能，为AI提供强大的地理位置服务能力。适用于出行规划、信息查询、智能问答等场景。", en: "Advanced Baidu Maps assistant powered by UI automation. Supports place search, navigation/route planning, and nearby discovery, enabling AI-driven location services. Useful for trip planning, information lookup, and Q&A." },
+    }description: { en: "Advanced Baidu Maps assistant powered by UI automation. Supports place search, navigation/route planning, and nearby discovery, enabling AI-driven location services. Useful for trip planning, information lookup, and Q&A." },
  
     // Tools in this package
     category: "Automatic"
     tools: [
         {
             name: "workflow_guide",
-            description: { zh: "百度地图助手工具使用流程指南。要完成复杂任务，请按以下顺序组合使用工具：\n1. **搜索地点**: 使用 `search_location` 查找地点、餐馆、公司等，这是多数操作的起点。\n2. **选择地点**: 如果 `search_location` 返回多个结果，使用 `select_location_from_list` 从列表中选择一个。\n3. **开始导航**: 搜索到唯一地点或从列表中选择地点后，使用 `go_to_location` 来规划到该地的路线。\n4. **周边搜索**: 使用 `search_nearby` 查找当前位置或指定地点附近的设施。\n- **随时导航**: `navigate_to_home` 可随时返回地图主页。", en: "Workflow guide for the Baidu Maps assistant. For complex tasks, combine tools in this order:\n1. **Search**: use `search_location` to find places/restaurants/companies (starting point for most tasks).\n2. **Select**: if `search_location` returns multiple results, use `select_location_from_list` to pick one from the list.\n3. **Navigate**: after a unique result is found or selected, use `go_to_location` to plan a route.\n4. **Nearby**: use `search_nearby` to find facilities near your current location or a specified place.\n- **Go home anytime**: use `navigate_to_home` to return to the map home screen." }
+            description: { en: "Workflow guide for the Baidu Maps assistant. For complex tasks, combine tools in this order:\n1. **Search**: use `search_location` to find places/restaurants/companies (starting point for most tasks).\n2. **Select**: if `search_location` returns multiple results, use `select_location_from_list` to pick one from the list.\n3. **Navigate**: after a unique result is found or selected, use `go_to_location` to plan a route.\n4. **Nearby**: use `search_nearby` to find facilities near your current location or a specified place.\n- **Go home anytime**: use `navigate_to_home` to return to the map home screen." }
             parameters: []
             advice: true
         },
         {
             name: "search_location",
-            description: { zh: "在百度地图中搜索地点、餐馆、公司等信息。", en: "Search places, restaurants, companies, and other POIs in Baidu Maps." },
+            description: { en: "Search places, restaurants, companies, and other POIs in Baidu Maps." },
             parameters: [
                 {
                     name: "keyword",
-                    description: { zh: "要搜索的地点关键词", en: "Keyword of the place to search for." },
+                    description: { en: "Keyword of the place to search for." },
                     type: "string",
                     required: true
                 }
@@ -31,23 +30,23 @@ METADATA
         },
         {
             name: "get_directions",
-            description: { zh: "规划从起点到终点的路线。", en: "Plan a route from a start point to a destination." },
+            description: { en: "Plan a route from a start point to a destination." },
             parameters: [
                 {
                     name: "start_point",
-                    description: { zh: "路线起点，默认为'我的位置'", en: "Route start point (default: 'My location')." },
+                    description: { en: "Route start point (default: 'My location')." },
                     type: "string",
                     required: false
                 },
                 {
                     name: "end_point",
-                    description: { zh: "路线终点", en: "Route destination." },
+                    description: { en: "Route destination." },
                     type: "string",
                     required: true
                 },
                 {
                     name: "transport_mode",
-                    description: { zh: "交通方式：driving(驾车), transit(公交), walking(步行), cycling(骑行)", en: "Transport mode: driving, transit, walking, cycling." },
+                    description: { en: "Transport mode: driving, transit, walking, cycling." },
                     type: "string",
                     required: false
                 }
@@ -55,17 +54,17 @@ METADATA
         },
         {
             name: "select_location_from_list",
-            description: { zh: "从 'search_location' 返回的搜索结果列表中选择一个地点。", en: "Select a place from the result list returned by `search_location`." },
+            description: { en: "Select a place from the result list returned by `search_location`." },
             parameters: [
                 {
                     name: "keyword",
-                    description: { zh: "要选择的地点名称关键词", en: "Keyword to match the place name to select." },
+                    description: { en: "Keyword to match the place name to select." },
                     type: "string",
                     required: false
                 },
                 {
                     name: "index",
-                    description: { zh: "要选择的地点在列表中的索引位置（从1开始）", en: "Index of the item in the list (1-based)." },
+                    description: { en: "Index of the item in the list (1-based)." },
                     type: "number",
                     required: false
                 }
@@ -73,11 +72,11 @@ METADATA
         },
         {
             name: "go_to_location",
-            description: { zh: "在地点详情页点击“到这去”，以开启导航或路线规划。可以选择交通方式。", en: "On the place detail page, tap \"Go\" (到这去) to start navigation/route planning. You can optionally select a transport mode." },
+            description: { en: "On the place detail page, tap \"Go\" (到这去) to start navigation/route planning. You can optionally select a transport mode." },
             parameters: [
                 {
                     name: "transport_mode",
-                    description: { zh: "交通方式：新能源, 驾车, 打车, 公共交通, 代驾, 骑行, 步行, 拼车, 飞机, 火车, 客车, 摩托车", en: "Transport mode tab label in the app (e.g., 新能源, 驾车, 打车, 公共交通, 代驾, 骑行, 步行, 拼车, 飞机, 火车, 客车, 摩托车)." },
+                    description: { en: "Transport mode tab label in the app (e.g., 新能源, 驾车, 打车, 公共交通, 代驾, 骑行, 步行, 拼车, 飞机, 火车, 客车, 摩托车)." },
                     type: "string",
                     required: false
                 }
@@ -85,17 +84,17 @@ METADATA
         },
         {
             name: "search_nearby",
-            description: { zh: "搜索中心点附近的地点信息。", en: "Search places around a center point." },
+            description: { en: "Search places around a center point." },
             parameters: [
                 {
                     name: "keyword",
-                    description: { zh: "要搜索的周边设施关键词（如：银行, 加油站）", en: "Nearby keyword (e.g., bank, gas station)." },
+                    description: { en: "Nearby keyword (e.g., bank, gas station)." },
                     type: "string",
                     required: true
                 },
                 {
                     name: "center_point",
-                    description: { zh: "搜索的中心点，默认为'我的位置'", en: "Center point for the search (default: 'My location')." },
+                    description: { en: "Center point for the search (default: 'My location')." },
                     type: "string",
                     required: false
                 }
@@ -103,16 +102,25 @@ METADATA
         },
         {
             name: "navigate_to_home",
-            description: { zh: "返回百度地图的主界面。", en: "Return to the Baidu Maps home screen." },
+            description: { en: "Return to the Baidu Maps home screen." },
             parameters: []
         },
         {
             name: "activate_voice_assistant",
-            description: { zh: "在主界面点击语音搜索按钮，启动“小度”语音助手。", en: "Tap the voice search button on the home screen to launch the Xiaodu voice assistant." },
+            description: { en: "Tap the voice search button on the home screen to launch the Xiaodu voice assistant." },
             parameters: []
         }
     ]
 }*/
+/*
+  NOTE ON THE CHINESE LITERALS IN THIS FILE
+  Baidu Maps is a Chinese-language app. The remaining Chinese strings are the exact labels the app
+  renders and are matched against the live UI ("到这去" = Go, "驾车" = driving, "公共交通" = public
+  transport, "打车" = taxi, "订酒店" = book a hotel, "搜索" = search) or are transport-mode values
+  passed straight into that lookup. Translating them would break every tool in this package.
+  Comments, logs and result messages are English.
+*/
+
 
 interface Array<T> {
     at(index: number): T | undefined;
@@ -120,7 +128,7 @@ interface Array<T> {
 
 const BaiduMapAssistant = (function () {
 
-    // 添加 Array.prototype.at 支持
+    // Add Array.prototype.at support
     if (!Array.prototype.at) {
         Object.defineProperty(Array.prototype, 'at', {
             value: function (index: number) {
@@ -135,7 +143,7 @@ const BaiduMapAssistant = (function () {
         });
     }
 
-    // 百度地图应用包名
+    // Baidu Maps package name
     const BAIDU_MAP_PACKAGE = "com.baidu.BaiduMap";
     const MAIN_ACTIVITY = "com.baidu.baidumaps.MapsActivity";
 
@@ -245,18 +253,18 @@ const BaiduMapAssistant = (function () {
         const { keyword } = params;
         console.log(`Searching for location: ${keyword}`);
 
-        // 确保百度地图已在前台运行
+        // Make sure Baidu Maps is in the foreground
         if (!await ensureMain()) {
-            return createResponse(false, "无法启动或切换到百度地图");
+            return createResponse(false, "Could not launch or switch to Baidu Maps");
         }
 
-        await Tools.System.sleep(2000); // 等待首页完全加载
+        await Tools.System.sleep(2000); // wait for the home page to finish loading
 
-        // 查找并点击搜索框
+        // Find and tap the search box
         const page = await UINode.getCurrentPage();
         const searchBox = page.findById('serachbox_container');
         if (!searchBox) {
-            return createResponse(false, "在地图主页未找到搜索框 (ID: serachbox_container)");
+            return createResponse(false, "Could not find the search box on the map home page (ID: serachbox_container)");
         }
         await searchBox.click();
         await Tools.System.sleep(300);
@@ -264,41 +272,41 @@ const BaiduMapAssistant = (function () {
         await Tools.System.sleep(300);
 
 
-        // 点击搜索按钮
+        // Tap the search button
         const searchButton = (await UINode.getCurrentPage()).findByText("搜索");
         if (searchButton) {
             await searchButton.click();
         }
 
-        await Tools.System.sleep(5000); // 等待搜索结果加载
+        await Tools.System.sleep(5000); // wait for the results to load
 
-        // 上拉以显示完整的结果列表，这在某些情况下是必要的
-        console.log("执行上拉手势以确保结果列表完全可见...");
-        await Tools.UI.swipe(540, 1800, 540, 900); // 从屏幕底部向上滑动
-        await Tools.System.sleep(1500); // 等待动画完成
+        // Swipe up so the full result list is visible; this is needed in some cases
+        console.log("Swiping up so the result list is fully visible...");
+        await Tools.UI.swipe(540, 1800, 540, 900); // swipe up from the bottom of the screen
+        await Tools.System.sleep(1500); // wait for the animation to finish
 
-        // 检查页面是唯一结果还是列表
+        // Check whether the page shows a single result or a list
         const pageAfterSearch = await UINode.getCurrentPage();
         const listContainer = pageAfterSearch.findById("com.baidu.BaiduMap:id/talosListContainer");
 
         if (listContainer) {
-            // 情况2: 结果列表
-            console.log("检测到列表容器，开始解析结果列表...");
+            // Case 2: result list
+            console.log("List container detected, parsing the result list...");
             const results = await get_map_search_results();
 
-            return createResponse(true, `搜索到 ${results.length} 个相关地点。请使用 'select_location_from_list' 选择一个。`, {
+            return createResponse(true, `Found ${results.length} matching places. Use 'select_location_from_list' to pick one.`, {
                 keyword: keyword,
-                results: results.map(({ element, ...rest }) => rest), // 移除 element 属性
+                results: results.map(({ element, ...rest }) => rest), // drop the element property
                 result_count: results.length
             });
         }
 
         const goToButton = pageAfterSearch.findByText("到这去");
         if (goToButton) {
-            // 情况1: 唯一结果
-            return createResponse(true, `已找到唯一结果 "${keyword}"。您现在可以使用 'go_to_location' 进行导航。`, { keyword });
+            // Case 1: single result
+            return createResponse(true, `Found a single result "${keyword}". You can now navigate with 'go_to_location'.`, { keyword });
         } else {
-            return createResponse(false, `搜索 "${keyword}" 后既未找到结果列表，也未找到唯一结果。`);
+            return createResponse(false, `Searching for "${keyword}" produced neither a result list nor a single result.`);
         }
     }
 
@@ -312,21 +320,21 @@ const BaiduMapAssistant = (function () {
             let page = await UINode.getCurrentPage();
             const resultsContainer = page.findById('com.baidu.BaiduMap:id/talosListContainer');
             if (!resultsContainer) {
-                console.log("未找到搜索结果容器 (ID: com.baidu.BaiduMap:id/talosListContainer)");
+                console.log("Search result container not found (ID: com.baidu.BaiduMap:id/talosListContainer)");
                 break;
             }
 
             const recyclerView = resultsContainer.findByClass("RecyclerView");
             if (!recyclerView) {
-                console.log("未在结果容器中找到 RecyclerView。");
+                console.log("No RecyclerView inside the result container.");
                 break;
             }
 
-            // 通过查找所有“到这去”按钮来定位每个列表项
+            // Locate each list item by its "Go" button
             const goToButtons = recyclerView.findAllByText("到这去");
 
             for (const button of goToButtons) {
-                // 找到按钮所属的、作为RecyclerView直接子节点的那个父节点
+                // Walk up to the parent that is a direct child of the RecyclerView
                 const item = button.closest((node) =>
                     node.parent !== undefined && node.parent.equals(recyclerView)
                 );
@@ -337,7 +345,7 @@ const BaiduMapAssistant = (function () {
 
                 if (relevantTextViews.length === 0) continue;
 
-                // 按纵坐标排序，最上面的通常是标题
+                // Sort by vertical position; the topmost text is usually the title
                 relevantTextViews.sort((a, b) => {
                     try {
                         const [, y1a] = a.bounds!.match(/\[\d+,(\d+)\]/)!;
@@ -354,39 +362,39 @@ const BaiduMapAssistant = (function () {
                 }
                 seenTitles.add(title);
 
-                // 查找包含地址特征的文本作为地址
+                // Use the text that looks like an address as the address
                 const addressNode = relevantTextViews.find(tv =>
                     tv.text && (tv.text.includes('省') || tv.text.includes('市') || tv.text.includes('区') || tv.text.includes('路') || tv.text.includes('号'))
                 );
                 const address = addressNode ? addressNode.text : "N/A";
 
                 results.push({
-                    index: results.length + 1, // 临时索引
+                    index: results.length + 1, // provisional index
                     title: title,
                     address: address,
                     element: item
                 });
             }
 
-            // 滚动前去重并检查是否需要停止
+            // De-duplicate before scrolling and check whether to stop
             const uniqueResults = Array.from(new Map(results.map(r => [r.title, r])).values());
 
             if (uniqueResults.length >= desiredCount) {
-                console.log(`已找到 ${uniqueResults.length} 条不重复结果，满足要求。`);
+                console.log(`Found ${uniqueResults.length} unique results, enough to stop.`);
                 break;
             }
             if (uniqueResults.length === lastResultCount) {
-                console.log("滚动未产生新结果，停止滚动。");
+                console.log("Scrolling produced no new results, stopping.");
                 break;
             }
             lastResultCount = uniqueResults.length;
 
-            // 向下滚动加载更多
+            // Scroll down to load more
             await Tools.UI.swipe(540, 1800, 540, 600);
-            await Tools.System.sleep(2000); // 增加等待时间以确保加载
+            await Tools.System.sleep(2000); // wait a little longer for the results to load
         }
 
-        // 最终去重并重新编号索引
+        // De-duplicate one last time and renumber the indexes
         const finalResults = Array.from(new Map(results.map(item => [item.title, item])).values())
             .map((item, index) => ({ ...item, index: index + 1 }));
 
@@ -398,9 +406,9 @@ const BaiduMapAssistant = (function () {
         const { keyword, index } = params;
 
         if (!keyword && !index) {
-            return createResponse(false, "请提供地点关键词或索引。");
+            return createResponse(false, "Provide a place keyword or an index.");
         }
-        console.log(`尝试从列表中选择 - 关键词: "${keyword}", 索引: ${index}`);
+        console.log(`Trying to select from the list - keyword: "${keyword}", index: ${index}`);
 
         const seenTitles = new Set<string>();
         let currentItemCount = 0;
@@ -412,8 +420,8 @@ const BaiduMapAssistant = (function () {
             // In Baidu Maps, the results are often inside a RecyclerView
             const recyclerView = page.findByClass("RecyclerView");
             if (!recyclerView) {
-                console.log("未找到 RecyclerView, 无法选择项目。");
-                return createResponse(false, "未找到结果列表容器 (RecyclerView)。");
+                console.log("RecyclerView not found, cannot select an item.");
+                return createResponse(false, "Result list container (RecyclerView) not found.");
             }
 
             const goToButtons = recyclerView.findAllByText("到这去");
@@ -458,12 +466,12 @@ const BaiduMapAssistant = (function () {
                 if (shouldClick) {
                     await item.click();
                     await Tools.System.sleep(2000);
-                    return createResponse(true, `已成功选择地点: "${title}"`);
+                    return createResponse(true, `Selected the place: "${title}"`);
                 }
             }
 
             if (seenTitles.size === lastSeenCount) {
-                console.log("滚动未产生新结果，停止。");
+                console.log("Scrolling produced no new results, stopping.");
                 break;
             }
             lastSeenCount = seenTitles.size;
@@ -477,96 +485,96 @@ const BaiduMapAssistant = (function () {
             await Tools.System.sleep(2000);
         }
 
-        return createResponse(false, "在列表中未找到或无法选择指定的地点。", { keyword, index });
+        return createResponse(false, "The requested place was not found in the list or could not be selected.", { keyword, index });
     }
 
     async function go_to_location(params: { transport_mode?: string }): Promise<any> {
-        const transportMode = params.transport_mode || "驾车"; // 默认为驾车
-        console.log("尝试点击 '到这去' 按钮...");
+        const transportMode = params.transport_mode || "驾车"; // driving by default
+        console.log("Tapping the 'Go' button...");
         const page = await UINode.getCurrentPage();
         const goToButton = page.findByText("到这去");
         if (goToButton) {
             await goToButton.click();
-            await Tools.System.sleep(3000); // 等待路线规划页面加载
+            await Tools.System.sleep(3000); // wait for the route page to load
 
             if (transportMode) {
-                console.log(`尝试选择交通方式: ${transportMode}`);
+                console.log(`Trying to select the transport mode: ${transportMode}`);
                 let pageAfterClick = await UINode.getCurrentPage();
 
-                // 尝试直接点击可见的交通方式按钮
+                // Try tapping a visible transport mode button first
                 try {
                     let modeButton = pageAfterClick.findByText(transportMode);
                     if (modeButton) {
                         await modeButton.click();
                         await Tools.System.sleep(1000);
-                        return createResponse(true, `已点击“到这去”，并成功切换到“${transportMode}”模式。`);
+                        return createResponse(true, `Tapped "Go" and switched to the "${transportMode}" mode.`);
                     }
                 } catch (e) {
-                    console.log(`直接点击失败，按钮可能在屏幕外。尝试滚动查找。`);
+                    console.log(`The direct tap failed, the button may be off screen. Looking for it by scrolling.`);
                 }
 
-                // 如果未直接找到，尝试展开更多选项
-                console.log(`未直接找到 "${transportMode}"，尝试展开更多选项...`);
+                // If it was not found, expand the extra options
+                console.log(`Did not find "${transportMode}" directly, expanding the extra options...`);
                 const moreModesButton = pageAfterClick.findById('route_tab_group');
                 if (moreModesButton) {
                     await moreModesButton.click();
-                    await Tools.System.sleep(1500); // 等待展开动画
-                    pageAfterClick = await UINode.getCurrentPage(); // 刷新页面节点
+                    await Tools.System.sleep(1500); // wait for the expand animation
+                    pageAfterClick = await UINode.getCurrentPage(); // refresh the page nodes
                     let modeButton = pageAfterClick.findByText(transportMode);
                     if (modeButton) {
                         await modeButton.click();
                         await Tools.System.sleep(1500);
-                        return createResponse(true, `已点击“到这去”，并成功切换到“${transportMode}”模式。`);
+                        return createResponse(true, `Tapped "Go" and switched to the "${transportMode}" mode.`);
                     }
                 }
 
-                return createResponse(false, `已点击“到这去”，但无法找到交通方式“${transportMode}”。`);
+                return createResponse(false, `Tapped "Go" but could not find the transport mode "${transportMode}".`);
             }
 
-            return createResponse(true, "已点击“到这去”，进入路线规划页面。");
+            return createResponse(true, "Tapped 'Go', the route planning page is open.");
         } else {
-            return createResponse(false, "在当前页面未找到“到这去”按钮。");
+            return createResponse(false, "The 'Go' button was not found on this page.");
         }
     }
 
     async function get_directions(params: { start_point?: string, end_point: string, transport_mode?: string }): Promise<any> {
-        return createResponse(false, "功能 'get_directions' 尚未实现。");
+        return createResponse(false, "The 'get_directions' tool is not implemented yet.");
     }
 
     async function search_nearby(params: { keyword: string, center_point?: string }): Promise<any> {
-        return createResponse(false, "功能 'search_nearby' 尚未实现。");
+        return createResponse(false, "The 'search_nearby' tool is not implemented yet.");
     }
 
     async function navigate_to_home(params: {}): Promise<any> {
         console.log("Navigating to home screen.");
         if (await ensureMain()) {
-            // 在地图应用中，通常按返回键可以回到主图区
-            // 这里可以根据实际情况增加返回逻辑
+            // In a map app the back key usually returns to the main map
+            // Extra back-press logic can be added here if the app needs it
             await Tools.UI.pressKey("KEYCODE_BACK");
             await Tools.System.sleep(500);
             await Tools.UI.pressKey("KEYCODE_BACK");
-            return createResponse(true, "已尝试返回主界面。");
+            return createResponse(true, "Tried to return to the main screen.");
         } else {
-            return createResponse(false, "无法导航到主界面，因为无法启动百度地图。");
+            return createResponse(false, "Cannot return to the main screen because Baidu Maps could not be started.");
         }
     }
 
     async function activate_voice_assistant(params: {}): Promise<any> {
-        console.log("正在激活语音助手“小度”...");
+        console.log("Activating the 'Xiaodu' voice assistant...");
         if (!await ensureMain()) {
-            return createResponse(false, "无法启动或切换到百度地图主页，因此无法激活语音助手。");
+            return createResponse(false, "Baidu Maps could not be started or brought to the front, so the voice assistant cannot be activated.");
         }
-        await Tools.System.sleep(1000); // 等待UI稳定
+        await Tools.System.sleep(1000); // wait for the UI to settle
 
         const page = await UINode.getCurrentPage();
         const voiceButton = page.findById('voice_search');
 
         if (voiceButton) {
             await voiceButton.click();
-            await Tools.System.sleep(2000); // 等待语音助手界面弹出
-            return createResponse(true, "已成功激活“小度”语音助手。");
+            await Tools.System.sleep(2000); // wait for the voice assistant to appear
+            return createResponse(true, "The 'Xiaodu' voice assistant is active.");
         } else {
-            return createResponse(false, "在主界面上未找到语音搜索按钮 (ID: voice_search)。");
+            return createResponse(false, "Voice search button not found on the main screen (ID: voice_search).");
         }
     }
 
@@ -580,16 +588,16 @@ const BaiduMapAssistant = (function () {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `工具执行时发生意外错误: ${error.message}`,
+                message: `Unexpected error while running the tool: ${error.message}`,
             });
         }
     }
 
     async function main(params: {}) {
         console.log("Running main for testing...");
-        // 这是一个用于测试的函数，它会搜索一个默认位置
-        // console.log("--- Test Case 1: Searching for '上海' ---");
-        // await search_location({ keyword: "上海" });
+        // Test helper that searches for a default place
+        // console.log("--- Test Case 1: Searching for 'Shanghai' ---");
+        // await search_location({ keyword: "Shanghai" });
         // await Tools.System.sleep(2000); // Wait for page to load
 
         // // console.log("--- Test Case 1: Clicking 'go_to_location' ---");
@@ -600,8 +608,8 @@ const BaiduMapAssistant = (function () {
         await navigate_to_home({});
         await Tools.System.sleep(3000);
 
-        console.log("--- Test Case 2: Searching for '长安大学' to test multiple results ---");
-        await search_location({ keyword: "长安大学" });
+        console.log("--- Test Case 2: Searching for 'Chang'an University' to test multiple results ---");
+        await search_location({ keyword: "Chang'an University" });
         await Tools.System.sleep(2000);
         await select_location_from_list({ index: 1 });
         await Tools.System.sleep(2000);
@@ -609,7 +617,7 @@ const BaiduMapAssistant = (function () {
         await Tools.System.sleep(2000);
     }
 
-    // 导出所有工具
+    // Export every tool
     return {
         search_location: async (params) => await wrapToolExecution(search_location, params),
         select_location_from_list: async (params) => await wrapToolExecution(select_location_from_list, params),
@@ -622,7 +630,7 @@ const BaiduMapAssistant = (function () {
     };
 })();
 
-// 逐个导出，以便在外部调用
+// Exported one by one so they can be called from outside
 exports.search_location = BaiduMapAssistant.search_location;
 exports.select_location_from_list = BaiduMapAssistant.select_location_from_list;
 exports.go_to_location = BaiduMapAssistant.go_to_location;

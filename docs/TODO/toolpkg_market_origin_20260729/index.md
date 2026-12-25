@@ -6,20 +6,20 @@ For_Agent: Kotlin ToolPkg market-origin propagation
 
 ## Context
 
-Kotlin ToolPkg publishing applies JavaScript minification but does not embed marketplace origin metadata. Imports therefore cannot identify an Operit marketplace package or show its original author.
+Kotlin ToolPkg publishing applies JavaScript minification but does not embed marketplace origin metadata. Imports therefore cannot identify an Vexia marketplace package or show its original author.
 
 ## Intended Result
 
-The primary ToolPkg entry receives an encoded Operit marketplace origin marker during publishing. Import registration validates and retains the marker, then reports the marketplace source after a successful external import. Packages without the marker remain importable without a source notice.
+The primary ToolPkg entry receives an encoded Vexia marketplace origin marker during publishing. Import registration validates and retains the marker, then reports the marketplace source after a successful external import. Packages without the marker remain importable without a source notice.
 
 ## Scope
 
-- `app/src/main/java/com/ai/assistance/operit/util/ToolPkgArtifactMinifier.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsToolPkgRegistration.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEngine.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgParser.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/packTool/ToolPkgMainRegistrationScriptParser.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/packTool/PackageManager.kt`
+- `app/src/main/java/com/ai/assistance/vexia/util/ToolPkgArtifactMinifier.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsToolPkgRegistration.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEngine.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgParser.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/ToolPkgMainRegistrationScriptParser.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/packTool/PackageManager.kt`
 - Focused Kotlin unit tests
 
 ## Steps

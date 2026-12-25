@@ -1,0 +1,3216 @@
+package com.ai.assistance.vexia.ui.features.chat.viewmodel
+
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.provider.Settings
+import com.ai.assistance.vexia.util.AppLogger
+import androidx.activity.result.ActivityResultLauncher
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.Typography
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.TextFieldValue.Companion
+import androidx.core.content.FileProvider
+import com.ai.assistance.vexia.ui.features.chat.components.ChatStyle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ai.assistance.vexia.api.chat.ChatRuntimeHolder
+import com.ai.assistance.vexia.api.chat.ChatRuntimeSlot
+import com.ai.assistance.vexia.api.chat.EnhancedAIService
+import com.ai.assistance.vexia.core.chat.AIMessageManager
+import com.ai.assistance.vexia.core.tools.AIToolHandler
+import com.ai.assistance.vexia.core.tools.FileOperationData
+import com.ai.assistance.vexia.data.collects.ApiProviderConfigs
+import com.ai.assistance.vexia.data.model.ApiKeyFormatValidator
+import com.ai.assistance.vexia.data.model.ApiProviderType
+import com.ai.assistance.vexia.data.model.AttachmentInfo
+import com.ai.assistance.vexia.data.model.AITool
+import com.ai.assistance.vexia.data.model.ChatHistory
+import com.ai.assistance.vexia.data.model.ChatMessage
+import com.ai.assistance.vexia.data.model.ChatMessageLocatorPreview
+import com.ai.assistance.vexia.data.model.FunctionType
+import com.ai.assistance.vexia.data.model.PromptFunctionType
+import com.ai.assistance.vexia.data.model.ToolParameter
+import com.ai.assistance.vexia.R
+import com.ai.assistance.vexia.ui.features.chat.webview.LocalWebServer
+import com.ai.assistance.vexia.ui.floating.FloatingMode
+import com.ai.assistance.vexia.ui.permissions.PermissionLevel
+import com.ai.assistance.vexia.ui.permissions.ToolPermissionSystem
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import com.ai.assistance.vexia.ui.floating.ui.pet.AvatarEmotionManager
+import com.ai.assistance.vexia.api.voice.VoiceService
+import com.ai.assistance.vexia.api.voice.VoiceServiceFactory
+import com.ai.assistance.vexia.data.preferences.SpeechServiceProfilesPreferences
+import com.ai.assistance.vexia.data.preferences.ActivePromptManager
+import com.ai.assistance.vexia.data.preferences.CharacterCardManager
+import com.ai.assistance.vexia.data.model.ActivePrompt
+import com.ai.assistance.vexia.util.WaifuMessageProcessor
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.WorkspaceBackupManager
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.CommandConfig
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.WorkspaceCommandExecutionState
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.WorkspaceConfigReader
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.WorkspacePreviewRefreshBus
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.WorkspacePreviewRefreshEvent
+import com.ai.assistance.vexia.ui.features.chat.webview.workspace.toWorkspaceCommandOutputEntries
+import com.ai.assistance.vexia.core.tools.system.Terminal
+import com.ai.assistance.vexia.terminal.SessionInputResult
+import com.ai.assistance.vexia.util.TtsCleaner
+import com.ai.assistance.vexia.util.TtsSegmenter
+import com.ai.assistance.vexia.ui.features.chat.util.findMentionTokens
+import com.ai.assistance.vexia.ui.features.chat.util.findMentionTokenEndingAtCursor
+import com.ai.assistance.vexia.ui.features.chat.util.isMentionContinuation
+import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
+import java.io.File
+// the delegate classes live in services/core
+import com.ai.assistance.vexia.services.core.MessageProcessingDelegate
+import com.ai.assistance.vexia.services.core.ChatHistoryDelegate
+import com.ai.assistance.vexia.services.core.ApiConfigDelegate
+import com.ai.assistance.vexia.services.core.TokenStatisticsDelegate
+import com.ai.assistance.vexia.services.core.AttachmentDelegate
+import com.ai.assistance.vexia.services.core.MessageCoordinationDelegate
+import com.ai.assistance.vexia.data.model.InputProcessingState
+import com.ai.assistance.vexia.data.model.WorkspaceRenameResult
+import com.ai.assistance.vexia.services.ChatServiceCore
+import com.ai.assistance.vexia.services.ChatServiceUiBridge
+import com.ai.assistance.vexia.services.EmptyChatServiceUiBridge
+import com.ai.assistance.vexia.ui.features.chat.util.MessageImageGenerator
+import com.ai.assistance.vexia.ui.features.chat.components.CharacterSelectorTarget
+import com.ai.assistance.vexia.ui.features.chat.components.style.input.common.PendingQueueMessageItem
+enum class ChatHistoryDisplayMode {
+    BY_CHARACTER_CARD,
+    BY_FOLDER,
+    CURRENT_CHARACTER_ONLY
+}
+
+class ChatViewModel(private val context: Context) : ViewModel() {
+
+    companion object {
+        private const val TAG = "ChatViewModel"
+        private const val SPEECH_PREVIEW_MAX = 48
+    }
+
+    private data class ActiveMentionTrigger(
+        val triggerChar: Char,
+        val triggerIndex: Int,
+        val query: String,
+    )
+
+    private data class MentionDeletionNormalization(
+        val value: TextFieldValue,
+        val removedMentionToken: String? = null,
+    )
+
+    private fun speechPreview(text: String): String {
+        return text.replace("\n", "\\n").take(SPEECH_PREVIEW_MAX)
+    }
+
+    private fun logSpeechState(event: String, extra: String = "") {
+        val suffix = if (extra.isNotBlank()) " $extra" else ""
+        AppLogger.d(
+            TAG,
+            "speech[$event] session=${_isSpeechSessionActive.value} paused=${_isSpeechPaused.value} playing=${_isPlaying.value} autoRead=${isAutoReadEnabled.value}$suffix"
+        )
+    }
+
+    // speech service
+    private var voiceService: VoiceService? = null
+    private var voiceStateCollectionJob: Job? = null
+    private var speechPlaybackJob: Job? = null
+    private var speechControlsHideJob: Job? = null
+    private val speechServiceProfiles = SpeechServiceProfilesPreferences(context)
+    private val activePromptManager = ActivePromptManager.getInstance(context)
+    private val characterCardManager = CharacterCardManager.getInstance(context)
+
+    // speech playback state
+    private val _isPlaying = MutableStateFlow(false)
+    val isPlaying: StateFlow<Boolean> = _isPlaying.asStateFlow()
+    private val _isSpeechSessionActive = MutableStateFlow(false)
+    val isSpeechSessionActive: StateFlow<Boolean> = _isSpeechSessionActive.asStateFlow()
+    private val _isSpeechPaused = MutableStateFlow(false)
+    val isSpeechPaused: StateFlow<Boolean> = _isSpeechPaused.asStateFlow()
+
+    private val pendingMessageQueueStore = PendingMessageQueueStore()
+    internal val pendingMessageQueueStates: StateFlow<Map<String, PendingMessageQueueState>> =
+        pendingMessageQueueStore.states
+
+    // auto read-aloud state - now managed by ApiConfigDelegate
+    val isAutoReadEnabled: StateFlow<Boolean> by lazy { apiConfigDelegate.enableAutoRead }
+
+    // reply state
+    private val _replyToMessage = MutableStateFlow<ChatMessage?>(null)
+    val replyToMessage: StateFlow<ChatMessage?> = _replyToMessage.asStateFlow()
+
+    // API service
+    private var enhancedAiService: EnhancedAIService? = null
+
+    // tool handler
+    private val toolHandler = AIToolHandler.getInstance(context)
+    private val chatRuntimeHolder = ChatRuntimeHolder.getInstance(context)
+
+    // tool permission system
+    private val toolPermissionSystem = ToolPermissionSystem.getInstance(context)
+    
+    // terminal manager, used to run workspace commands
+    private val terminal: Terminal? by lazy {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Terminal.getInstance(context)
+        } else {
+            null
+        }
+    }
+    
+    // workspace terminal sessions: workspacePath -> sessionId
+    private val workspaceTerminalSessions = mutableMapOf<String, String>()
+    private var workspaceCommandExecutionJob: Job? = null
+    private var workspaceOpenJob: Job? = null
+    private var inputProcessingStateListenerJob: Job? = null
+
+    private lateinit var mainChatCore: ChatServiceCore
+    private lateinit var attachmentDelegate: AttachmentDelegate
+    lateinit var uiStateDelegate: UiStateDelegate
+        private set
+    private lateinit var tokenStatsDelegate: TokenStatisticsDelegate
+    private lateinit var apiConfigDelegate: ApiConfigDelegate
+    private lateinit var chatHistoryDelegate: ChatHistoryDelegate
+    private lateinit var messageProcessingDelegate: MessageProcessingDelegate
+    private lateinit var floatingWindowDelegate: FloatingWindowDelegate
+    private lateinit var messageCoordinationDelegate: MessageCoordinationDelegate
+
+    // Use lazy initialization for exposed properties to avoid circular reference issues
+    // API configuration
+    val apiKey: StateFlow<String> by lazy { apiConfigDelegate.apiKey }
+    val apiEndpoint: StateFlow<String> by lazy { apiConfigDelegate.apiEndpoint }
+    val modelName: StateFlow<String> by lazy { apiConfigDelegate.modelName }
+    val apiProviderType: StateFlow<ApiProviderType> by lazy { apiConfigDelegate.apiProviderType }
+    val activeChatModelConfig by lazy { apiConfigDelegate.activeChatModelConfig }
+    val activeChatConfigId by lazy { apiConfigDelegate.activeConfigId }
+    val effectiveChatConfigTarget by lazy { apiConfigDelegate.effectiveChatConfigTarget }
+    val isConfigured: StateFlow<Boolean> by lazy { apiConfigDelegate.isConfigured }
+    val isApiConfigInitialized: StateFlow<Boolean> by lazy { apiConfigDelegate.isInitialized }
+
+    private val _shouldShowConfigDialog = MutableStateFlow(false)
+    val shouldShowConfigDialog: StateFlow<Boolean> = _shouldShowConfigDialog.asStateFlow()
+
+    val featureToggles: StateFlow<Map<String, Boolean>> by lazy { apiConfigDelegate.featureToggles }
+    val keepScreenOn: StateFlow<Boolean> by lazy { apiConfigDelegate.keepScreenOn }
+
+    // thinking mode now lives in ApiConfigDelegate
+    val enableThinkingMode: StateFlow<Boolean> by lazy { apiConfigDelegate.enableThinkingMode }
+    val thinkingOptionId: StateFlow<String> by lazy { apiConfigDelegate.thinkingOptionId }
+    val enableMemoryAutoUpdate: StateFlow<Boolean> by lazy { apiConfigDelegate.enableMemoryAutoUpdate }
+    val enableTools: StateFlow<Boolean> by lazy { apiConfigDelegate.enableTools }
+    val toolPromptVisibility: StateFlow<Map<String, Boolean>> by lazy { apiConfigDelegate.toolPromptVisibility }
+    val disableStreamOutput: StateFlow<Boolean> by lazy { apiConfigDelegate.disableStreamOutput }
+    val disableUserPreferenceDescription: StateFlow<Boolean> by lazy {
+        apiConfigDelegate.disableUserPreferenceDescription
+    }
+    val summaryTokenThreshold: StateFlow<Float> by lazy { apiConfigDelegate.effectiveSummaryTokenThreshold }
+    val enableSummary: StateFlow<Boolean> by lazy { apiConfigDelegate.effectiveEnableSummary }
+    val enableSummaryByMessageCount: StateFlow<Boolean> by lazy {
+        apiConfigDelegate.effectiveEnableSummaryByMessageCount
+    }
+    val summaryMessageCountThreshold: StateFlow<Int> by lazy {
+        apiConfigDelegate.effectiveSummaryMessageCountThreshold
+    }
+
+    // context length
+    val maxWindowSizeInK: StateFlow<Float> by lazy { apiConfigDelegate.effectiveContextLength }
+    val baseContextLengthInK: StateFlow<Float> by lazy { apiConfigDelegate.effectiveBaseContextLength }
+    val maxContextLengthInK: StateFlow<Float> by lazy {
+        apiConfigDelegate.effectiveMaxContextLengthSetting
+    }
+    val enableMaxContextMode: StateFlow<Boolean> by lazy {
+        apiConfigDelegate.effectiveEnableMaxContextMode
+    }
+
+    // chat history
+    val chatHistory: StateFlow<List<ChatMessage>> by lazy { chatHistoryDelegate.chatHistory }
+    val showChatHistorySelector: StateFlow<Boolean> by lazy {
+        chatHistoryDelegate.showChatHistorySelector
+    }
+    val chatHistories: StateFlow<List<ChatHistory>> by lazy { chatHistoryDelegate.chatHistories }
+    val currentChatId: StateFlow<String?> by lazy { chatHistoryDelegate.currentChatId }
+    val hasOlderDisplayHistory: StateFlow<Boolean> by lazy {
+        chatHistoryDelegate.hasOlderDisplayHistory
+    }
+    val hasNewerDisplayHistory: StateFlow<Boolean> by lazy {
+        chatHistoryDelegate.hasNewerDisplayHistory
+    }
+    val isLoadingDisplayWindow: StateFlow<Boolean> by lazy {
+        chatHistoryDelegate.isLoadingDisplayWindow
+    }
+
+    // message handling
+    val userMessage: StateFlow<TextFieldValue> by lazy { messageProcessingDelegate.userMessage }
+    val isLoading: StateFlow<Boolean> by lazy { messageProcessingDelegate.isLoading }
+
+    // chat isolation: the working/stop button only shows when the current chat is the one streaming
+    val activeStreamingChatIds: StateFlow<Set<String>> by lazy { messageProcessingDelegate.activeStreamingChatIds }
+    val currentChatIsLoading: StateFlow<Boolean> by lazy {
+        kotlinx.coroutines.flow.combine(
+            chatHistoryDelegate.currentChatId,
+            messageProcessingDelegate.activeStreamingChatIds
+        ) { currentId, activeIds ->
+            currentId != null && activeIds.contains(currentId)
+        }.stateIn(
+            scope = viewModelScope,
+            started = kotlinx.coroutines.flow.SharingStarted.Eagerly,
+            initialValue = false
+        )
+    }
+    val currentChatInputProcessingState: StateFlow<InputProcessingState> by lazy {
+        kotlinx.coroutines.flow.combine(
+            chatHistoryDelegate.currentChatId,
+            messageProcessingDelegate.inputProcessingStateByChatId
+        ) { currentId, stateMap ->
+            if (currentId == null) return@combine InputProcessingState.Idle
+            stateMap[currentId] ?: InputProcessingState.Idle
+        }.stateIn(
+            scope = viewModelScope,
+            started = kotlinx.coroutines.flow.SharingStarted.Eagerly,
+            initialValue = InputProcessingState.Idle
+        )
+    }
+
+    val scrollToBottomEvent: SharedFlow<Unit> by lazy {
+        messageProcessingDelegate.scrollToBottomEvent
+    }
+
+    // UI state
+    val errorMessage: StateFlow<String?> by lazy { uiStateDelegate.errorMessage }
+    val popupMessage: StateFlow<String?> by lazy { uiStateDelegate.popupMessage }
+    val toastEvent: StateFlow<ChatToastEvent?> by lazy { uiStateDelegate.toastEvent }
+    val masterPermissionLevel: StateFlow<PermissionLevel> by lazy {
+        uiStateDelegate.masterPermissionLevel
+    }
+
+    // chat statistics
+    val currentWindowSize: StateFlow<Long> by lazy { tokenStatsDelegate.currentWindowSizeFlow }
+    val inputTokenCount: StateFlow<Long> by lazy { tokenStatsDelegate.cumulativeInputTokensFlow }
+    val outputTokenCount: StateFlow<Long> by lazy { tokenStatsDelegate.cumulativeOutputTokensFlow }
+    val perRequestTokenCount: StateFlow<Pair<Long, Long>?> by lazy { tokenStatsDelegate.perRequestTokenCountFlow }
+
+
+
+    // floating windows
+    val isFloatingMode: StateFlow<Boolean> by lazy { floatingWindowDelegate.isFloatingMode }
+    val moveTaskToBackEvents: SharedFlow<Unit> by lazy { floatingWindowDelegate.moveTaskToBackEvents }
+
+    // attachments
+    val attachments: StateFlow<List<AttachmentInfo>> by lazy { attachmentDelegate.attachments }
+
+    // chat history search state
+    private val _chatHistorySearchQuery = MutableStateFlow("")
+    val chatHistorySearchQuery: StateFlow<String> = _chatHistorySearchQuery.asStateFlow()
+
+    fun onChatHistorySearchQueryChange(query: String) {
+        _chatHistorySearchQuery.value = query
+    }
+
+    fun setHistoryDisplayMode(mode: ChatHistoryDisplayMode) {
+        _historyDisplayMode.value = mode
+    }
+
+    fun setAutoSwitchCharacterCard(enabled: Boolean) {
+        _autoSwitchCharacterCard.value = enabled
+    }
+
+    fun toggleAutoSwitchCharacterCard() {
+        setAutoSwitchCharacterCard(!_autoSwitchCharacterCard.value)
+    }
+
+    fun setAutoSwitchChatOnCharacterSelect(enabled: Boolean) {
+        _autoSwitchChatOnCharacterSelect.value = enabled
+    }
+
+    private val _historyDisplayMode =
+            MutableStateFlow(ChatHistoryDisplayMode.CURRENT_CHARACTER_ONLY)
+    val historyDisplayMode: StateFlow<ChatHistoryDisplayMode> = _historyDisplayMode.asStateFlow()
+
+    private val _autoSwitchCharacterCard = MutableStateFlow(false)
+    val autoSwitchCharacterCard: StateFlow<Boolean> = _autoSwitchCharacterCard.asStateFlow()
+
+    private val _autoSwitchChatOnCharacterSelect = MutableStateFlow(false)
+    val autoSwitchChatOnCharacterSelect: StateFlow<Boolean> =
+        _autoSwitchChatOnCharacterSelect.asStateFlow()
+    
+    // summary state
+    val isSummarizing: StateFlow<Boolean> by lazy {
+        if (::messageCoordinationDelegate.isInitialized) {
+            messageCoordinationDelegate.isSummarizing
+        } else {
+            MutableStateFlow(false)
+        }
+    }
+    val isSendTriggeredSummarizing: StateFlow<Boolean> by lazy {
+        if (::messageCoordinationDelegate.isInitialized) {
+            messageCoordinationDelegate.isSendTriggeredSummarizing
+        } else {
+            MutableStateFlow(false)
+        }
+    }
+
+    // tracks the attachment panel state
+    private val _attachmentPanelState = MutableStateFlow(false)
+    val attachmentPanelState: StateFlow<Boolean> = _attachmentPanelState
+
+    // whether the WebView is showing
+    private val _showWebView = MutableStateFlow(false)
+    val showWebView: StateFlow<Boolean> = _showWebView.asStateFlow()
+
+    private val _isWorkspacePreparing = MutableStateFlow(false)
+    val isWorkspacePreparing: StateFlow<Boolean> = _isWorkspacePreparing.asStateFlow()
+
+    // workspace state
+    val isWorkspaceOpen: StateFlow<Boolean> by lazy {
+        combine(currentChatId, chatHistories) { id, histories ->
+            histories.find { it.id == id }?.workspace?.isNotBlank() == true
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    }
+
+    // whether the AI computer panel is showing
+    private val _showAiComputer = MutableStateFlow(false)
+    val showAiComputer: StateFlow<Boolean> = _showAiComputer
+
+    // WebView refresh trigger; an Int counter avoids duplicate refreshes
+    private val _webViewRefreshCounter = MutableStateFlow(0)
+    val webViewRefreshCounter: StateFlow<Int> = _webViewRefreshCounter
+
+    // visibility of the @ mention suggestions
+    private val _showMentionSuggestionPanel = MutableStateFlow(false)
+    val showMentionSuggestionPanel: StateFlow<Boolean> = _showMentionSuggestionPanel.asStateFlow()
+
+    // the current @ mention query
+    private val _mentionSearchQuery = MutableStateFlow("")
+    val mentionSearchQuery: StateFlow<String> = _mentionSearchQuery.asStateFlow()
+
+    private val _mentionSuggestionTriggerChar = MutableStateFlow<Char?>(null)
+    val mentionSuggestionTriggerChar: StateFlow<Char?> = _mentionSuggestionTriggerChar.asStateFlow()
+
+    private val _workspaceCommandExecutionState =
+        MutableStateFlow<WorkspaceCommandExecutionState?>(null)
+    val workspaceCommandExecutionState: StateFlow<WorkspaceCommandExecutionState?> =
+        _workspaceCommandExecutionState.asStateFlow()
+
+    // file picker callbacks
+    private var fileChooserCallback: ((Int, Intent?) -> Unit)? = null
+
+    init {
+        // Initialize delegates in correct order to avoid circular references
+        initializeDelegates()
+
+        // Setup additional components
+        setupPermissionSystemCollection()
+        setupAttachmentDelegateToastCollection()
+
+        // initialise the speech service
+        initializeVoiceService()
+
+        // configuration hints follow only the active chat, so an unused profile cannot distort them.
+        viewModelScope.launch {
+            combine(
+                isApiConfigInitialized,
+                activeChatModelConfig,
+                activeChatConfigId,
+                effectiveChatConfigTarget
+            ) { initialized, config, activeConfigId, effectiveConfigTarget ->
+                initialized &&
+                    config != null &&
+                    config.id == activeConfigId &&
+                    effectiveConfigTarget.isResolved &&
+                    effectiveConfigTarget.configId == activeConfigId &&
+                    ApiProviderType.fromProviderTypeId(config.apiProviderTypeId) ==
+                        ApiProviderType.DEEPSEEK &&
+                    ApiProviderConfigs.requiresApiKey(
+                        ApiProviderType.DEEPSEEK,
+                        config.apiEndpoint
+                    ) &&
+                    !ApiKeyFormatValidator.hasUsableKey(config)
+            }.collect { shouldShow ->
+                _shouldShowConfigDialog.value = shouldShow
+            }
+        }
+    }
+
+    private fun initializeDelegates() {
+        mainChatCore = chatRuntimeHolder.getCore(ChatRuntimeSlot.MAIN)
+        uiStateDelegate = mainChatCore.getUiStateDelegate()
+        tokenStatsDelegate = mainChatCore.getTokenStatisticsDelegate()
+        apiConfigDelegate = mainChatCore.getApiConfigDelegate()
+        attachmentDelegate = mainChatCore.getAttachmentDelegate()
+        chatHistoryDelegate = mainChatCore.getChatHistoryDelegate()
+        messageProcessingDelegate = mainChatCore.getMessageProcessingDelegate()
+        messageCoordinationDelegate = mainChatCore.getMessageCoordinationDelegate()
+
+        enhancedAiService = mainChatCore.getEnhancedAiService()
+        mainChatCore.setUiBridge(
+                object : ChatServiceUiBridge {
+                    override fun updateWebServerForCurrentChat(chatId: String) {
+                        this@ChatViewModel.updateWebServerForCurrentChat(chatId)
+                    }
+
+                    override fun resetAttachmentPanelState() {
+                        this@ChatViewModel.resetAttachmentPanelState()
+                    }
+
+                    override fun clearReplyToMessage() {
+                        this@ChatViewModel.clearReplyToMessage()
+                    }
+
+                    override fun getReplyToMessage(): ChatMessage? = replyToMessage.value
+                }
+        )
+        mainChatCore.setSpeakMessageHandler(::speakMessage)
+        mainChatCore.setOnEnhancedAiServiceReady { service ->
+            enhancedAiService = service
+            setupInputProcessingStateListener(service)
+        }
+
+        floatingWindowDelegate =
+                FloatingWindowDelegate(
+                        context = context,
+                        coroutineScope = viewModelScope,
+                        inputProcessingState = this.currentChatInputProcessingState
+                )
+    }
+
+    private fun setupPermissionSystemCollection() {
+        viewModelScope.launch {
+            toolPermissionSystem.masterSwitchFlow.collect { level ->
+                uiStateDelegate.updateMasterPermissionLevel(level)
+            }
+        }
+    }
+
+    private fun setupAttachmentDelegateToastCollection() {
+        viewModelScope.launch {
+            attachmentDelegate.toastEvent.collect { message -> uiStateDelegate.showToast(message) }
+        }
+    }
+
+    private fun checkIfShouldCreateNewChat() {
+        viewModelScope.launch {
+            // after loading the history, check whether a new chat is needed
+            if (chatHistoryDelegate.checkIfShouldCreateNewChat() && isConfigured.value) {
+                chatHistoryDelegate.createNewChat()
+            }
+        }
+    }
+
+    /** Wire up the service-related flow collection */
+    /**
+     * Observe the input handling state
+     * Called when EnhancedAIService is created or replaced
+     */
+    private fun setupInputProcessingStateListener(service: EnhancedAIService) {
+        AppLogger.d(TAG, "EnhancedAIService ready, observing the input handling state")
+        inputProcessingStateListenerJob?.cancel()
+        inputProcessingStateListenerJob = viewModelScope.launch {
+            try {
+                service.inputProcessingState.collect { state ->
+                    if (::messageProcessingDelegate.isInitialized && messageProcessingDelegate.isLoading.value) {
+                        return@collect
+                    }
+                    if (state is InputProcessingState.Completed && 
+                        ::messageCoordinationDelegate.isInitialized &&
+                        (messageCoordinationDelegate.isSummarizing.value ||
+                         messageCoordinationDelegate.isSendTriggeredSummarizing.value)
+                    ) {
+                        val targetChatId =
+                            if (messageCoordinationDelegate.isSummarizing.value) {
+                                messageCoordinationDelegate.summarizingChatId.value
+                            } else {
+                                messageCoordinationDelegate.sendTriggeredSummarizingChatId.value
+                            }
+
+                        if (targetChatId != null) {
+                            messageProcessingDelegate.setInputProcessingStateForChat(
+                                targetChatId,
+                                InputProcessingState.Summarizing(context.getString(R.string.chat_summarizing_memory))
+                            )
+                        }
+                    } else if (::messageProcessingDelegate.isInitialized) {
+                        val currentChatId = chatHistoryDelegate.currentChatId.value
+                        if (currentChatId != null) {
+                            messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, state)
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                AppLogger.d(TAG, "Input handling state observation cancelled")
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Error while collecting the input handling state: ${e.message}", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_input_processing_collect_failed, e.message ?: ""))
+            }
+        }
+    }
+
+    // API configuration methods
+    fun updateApiKey(key: String) = apiConfigDelegate.updateApiKey(key)
+
+    fun updateApiEndpoint(endpoint: String) = apiConfigDelegate.updateApiEndpoint(endpoint)
+
+    fun updateModelName(modelName: String) = apiConfigDelegate.updateModelName(modelName)
+
+    fun updateApiProviderType(providerType: ApiProviderType) = apiConfigDelegate.updateApiProviderType(providerType)
+    fun saveApiSettings() = apiConfigDelegate.saveApiSettings()
+    suspend fun saveDeepSeekConfiguration(configId: String, apiKey: String) {
+        apiConfigDelegate.saveDeepSeekConfiguration(configId, apiKey)
+    }
+    fun useDefaultConfig() {
+        if (apiConfigDelegate.useDefaultConfig()) {
+            uiStateDelegate.showToast(context.getString(R.string.chat_use_default_config_continue))
+        } else {
+            // changed: configuration errors use a dialog rather than a toast
+            uiStateDelegate.showErrorMessage(context.getString(R.string.chat_default_config_incomplete))
+        }
+    }
+    fun toggleFeature(featureKey: String) {
+        apiConfigDelegate.toggleFeature(featureKey)
+    }
+
+    // toggling thinking mode is delegated to ApiConfigDelegate
+    fun toggleThinkingMode() {
+        apiConfigDelegate.toggleThinkingMode()
+    }
+
+    fun updateThinkingOptionId(optionId: String) {
+        apiConfigDelegate.updateThinkingOptionId(optionId)
+    }
+
+    // toggling automatic memory updates is delegated to ApiConfigDelegate
+    fun toggleMemoryAutoUpdate() {
+        apiConfigDelegate.toggleMemoryAutoUpdate()
+    }
+
+    // update the context length
+    fun updateContextLength(length: Float) {
+        apiConfigDelegate.updateContextLength(length)
+    }
+
+    fun updateMaxContextLength(length: Float) {
+        apiConfigDelegate.updateMaxContextLength(length)
+    }
+
+    fun toggleEnableMaxContextMode() {
+        apiConfigDelegate.toggleEnableMaxContextMode()
+    }
+
+    fun updateSummaryTokenThreshold(threshold: Float) {
+        apiConfigDelegate.updateSummaryTokenThreshold(threshold)
+    }
+
+    fun toggleEnableSummary() {
+        apiConfigDelegate.toggleEnableSummary()
+    }
+
+    fun toggleEnableSummaryByMessageCount() {
+        apiConfigDelegate.toggleEnableSummaryByMessageCount()
+    }
+
+    fun updateSummaryMessageCountThreshold(threshold: Int) {
+        apiConfigDelegate.updateSummaryMessageCountThreshold(threshold)
+    }
+
+    fun toggleTools() {
+        apiConfigDelegate.toggleTools()
+    }
+
+    fun saveToolPromptVisibility(toolName: String, isVisible: Boolean) {
+        apiConfigDelegate.saveToolPromptVisibility(toolName, isVisible)
+    }
+
+    fun saveToolPromptVisibilityMap(visibilityMap: Map<String, Boolean>) {
+        apiConfigDelegate.saveToolPromptVisibilityMap(visibilityMap)
+    }
+
+    val toolPromptOrder: StateFlow<List<String>> by lazy { apiConfigDelegate.toolPromptOrder }
+
+    fun saveToolPromptOrder(order: List<String>) {
+        apiConfigDelegate.saveToolPromptOrder(order)
+    }
+
+    fun toggleDisableStreamOutput() {
+        apiConfigDelegate.toggleDisableStreamOutput()
+    }
+
+    fun toggleDisableUserPreferenceDescription() {
+        apiConfigDelegate.toggleDisableUserPreferenceDescription()
+    }
+
+    // chat history methods
+    fun createNewChat(characterCardName: String? = null, characterGroupId: String? = null) {
+        chatHistoryDelegate.createNewChat(characterCardName = characterCardName, characterGroupId = characterGroupId)
+    }
+
+    fun createNewChatWithDraft(draft: String) {
+        val trimmedDraft = draft.trim()
+        if (trimmedDraft.isBlank()) return
+
+        viewModelScope.launch {
+            showChatHistorySelector(false)
+            val previousChatId = chatHistoryDelegate.currentChatId.value
+            chatHistoryDelegate.createNewChat()
+            chatHistoryDelegate.currentChatId
+                .filter { chatId -> chatId != null && chatId != previousChatId }
+                .first()
+            messageProcessingDelegate.updateUserMessage(
+                TextFieldValue(
+                    text = trimmedDraft,
+                    selection = TextRange(trimmedDraft.length)
+                )
+            )
+        }
+    }
+
+    fun switchChat(chatId: String) {
+        chatHistoryDelegate.switchChat(chatId)
+        chatRuntimeHolder.syncMainChatSelectionToFloating(chatId)
+
+        // when the WebView is showing, update the workspace and refresh it
+        if (_showWebView.value) {
+            viewModelScope.launch {
+                try {
+                    prepareWorkspaceServerForCurrentChat(chatId)
+                    refreshWebView()
+                } catch (e: Exception) {
+                    AppLogger.e(TAG, "Failed to update the workspace service after switching chats", e)
+                    uiStateDelegate.showErrorMessage(
+                        context.getString(R.string.chat_update_workspace_server_failed, e.message ?: "")
+                    )
+                }
+            }
+        }
+
+        if (_autoSwitchCharacterCard.value) {
+            viewModelScope.launch {
+                autoSwitchCharacterTargetForChat(chatId)
+            }
+        }
+    }
+
+    fun loadOlderMessagesForCurrentChat() {
+        viewModelScope.launch {
+            chatHistoryDelegate.loadOlderMessagesForCurrentChat()
+        }
+    }
+
+    fun loadNewerMessagesForCurrentChat() {
+        viewModelScope.launch {
+            chatHistoryDelegate.loadNewerMessagesForCurrentChat()
+        }
+    }
+
+    fun showLatestMessagesForCurrentChat() {
+        viewModelScope.launch {
+            chatHistoryDelegate.showLatestMessagesForCurrentChat()
+        }
+    }
+
+    suspend fun loadChatMessageLocatorPreviews(
+        chatId: String,
+        query: String = "",
+    ): List<ChatMessageLocatorPreview> =
+        chatHistoryDelegate.loadChatMessageLocatorPreviews(chatId, query)
+
+    suspend fun revealMessageForCurrentChat(targetTimestamp: Long): Boolean =
+        chatHistoryDelegate.revealMessageForCurrentChat(targetTimestamp)
+
+    fun deleteChatHistory(chatId: String) {
+        chatHistoryDelegate.deleteChatHistory(chatId) { deleted ->
+            if (deleted) {
+                pendingMessageQueueStore.removeChat(chatId)
+            } else {
+                uiStateDelegate.showToast(context.getString(R.string.chat_locked_cannot_delete))
+            }
+        }
+    }
+
+    fun clearCurrentChat() {
+        chatHistoryDelegate.clearCurrentChat { deleted ->
+            if (deleted) {
+                uiStateDelegate.showToast(context.getString(R.string.chat_cleared))
+            } else {
+                uiStateDelegate.showToast(context.getString(R.string.chat_locked_cannot_delete))
+            }
+        }
+    }
+    fun toggleChatHistorySelector() = chatHistoryDelegate.toggleChatHistorySelector()
+    fun showChatHistorySelector(show: Boolean) {
+        chatHistoryDelegate.showChatHistorySelector(show)
+    }
+
+    fun switchActiveCharacterTarget(target: CharacterSelectorTarget) {
+        viewModelScope.launch {
+            when (target) {
+                is CharacterSelectorTarget.CharacterCardTarget -> {
+                    activePromptManager.setActivePrompt(ActivePrompt.CharacterCard(target.id))
+                }
+                is CharacterSelectorTarget.CharacterGroupTarget -> {
+                    activePromptManager.setActivePrompt(ActivePrompt.CharacterGroup(target.id))
+                }
+            }
+
+            if (_autoSwitchChatOnCharacterSelect.value) {
+                autoSwitchChatForCharacterTarget(target)
+            }
+        }
+    }
+
+    private suspend fun autoSwitchCharacterTargetForChat(chatId: String) {
+        val targetHistory = chatHistories.value.firstOrNull { it.id == chatId } ?: return
+        runCatching {
+            activePromptManager.activateForChatBinding(
+                characterCardName = targetHistory.characterCardName,
+                characterGroupId = targetHistory.characterGroupId
+            )
+        }.onFailure { throwable ->
+            AppLogger.w(TAG, "Auto switch character target failed: ${throwable.message}")
+        }
+    }
+
+    private suspend fun autoSwitchChatForCharacterTarget(target: CharacterSelectorTarget) {
+        runCatching {
+            when (target) {
+                is CharacterSelectorTarget.CharacterCardTarget -> {
+                    val targetCard = characterCardManager.getCharacterCard(target.id)
+                    val latestChat = findLatestChatForCharacterCard(targetCard)
+                    if (latestChat != null) {
+                        switchChat(latestChat.id)
+                    } else {
+                        chatHistoryDelegate.createNewChat(characterCardId = target.id)
+                    }
+                }
+                is CharacterSelectorTarget.CharacterGroupTarget -> {
+                    val targetGroupId = target.id.trim()
+                    val latestChat =
+                        chatHistories.value
+                            .asSequence()
+                            .filter { history ->
+                                history.characterGroupId?.trim() == targetGroupId
+                            }
+                            .maxByOrNull { it.updatedAt }
+                    if (latestChat != null) {
+                        switchChat(latestChat.id)
+                    } else {
+                        chatHistoryDelegate.createNewChat(characterGroupId = targetGroupId)
+                    }
+                }
+            }
+        }.onFailure { throwable ->
+            AppLogger.w(TAG, "Auto switch chat for character target failed: ${throwable.message}")
+        }
+    }
+
+    private fun findLatestChatForCharacterCard(targetCard: com.ai.assistance.vexia.data.model.CharacterCard): ChatHistory? {
+        val targetCardName = targetCard.name.trim()
+        return chatHistories.value
+            .asSequence()
+            .filter { history ->
+                val historyGroupId = history.characterGroupId?.trim()?.takeIf { it.isNotBlank() }
+                if (!historyGroupId.isNullOrBlank()) {
+                    return@filter false
+                }
+                val historyCardName = history.characterCardName?.trim()?.takeIf { it.isNotBlank() }
+                if (targetCard.isDefault) {
+                    historyCardName == null || historyCardName == targetCardName
+                } else {
+                    historyCardName == targetCardName
+                }
+            }
+            .maxByOrNull { it.updatedAt }
+    }
+
+    /** Create a chat branch */
+    fun createBranch(upToMessageTimestamp: Long? = null) {
+        chatHistoryDelegate.createBranch(upToMessageTimestamp)
+        uiStateDelegate.showToast(context.getString(R.string.chat_branch_created))
+    }
+
+    /** Insert a summary */
+    fun insertSummary(message: ChatMessage) {
+        performInsertSummary(message)
+    }
+
+    private fun performInsertSummary(message: ChatMessage) {
+        viewModelScope.launch {
+            try {
+                // bind the current chat id
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId == null) {
+                    uiStateDelegate.showToast(context.getString(R.string.chat_no_active_conversation))
+                    return@launch
+                }
+                if (message.sender != "user" && message.sender != "ai") {
+                    uiStateDelegate.showToast(context.getString(R.string.chat_no_messages_to_summarize))
+                    return@launch
+                }
+                
+                // set the input state, isolated per chatId
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    currentChatId,
+                    InputProcessingState.Summarizing(context.getString(R.string.chat_summarizing_generating))
+                )
+
+                val beforeTimestamp = if (message.sender == "ai") message.timestamp else null
+                val afterTimestamp = if (message.sender == "user") message.timestamp else null
+                val messagesToSummarize =
+                    chatHistoryDelegate
+                        .loadMessagesForSummaryInsertion(
+                            chatId = currentChatId,
+                            beforeTimestampExclusive = afterTimestamp,
+                            upToTimestampInclusive = beforeTimestamp,
+                        ).filter { it.sender == "user" || it.sender == "ai" }
+
+                if (messagesToSummarize.isEmpty()) {
+                    uiStateDelegate.showToast(context.getString(R.string.chat_no_messages_to_summarize))
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                    return@launch
+                }
+                
+                // show the generating indicator
+                uiStateDelegate.showToast(context.getString(R.string.chat_summarizing_generating))
+                
+                // ask the AI for the summary
+                if (enhancedAiService == null) {
+                    uiStateDelegate.showToast(context.getString(R.string.chat_ai_service_not_initialized))
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                    return@launch
+                }
+
+                // is this a group chat?
+                val currentChat = chatHistoryDelegate.chatHistories.value.firstOrNull { it.id == currentChatId }
+                val isGroupChat = currentChat?.characterGroupId != null
+                val summaryConfig = messageCoordinationDelegate.readSummaryConfig()
+
+                val summaryMessage = AIMessageManager.summarizeMemory(
+                    enhancedAiService!!,
+                    messagesToSummarize,
+                    autoContinue = false,
+                    isGroupChat = isGroupChat,
+                    summaryConfig = summaryConfig
+                )
+
+                if (summaryMessage != null) {
+                    // insert the summary message
+                    chatHistoryDelegate.addSummaryMessage(
+                        summaryMessage = summaryMessage,
+                        beforeTimestamp = beforeTimestamp,
+                        afterTimestamp = afterTimestamp,
+                    )
+
+                    messageCoordinationDelegate.refreshStableContextWindow(chatId = currentChatId)
+
+                    uiStateDelegate.showToast(context.getString(R.string.chat_summary_inserted))
+                } else {
+                    uiStateDelegate.showToast(context.getString(R.string.chat_summary_generation_failed))
+                }
+                
+                // clear the input state
+                messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+            } catch (e: CancellationException) {
+                AppLogger.d(TAG, "Inserting the summary was cancelled")
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(
+                        currentChatId,
+                        InputProcessingState.Idle
+                    )
+                }
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Error while inserting the summary", e)
+                uiStateDelegate.showToast(context.getString(R.string.chat_insert_summary_failed, e.message ?: ""))
+                // clear the state on failure too
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    /** Delete a single message */
+    fun deleteMessage(index: Int) {
+        AppLogger.d(TAG, "Deleting the message at index $index")
+        val chatIdSnapshot = chatHistoryDelegate.currentChatId.value
+        val historySnapshot = chatHistoryDelegate.chatHistory.value
+        val timestampSnapshot = historySnapshot.getOrNull(index)?.timestamp
+        if (chatIdSnapshot != null && timestampSnapshot != null) {
+            chatHistoryDelegate.deleteMessageByTimestamp(chatIdSnapshot, timestampSnapshot)
+        } else {
+            chatHistoryDelegate.deleteMessage(index)
+        }
+    }
+
+    /** Delete every message from the given index on */
+    fun deleteMessagesFrom(index: Int) {
+        viewModelScope.launch {
+            AppLogger.d(TAG, "Deleting every message from index $index on")
+            chatHistoryDelegate.deleteMessagesFrom(index)
+        }
+    }
+
+    /** Delete several messages */
+    fun deleteMessages(indices: Set<Int>) {
+        viewModelScope.launch {
+            AppLogger.d(TAG, "Deleting messages at indices $indices")
+            val chatIdSnapshot = chatHistoryDelegate.currentChatId.value
+            if (chatIdSnapshot == null) {
+                uiStateDelegate.showToast(context.getString(R.string.chat_no_active_conversation))
+                return@launch
+            }
+
+            val historySnapshot = chatHistoryDelegate.chatHistory.value
+            val sortedIndices = indices.sortedDescending()
+            val timestamps = mutableListOf<Long>()
+            for (index in sortedIndices) {
+                val message = historySnapshot.getOrNull(index)
+                if (message == null) {
+                    AppLogger.w(TAG, "Bulk delete index out of range: index=$index, historySize=${historySnapshot.size}")
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+                timestamps += message.timestamp
+            }
+
+            chatHistoryDelegate.deleteMessagesByTimestamps(chatIdSnapshot, timestamps)
+            AppLogger.d(TAG, "Bulk delete finished")
+        }
+    }
+
+    fun setMessageFavorite(timestamp: Long, isFavorite: Boolean) {
+        chatHistoryDelegate.setMessageFavorite(timestamp, isFavorite)
+    }
+
+    /** Share messages as an image */
+    fun shareMessages(
+        context: Context,
+        messageIndices: Set<Int>,
+        userMessageColor: Color,
+        aiMessageColor: Color,
+        userTextColor: Color,
+        aiTextColor: Color,
+        systemMessageColor: Color,
+        systemTextColor: Color,
+        thinkingBackgroundColor: Color,
+        thinkingTextColor: Color,
+        chatStyle: ChatStyle,
+        cursorUserBubbleLiquidGlass: Boolean = false,
+        cursorUserBubbleWaterGlass: Boolean = false,
+        bubbleUserBubbleLiquidGlass: Boolean = false,
+        bubbleUserBubbleWaterGlass: Boolean = false,
+        bubbleAiBubbleLiquidGlass: Boolean = false,
+        bubbleAiBubbleWaterGlass: Boolean = false,
+        initialThinkingExpanded: Boolean = false,
+        expandThinkToolsGroups: Boolean = false,
+        includeBackground: Boolean = true,
+        borderWidthDp: Float = 1.5f,
+        forceShowThinkingProcess: Boolean = false,
+        onSuccess: (Uri) -> Unit,
+        onError: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                AppLogger.d(TAG, "Generating the share image for message indices $messageIndices")
+                
+                // the current chat history
+                val currentHistory = chatHistoryDelegate.chatHistory.value
+                
+                // validate the indices
+                if (messageIndices.any { it < 0 || it >= currentHistory.size }) {
+                    onError(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+                
+                // the selected messages
+                val selectedMessages = messageIndices.sorted().map { currentHistory[it] }
+                
+                AppLogger.d(TAG, "Generating the image from ${selectedMessages.size} messages")
+                
+                // render the image; the thread hop is handled inside
+                val imageFile = MessageImageGenerator
+                    .generateMessageImage(
+                        context = context,
+                        messages = selectedMessages,
+                        userMessageColor = userMessageColor,
+                        aiMessageColor = aiMessageColor,
+                        userTextColor = userTextColor,
+                        aiTextColor = aiTextColor,
+                        systemMessageColor = systemMessageColor,
+                        systemTextColor = systemTextColor,
+                        thinkingBackgroundColor = thinkingBackgroundColor,
+                        thinkingTextColor = thinkingTextColor,
+                        chatStyle = chatStyle,
+                        cursorUserBubbleLiquidGlass = cursorUserBubbleLiquidGlass,
+                        cursorUserBubbleWaterGlass = cursorUserBubbleWaterGlass,
+                        bubbleUserBubbleLiquidGlass = bubbleUserBubbleLiquidGlass,
+                        bubbleUserBubbleWaterGlass = bubbleUserBubbleWaterGlass,
+                        bubbleAiBubbleLiquidGlass = bubbleAiBubbleLiquidGlass,
+                        bubbleAiBubbleWaterGlass = bubbleAiBubbleWaterGlass,
+                        initialThinkingExpanded = initialThinkingExpanded,
+                        expandThinkToolsGroups = expandThinkToolsGroups,
+                        includeBackground = includeBackground,
+                        borderWidthDp = borderWidthDp,
+                        forceShowThinkingProcess = forceShowThinkingProcess
+                    )
+                
+                AppLogger.d(TAG, "Image written to ${imageFile.absolutePath}, ${imageFile.length()} bytes")
+                
+                // get the Uri through FileProvider
+                val uri = FileProvider.getUriForFile(
+                    context,
+                    "${context.packageName}.fileprovider",
+                    imageFile
+                )
+                
+                AppLogger.d(TAG, "Uri resolved: $uri")
+                
+                onSuccess(uri)
+                
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to generate the share image", e)
+                onError(context.getString(R.string.chat_generate_share_image_failed, e.message ?: ""))
+            }
+        }
+    }
+
+    fun saveCurrentChat() {
+        viewModelScope.launch {
+            val (inputTokens, outputTokens) = tokenStatsDelegate.getCumulativeTokenCounts()
+            val currentWindowSize = tokenStatsDelegate.getLastCurrentWindowSize()
+            chatHistoryDelegate.saveCurrentChat(inputTokens, outputTokens, currentWindowSize)
+        }
+    }
+
+    // message editing
+    fun updateMessage(index: Int, editedMessage: ChatMessage) {
+        viewModelScope.launch {
+            try {
+                val currentHistory = chatHistoryDelegate.chatHistory.value
+                if (currentHistory.getOrNull(index) == null) {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+
+                // update that message straight in the database
+                chatHistoryDelegate.addMessageToChat(editedMessage)
+
+                messageCoordinationDelegate.refreshStableContextWindow(chatId = currentChatId.value)
+
+                // show the success hint
+                uiStateDelegate.showToast(context.getString(R.string.chat_message_updated))
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to update the message", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_update_message_failed, e.message ?: ""))
+            }
+        }
+    }
+
+    fun regenerateSingleAiMessage(index: Int) {
+        viewModelScope.launch {
+            try {
+                messageCoordinationDelegate.regenerateSingleAiMessage(index)
+            } catch (e: CancellationException) {
+                AppLogger.d(TAG, "Regenerating the single message was cancelled")
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to regenerate the single message", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_regenerate_single_failed, e.message ?: ""),
+                )
+            }
+        }
+    }
+
+    fun switchMessageVariant(index: Int, targetVariantIndex: Int) {
+        viewModelScope.launch {
+            try {
+                val currentHistory = chatHistoryDelegate.chatHistory.value
+                val targetMessage = currentHistory.getOrNull(index)
+                if (targetMessage == null) {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+                if (targetMessage.sender != "ai") {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_only_ai_message_allowed))
+                    return@launch
+                }
+                chatHistoryDelegate.selectMessageVariant(targetMessage.timestamp, targetVariantIndex)
+                messageCoordinationDelegate.refreshStableContextWindow(chatId = currentChatId.value)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to switch the answer version", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_switch_variant_failed, e.message ?: ""),
+                )
+            }
+        }
+    }
+
+    fun deleteCurrentMessageVariant(index: Int) {
+        viewModelScope.launch {
+            try {
+                val currentHistory = chatHistoryDelegate.chatHistory.value
+                val targetMessage = currentHistory.getOrNull(index)
+                if (targetMessage == null) {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+                if (targetMessage.sender != "ai") {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_only_ai_message_allowed))
+                    return@launch
+                }
+                if (targetMessage.variantCount <= 1) {
+                    uiStateDelegate.showErrorMessage(
+                        context.getString(R.string.chat_delete_single_variant_unavailable),
+                    )
+                    return@launch
+                }
+                chatHistoryDelegate.deleteMessageVariant(
+                    timestamp = targetMessage.timestamp,
+                    variantIndex = targetMessage.selectedVariantIndex,
+                )
+                messageCoordinationDelegate.refreshStableContextWindow(chatId = currentChatId.value)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to delete the current message candidate", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_delete_single_variant_failed, e.message ?: ""),
+                )
+            }
+        }
+    }
+
+    /**
+     * Roll back to a message and send it again
+     * @param index the index to roll back to
+     * @param editedContent the edited content, when the message was changed
+     */
+    fun rewindAndResendMessage(index: Int, editedContent: String) {
+        viewModelScope.launch {
+            try {
+                // the current chat history
+                val currentHistory = chatHistoryDelegate.chatHistory.value.toMutableList()
+
+                // make sure the index is valid
+                if (index < 0 || index >= currentHistory.size) {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+
+                // the target message
+                val targetMessage = currentHistory[index]
+
+                // is the target a user message?
+                if (targetMessage.sender != "user") {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_only_user_message_allowed))
+                    return@launch
+                }
+
+                // the rollback timestamp:
+                // we need the state *before* the target message,
+                // so the previous message timestamp is used.
+                // for the first message that means the initial state (timestamp 0).
+                val rewindTimestamp = if (index > 0) {
+                    currentHistory[index - 1].timestamp
+                } else {
+                    0L
+                }
+
+                // the current workspace path
+                val chatId = currentChatId.value
+                val currentChat = chatHistories.value.find { it.id == chatId }
+                val workspacePath = currentChat?.workspace
+                val workspaceEnv = currentChat?.workspaceEnv
+
+                AppLogger.d(TAG, "[Rewind] Target message timestamp: ${targetMessage.timestamp}")
+                if (index > 0) {
+                    AppLogger.d(TAG, "[Rewind] Previous message timestamp: ${currentHistory[index - 1].timestamp}")
+                } else {
+                    AppLogger.d(TAG, "[Rewind] No previous message, target is the first message.")
+                }
+                AppLogger.d(TAG, "[Rewind] Timestamp passed to syncState: $rewindTimestamp")
+
+                // roll the workspace back when one is bound
+                if (!workspacePath.isNullOrBlank()) {
+                    AppLogger.d(TAG, "Rewinding workspace to timestamp: $rewindTimestamp")
+                    withContext(Dispatchers.IO) {
+                        WorkspaceBackupManager.getInstance(context)
+                            .syncState(workspacePath, rewindTimestamp, workspaceEnv, chatId)
+                    }
+                    AppLogger.d(TAG, "Workspace rewind complete.")
+                }
+
+                // take the history up to, but excluding, that message
+                // the timestamp of the first message to delete
+                val timestampOfFirstDeletedMessage = currentHistory[index].timestamp
+
+                // the new delegate method updates the database and memory atomically
+                chatHistoryDelegate.truncateChatHistory(timestampOfFirstDeletedMessage)
+
+                // send with the edited content
+                messageProcessingDelegate.updateUserMessage(editedContent)
+                sendUserMessage()
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to roll back and resend the message", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_rewind_failed, e.message ?: ""))
+            }
+        }
+    }
+
+    suspend fun previewWorkspaceChangesForMessage(index: Int): List<WorkspaceBackupManager.WorkspaceFileChange> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val currentHistory = chatHistoryDelegate.chatHistory.value.toMutableList()
+
+                if (index < 0 || index >= currentHistory.size) {
+                    emptyList()
+                } else {
+                    val rewindTimestamp = if (index > 0) {
+                        currentHistory[index - 1].timestamp
+                    } else {
+                        0L
+                    }
+
+                    val chatId = currentChatId.value
+                    val currentChat = chatHistories.value.find { it.id == chatId }
+                    val workspacePath = currentChat?.workspace
+                    val workspaceEnv = currentChat?.workspaceEnv
+
+                    if (workspacePath.isNullOrBlank()) {
+                        emptyList()
+                    } else {
+                        WorkspaceBackupManager.getInstance(context)
+                            .previewChangesForRewind(workspacePath, workspaceEnv, rewindTimestamp, chatId)
+                    }
+                }
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to preview the workspace changes", e)
+                emptyList()
+            }
+        }
+    }
+
+    fun rollbackToMessage(index: Int) {
+        viewModelScope.launch {
+            try {
+                val currentHistory = chatHistoryDelegate.chatHistory.value.toMutableList()
+
+                if (index < 0 || index >= currentHistory.size) {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_invalid_message_index))
+                    return@launch
+                }
+
+                val targetMessage = currentHistory[index]
+
+                // the UI only rolls back user messages; this is the second guard
+                if (targetMessage.sender != "user") {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_only_user_message_allowed))
+                    return@launch
+                }
+
+                val rewindTimestamp = if (index > 0) {
+                    currentHistory[index - 1].timestamp
+                } else {
+                    0L
+                }
+
+                val chatId = currentChatId.value
+                val currentChat = chatHistories.value.find { it.id == chatId }
+                val workspacePath = currentChat?.workspace
+                val workspaceEnv = currentChat?.workspaceEnv
+
+                if (!workspacePath.isNullOrBlank()) {
+                    AppLogger.d(TAG, "[Rollback] Rewinding workspace to timestamp: $rewindTimestamp")
+                    withContext(Dispatchers.IO) {
+                        WorkspaceBackupManager.getInstance(context)
+                            .syncState(workspacePath, rewindTimestamp, workspaceEnv, chatId)
+                    }
+                    AppLogger.d(TAG, "[Rollback] Workspace rewind complete.")
+                }
+
+                // delete the target message and everything after it
+                val timestampOfFirstDeletedMessage = currentHistory[index].timestamp
+                chatHistoryDelegate.truncateChatHistory(timestampOfFirstDeletedMessage)
+
+                val plainText = AvatarEmotionManager.stripXmlLikeTags(targetMessage.content)
+                updateUserMessage(TextFieldValue(plainText))
+
+                uiStateDelegate.showToast(context.getString(R.string.chat_rolled_back_message_in_input))
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to roll back to the given message", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_rollback_failed, e.message ?: ""))
+            }
+        }
+    }
+
+    // message handling methods
+    fun updateUserMessage(value: TextFieldValue) {
+        val normalization = normalizeMentionDeletion(userMessage.value, value)
+        val normalizedValue = normalization.value
+        val removedMentionToken = normalization.removedMentionToken
+
+        if (
+            !removedMentionToken.isNullOrBlank() &&
+                !containsMentionToken(normalizedValue.text, removedMentionToken)
+        ) {
+            attachmentDelegate.removePackageAttachment(removedMentionToken)
+            attachmentDelegate.removeWorkspaceMentionAttachment(removedMentionToken)
+        }
+
+        messageProcessingDelegate.updateUserMessage(normalizedValue)
+        updateMentionSuggestionState(normalizedValue)
+    }
+
+    fun insertRoleMention(roleName: String) {
+        val trimmedRoleName = roleName.trim()
+        if (trimmedRoleName.isEmpty()) return
+
+        val mentionText = "@$trimmedRoleName"
+        val current = userMessage.value
+        val text = current.text
+        val selectionStart = current.selection.start.coerceIn(0, text.length)
+        val selectionEnd = current.selection.end.coerceIn(0, text.length)
+
+        val before = text.substring(0, selectionStart)
+        val after = text.substring(selectionEnd)
+
+        val needLeadingSpace = before.isNotEmpty() && !before.last().isWhitespace()
+        val insertion = buildString {
+            if (needLeadingSpace) append(' ')
+            append(mentionText)
+            if (after.isEmpty() || !after.first().isWhitespace()) {
+                append(' ')
+            }
+        }
+
+        val newText = before + insertion + after
+        val newCursor = (before.length + insertion.length).coerceAtMost(newText.length)
+        updateUserMessage(TextFieldValue(newText, selection = TextRange(newCursor)))
+    }
+
+    fun replaceCurrentMentionToken(token: String) {
+        val trimmedToken = token.trim()
+        if (trimmedToken.isEmpty()) return
+
+        val current = userMessage.value
+        val activeMention = findActiveMentionTrigger(current) ?: return
+        val text = current.text
+        val cursor = current.selection.start.coerceIn(0, text.length)
+        val before = text.substring(0, activeMention.triggerIndex)
+        val after = text.substring(cursor)
+        val insertion =
+            buildString {
+                append(activeMention.triggerChar)
+                append(trimmedToken)
+                if (after.isEmpty() || !after.first().isWhitespace()) {
+                    append(' ')
+                }
+            }
+
+        val newText = before + insertion + after
+        val newCursor = (before.length + insertion.length).coerceAtMost(newText.length)
+        updateUserMessage(TextFieldValue(newText, selection = TextRange(newCursor)))
+    }
+
+    fun selectMentionPackage(packageName: String) {
+        val trimmedPackageName = packageName.trim()
+        if (trimmedPackageName.isEmpty()) return
+
+        replaceCurrentMentionToken(trimmedPackageName)
+        attachMentionPackage(trimmedPackageName)
+        hideMentionSuggestionPanel()
+    }
+
+    fun selectMentionWorkspaceEntry(relativePath: String) {
+        val normalizedRelativePath = relativePath.trim().replace('\\', '/')
+        if (normalizedRelativePath.isEmpty()) return
+
+        replaceCurrentMentionToken(normalizedRelativePath)
+
+        val activeChat =
+            chatHistories.value.firstOrNull { it.id == currentChatId.value }
+        val workspacePath = activeChat?.workspace
+        if (!workspacePath.isNullOrBlank()) {
+            attachMentionWorkspaceEntry(
+                workspacePath = workspacePath,
+                relativePath = normalizedRelativePath,
+                workspaceEnv = activeChat.workspaceEnv,
+            )
+        }
+
+        hideMentionSuggestionPanel()
+    }
+
+    fun sendUserMessage(promptFunctionType: PromptFunctionType = PromptFunctionType.CHAT) {
+        hideMentionSuggestionPanel()
+        messageCoordinationDelegate.sendUserMessage(
+            promptFunctionType = promptFunctionType,
+            preferActiveRoleCard = true,
+        )
+    }
+
+    fun sendTextMessage(text: String, promptFunctionType: PromptFunctionType = PromptFunctionType.CHAT) {
+        hideMentionSuggestionPanel()
+        messageCoordinationDelegate.sendUserMessage(
+            promptFunctionType = promptFunctionType,
+            preferActiveRoleCard = true,
+            messageTextOverride = text
+        )
+    }
+
+    fun sendTextMessage(
+        text: String,
+        chatId: String,
+        promptFunctionType: PromptFunctionType = PromptFunctionType.CHAT,
+    ) {
+        hideMentionSuggestionPanel()
+        messageCoordinationDelegate.sendUserMessage(
+            promptFunctionType = promptFunctionType,
+            chatIdOverride = chatId,
+            messageTextOverride = text,
+        )
+    }
+
+    fun enqueuePendingQueueMessage(chatId: String, text: String, isQueueBlocked: Boolean) {
+        pendingMessageQueueStore.enqueue(chatId, text, isQueueBlocked)
+    }
+
+    fun removePendingQueueMessage(chatId: String, messageId: Long): PendingQueueMessageItem? =
+        pendingMessageQueueStore.remove(chatId, messageId)
+
+    fun restorePendingQueueMessage(chatId: String, message: PendingQueueMessageItem) {
+        pendingMessageQueueStore.restore(chatId, message)
+    }
+
+    fun setPendingQueueExpanded(chatId: String, expanded: Boolean) {
+        pendingMessageQueueStore.setExpanded(chatId, expanded)
+    }
+
+    fun consumePendingQueueAutoDequeueSignal(chatId: String, isQueueBlocked: Boolean): Boolean =
+        pendingMessageQueueStore.consumeAutoDequeueSignal(chatId, isQueueBlocked)
+
+    fun suppressNextPendingQueueAutoDequeue(chatId: String) {
+        pendingMessageQueueStore.suppressNextAutoDequeue(chatId)
+    }
+
+    suspend fun removeLastVisibleUserMessageFromCurrentChat(text: String): Boolean {
+        val chatId = currentChatId.value ?: return false
+        val messageText = text.trim()
+        if (messageText.isBlank()) return false
+
+        val lastMessage = chatHistory.value.lastOrNull() ?: return false
+        if (lastMessage.sender != "user" || lastMessage.content != messageText) {
+            AppLogger.w(
+                TAG,
+                "Waifu merge send expected last visible user message, but found sender=${lastMessage.sender}, contentLength=${lastMessage.content.length}"
+            )
+            return false
+        }
+
+        chatHistoryDelegate.deleteMessagesByTimestamps(chatId, listOf(lastMessage.timestamp))
+        return true
+    }
+
+    suspend fun addVisibleUserMessageToCurrentChat(text: String) {
+        val messageText = text.trim()
+        if (messageText.isBlank()) return
+
+        val chatId = currentChatId.value ?: return
+        val isFirstMessage = !chatHistoryDelegate.hasUserMessage(chatId)
+        val fallbackTitle = if (isFirstMessage) {
+            context.getString(R.string.new_conversation).also { chatHistoryDelegate.updateChatTitle(chatId, it) }
+        } else {
+            null
+        }
+        chatHistoryDelegate.addMessageToChat(
+            ChatMessage(
+                sender = "user",
+                content = messageText,
+                roleName = context.getString(R.string.message_role_user)
+            ),
+            chatId
+        )
+        fallbackTitle?.let { titleToPreserve ->
+            viewModelScope.launch(Dispatchers.IO) {
+                try {
+                    val generatedTitle = EnhancedAIService.getChatInstance(context, chatId)
+                        .generateConversationTitle(userText = messageText)
+                        .trim()
+                    val currentTitle = chatHistoryDelegate.chatHistories.value.firstOrNull { it.id == chatId }?.title
+                    if (generatedTitle.isNotBlank() && currentTitle == titleToPreserve) {
+                        chatHistoryDelegate.updateChatTitle(chatId, generatedTitle)
+                    }
+                } catch (e: Exception) {
+                    AppLogger.e(TAG, "Failed to generate a chat title from a visible user message", e)
+                }
+            }
+        }
+    }
+
+    private fun normalizeMentionDeletion(
+        previous: TextFieldValue,
+        proposed: TextFieldValue,
+    ): MentionDeletionNormalization {
+        if (previous.selection.start != previous.selection.end) return MentionDeletionNormalization(proposed)
+        if (proposed.selection.start != proposed.selection.end) return MentionDeletionNormalization(proposed)
+        if (previous.text.length != proposed.text.length + 1) return MentionDeletionNormalization(proposed)
+
+        val oldCursor = previous.selection.start.coerceIn(0, previous.text.length)
+        val newCursor = proposed.selection.start.coerceIn(0, proposed.text.length)
+        if (newCursor != oldCursor - 1) return MentionDeletionNormalization(proposed)
+
+        val expectedText = previous.text.removeRange(newCursor, oldCursor)
+        if (expectedText != proposed.text) return MentionDeletionNormalization(proposed)
+
+        val mentionToken =
+            findMentionTokenEndingAtCursor(previous.text, oldCursor)
+                ?: return MentionDeletionNormalization(proposed)
+        val removedMentionToken =
+            previous.text.substring(mentionToken.start + 1, mentionToken.contentEndExclusive).trim()
+        val normalizedText = previous.text.removeRange(mentionToken.start, mentionToken.endExclusive)
+        return MentionDeletionNormalization(
+            value =
+                proposed.copy(
+                    text = normalizedText,
+                    selection = TextRange(mentionToken.start),
+                ),
+            removedMentionToken = removedMentionToken.ifBlank { null },
+        )
+    }
+
+    private fun attachMentionPackage(packageName: String) {
+        viewModelScope.launch {
+            try {
+                attachmentDelegate.attachPackage(packageName)
+                if (!containsMentionToken(userMessage.value.text, packageName)) {
+                    attachmentDelegate.removePackageAttachment(packageName)
+                }
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to attach the mentioned package", e)
+                uiStateDelegate.showToast(context.getString(R.string.attachment_package_failed, packageName))
+            }
+        }
+    }
+
+    private fun attachMentionWorkspaceEntry(
+        workspacePath: String,
+        relativePath: String,
+        workspaceEnv: String?,
+    ) {
+        viewModelScope.launch {
+            try {
+                attachmentDelegate.attachWorkspaceMention(
+                    workspacePath = workspacePath,
+                    relativePath = relativePath,
+                    workspaceEnv = workspaceEnv,
+                )
+                if (!containsMentionToken(userMessage.value.text, relativePath)) {
+                    attachmentDelegate.removeWorkspaceMentionAttachment(relativePath)
+                }
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to attach the mentioned workspace", e)
+                uiStateDelegate.showToast(context.getString(R.string.attachment_cannot_attach, relativePath))
+            }
+        }
+    }
+
+    private fun containsMentionToken(text: String, token: String): Boolean {
+        val trimmedToken = token.trim()
+        if (trimmedToken.isEmpty()) return false
+
+        return findMentionTokens(text).any { mentionToken ->
+            text.substring(mentionToken.start + 1, mentionToken.contentEndExclusive) == trimmedToken
+        }
+    }
+
+    fun cancelCurrentMessage() {
+        val chatId = chatHistoryDelegate.currentChatId.value
+        if (chatId != null) {
+            cancelMessage(chatId)
+        }
+    }
+
+    fun cancelMessage(chatId: String) {
+        if (::messageCoordinationDelegate.isInitialized) {
+            messageCoordinationDelegate.cancelSummaryForChat(chatId)
+        }
+        messageProcessingDelegate.cancelMessage(chatId)
+    }
+
+    // UI state methods
+    fun showErrorMessage(message: String) = uiStateDelegate.showErrorMessage(message)
+    fun clearError() = uiStateDelegate.clearError()
+    fun dismissErrorDialog() {
+        uiStateDelegate.clearError()
+        val chatId = chatHistoryDelegate.currentChatId.value
+        if (chatId != null) {
+            messageProcessingDelegate.setInputProcessingStateForChat(chatId, InputProcessingState.Idle)
+            EnhancedAIService.getChatInstance(context, chatId)?.setInputProcessingState(InputProcessingState.Idle)
+        }
+    }
+    fun popupMessage(message: String) = uiStateDelegate.showPopupMessage(message)
+    fun clearPopupMessage() = uiStateDelegate.clearPopupMessage()
+    fun showToast(message: String) = uiStateDelegate.showToast(message)
+    fun clearToastEvent(eventId: Long) = uiStateDelegate.clearToastEvent(eventId)
+
+    // floating window methods
+    fun onFloatingButtonClick(
+        mode: FloatingMode,
+        permissionLauncher: ActivityResultLauncher<String>,
+        colorScheme: ColorScheme,
+        typography: Typography,
+        moveTaskToBackOnReady: Boolean = false
+    ) {
+        viewModelScope.launch {
+            // close the floating window when it is already open
+            if (isFloatingMode.value) {
+                toggleFloatingMode()
+                return@launch
+            }
+
+            when(mode) {
+                FloatingMode.WINDOW -> launchFloatingWindowWithPermissionCheck(permissionLauncher) {
+                    launchFloatingModeIn(
+                        mode = FloatingMode.WINDOW,
+                        colorScheme = colorScheme,
+                        typography = typography,
+                        moveTaskToBackOnReady = moveTaskToBackOnReady
+                    )
+                }
+                FloatingMode.FULLSCREEN -> launchFullscreenVoiceModeWithPermissionCheck(permissionLauncher, colorScheme, typography)
+                FloatingMode.SCREEN_OCR -> launchFloatingWindowWithPermissionCheck(permissionLauncher) {
+                    launchFloatingModeIn(
+                        mode = FloatingMode.WINDOW,
+                        colorScheme = colorScheme,
+                        typography = typography,
+                        moveTaskToBackOnReady = moveTaskToBackOnReady
+                    )
+                }
+                FloatingMode.BALL,
+                FloatingMode.VOICE_BALL,
+                FloatingMode.RESULT_DISPLAY -> {
+                    // these modes are not handled yet, or may take the default behaviour
+                    AppLogger.d(TAG, "Floating window mode not implemented: $mode")
+                }
+            }
+        }
+    }
+
+
+    fun toggleFloatingMode(colorScheme: ColorScheme? = null, typography: Typography? = null) {
+        floatingWindowDelegate.toggleFloatingMode(colorScheme, typography)
+    }
+
+    fun setMasterPermissionLevel(level: PermissionLevel) {
+        viewModelScope.launch {
+            toolPermissionSystem.saveMasterSwitch(level)
+        }
+    }
+
+    // attachment methods
+    /** Handles a file or image attachment selected by the user */
+    fun handleAttachment(filePath: String) {
+        viewModelScope.launch {
+            try {
+                // bind the current chat id
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId == null) return@launch
+                
+                // show the attachment progress
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    currentChatId,
+                    InputProcessingState.Processing(context.getString(R.string.chat_processing_attachment))
+                )
+
+                attachmentDelegate.handleAttachment(filePath)
+
+                // clear the attachment progress
+                messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to process the attachment", e)
+                // changed: attachment errors use a dialog rather than a toast
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_attachment_processing_failed, e.message ?: ""))
+                // clear the progress on failure too
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    suspend fun attachPastedText(text: String): Boolean {
+        val currentChatId = chatHistoryDelegate.currentChatId.value ?: return false
+        messageProcessingDelegate.setInputProcessingStateForChat(
+            currentChatId,
+            InputProcessingState.Processing(context.getString(R.string.chat_processing_attachment))
+        )
+        return try {
+            attachmentDelegate.attachPastedText(text)
+        } finally {
+            messageProcessingDelegate.setInputProcessingStateForChat(
+                currentChatId,
+                InputProcessingState.Idle
+            )
+        }
+    }
+
+    /** Removes an attachment by its file path */
+    fun removeAttachment(filePath: String) {
+        attachmentDelegate.removeAttachment(filePath)
+    }
+
+    /** Inserts a reference to an attachment at the current cursor position in the user's message */
+    fun insertAttachmentReference(attachment: AttachmentInfo) {
+        val currentMessage = userMessage.value
+        val attachmentRef = attachmentDelegate.createAttachmentReference(attachment)
+
+        // Insert at the end of the current message
+        val currentText = currentMessage.text
+        val newText = "$currentText $attachmentRef "
+        updateUserMessage(TextFieldValue(newText, selection = TextRange(newText.length)))
+
+        // Show a toast to confirm insertion
+        uiStateDelegate.showToast(context.getString(R.string.chat_inserted_attachment_ref, attachment.fileName))
+    }
+
+    /** Hide the @ mention suggestions */
+    fun hideMentionSuggestionPanel() {
+        clearMentionSuggestionState()
+    }
+
+    /** Captures the current screen content and attaches it to the message */
+    fun captureScreenContent() {
+        viewModelScope.launch {
+            try {
+                // bind the current chat id
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId == null) return@launch
+                
+                // show the screen capture progress
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    currentChatId,
+                    InputProcessingState.Processing(context.getString(R.string.chat_fetching_screen_content))
+                )
+                uiStateDelegate.showToast(context.getString(R.string.chat_fetching_screen_content))
+
+                // delegate straight to attachmentDelegate
+                attachmentDelegate.captureScreenContent()
+
+                // clear the progress
+                messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to capture the screen", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_capture_screen_failed, e.message ?: ""))
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    /** Read the device notifications and attach them */
+    fun captureNotifications() {
+        viewModelScope.launch {
+            try {
+                // bind the current chat id
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId == null) return@launch
+                
+                // show the notification progress
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    currentChatId,
+                    InputProcessingState.Processing(context.getString(R.string.chat_fetching_notifications))
+                )
+                uiStateDelegate.showToast(context.getString(R.string.chat_fetching_notifications))
+
+                // delegate straight to attachmentDelegate
+                attachmentDelegate.captureNotifications()
+
+                // clear the progress
+                messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to read the notifications", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_fetch_notifications_failed, e.message ?: ""))
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    /** Read the current location and attach it */
+    fun captureLocation() {
+        viewModelScope.launch {
+            try {
+                // bind the current chat id
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId == null) return@launch
+                
+                // show the location progress
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    currentChatId,
+                    InputProcessingState.Processing(context.getString(R.string.chat_fetching_location))
+                )
+                uiStateDelegate.showToast(context.getString(R.string.chat_fetching_location))
+
+                // delegate straight to attachmentDelegate
+                attachmentDelegate.captureLocation()
+                
+                // hide the progress
+                messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Error capturing location", e)
+                uiStateDelegate.showToast(context.getString(R.string.chat_fetch_location_failed, e.message ?: ""))
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    /**
+     * Attach the memory folder
+     */
+    fun captureMemoryFolders(folderPaths: List<String>) {
+        viewModelScope.launch {
+            try {
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId == null) return@launch
+                // show the memory folder progress
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    currentChatId,
+                    InputProcessingState.Processing(context.getString(R.string.chat_attaching_memory_folders))
+                )
+                uiStateDelegate.showToast(context.getString(R.string.chat_attaching_memory_folders))
+
+                // delegate straight to attachmentDelegate
+                attachmentDelegate.captureMemoryFolders(folderPaths)
+
+                // clear the progress
+                messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to attach the memory folder", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_attach_memory_folders_failed, e.message ?: ""))
+                val currentChatId = chatHistoryDelegate.currentChatId.value
+                if (currentChatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(currentChatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    /** Handles a photo taken by the camera */
+    fun handleTakenPhoto(uri: Uri) {
+        viewModelScope.launch {
+            attachmentDelegate.handleTakenPhoto(uri)
+        }
+    }
+
+    /** Attaches a package's prompt content to the current message as an attachment */
+    fun attachPackage(packageName: String) {
+        viewModelScope.launch {
+            try {
+                attachmentDelegate.attachPackage(packageName)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to attach the package", e)
+                uiStateDelegate.showToast(context.getString(R.string.attachment_package_failed, packageName))
+            }
+        }
+    }
+
+    private fun updateMentionSuggestionState(value: TextFieldValue) {
+        val activeMention = findActiveMentionTrigger(value)
+        if (activeMention == null) {
+            clearMentionSuggestionState()
+            return
+        }
+
+        _showMentionSuggestionPanel.value = true
+        _mentionSuggestionTriggerChar.value = activeMention.triggerChar
+        _mentionSearchQuery.value = activeMention.query
+    }
+
+    private fun clearMentionSuggestionState() {
+        _showMentionSuggestionPanel.value = false
+        _mentionSuggestionTriggerChar.value = null
+        _mentionSearchQuery.value = ""
+    }
+
+    private fun findActiveMentionTrigger(value: TextFieldValue): ActiveMentionTrigger? {
+        val text = value.text
+        val cursor = value.selection.start.coerceIn(0, text.length)
+        var index = cursor - 1
+        while (index >= 0) {
+            val currentChar = text[index]
+            if (currentChar.isWhitespace()) {
+                return null
+            }
+            if (currentChar != '@' && currentChar != '/') {
+                index -= 1
+                continue
+            }
+            if (currentChar == '@' && index > 0 && isMentionContinuation(text[index - 1], '@')) {
+                index -= 1
+                continue
+            }
+            if (currentChar == '/' && index > 0 && !text[index - 1].isWhitespace()) {
+                index -= 1
+                continue
+            }
+
+            val query = text.substring(index + 1, cursor)
+            if (query.any(Char::isWhitespace)) {
+                return null
+            }
+
+            return ActiveMentionTrigger(
+                triggerChar = currentChar,
+                triggerIndex = index,
+                query = query.trim(),
+            )
+        }
+        return null
+    }
+
+    private suspend fun awaitCurrentChat(chatId: String, maxWaitCount: Int = 40): Boolean {
+        var waitCount = 0
+        while (currentChatId.value != chatId && waitCount < maxWaitCount) {
+            delay(50)
+            waitCount++
+        }
+        return currentChatId.value == chatId
+    }
+
+    private suspend fun resolveTargetChatIdForSharedContent(targetChatId: String?): String? {
+        if (!targetChatId.isNullOrBlank()) {
+            if (currentChatId.value != targetChatId) {
+                switchChat(targetChatId)
+                if (!awaitCurrentChat(targetChatId)) {
+                    AppLogger.e(TAG, "Failed to switch to target chat: $targetChatId")
+                    return null
+                }
+            }
+            return targetChatId
+        }
+
+        val existingChatIds = chatHistories.value.mapTo(mutableSetOf()) { it.id }
+        val previousCurrentChatId = currentChatId.value
+        createNewChat()
+
+        var waitCount = 0
+        var createdChatId: String? = null
+        while (createdChatId.isNullOrBlank() && waitCount < 40) {
+            createdChatId = chatHistories.value.firstOrNull { it.id !in existingChatIds }?.id
+                ?: currentChatId.value
+                    ?.takeIf { it != previousCurrentChatId && it !in existingChatIds }
+            if (createdChatId.isNullOrBlank()) {
+                delay(50)
+                waitCount++
+            }
+        }
+
+        if (createdChatId.isNullOrBlank()) {
+            AppLogger.e(TAG, "Failed to detect newly created chat")
+            return null
+        }
+
+        if (currentChatId.value != createdChatId) {
+            switchChat(createdChatId)
+            if (!awaitCurrentChat(createdChatId)) {
+                AppLogger.e(TAG, "Failed to activate newly created chat: $createdChatId")
+                return null
+            }
+        }
+
+        return createdChatId
+    }
+
+    /**
+     * Handles shared files from external apps
+     * Attaches files to the selected chat or a newly created chat, then pre-fills the message
+     */
+    fun handleSharedText(text: String, targetChatId: String? = null) {
+        val sharedText = text.trim()
+        if (sharedText.isBlank()) return
+
+        viewModelScope.launch {
+            try {
+                val chatId = resolveTargetChatIdForSharedContent(targetChatId)
+                if (chatId == null) {
+                    AppLogger.e(TAG, "Failed to prepare target chat for shared text")
+                    uiStateDelegate.showErrorMessage(
+                        context.getString(R.string.chat_prepare_shared_target_failed)
+                    )
+                    return@launch
+                }
+
+                messageProcessingDelegate.updateUserMessage(
+                    TextFieldValue(sharedText)
+                )
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to handle the shared text", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_process_shared_files_failed, e.message ?: "")
+                )
+            }
+        }
+    }
+
+    fun handleSharedFiles(uris: List<Uri>, targetChatId: String? = null, sharedText: String? = null) {
+        AppLogger.d(TAG, "handleSharedFiles called with ${uris.size} file(s)")
+        uris.forEachIndexed { index, uri ->
+            AppLogger.d(TAG, "  [$index] URI: $uri")
+        }
+        
+        viewModelScope.launch {
+            try {
+                val chatId = resolveTargetChatIdForSharedContent(targetChatId)
+                if (chatId == null) {
+                    AppLogger.e(TAG, "Failed to prepare target chat for shared files")
+                    uiStateDelegate.showErrorMessage(
+                        context.getString(R.string.chat_prepare_shared_target_failed)
+                    )
+                    return@launch
+                }
+
+                AppLogger.d(TAG, "Target chat prepared successfully: $chatId")
+
+                // Show processing state
+                messageProcessingDelegate.setInputProcessingStateForChat(
+                    chatId,
+                    InputProcessingState.Processing(context.getString(R.string.chat_processing_shared_files))
+                )
+
+                // Attach each file
+                AppLogger.d(TAG, "Starting to attach ${uris.size} file(s)...")
+                uris.forEachIndexed { index, uri ->
+                    val filePath = uri.toString()
+                    AppLogger.d(TAG, "Attaching file [$index]: $filePath")
+                    attachmentDelegate.handleAttachment(filePath)
+                    delay(100) // Small delay between files
+                }
+                AppLogger.d(TAG, "All files attached successfully")
+                
+                if (messageProcessingDelegate.userMessage.value.text.isBlank()) {
+                    AppLogger.d(TAG, "Setting pre-filled message")
+                    val text = sharedText?.trim()
+                    if (!text.isNullOrBlank()) {
+                        messageProcessingDelegate.updateUserMessage(
+                            TextFieldValue(text)
+                        )
+                    } else {
+                        messageProcessingDelegate.updateUserMessage(
+                            TextFieldValue(context.getString(R.string.chat_prefill_check_file))
+                        )
+                    }
+                }
+
+                // Clear processing state
+                messageProcessingDelegate.setInputProcessingStateForChat(chatId, InputProcessingState.Idle)
+                
+                AppLogger.d(TAG, "Successfully processed shared files")
+                uiStateDelegate.showToast(context.getString(R.string.chat_added_files_count, uris.size))
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to handle the shared file", e)
+                uiStateDelegate.showErrorMessage(context.getString(R.string.chat_process_shared_files_failed, e.message ?: ""))
+                val chatId = currentChatId.value
+                if (chatId != null) {
+                    messageProcessingDelegate.setInputProcessingStateForChat(chatId, InputProcessingState.Idle)
+                }
+            }
+        }
+    }
+
+    /** Make sure the AI service exists, creating a default instance when it is null */
+    fun ensureAiServiceAvailable() {
+        if (enhancedAiService == null) {
+            viewModelScope.launch {
+                try {
+                    // build a new instance from the saved configuration, or the defaults
+                    AppLogger.d(TAG, "Creating the default EnhancedAIService instance")
+                    apiConfigDelegate.useDefaultConfig()
+
+                    // wait for the instance to come up
+                    var retryCount = 0
+                    while (enhancedAiService == null && retryCount < 3) {
+                        kotlinx.coroutines.delay(500)
+                        retryCount++
+                    }
+
+                    if (enhancedAiService == null) {
+                        AppLogger.e(TAG, "Could not create the EnhancedAIService instance")
+                        // changed: service initialisation errors use a dialog rather than a toast
+                        uiStateDelegate.showErrorMessage(context.getString(R.string.chat_ai_service_init_network_hint))
+                    } else {
+                        AppLogger.d(TAG, "EnhancedAIService instance created")
+                    }
+                } catch (e: Exception) {
+                    AppLogger.e(TAG, "Error while creating the EnhancedAIService instance", e)
+                    // changed: service initialisation errors use a dialog rather than a toast
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_ai_service_init_failed, e.message ?: ""))
+                }
+            }
+        }
+    }
+
+    /** Reset the attachment panel, which closes after a message is sent */
+    fun resetAttachmentPanelState() {
+        _attachmentPanelState.value = false
+    }
+
+    /** Update the attachment panel state */
+    fun updateAttachmentPanelState(isExpanded: Boolean) {
+        _attachmentPanelState.value = isExpanded
+    }
+
+    // WebView control
+    fun toggleWebView() {
+        if (_showWebView.value) {
+            workspaceOpenJob?.cancel()
+            _isWorkspacePreparing.value = false
+            _showWebView.value = false
+            return
+        }
+
+        if (_isWorkspacePreparing.value) {
+            AppLogger.d(TAG, "The workspace is still preparing, ignoring the duplicate open request")
+            return
+        }
+
+        workspaceOpenJob?.cancel()
+        workspaceOpenJob = viewModelScope.launch {
+            _isWorkspacePreparing.value = true
+            try {
+                if (_showAiComputer.value) {
+                    _showAiComputer.value = false
+                    AppLogger.d(TAG, "AI computer closed because the workspace opened")
+                }
+
+                val chatId = awaitWorkspaceChatId()
+                if (chatId != null) {
+                    prepareWorkspaceServerForCurrentChat(chatId)
+                } else {
+                    AppLogger.w(TAG, "No chat id while opening the workspace, showing the workspace page directly")
+                }
+
+                _showWebView.value = true
+            } catch (e: CancellationException) {
+                AppLogger.d(TAG, "Opening the workspace was cancelled")
+                throw e
+            } catch (e: IOException) {
+                AppLogger.e(TAG, "Failed to start workspace web server", e)
+                showErrorMessage(context.getString(R.string.chat_start_workspace_server_failed))
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to open the workspace", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_update_workspace_server_failed, e.message ?: "")
+                )
+            } finally {
+                _isWorkspacePreparing.value = false
+            }
+        }
+    }
+
+    private suspend fun awaitWorkspaceChatId(): String? {
+        currentChatId.value?.let { return it }
+
+        createNewChat()
+
+        var waitCount = 0
+        while (currentChatId.value == null && waitCount < 10) {
+            delay(100)
+            waitCount++
+        }
+
+        return currentChatId.value
+    }
+
+    private fun isWorkspaceServerEnabled(workspacePath: String, workspaceEnv: String?): Boolean {
+        if (workspaceEnv?.startsWith("repo:", ignoreCase = true) == true) {
+            return false
+        }
+        return WorkspaceConfigReader.readConfig(workspacePath).server.enabled
+    }
+
+    private suspend fun prepareWorkspaceServer(workspacePath: String, workspaceEnv: String?): Boolean {
+        return withContext(Dispatchers.IO) {
+            val webServer = LocalWebServer.getInstance(context, LocalWebServer.ServerType.WORKSPACE)
+            val serverEnabled = isWorkspaceServerEnabled(workspacePath, workspaceEnv)
+
+            if (!serverEnabled) {
+                if (webServer.isRunning()) {
+                    webServer.stop()
+                }
+                false
+            } else {
+                if (!webServer.isRunning()) {
+                    webServer.start()
+                }
+                webServer.updateChatWorkspace(workspacePath, workspaceEnv)
+                true
+            }
+        }
+    }
+
+    private suspend fun prepareWorkspaceServerForCurrentChat(chatId: String) {
+        val chat = chatHistories.value.find { it.id == chatId }
+        val workspacePath = chat?.workspace
+        val workspaceEnv = chat?.workspaceEnv
+
+        if (workspacePath == null) {
+            AppLogger.w(TAG, "Chat $chatId has no workspace bound. Web server not updated.")
+            return
+        }
+
+        if (prepareWorkspaceServer(workspacePath, workspaceEnv)) {
+            AppLogger.d(TAG, "Web server workspace set to: $workspacePath env=$workspaceEnv for chat $chatId")
+        } else {
+            AppLogger.d(TAG, "Workspace server disabled by configuration: $workspacePath env=$workspaceEnv for chat $chatId")
+        }
+    }
+
+
+    // update the web server workspace of the current chat
+    fun updateWebServerForCurrentChat(chatId: String) {
+        viewModelScope.launch {
+            try {
+                prepareWorkspaceServerForCurrentChat(chatId)
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to update the web server workspace", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_update_workspace_server_failed, e.message ?: "")
+                )
+            }
+        }
+    }
+
+    // force a WebView refresh
+    fun refreshWebView() {
+        _webViewRefreshCounter.value += 1
+    }
+
+    private fun notifyWorkspacePreviewRefresh(
+        workspacePath: String,
+        workspaceEnv: String?,
+        affectedPaths: List<String>,
+        source: String
+    ) {
+        WorkspacePreviewRefreshBus.tryEmit(
+            WorkspacePreviewRefreshEvent(
+                workspacePath = workspacePath,
+                workspaceEnv = workspaceEnv,
+                affectedPaths = affectedPaths,
+                source = source
+            )
+        )
+    }
+
+    private fun resolveWorkspaceEnvForPath(workspacePath: String): String? {
+        val activeChatId = currentChatId.value
+        val activeChat =
+            chatHistories.value.firstOrNull { history ->
+                history.id == activeChatId && history.workspace == workspacePath
+            }
+        if (activeChat != null) {
+            return activeChat.workspaceEnv
+        }
+        return chatHistories.value.firstOrNull { it.workspace == workspacePath }?.workspaceEnv
+    }
+
+    // launch the file picker and handle the result
+    fun startFileChooserForResult(intent: Intent, callback: (Int, Intent?) -> Unit) {
+        fileChooserCallback = callback
+        // broadcast a request through UIStateDelegate so the Activity runs the picker
+        uiStateDelegate.requestFileChooser(intent)
+    }
+
+    // called by the Activity with the picker result
+    fun handleFileChooserResult(resultCode: Int, data: Intent?) {
+        fileChooserCallback?.invoke(resultCode, data)
+        fileChooserCallback = null
+    }
+
+    /** Set the colour scheme of the permission system */
+    fun setPermissionSystemColorScheme(colorScheme: ColorScheme?) {
+        toolPermissionSystem.setColorScheme(colorScheme)
+    }
+
+    fun launchFloatingModeIn(
+            mode: FloatingMode,
+            colorScheme: ColorScheme? = null,
+            typography: Typography? = null,
+            moveTaskToBackOnReady: Boolean = false
+    ) {
+        floatingWindowDelegate.launchInMode(mode, colorScheme, typography, moveTaskToBackOnReady)
+    }
+    
+    /**
+     * Open the floating window in a given mode from the widget, using the default theme
+     */
+    fun launchFloatingWindowInMode(mode: FloatingMode) {
+        launchFloatingModeIn(mode, null, null)
+    }
+
+    fun launchWindowFloatingModeAfterMicPermissionGranted(
+            colorScheme: ColorScheme? = null,
+            typography: Typography? = null,
+            moveTaskToBackOnReady: Boolean = false
+    ) {
+        if (!Settings.canDrawOverlays(context)) {
+            openOverlayPermissionSettings()
+            return
+        }
+
+        launchFloatingModeIn(
+            mode = FloatingMode.WINDOW,
+            colorScheme = colorScheme,
+            typography = typography,
+            moveTaskToBackOnReady = moveTaskToBackOnReady
+        )
+    }
+
+    fun launchFloatingWindowWithPermissionCheck(
+            launcher: ActivityResultLauncher<String>,
+            onPermissionGranted: () -> Unit
+    ) {
+        val hasMicPermission =
+                android.content.pm.PackageManager.PERMISSION_GRANTED ==
+                        context.checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+        val canDrawOverlays = Settings.canDrawOverlays(context)
+
+        if (!hasMicPermission) {
+            launcher.launch(Manifest.permission.RECORD_AUDIO)
+        } else if (!canDrawOverlays) {
+            openOverlayPermissionSettings()
+        } else {
+            onPermissionGranted()
+        }
+    }
+
+    fun launchFullscreenVoiceModeWithPermissionCheck(
+            launcher: ActivityResultLauncher<String>,
+            colorScheme: ColorScheme? = null,
+            typography: Typography? = null
+    ) {
+        val hasMicPermission =
+                android.content.pm.PackageManager.PERMISSION_GRANTED ==
+                        context.checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+        val canDrawOverlays = Settings.canDrawOverlays(context)
+
+        if (!hasMicPermission) {
+            launcher.launch(Manifest.permission.RECORD_AUDIO)
+        } else if (!canDrawOverlays) {
+            openOverlayPermissionSettings()
+        } else {
+            // Directly launch fullscreen voice mode
+            launchFloatingModeIn(FloatingMode.FULLSCREEN, colorScheme, typography)
+        }
+    }
+
+    private fun openOverlayPermissionSettings() {
+        val intent =
+                Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:${context.packageName}")
+                )
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        showToast(context.getString(R.string.chat_need_overlay_permission_start_voice_assistant))
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        inputProcessingStateListenerJob?.cancel()
+        voiceStateCollectionJob?.cancel()
+        // release the floating window resources
+        floatingWindowDelegate.cleanup()
+
+        if (::mainChatCore.isInitialized) {
+            mainChatCore.setUiBridge(EmptyChatServiceUiBridge)
+            mainChatCore.setSpeakMessageHandler { _, _ -> }
+        }
+        
+        // release the speech service resources
+        voiceService?.shutdown()
+
+        // the web server is a singleton and is not stopped here
+        // the Application class or a dedicated service manager closes it when the app exits
+        // which keeps the server alive while the UI switches screens
+    }
+
+    /** Update the title of the given chat */
+    fun updateChatTitle(chatId: String, newTitle: String) {
+        chatHistoryDelegate.updateChatTitle(chatId, newTitle)
+    }
+
+    /** Update the character card bound to the given chat */
+    fun updateChatCharacterCardBinding(chatId: String, characterCardName: String?) {
+        chatHistoryDelegate.updateChatCharacterCard(chatId, characterCardName)
+    }
+
+    /** Update the character group bound to the given chat */
+    fun updateChatCharacterGroupBinding(chatId: String, characterGroupId: String?) {
+        chatHistoryDelegate.updateChatCharacterGroup(chatId, characterGroupId)
+    }
+
+    /** Update the bound character card and group together */
+    fun updateChatCharacterBinding(
+        chatId: String,
+        characterCardName: String?,
+        characterGroupId: String?
+    ) {
+        chatHistoryDelegate.updateChatCharacterBinding(chatId, characterCardName, characterGroupId)
+    }
+
+    /** Update the title of the given chat */
+    fun bindChatToWorkspace(chatId: String, workspace: String, workspaceEnv: String? = null) {
+        // 1. Persist the change
+        chatHistoryDelegate.bindChatToWorkspace(chatId, workspace, workspaceEnv)
+
+        // 2. Update the web server with the new path and refresh
+        viewModelScope.launch {
+            try {
+                if (prepareWorkspaceServer(workspace, workspaceEnv)) {
+                    AppLogger.d(TAG, "Web server workspace updated to: $workspace env=$workspaceEnv for chat $chatId")
+                } else {
+                    AppLogger.d(TAG, "Workspace server disabled by config for: $workspace env=$workspaceEnv")
+                }
+
+                // 3. Trigger a refresh of the WebView
+                refreshWebView()
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to update web server workspace after binding", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_update_workspace_server_failed, e.message ?: "")
+                )
+            }
+        }
+    }
+
+    /** Unbind the workspace from the chat */
+    fun unbindChatFromWorkspace(chatId: String) {
+        // 1. Persist the change
+        chatHistoryDelegate.unbindChatFromWorkspace(chatId)
+
+        // 2. Stop the web server or clear workspace
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val webServer = LocalWebServer.getInstance(context, LocalWebServer.ServerType.WORKSPACE)
+                    if (webServer.isRunning()) {
+                        webServer.stop()
+                    }
+                }
+                AppLogger.d(TAG, "Web server stopped after unbinding workspace for chat $chatId")
+
+                // 3. Trigger a refresh of the WebView
+                refreshWebView()
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to stop web server after unbinding", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_stop_workspace_server_failed, e.message ?: "")
+                )
+            }
+        }
+    }
+
+    suspend fun renameWorkspace(
+        chatId: String,
+        newWorkspaceName: String
+    ): WorkspaceRenameResult {
+        val result = chatHistoryDelegate.renameWorkspaceAndChat(chatId, newWorkspaceName)
+        runCatching {
+            if (prepareWorkspaceServer(result.workspacePath, result.workspaceEnv)) {
+                AppLogger.d(
+                    TAG,
+                    "Web server workspace renamed to: ${result.workspacePath} env=${result.workspaceEnv} for chat $chatId"
+                )
+            } else {
+                AppLogger.d(
+                    TAG,
+                    "Workspace server disabled by config after rename: ${result.workspacePath} env=${result.workspaceEnv}"
+                )
+            }
+            refreshWebView()
+        }.onFailure { e ->
+            AppLogger.e(TAG, "Failed to refresh workspace after rename", e)
+            uiStateDelegate.showErrorMessage(
+                context.getString(R.string.chat_update_workspace_server_failed, e.message ?: "")
+            )
+        }
+        return result
+    }
+
+    /** Run a command in the workspace, triggered from a config.json button */
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun executeCommandInWorkspace(command: CommandConfig, workspacePath: String) {
+        val toolName = command.tool?.trim().orEmpty()
+        if (toolName.isNotEmpty()) {
+            executeWorkspaceTool(command, workspacePath, toolName)
+            return
+        }
+
+        val commandText = command.command?.trim().orEmpty()
+        if (commandText.isBlank()) {
+            uiStateDelegate.showErrorMessage(
+                context.getString(R.string.chat_execute_command_failed, "No command/tool configured")
+            )
+            return
+        }
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            uiStateDelegate.showErrorMessage(context.getString(R.string.chat_terminal_requires_android_8))
+            return
+        }
+        val terminalInstance = terminal ?: return
+
+        if (command.usesDedicatedSession) {
+            executeBackgroundWorkspaceCommand(command, workspacePath, commandText)
+            return
+        }
+
+        if (workspaceCommandExecutionJob?.isActive == true) {
+            uiStateDelegate.showToast(context.getString(R.string.workspace_command_already_running))
+            return
+        }
+
+        workspaceCommandExecutionJob = viewModelScope.launch {
+            var sessionId: String? = null
+            try {
+                AppLogger.d(TAG, "Executing workspace command: $commandText in $workspacePath")
+                
+                val workspaceDir = File(workspacePath)
+
+                // reuse the workspace shared session
+                var sharedSessionId = workspaceTerminalSessions[workspacePath]
+
+                // with no such session, or a closed one, create a new session
+                if (sharedSessionId == null || terminalInstance.terminalState.value.sessions.none { it.id == sharedSessionId }) {
+                    val workspaceName = workspaceDir.name.take(4) // first four characters only
+
+                    sharedSessionId = terminalInstance.createSession("Workspace: $workspaceName")
+
+                    // remember the session id
+                    workspaceTerminalSessions[workspacePath] = sharedSessionId
+
+                    AppLogger.d(
+                        TAG,
+                        "Created new workspace terminal session $sharedSessionId for $workspacePath"
+                    )
+                }
+
+                sessionId = sharedSessionId
+
+                val activeSessionId = sessionId ?: return@launch
+
+                terminalInstance.executeCommand(activeSessionId, "cd \"${workspaceDir.absolutePath}\"")
+
+                _workspaceCommandExecutionState.value =
+                    WorkspaceCommandExecutionState(
+                        workspacePath = workspacePath,
+                        commandLabel = command.label,
+                        commandText = commandText,
+                        sessionId = activeSessionId,
+                        usesDedicatedSession = command.usesDedicatedSession
+                    )
+
+                terminalInstance.executeCommandFlow(activeSessionId, commandText).collect { event ->
+                    val currentState = _workspaceCommandExecutionState.value
+                    if (currentState?.sessionId != activeSessionId) {
+                        return@collect
+                    }
+
+                    if (event.isCompleted) {
+                        val finalEntries = event.outputChunk.toWorkspaceCommandOutputEntries()
+                        _workspaceCommandExecutionState.value =
+                            currentState.copy(
+                                outputEntries =
+                                    finalEntries.takeIf { it.isNotEmpty() }
+                                        ?: currentState.outputEntries,
+                                isRunning = false,
+                                isCancelling = false
+                            )
+                        notifyWorkspacePreviewRefresh(
+                            workspacePath = workspacePath,
+                            workspaceEnv = resolveWorkspaceEnvForPath(workspacePath),
+                            affectedPaths = listOf(workspacePath),
+                            source = "workspace_command:${command.id}"
+                        )
+                    } else {
+                        val appendedEntries = event.outputChunk.toWorkspaceCommandOutputEntries()
+                        if (appendedEntries.isEmpty()) {
+                            return@collect
+                        }
+                        _workspaceCommandExecutionState.value =
+                            currentState.copy(
+                                outputEntries = currentState.outputEntries + appendedEntries
+                            )
+                    }
+                }
+
+                val currentState = _workspaceCommandExecutionState.value
+                if (currentState?.sessionId == activeSessionId && !currentState.isVisible) {
+                    _workspaceCommandExecutionState.value = null
+                }
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to execute workspace command", e)
+                if (_workspaceCommandExecutionState.value?.sessionId == sessionId) {
+                    _workspaceCommandExecutionState.value = null
+                }
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_execute_command_failed, e.message ?: "")
+                )
+            } finally {
+                workspaceCommandExecutionJob = null
+            }
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun executeBackgroundWorkspaceCommand(
+        command: CommandConfig,
+        workspacePath: String,
+        commandText: String
+    ) {
+        viewModelScope.launch {
+            try {
+                AppLogger.d(TAG, "Executing background workspace command: $commandText in $workspacePath")
+
+                val terminalInstance = terminal ?: run {
+                    uiStateDelegate.showErrorMessage(context.getString(R.string.chat_terminal_requires_android_8))
+                    return@launch
+                }
+                val workspaceDir = File(workspacePath)
+                val sessionTitle = command.sessionTitle ?: command.label
+                val dedicatedSessionId = terminalInstance.createSession(sessionTitle)
+
+                terminalInstance.executeCommand(dedicatedSessionId, "cd \"${workspaceDir.absolutePath}\"")
+                terminalInstance.sendInput(dedicatedSessionId, commandText + "\r")
+                openAiComputerForTerminalSession()
+
+                AppLogger.d(
+                    TAG,
+                    "Background workspace command started in dedicated terminal session $dedicatedSessionId"
+                )
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to execute background workspace command", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_execute_command_failed, e.message ?: "")
+                )
+            }
+        }
+    }
+
+    private fun openAiComputerForTerminalSession() {
+        if (_showWebView.value) {
+            _showWebView.value = false
+            AppLogger.d(TAG, "Workspace closed because the background command terminal opened")
+        }
+        _showAiComputer.value = true
+    }
+
+    fun dismissWorkspaceCommandExecutionDialog(workspacePath: String) {
+        val currentState = _workspaceCommandExecutionState.value ?: return
+        if (currentState.workspacePath != workspacePath) {
+            return
+        }
+        _workspaceCommandExecutionState.value =
+            if (currentState.isRunning) {
+                currentState.copy(isVisible = false)
+            } else {
+                null
+            }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun cancelWorkspaceCommandExecution() {
+        val currentState = _workspaceCommandExecutionState.value ?: return
+        if (!currentState.isRunning || currentState.isCancelling || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return
+        }
+
+        _workspaceCommandExecutionState.value = currentState.copy(isCancelling = true)
+        viewModelScope.launch {
+            val interruptResult = terminal?.sendInterruptSignal(currentState.sessionId)
+            if (interruptResult != SessionInputResult.DELIVERED) {
+                AppLogger.w(
+                    TAG,
+                    "Workspace command cancellation could not interrupt session " +
+                        "${currentState.sessionId}: $interruptResult"
+                )
+                val latestState = _workspaceCommandExecutionState.value
+                if (latestState?.sessionId == currentState.sessionId) {
+                    _workspaceCommandExecutionState.value = latestState.copy(isCancelling = false)
+                }
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_execute_command_cancel_failed)
+                )
+            }
+        }
+    }
+
+    private fun executeWorkspaceTool(command: CommandConfig, workspacePath: String, toolName: String) {
+        viewModelScope.launch {
+            try {
+                val workspaceDir = File(workspacePath)
+                val toolParameters = command.toolParameters.map { (name, value) ->
+                    ToolParameter(
+                        name = name,
+                        value = resolveWorkspaceToolParameterValue(name, value, workspaceDir)
+                    )
+                }
+                val tool = AITool(
+                    name = toolName,
+                    parameters = toolParameters,
+                    description = "Workspace action: ${command.label}"
+                )
+
+                AppLogger.d(TAG, "Executing workspace tool: $toolName with ${toolParameters.size} params")
+                val result = withContext(Dispatchers.IO) { toolHandler.executeTool(tool) }
+
+                if (!result.success) {
+                    uiStateDelegate.showErrorMessage(
+                        context.getString(
+                            R.string.chat_execute_command_failed,
+                            result.error ?: "Tool execution failed"
+                        )
+                    )
+                } else {
+                    val affectedPaths =
+                        when (val data = result.result) {
+                            is FileOperationData -> listOf(data.path)
+                            else -> listOf(workspacePath)
+                        }
+                    notifyWorkspacePreviewRefresh(
+                        workspacePath = workspacePath,
+                        workspaceEnv = resolveWorkspaceEnvForPath(workspacePath),
+                        affectedPaths = affectedPaths,
+                        source = "workspace_tool:$toolName"
+                    )
+                }
+            } catch (e: Exception) {
+                AppLogger.e(TAG, "Failed to execute workspace tool", e)
+                uiStateDelegate.showErrorMessage(
+                    context.getString(R.string.chat_execute_command_failed, e.message ?: "")
+                )
+            }
+        }
+    }
+
+    private fun resolveWorkspaceToolParameterValue(name: String, rawValue: String, workspaceDir: File): String {
+        val workspacePath = workspaceDir.absolutePath
+        val expanded = rawValue
+            .replace("${'$'}WORKSPACE", workspacePath)
+            .replace("${'$'}{WORKSPACE}", workspacePath)
+
+        if (!isPathLikeToolParameter(name)) {
+            return expanded
+        }
+
+        val trimmed = expanded.trim()
+        if (trimmed.isEmpty() || trimmed.contains("://")) {
+            return expanded
+        }
+
+        val file = File(trimmed)
+        if (file.isAbsolute) {
+            return trimmed
+        }
+
+        return File(workspaceDir, trimmed).absolutePath
+    }
+
+    private fun isPathLikeToolParameter(name: String): Boolean {
+        val lowered = name.lowercase()
+        return lowered.contains("path") || lowered.contains("file") || lowered.contains("dir")
+    }
+
+    /** Update chat order and grouping */
+    fun updateChatOrderAndGroup(
+        reorderedHistories: List<ChatHistory>,
+        movedItem: ChatHistory,
+        targetGroup: String?
+    ) {
+        chatHistoryDelegate.updateChatOrderAndGroup(reorderedHistories, movedItem, targetGroup)
+    }
+
+    /** Create a group, which is done by creating a new chat */
+    fun createGroup(groupName: String, characterCardName: String?, characterGroupId: String? = null) {
+        chatHistoryDelegate.createGroup(groupName, characterCardName, characterGroupId)
+    }
+
+    /** Rename a group */
+    fun updateGroupName(oldName: String, newName: String, characterCardName: String?) {
+        chatHistoryDelegate.updateGroupName(oldName, newName, characterCardName)
+    }
+
+    /** Delete a group */
+    fun deleteGroup(groupName: String, deleteChats: Boolean, characterCardName: String?) {
+        chatHistoryDelegate.deleteGroup(groupName, deleteChats, characterCardName)
+    }
+
+    fun onWorkspaceButtonClick() {
+        toggleWebView()
+    }
+
+    fun onAiComputerButtonClick() {
+        toggleAiComputer()
+    }
+
+    // AI computer control
+    fun toggleAiComputer() {
+        viewModelScope.launch {
+            // showing the AI computer first closes the workspace
+            if (!_showAiComputer.value && _showWebView.value) {
+                _showWebView.value = false
+                AppLogger.d(TAG, "Workspace closed because the AI computer opened")
+            }
+            
+            val newShowState = !_showAiComputer.value
+            _showAiComputer.value = newShowState
+            
+            if (newShowState) {
+                // initialise the AI computer manager
+                try {
+                    AppLogger.d(TAG, "AI computer started")
+                } catch (e: Exception) {
+                    AppLogger.e(TAG, "Failed to start the AI computer", e)
+                    _showAiComputer.value = false
+                    uiStateDelegate.showErrorMessage(
+                        context.getString(R.string.chat_start_ai_computer_failed, e.message ?: "")
+                    )
+                }
+            } else {
+                AppLogger.d(TAG, "AI computer closed")
+            }
+        }
+    }
+
+
+
+    /** Initialise the speech service */
+    private fun initializeVoiceService() {
+        // watch for changes to the active TTS profile
+        viewModelScope.launch {
+            speechServiceProfiles.currentTtsProfileFlow.collect { profile ->
+                try {
+                    AppLogger.d(TAG, "TTS profile changed, reinitialising the speech service: profile=${profile.id} type=${profile.serviceType}")
+
+                    val initialized = recreateVoiceService()
+                    if (!initialized) {
+                        AppLogger.w(TAG, "Speech service initialisation failed")
+                    } else {
+                        AppLogger.i(TAG, "Speech service ready")
+                    }
+                } catch (e: Exception) {
+                    AppLogger.e(TAG, "Error while initialising the speech service", e)
+                }
+            }
+        }
+    }
+
+    private suspend fun recreateVoiceService(): Boolean {
+        voiceService?.stop()
+        voiceStateCollectionJob?.cancel()
+        VoiceServiceFactory.resetInstance()
+        val currentVoiceService = VoiceServiceFactory.getInstance(context)
+        voiceService = currentVoiceService
+        val initialized = currentVoiceService.initialize()
+        if (initialized) {
+            observeVoiceState(currentVoiceService)
+        } else {
+            _isPlaying.value = false
+            _isSpeechSessionActive.value = false
+            _isSpeechPaused.value = false
+        }
+        return initialized
+    }
+
+    private suspend fun ensureActiveVoiceService(): VoiceService? {
+        val latestVoiceService = VoiceServiceFactory.getInstance(context)
+        if (voiceService !== latestVoiceService) {
+            AppLogger.d(TAG, "The TTS service instance changed, updating the chat page reference")
+            voiceStateCollectionJob?.cancel()
+            voiceService = latestVoiceService
+            logSpeechState("voiceService.swap", "provider=${latestVoiceService.javaClass.simpleName}")
+        }
+
+        val currentVoiceService = voiceService ?: return null
+        logSpeechState("voiceService.ensure", "provider=${currentVoiceService.javaClass.simpleName} initialized=${currentVoiceService.isInitialized}")
+        if (!currentVoiceService.isInitialized) {
+            val initialized = currentVoiceService.initialize()
+            logSpeechState("voiceService.initializeResult", "provider=${currentVoiceService.javaClass.simpleName} initialized=$initialized")
+            if (!initialized) {
+                return null
+            }
+        }
+
+        if (voiceStateCollectionJob?.isActive != true) {
+            observeVoiceState(currentVoiceService)
+        }
+        return currentVoiceService
+    }
+
+    private fun cancelSpeechControlsHide(reason: String) {
+        if (speechControlsHideJob?.isActive == true) {
+            speechControlsHideJob?.cancel()
+            logSpeechState("cancelHide", "reason=$reason")
+        }
+        speechControlsHideJob = null
+    }
+
+    private fun observeVoiceState(service: VoiceService) {
+        voiceStateCollectionJob?.cancel()
+        cancelSpeechControlsHide("observeVoiceState.restart provider=${service::class.java.simpleName}")
+        voiceStateCollectionJob = viewModelScope.launch {
+            service.speakingStateFlow.collect { isSpeaking ->
+                _isPlaying.value = isSpeaking
+                logSpeechState(
+                    event = "speakingStateFlow",
+                    extra = "provider=${service::class.java.simpleName} emitted=$isSpeaking"
+                )
+                if (isSpeaking || !_isSpeechSessionActive.value || _isSpeechPaused.value || isAutoReadEnabled.value) {
+                    cancelSpeechControlsHide(
+                        "stateChanged provider=${service::class.java.simpleName} emitted=$isSpeaking"
+                    )
+                    return@collect
+                }
+
+                cancelSpeechControlsHide("reschedule provider=${service::class.java.simpleName}")
+                logSpeechState("scheduleHide", "reason=idle provider=${service::class.java.simpleName} delayMs=3000")
+                speechControlsHideJob = viewModelScope.launch {
+                    delay(3000)
+                    if (!_isPlaying.value && _isSpeechSessionActive.value && !_isSpeechPaused.value && !isAutoReadEnabled.value) {
+                        _isSpeechSessionActive.value = false
+                        logSpeechState("hideControls", "reason=idleTimeout provider=${service::class.java.simpleName}")
+                    } else {
+                        logSpeechState("skipHide", "reason=stateChangedDuringDelay provider=${service::class.java.simpleName}")
+                    }
+                }
+            }
+        }
+    }
+
+    /** Read a message aloud */
+    fun speakMessage(message: String) {
+        speakMessage(message, interrupt = true)
+    }
+
+    fun speakMessage(message: String, interrupt: Boolean) {
+        if (interrupt) {
+            speechPlaybackJob?.cancel()
+            logSpeechState("cancelPlaybackJob", "reason=newInterruptingSpeak")
+        }
+        speechPlaybackJob = viewModelScope.launch {
+            try {
+                cancelSpeechControlsHide("newSpeak")
+                val currentVoiceService = ensureActiveVoiceService()
+                _isSpeechSessionActive.value = true
+                _isSpeechPaused.value = false
+                logSpeechState(
+                    "speakMessage.start",
+                    "interrupt=$interrupt provider=${currentVoiceService?.javaClass?.simpleName} rawLen=${message.length} preview=\"${speechPreview(message)}\""
+                )
+                if (currentVoiceService == null) {
+                    _isSpeechSessionActive.value = false
+                    logSpeechState("speakMessage.abort", "reason=noVoiceService")
+                    uiStateDelegate.showToast(context.getString(R.string.chat_voice_service_init_failed))
+                    AppLogger.e(TAG, "The speech service is not available")
+                    return@launch
+                }
+
+                val cleanerRegexs = speechServiceProfiles.getCurrentTtsProfile().cleanerRegexs
+                val cleanedText = TtsCleaner.cleanForSpeech(message, cleanerRegexs)
+                val cleanMessage = WaifuMessageProcessor.cleanContentForWaifu(cleanedText)
+                AppLogger.d(
+                    TAG,
+                    "speech[cleaned] rawLen=${message.length} cleanedLen=${cleanedText.length} finalLen=${cleanMessage.length} preview=\"${speechPreview(cleanMessage)}\""
+                )
+
+                if (cleanMessage.isBlank()) {
+                    AppLogger.d(TAG, "Nothing to read, skipping the request")
+                    _isSpeechSessionActive.value = false
+                    logSpeechState("speakMessage.abort", "reason=blankAfterClean")
+                    return@launch
+                }
+
+                val segments = TtsSegmenter.split(cleanMessage)
+                AppLogger.d(TAG, "speech[segments] count=${segments.size} lengths=${segments.joinToString(prefix = "[", postfix = "]") { it.length.toString() }}")
+                var isFirstSegment = true
+                for ((index, segment) in segments.withIndex()) {
+                    if (_isSpeechPaused.value) {
+                        logSpeechState("waitResume", "segmentIndex=$index")
+                        isSpeechPaused.filter { !it }.first()
+                        logSpeechState("resumeObserved", "segmentIndex=$index")
+                    }
+
+                    AppLogger.d(
+                        TAG,
+                        "speech[segmentSpeak] index=$index/${segments.lastIndex} interrupt=${if (isFirstSegment) interrupt else false} len=${segment.length} preview=\"${speechPreview(segment)}\""
+                    )
+                    val success = currentVoiceService.speak(
+                        text = segment,
+                        interrupt = if (isFirstSegment) interrupt else false,
+                        rate = null,
+                        pitch = null
+                    )
+                    AppLogger.d(TAG, "speech[segmentResult] index=$index success=$success provider=${currentVoiceService.javaClass.simpleName}")
+
+                    if (!success) {
+                        logSpeechState("segmentFailed", "index=$index")
+                        uiStateDelegate.showToast(context.getString(R.string.chat_speak_failed))
+                        break
+                    }
+                    isFirstSegment = false
+                }
+            } catch (e: CancellationException) {
+                logSpeechState(
+                    "speakMessage.cancelled",
+                    "paused=${_isSpeechPaused.value} session=${_isSpeechSessionActive.value} message=${e.message}"
+                )
+            } catch (e: Exception) {
+                logSpeechState("speakMessage.exception", "type=${e::class.java.simpleName} message=${e.message}")
+                AppLogger.e(TAG, "Failed to read the message aloud", e)
+                uiStateDelegate.showToast(context.getString(R.string.chat_speak_message_failed, e.message ?: "Unknown error"))
+            }
+        }
+    }
+
+    /** Stop reading aloud */
+    fun stopSpeaking() {
+        viewModelScope.launch {
+            try {
+                logSpeechState("stopSpeaking.request")
+                cancelSpeechControlsHide("stopSpeaking")
+                speechPlaybackJob?.cancel()
+                speechPlaybackJob = null
+                ensureActiveVoiceService()?.stop()
+                _isSpeechPaused.value = false
+                _isSpeechSessionActive.value = false
+                logSpeechState("stopSpeaking.done")
+            } catch (e: Exception) {
+                logSpeechState("stopSpeaking.exception", "type=${e::class.java.simpleName} message=${e.message}")
+                AppLogger.e(TAG, "Failed to stop reading", e)
+            }
+        }
+    }
+
+    fun pauseSpeaking() {
+        viewModelScope.launch {
+            try {
+                logSpeechState("pauseSpeaking.request")
+                cancelSpeechControlsHide("pauseSpeaking")
+                speechPlaybackJob?.cancel()
+                speechPlaybackJob = null
+                logSpeechState("pauseSpeaking.cancelPlaybackJob")
+                val success = ensureActiveVoiceService()?.pause() == true
+                if (success) {
+                    _isSpeechPaused.value = true
+                    _isSpeechSessionActive.value = true
+                    cancelSpeechControlsHide("pauseSpeaking.done")
+                    logSpeechState("pauseSpeaking.done", "success=true")
+                } else {
+                    logSpeechState("pauseSpeaking.done", "success=false")
+                }
+            } catch (e: Exception) {
+                logSpeechState("pauseSpeaking.exception", "type=${e::class.java.simpleName} message=${e.message}")
+                AppLogger.e(TAG, "Failed to pause reading", e)
+            }
+        }
+    }
+
+    fun resumeSpeaking() {
+        viewModelScope.launch {
+            try {
+                logSpeechState("resumeSpeaking.request")
+                cancelSpeechControlsHide("resumeSpeaking")
+                val success = ensureActiveVoiceService()?.resume() == true
+                if (success) {
+                    _isSpeechPaused.value = false
+                    _isSpeechSessionActive.value = true
+                    logSpeechState("resumeSpeaking.done", "success=true")
+                } else {
+                    logSpeechState("resumeSpeaking.done", "success=false")
+                }
+            } catch (e: Exception) {
+                logSpeechState("resumeSpeaking.exception", "type=${e::class.java.simpleName} message=${e.message}")
+                AppLogger.e(TAG, "Failed to resume reading", e)
+            }
+        }
+    }
+
+    fun toggleAutoRead() {
+        AppLogger.d(TAG, "speech[toggleAutoRead] before=${isAutoReadEnabled.value}")
+        apiConfigDelegate.toggleAutoRead()
+        // Stop speaking if auto-read is being turned off.
+        // We check the new value directly from the delegate's state flow.
+        viewModelScope.launch {
+            // A small delay to allow the state flow to update, although it's often fast.
+            delay(50)
+            AppLogger.d(TAG, "speech[toggleAutoRead] after=${isAutoReadEnabled.value}")
+            if (!isAutoReadEnabled.value) {
+                stopSpeaking()
+            }
+        }
+    }
+
+    fun disableAutoRead() {
+        if (isAutoReadEnabled.value) {
+            AppLogger.d(TAG, "speech[disableAutoRead] current=true")
+            apiConfigDelegate.toggleAutoRead() // This will set it to false
+            stopSpeaking()
+        }
+    }
+
+    fun enableAutoReadAndSpeak(content: String) {
+        AppLogger.d(TAG, "speech[enableAutoReadAndSpeak] autoReadBefore=${isAutoReadEnabled.value} len=${content.length} preview=\"${speechPreview(content)}\"")
+        if (!isAutoReadEnabled.value) {
+            apiConfigDelegate.toggleAutoRead() // This will set it to true
+        }
+        speakMessage(content)
+    }
+
+    /** Set the message being replied to */
+    fun setReplyToMessage(message: ChatMessage) {
+        _replyToMessage.value = message
+    }
+
+    /** Clear the reply state */
+    fun clearReplyToMessage() {
+        _replyToMessage.value = null
+    }
+
+    fun manuallyUpdateMemory() {
+        messageCoordinationDelegate.manuallyUpdateMemory()
+    }
+
+    fun enqueueSelectedMessagesForMemoryAutoSave(messages: List<ChatMessage>) {
+        messageCoordinationDelegate.enqueueSelectedMessagesForMemoryAutoSave(messages)
+    }
+
+    fun manuallySummarizeConversation() {
+        messageCoordinationDelegate.manuallySummarizeConversation()
+    }
+
+}

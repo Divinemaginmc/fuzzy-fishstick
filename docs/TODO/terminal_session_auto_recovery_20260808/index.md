@@ -17,7 +17,7 @@ fork_repository: local
 
 ## 作用域
 
-- `terminal/src/main/java/com/ai/assistance/operit/terminal/TerminalManager.kt`
+- `terminal/src/main/java/com/ai/assistance/vexia/terminal/TerminalManager.kt`
 - `docs/TODO/terminal_session_auto_recovery_20260808/`
 
 ## 步骤

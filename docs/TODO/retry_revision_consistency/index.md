@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 status: unit-tested
 ---
 
@@ -39,16 +39,16 @@ EnhancedAIService 在 provider 文本结束时取消事件转发协程，队列�
 
 ```bash
 ./gradlew :app:testDebugUnitTest \
-  --tests 'com.ai.assistance.operit.util.WaifuStreamUpdatesTest' \
-  --tests 'com.ai.assistance.operit.util.WaifuRenderableSnapshotTest' \
-  --tests 'com.ai.assistance.operit.util.stream.RevisionEventRelayTest' \
-  --tests 'com.ai.assistance.operit.util.stream.RevisionAppliedTextTest' \
-  --tests 'com.ai.assistance.operit.util.stream.TextStreamRevisionTrackerTest' \
-  --tests 'com.ai.assistance.operit.api.chat.llmprovider.ProviderRetryRollbackTest' \
-  --tests 'com.ai.assistance.operit.util.WaifuMessageProcessorTest' \
-  --tests 'com.ai.assistance.operit.services.core.MessageProcessingDelegateTest' \
-  --tests 'com.ai.assistance.operit.integrations.http.ExternalChatRequestBodyReaderTest' \
-  --tests 'com.ai.assistance.operit.integrations.http.ExternalChatHttpIngressTest' \
+  --tests 'com.ai.assistance.vexia.util.WaifuStreamUpdatesTest' \
+  --tests 'com.ai.assistance.vexia.util.WaifuRenderableSnapshotTest' \
+  --tests 'com.ai.assistance.vexia.util.stream.RevisionEventRelayTest' \
+  --tests 'com.ai.assistance.vexia.util.stream.RevisionAppliedTextTest' \
+  --tests 'com.ai.assistance.vexia.util.stream.TextStreamRevisionTrackerTest' \
+  --tests 'com.ai.assistance.vexia.api.chat.llmprovider.ProviderRetryRollbackTest' \
+  --tests 'com.ai.assistance.vexia.util.WaifuMessageProcessorTest' \
+  --tests 'com.ai.assistance.vexia.services.core.MessageProcessingDelegateTest' \
+  --tests 'com.ai.assistance.vexia.integrations.http.ExternalChatRequestBodyReaderTest' \
+  --tests 'com.ai.assistance.vexia.integrations.http.ExternalChatHttpIngressTest' \
   --no-daemon --console=plain
 ```
 

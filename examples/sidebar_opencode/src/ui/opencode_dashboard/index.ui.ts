@@ -35,7 +35,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
   const [deployProgress, setDeployProgress] = ctx.useState("deployProgress", 0);
   const [statusDetail, setStatusDetail] = ctx.useState(
     "statusDetail",
-    "正在准备 OpenCode 侧边栏"
+    "Preparing the OpenCode sidebar"
   );
 
   function clampProgress(value: number): number {
@@ -49,7 +49,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     const text = String(raw ?? "")
       .replace(/\s+/g, " ")
       .trim();
-    return text || "正在处理中";
+    return text || "Working...";
   }
 
   function buildOverallProgress(): number {
@@ -65,7 +65,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     setPageLoading(false);
     setPageProgress(0);
     setDeployProgress(4);
-    setStatusDetail("检查 pnpm / OpenCode 运行时并拉起网页");
+    setStatusDetail("Checking the pnpm / OpenCode runtime and starting the page");
     try {
       const result = parseToolResult<EnsureServerResult>(
         await ensureOpenCodeWebServer({
@@ -78,14 +78,14 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
         })
       );
       if (!result?.success || !result?.url) {
-        const message = result?.message || "OpenCode Web 启动失败";
+        const message = result?.message || "OpenCode Web did not start";
         setErrorText(message);
         setStatusDetail(message);
         return;
       }
       setServerUrl(result.url);
       setReloadToken(String(Date.now()));
-      setStatusDetail("正在连接 OpenCode 页面");
+      setStatusDetail("Connecting to the OpenCode page");
       setDeployProgress(88);
       setPageLoading(true);
     } catch (error) {
@@ -186,7 +186,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
         ),
         errorText
           ? UI.Button({
-              text: "重试",
+              text: "Retry",
               enabled: !loading,
               onClick: async () => {
                 await ensureServer();
@@ -219,19 +219,19 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
               setPageLoading(true);
               setPageProgress(0);
               setDeployProgress(88);
-              setStatusDetail("页面已打开，正在请求 OpenCode 资源");
+              setStatusDetail("Page opened, requesting the OpenCode resources");
             },
             onProgressChanged: (event) => {
               const nextProgress = clampProgress(Number(event?.progress ?? 0));
               setPageProgress(nextProgress);
               setStatusDetail(
-                nextProgress > 0 ? "OpenCode 页面资源加载中" : "正在建立页面连接"
+                nextProgress > 0 ? "Loading the OpenCode page resources" : "Opening the page connection"
               );
             },
             onPageFinished: () => {
               setPageProgress(100);
               setDeployProgress(100);
-              setStatusDetail("OpenCode 页面已就绪");
+              setStatusDetail("The OpenCode page is ready");
               setPageLoading(false);
             },
             onReceivedError: () => {},

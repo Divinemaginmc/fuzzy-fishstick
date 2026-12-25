@@ -363,7 +363,7 @@ export async function ensureSillyTavernDashboardServer(
   const onProgress = params?.on_progress;
 
   if (!params?.force_restart) {
-    reportProgress(onProgress, "检查 SillyTavern 服务状态", 6);
+    reportProgress(onProgress, "Checking the SillyTavern service", 6);
     const health = await readHealth(port);
     if (health.ok) {
       return {
@@ -379,7 +379,7 @@ export async function ensureSillyTavernDashboardServer(
     }
   }
 
-  reportProgress(onProgress, "准备 SillyTavern 运行目录", 10);
+  reportProgress(onProgress, "Preparing the SillyTavern runtime directory", 10);
   await stopServerIfRequested(Boolean(params?.force_restart));
   await ensureLinuxRuntime();
   let downloadResult: any = null;
@@ -387,25 +387,25 @@ export async function ensureSillyTavernDashboardServer(
 
   const hasRepoPackage = await repoPackageExists();
   if (!hasRepoPackage) {
-    reportProgress(onProgress, "正在下载 SillyTavern 源码", 18);
+    reportProgress(onProgress, "Downloading the SillyTavern sources", 18);
     downloadResult = await ensureRepoArchiveDownloaded((message) => {
-      reportProgress(onProgress, `下载 SillyTavern: ${message}`, 26);
+      reportProgress(onProgress, `Downloading SillyTavern: ${message}`, 26);
     });
-    reportProgress(onProgress, "正在解压 SillyTavern 源码", 38);
+    reportProgress(onProgress, "Extracting the SillyTavern sources", 38);
     await prepareRepoFromArchive();
   }
 
   const hasDependencies = await repoDependenciesInstalled();
   if (!hasDependencies) {
-    reportProgress(onProgress, "正在安装 SillyTavern 依赖", 52);
+    reportProgress(onProgress, "Installing the SillyTavern dependencies", 52);
     installResult = await installRepoDependencies((message) => {
-      reportProgress(onProgress, `安装依赖: ${message}`, 64);
+      reportProgress(onProgress, `Installing dependencies: ${message}`, 64);
     });
   }
 
-  reportProgress(onProgress, "正在启动 SillyTavern 服务", 80);
+  reportProgress(onProgress, "Starting the SillyTavern service", 80);
   const sessionId = await startServer(port);
-  reportProgress(onProgress, "等待 SillyTavern 服务响应", 88);
+  reportProgress(onProgress, "Waiting for the SillyTavern service to respond", 88);
   const started = await waitForHealth(port);
 
   if (!started) {

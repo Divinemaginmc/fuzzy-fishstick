@@ -1,1 +1,1 @@
-rootProject.name = "operit-java-project"
+rootProject.name = "vexia-java-project"

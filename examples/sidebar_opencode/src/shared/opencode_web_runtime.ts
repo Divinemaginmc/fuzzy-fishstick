@@ -133,7 +133,7 @@ function createInstallProgressReporter(
 ): (message: string) => void {
   let currentProgress = 46;
   return (message: string) => {
-    const normalizedMessage = normalizeProgressText(message) || "安装 OpenCode CLI";
+    const normalizedMessage = normalizeProgressText(message) || "Installing the OpenCode CLI";
     const lower = normalizedMessage.toLowerCase();
     let nextProgress = currentProgress;
     if (
@@ -160,7 +160,7 @@ function createInstallProgressReporter(
       nextProgress = Math.min(72, currentProgress + 1);
     }
     currentProgress = normalizeProgressValue(nextProgress, currentProgress);
-    reportProgress(onProgress, `安装 OpenCode: ${normalizedMessage}`, currentProgress);
+    reportProgress(onProgress, `Installing OpenCode: ${normalizedMessage}`, currentProgress);
   };
 }
 
@@ -324,10 +324,10 @@ export async function ensureOpenCodeWebServer(
   const url = buildServerUrl(port);
   const onProgress = params?.on_progress;
 
-  reportProgress(onProgress, "准备 OpenCode 运行目录", 8);
+  reportProgress(onProgress, "Preparing the OpenCode runtime directory", 8);
   await ensureLinuxRuntime();
 
-  reportProgress(onProgress, "检查 OpenCode 服务状态", 14);
+  reportProgress(onProgress, "Checking the OpenCode service", 14);
   const existing = await readHealth(port);
   if (existing.ok && !params?.force_restart) {
     return {
@@ -341,14 +341,14 @@ export async function ensureOpenCodeWebServer(
     };
   }
 
-  reportProgress(onProgress, "停止旧的 OpenCode 进程", 20);
+  reportProgress(onProgress, "Stopping the previous OpenCode process", 20);
   await stopServerIfRequested(Boolean(params?.force_restart));
   let installResult: any = null;
-  reportProgress(onProgress, "检查并准备 OpenCode CLI 运行时", 34);
+  reportProgress(onProgress, "Checking and preparing the OpenCode CLI runtime", 34);
   installResult = await ensurePnpmAndOpenCodeInstalled(onProgress);
-  reportProgress(onProgress, "正在启动 OpenCode Web 服务", 80);
+  reportProgress(onProgress, "Starting the OpenCode web service", 80);
   const sessionId = await startServer(port);
-  reportProgress(onProgress, "等待 OpenCode Web 服务响应", 88);
+  reportProgress(onProgress, "Waiting for the OpenCode web service to respond", 88);
   const started = await waitForHealth(port);
   if (!started) {
     return {

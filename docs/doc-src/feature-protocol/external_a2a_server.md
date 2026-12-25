@@ -1,6 +1,6 @@
 # External A2A Server
 
-Operit can expose an A2A 1.0 server through the existing external HTTP service. It uses the service's configured port and Bearer Token. The existing REST API, Web Chat, and Intent entry points remain separate.
+Vexia can expose an A2A 1.0 server through the existing external HTTP service. It uses the service's configured port and Bearer Token. The existing REST API, Web Chat, and Intent entry points remain separate.
 
 For service setup, port selection, and access-token management, see [External HTTP Chat API](./external_http_chat.md).
 
@@ -92,7 +92,7 @@ The response wraps the Task in the standard JSON-RPC result:
 }
 ```
 
-An A2A context maps to an isolated Operit chat. Send a new message with the returned `contextId` to continue that chat in a new task. Operit does not implement `TASK_STATE_INPUT_REQUIRED`, so a Message containing an existing `taskId` is rejected.
+An A2A context maps to an isolated Vexia chat. Send a new message with the returned `contextId` to continue that chat in a new task. Vexia does not implement `TASK_STATE_INPUT_REQUIRED`, so a Message containing an existing `taskId` is rejected.
 
 ## Stream A Task
 

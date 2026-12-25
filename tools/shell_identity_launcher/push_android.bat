@@ -53,8 +53,8 @@ rem === Build the native launcher and copy it into app assets ===
 call "%SCRIPT_DIR%\build_android.bat"
 if errorlevel 1 goto :error
 
-set "BINARY=%SCRIPT_DIR%\build\operit_shell_exec"
-set "DEVICE_PATH=/data/local/tmp/operit_shell_exec"
+set "BINARY=%SCRIPT_DIR%\build\vexia_shell_exec"
+set "DEVICE_PATH=/data/local/tmp/vexia_shell_exec"
 
 if not exist "%BINARY%" (
     echo [ERROR] Binary not found: %BINARY%
@@ -71,9 +71,9 @@ adb shell chmod 755 "%DEVICE_PATH%"
 if errorlevel 1 goto :error
 
 echo.
-echo [OK] Deployed operit_shell_exec to %DEVICE_PATH%
+echo [OK] Deployed vexia_shell_exec to %DEVICE_PATH%
 
-echo Running self-test via operit_shell_exec ...
+echo Running self-test via vexia_shell_exec ...
 adb shell su -c "%DEVICE_PATH% id"
 if errorlevel 1 (
     echo.
@@ -89,10 +89,10 @@ echo.
 echo [INFO] Killing existing Shower server (if any) ...
 adb shell su -c "pkill -f com.ai.assistance.shower.Main >/dev/null 2>&1 || true"
 
-echo [INFO] Starting Shower server via operit_shell_exec (native launcher) ...
+echo [INFO] Starting Shower server via vexia_shell_exec (native launcher) ...
 adb shell su -c "%DEVICE_PATH% CLASSPATH=%REMOTE_CLASSPATH% app_process / com.ai.assistance.shower.Main"
 if errorlevel 1 (
-    echo [WARN] Failed to start Shower server via operit_shell_exec; please check manually.
+    echo [WARN] Failed to start Shower server via vexia_shell_exec; please check manually.
 ) else (
     echo [INFO] Shower server start command sent.
 )

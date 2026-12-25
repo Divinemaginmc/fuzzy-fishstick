@@ -2,8 +2,8 @@
 set -eo pipefail
 
 FFMPEG_KIT_DIR="${1:-$HOME/build/ffmpeg-kit}"
-PROXY_HOST="${OPERIT_PROXY_HOST:-172.23.176.1}"
-PROXY_PORT="${OPERIT_PROXY_PORT:-7890}"
+PROXY_HOST="${VEXIA_PROXY_HOST:-172.23.176.1}"
+PROXY_PORT="${VEXIA_PROXY_PORT:-7890}"
 
 prepare_sources() {
   export BASEDIR="${FFMPEG_KIT_DIR}"

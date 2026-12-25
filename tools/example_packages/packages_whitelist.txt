@@ -25,7 +25,7 @@ various_search.js
 workflow.js
 spacexai_draw.js
 openai_draw.js
-operit_editor.js
+vexia_editor.js
 browser.js
 context_limiter_c
 windows_control
@@ -37,7 +37,7 @@ deepsearching
 message_insert
 message_translation
 apktool
-remote_operit
+remote_vexia
 worldbook
 qqbot
 thinking_guidance

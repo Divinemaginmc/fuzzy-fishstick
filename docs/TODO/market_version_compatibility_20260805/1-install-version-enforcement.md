@@ -10,7 +10,7 @@ The Rust market command receives the actual client version and validates the sel
 
 ## Completion criteria
 
-- Incompatible Operit 2 market installs fail before network asset download.
+- Incompatible Vexia 2 market installs fail before network asset download.
 - Both clients name the current version and the violated supported version bound.
 
 ## Result [DONE]

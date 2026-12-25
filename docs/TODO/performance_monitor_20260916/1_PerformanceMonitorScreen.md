@@ -16,7 +16,7 @@ For_Agent: 性能分析界面实现记录
   - 内存：软件 = `Debug.MemoryInfo.totalPss`（明细含 Dalvik/Native）；插件 = QuickJS `memoryUsedBytes` 按容器聚合；终端 = 进程树 RSS 求和；设备 = `ActivityManager.MemoryInfo`
   - 网络：`TrafficStats` UID 收发与整机收发的差分速率；速率由真实 Δt 计算，暂停恢复后的第一个大间隔样本不产生速率点
   - 滚动窗口 180 个样本，singleton 持有，界面关闭后停止采样但保留历史
-- quickjs：`OperitQuickJsEngine` 在运行线程启动时记录 `Process.myTid()`，暴露 `getRuntimeTid()`
+- quickjs：`VexiaQuickJsEngine` 在运行线程启动时记录 `Process.myTid()`，暴露 `getRuntimeTid()`
 - app：`JsEngine.getRuntimeThreadId()` → `ToolPkgManager.getToolPkgEngineRuntimeInfoInternal()`（按容器聚合引擎 tid 与 QuickJS 内存）→ `PackageManager.peekInstance()` + `getToolPkgEngineRuntimeInfo()`（附显名解析）；包管理器未初始化时插件列表为空
 - terminal：`Pty` 新增 `pid` 构造参数（默认 -1，`Pty.start` 传入真实值），性能界面经 `TerminalManager.terminalState` 读取会话 pid
 - 新增 `ui/features/performance/PerformanceMonitorScreen.kt`（TabRow：CPU/内存/网络；头部当前值；Canvas 多曲线历史图；实体明细列表；暂停/继续）与 `PerformanceMonitorCharts.kt`（折线/面积图、图例）；页面使用 app 级统一 AppBar，通过 `LocalTopBarActions` 申请暂停/继续按钮

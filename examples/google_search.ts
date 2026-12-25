@@ -3,11 +3,9 @@
     "name": "google_search",
 
     "display_name": {
-        "zh": "Google 搜索",
         "en": "Google Search"
     },
     "description": {
-        "zh": "提供 Google 普通搜索与 Google Scholar 学术搜索能力，支持设置语言与返回条数。",
         "en": "Google web search and Google Scholar search, with configurable language and result count."
     },
     "enabledByDefault": false,
@@ -15,33 +13,33 @@
     "tools": [
         {
             "name": "search_web",
-            "description": { "zh": "执行 Google 普通搜索，返回网页搜索结果。", "en": "Perform a regular Google search and return web results." },
+            "description": { "en": "Perform a regular Google search and return web results." },
             "parameters": [
-                { "name": "query", "description": { "zh": "搜索关键词", "en": "Search query" }, "type": "string", "required": true },
-                { "name": "max_results", "description": { "zh": "返回结果数量，默认 10，最大 20", "en": "Number of results to return (default: 10, max: 20)" }, "type": "number", "required": false },
-                { "name": "language", "description": { "zh": "界面语言参数，默认 en", "en": "Interface language (default: en)" }, "type": "string", "required": false },
-                { "name": "region", "description": { "zh": "地区参数，例如 us、cn。默认 us", "en": "Region parameter, e.g. us, cn (default: us)" }, "type": "string", "required": false },
-                { "name": "includeLinks", "description": { "zh": "是否在结果中包含可点击的链接列表，默认为false。", "en": "Whether to include a clickable link list in results (default: false)" }, "type": "boolean", "required": false }
+                { "name": "query", "description": { "en": "Search query" }, "type": "string", "required": true },
+                { "name": "max_results", "description": { "en": "Number of results to return (default: 10, max: 20)" }, "type": "number", "required": false },
+                { "name": "language", "description": { "en": "Interface language (default: en)" }, "type": "string", "required": false },
+                { "name": "region", "description": { "en": "Region parameter, e.g. us, cn (default: us)" }, "type": "string", "required": false },
+                { "name": "includeLinks", "description": { "en": "Whether to include a clickable link list in results (default: false)" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "search_scholar",
-            "description": { "zh": "执行 Google Scholar 学术搜索，返回学术文献结果。", "en": "Perform a Google Scholar search and return academic results." },
+            "description": { "en": "Perform a Google Scholar search and return academic results." },
             "parameters": [
-                { "name": "query", "description": { "zh": "搜索关键词", "en": "Search query" }, "type": "string", "required": true },
-                { "name": "max_results", "description": { "zh": "返回结果数量，默认 10，最大 20", "en": "Number of results to return (default: 10, max: 20)" }, "type": "number", "required": false },
-                { "name": "language", "description": { "zh": "界面语言参数，默认 en", "en": "Interface language (default: en)" }, "type": "string", "required": false },
-                { "name": "includeLinks", "description": { "zh": "是否在结果中包含可点击的链接列表，默认为false。", "en": "Whether to include a clickable link list in results (default: false)" }, "type": "boolean", "required": false }
+                { "name": "query", "description": { "en": "Search query" }, "type": "string", "required": true },
+                { "name": "max_results", "description": { "en": "Number of results to return (default: 10, max: 20)" }, "type": "number", "required": false },
+                { "name": "language", "description": { "en": "Interface language (default: en)" }, "type": "string", "required": false },
+                { "name": "includeLinks", "description": { "en": "Whether to include a clickable link list in results (default: false)" }, "type": "boolean", "required": false }
             ]
         },
         {
             "name": "search_scholar_mirror",
-            "description": { "zh": "通过镜像站执行 Google Scholar 学术搜索，以绕过人机验证。", "en": "Use a mirror site to perform Google Scholar searches to bypass CAPTCHA checks." },
+            "description": { "en": "Use a mirror site to perform Google Scholar searches to bypass CAPTCHA checks." },
             "parameters": [
-                { "name": "query", "description": { "zh": "搜索关键词", "en": "Search query" }, "type": "string", "required": true },
-                { "name": "max_results", "description": { "zh": "返回结果数量，默认 10，最大 20", "en": "Number of results to return (default: 10, max: 20)" }, "type": "number", "required": false },
-                { "name": "language", "description": { "zh": "界面语言参数，默认 en", "en": "Interface language (default: en)" }, "type": "string", "required": false },
-                { "name": "includeLinks", "description": { "zh": "是否在结果中包含可点击的链接列表，默认为false。", "en": "Whether to include a clickable link list in results (default: false)" }, "type": "boolean", "required": false }
+                { "name": "query", "description": { "en": "Search query" }, "type": "string", "required": true },
+                { "name": "max_results", "description": { "en": "Number of results to return (default: 10, max: 20)" }, "type": "number", "required": false },
+                { "name": "language", "description": { "en": "Interface language (default: en)" }, "type": "string", "required": false },
+                { "name": "includeLinks", "description": { "en": "Whether to include a clickable link list in results (default: false)" }, "type": "boolean", "required": false }
             ]
         }
     ]
@@ -110,7 +108,7 @@ const googleSearch = (function () {
         return result;
     }
 
-    // 解析相关逻辑已移除，直接返回 visit 的纯文本结果
+    // The parsing step is gone; the plain text from visit is returned directly
 
     async function performSearch(url: string, includeLinks: boolean = false, sourceName: string) {
         try {
@@ -129,20 +127,20 @@ const googleSearch = (function () {
 
             return {
                 success: true,
-                message: `${sourceName} 搜索成功`,
+                message: `${sourceName} search succeeded`,
                 data: parts.join('\n\n')
             };
         } catch (error: any) {
             return {
                 success: false,
-                message: `${sourceName} 搜索失败: ${error.message}`
+                message: `${sourceName} search failed: ${error.message}`
             };
         }
     }
 
     async function searchWeb(params: SearchParams) {
         if (!params.query || params.query.trim() === "") {
-            throw new Error("请提供有效的 query 参数。");
+            throw new Error("Provide a valid query parameter.");
         }
         const maxResults = Math.min(Math.max(params.max_results || 10, 1), MAX_RESULTS);
         const language = params.language || "en";
@@ -160,7 +158,7 @@ const googleSearch = (function () {
 
     async function searchScholar(params: ScholarSearchParams) {
         if (!params.query || params.query.trim() === "") {
-            throw new Error("请提供有效的 query 参数。");
+            throw new Error("Provide a valid query parameter.");
         }
         const maxResults = Math.min(Math.max(params.max_results || 10, 1), MAX_RESULTS);
         const language = params.language || "en";
@@ -176,7 +174,7 @@ const googleSearch = (function () {
 
     async function searchScholarMirror(params: ScholarSearchParams) {
         if (!params.query || params.query.trim() === "") {
-            throw new Error("请提供有效的 query 参数。");
+            throw new Error("Provide a valid query parameter.");
         }
         const maxResults = Math.min(Math.max(params.max_results || 10, 1), MAX_RESULTS);
         const language = params.language || "en";
@@ -191,7 +189,7 @@ const googleSearch = (function () {
         if (mirrorUrls.length === 0) {
             return {
                 success: false,
-                message: "没有可用的 Google Scholar 镜像地址。"
+                message: "No Google Scholar mirror is available."
             };
         }
 
@@ -199,10 +197,11 @@ const googleSearch = (function () {
 
         for (const currentUrl of mirrorUrls) {
             try {
-                const searchResult = await performSearch(currentUrl, params.includeLinks, `Google Scholar 镜像 (${getHostname(currentUrl)})`);
+                const searchResult = await performSearch(currentUrl, params.includeLinks, `Google Scholar mirror (${getHostname(currentUrl)})`);
                 if (searchResult.success && searchResult.data) {
                     // Check for CAPTCHA in the content
-                    if (searchResult.data.includes("recaptcha") || searchResult.data.includes("人机身份验证")) {
+                    // 人机身份验证 is the captcha marker Google serves on its Chinese pages; keep it to detect blocks.
+    if (searchResult.data.includes("recaptcha") || searchResult.data.includes("人机身份验证")) {
                         throw new Error("CAPTCHA required");
                     }
                     return searchResult;
@@ -216,7 +215,7 @@ const googleSearch = (function () {
 
         return {
             success: false,
-            message: `Google Scholar 镜像搜索在尝试所有镜像后失败: ${lastError?.message || 'Unknown error'}`
+            message: `Google Scholar mirror search failed after trying every mirror: ${lastError?.message || 'Unknown error'}`
         };
     }
 

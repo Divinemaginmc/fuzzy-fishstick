@@ -5,14 +5,14 @@
   const useState = React.useState;
 
   const TYPE_OPTIONS = [
-    { value: "expense", label: "支出" },
-    { value: "income", label: "收入" }
+    { value: "expense", label: "Expense" },
+    { value: "income", label: "Income" }
   ];
 
   const VIEW_OPTIONS = [
-    { value: "all", label: "全部" },
-    { value: "expense", label: "仅支出" },
-    { value: "income", label: "仅收入" }
+    { value: "all", label: "All" },
+    { value: "expense", label: "Expenses only" },
+    { value: "income", label: "Income only" }
   ];
 
   function todayText() {
@@ -180,13 +180,13 @@
             method: "PUT",
             body: JSON.stringify(payload)
           });
-          setSuccess("账目已更新");
+          setSuccess("Entry updated");
         } else {
           await requestJson("/api/entries", {
             method: "POST",
             body: JSON.stringify(payload)
           });
-          setSuccess("账目已创建");
+          setSuccess("Entry created");
         }
         resetForm();
         await loadEntries();
@@ -198,7 +198,7 @@
     }
 
     async function handleDelete(entry) {
-      const confirmed = window.confirm("确定删除这条账目吗？");
+      const confirmed = window.confirm("Delete this entry?");
       if (!confirmed) {
         return;
       }
@@ -208,7 +208,7 @@
         await requestJson("/api/entries/" + encodeURIComponent(entry.id), {
           method: "DELETE"
         });
-        setSuccess("账目已删除");
+        setSuccess("Entry deleted");
         if (form.id === entry.id) {
           resetForm();
         }
@@ -224,12 +224,12 @@
       e(
         "div",
         { className: "hero-card" },
-        e("div", { className: "eyebrow" }, "Operit Sidebar ToolPkg"),
-        e("h1", { className: "hero-title" }, "本地 React 记账本"),
+        e("div", { className: "eyebrow" }, "Vexia Sidebar ToolPkg"),
+        e("h1", { className: "hero-title" }, "Local React account book"),
         e(
           "p",
           { className: "hero-subtitle" },
-          "这个页面运行在 ToolPkg 启动的本地网页服务里，数据写入 Android 存储，界面通过 WebView 打开。"
+          "This page runs in a local web service started by the ToolPkg, writes its data to Android storage and is shown in a WebView."
         ),
         e(
           "div",
@@ -244,7 +244,7 @@
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             },
-            "新建账目"
+            "New entry"
           ),
           e(
             "button",
@@ -253,7 +253,7 @@
               type: "button",
               onClick: loadEntries
             },
-            "刷新列表"
+            "Refresh list"
           )
         )
       ),
@@ -263,25 +263,25 @@
         e(
           "div",
           { className: "meta-tile" },
-          e("div", { className: "meta-label" }, "总账目"),
+          e("div", { className: "meta-label" }, "Entries"),
           e("div", { className: "meta-value" }, String(summary.count || 0))
         ),
         e(
           "div",
           { className: "meta-tile" },
-          e("div", { className: "meta-label" }, "结余"),
+          e("div", { className: "meta-label" }, "Balance"),
           e("div", { className: "meta-value" }, "¥" + formatMoney(summary.balance))
         ),
         e(
           "div",
           { className: "meta-tile" },
-          e("div", { className: "meta-label" }, "收入"),
+          e("div", { className: "meta-label" }, "Income"),
           e("div", { className: "meta-value income" }, "¥" + formatMoney(summary.income))
         ),
         e(
           "div",
           { className: "meta-tile" },
-          e("div", { className: "meta-label" }, "支出"),
+          e("div", { className: "meta-label" }, "Expenses"),
           e("div", { className: "meta-value expense" }, "¥" + formatMoney(summary.expense))
         )
       )
@@ -299,7 +299,7 @@
           onChange: function (event) {
             setQuery(event.target.value);
           },
-          placeholder: "搜索标题、分类、备注或日期"
+          placeholder: "Search title, category, note or date"
         })
       ),
       e(
@@ -332,21 +332,21 @@
     const entryPanel = e(
       "section",
       { className: "panel" },
-      e("h2", { className: "panel-title" }, "账目总览"),
+      e("h2", { className: "panel-title" }, "Entries overview"),
       e(
         "div",
         { className: "summary-grid" },
         e(SummaryCard, {
-          label: "当前筛选结果",
+          label: "Filtered results",
           value: String(filteredEntries.length)
         }),
         e(SummaryCard, {
-          label: "总收入",
+          label: "Total income",
           value: "¥" + formatMoney(summary.income),
           className: "summary-value income"
         }),
         e(SummaryCard, {
-          label: "总支出",
+          label: "Total expenses",
           value: "¥" + formatMoney(summary.expense),
           className: "summary-value expense"
         })
@@ -357,17 +357,17 @@
             "div",
             { className: "loading" },
             e("div", { className: "spinner" }),
-            e("span", null, "正在加载账目...")
+            e("span", null, "Loading entries...")
           )
         : filteredEntries.length === 0
           ? e(
               "div",
               { className: "empty-card" },
-              e("h3", null, "还没有匹配的账目"),
+              e("h3", null, "No entries match yet"),
               e(
                 "p",
                 { className: "muted" },
-                "你可以直接在右侧创建第一条记录，或者调整筛选条件。"
+                "Create the first record on the right, or relax the filters."
               )
             )
           : e(
@@ -387,7 +387,7 @@
                       e(
                         "div",
                         { className: "entry-meta" },
-                        entry.date + " · " + (entry.category || "未分类")
+                        entry.date + " · " + (entry.category || "uncategorised")
                       )
                     ),
                     e(
@@ -408,7 +408,7 @@
                     e(
                       "span",
                       { className: "tag" },
-                      entry.type === "income" ? "收入" : "支出"
+                      entry.type === "income" ? "Income" : "Expense"
                     ),
                     entry.category
                       ? e("span", { className: "tag" }, entry.category)
@@ -426,7 +426,7 @@
                           startEdit(entry);
                         }
                       },
-                      "编辑"
+                      "Edit"
                     ),
                     e(
                       "button",
@@ -437,7 +437,7 @@
                           handleDelete(entry);
                         }
                       },
-                      "删除"
+                      "Delete"
                     )
                   )
                 );
@@ -448,7 +448,7 @@
     const formPanel = e(
       "section",
       { className: "panel" },
-      e("h2", { className: "panel-title" }, editing ? "编辑账目" : "新增账目"),
+      e("h2", { className: "panel-title" }, editing ? "Edit entry" : "New entry"),
       e(
         "form",
         { onSubmit: handleSubmit },
@@ -457,7 +457,7 @@
           { className: "form-grid" },
           e(
             Field,
-            { label: "类型" },
+            { label: "Type" },
             e(
               "select",
               {
@@ -478,7 +478,7 @@
           ),
           e(
             Field,
-            { label: "日期" },
+            { label: "Date" },
             e("input", {
               className: "field",
               type: "date",
@@ -490,19 +490,19 @@
           ),
           e(
             Field,
-            { label: "标题", full: true },
+            { label: "Title", full: true },
             e("input", {
               className: "field",
               value: form.title,
               onChange: function (event) {
                 patchForm("title", event.target.value);
               },
-              placeholder: "例如：午饭、工资、打车"
+              placeholder: "e.g. lunch, salary, taxi"
             })
           ),
           e(
             Field,
-            { label: "金额" },
+            { label: "Amount" },
             e("input", {
               className: "field",
               type: "number",
@@ -516,26 +516,26 @@
           ),
           e(
             Field,
-            { label: "分类" },
+            { label: "Category" },
             e("input", {
               className: "field",
               value: form.category,
               onChange: function (event) {
                 patchForm("category", event.target.value);
               },
-              placeholder: "餐饮、交通、工资"
+              placeholder: "food, transport, salary"
             })
           ),
           e(
             Field,
-            { label: "备注", full: true },
+            { label: "Notes", full: true },
             e("textarea", {
               className: "field-textarea",
               value: form.note,
               onChange: function (event) {
                 patchForm("note", event.target.value);
               },
-              placeholder: "可以补充发生场景、付款方式、对方信息等"
+              placeholder: "Add the context, payment method, payee and so on"
             })
           )
         ),
@@ -549,7 +549,7 @@
               type: "submit",
               disabled: saving
             },
-            saving ? "保存中..." : editing ? "保存修改" : "创建账目"
+            saving ? "Saving..." : editing ? "Save changes" : "Create entry"
           ),
           e(
             "button",
@@ -559,7 +559,7 @@
               onClick: resetForm,
               disabled: saving
             },
-            editing ? "取消编辑" : "重置表单"
+            editing ? "Cancel editing" : "Reset form"
           )
         )
       )

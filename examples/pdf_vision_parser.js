@@ -2,11 +2,9 @@
 {
     "name": "pdf_vision_parser",
     "display_name": {
-        "zh": "PDF 逐页识图解析",
         "en": "PDF Vision Parser"
     },
     "description": {
-        "zh": "将 PDF 逐页渲染为图片，并调用用户当前配置的识图模型进行解析，最后按页拼接结果。",
         "en": "Render a PDF page by page into images, send each image to the user's configured vision model, and merge the results."
     },
     "enabledByDefault": false,
@@ -15,14 +13,12 @@
         {
             "name": "parse_pdf_with_vision",
             "description": {
-                "zh": "将 PDF 逐页拆成图片，逐页调用 IMAGE_RECOGNITION 功能模型识图，并返回分页索引与输出文件路径。",
                 "en": "Split a PDF into page images, analyze each page with the IMAGE_RECOGNITION function model, and return per-page indexes plus output file paths."
             },
             "parameters": [
                 {
                     "name": "pdf_path",
                     "description": {
-                        "zh": "PDF 文件路径。",
                         "en": "Path to the PDF file."
                     },
                     "type": "string",
@@ -31,7 +27,6 @@
                 {
                     "name": "page_prompt",
                     "description": {
-                        "zh": "每页识图提示词；不传则使用默认的尽量转文字提示词。",
                         "en": "Vision prompt for each page; defaults to a text-extraction-oriented prompt."
                     },
                     "type": "string",
@@ -40,7 +35,6 @@
                 {
                     "name": "start_page",
                     "description": {
-                        "zh": "起始页码，1-based，默认 1。",
                         "en": "Start page number, 1-based, default 1."
                     },
                     "type": "number",
@@ -49,7 +43,6 @@
                 {
                     "name": "end_page",
                     "description": {
-                        "zh": "结束页码，1-based，默认文档最后一页。",
                         "en": "End page number, 1-based, default is the last page."
                     },
                     "type": "number",
@@ -60,7 +53,7 @@
     ]
 }*/
 const PdfVisionParser = (function () {
-    const DEFAULT_PAGE_PROMPT = "尽量完整提取本页可见文字与结构，保留标题、列表、表格顺序，不做总结，不补充页外信息；公式和图表转成可读文本描述";
+    const DEFAULT_PAGE_PROMPT = "Extract every visible word and structure on this page as completely as you can, keep the order of headings, lists and tables, do not summarise, do not add anything from outside the page; turn formulas and figures into readable text descriptions";
     const TOOL_NAME = "parse_pdf_with_vision";
     const TOOL_FUNCTION_TYPE = "IMAGE_RECOGNITION";
     const RENDER_SCALE = 2;
@@ -79,7 +72,7 @@ const PdfVisionParser = (function () {
     const BitmapCompressFormat = Java.type("android.graphics.Bitmap$CompressFormat");
     const Color = Java.type("android.graphics.Color");
     const StandardCharsets = Java.type("java.nio.charset.StandardCharsets");
-    const EnhancedAIService = Java.type("com.ai.assistance.operit.api.chat.EnhancedAIService");
+    const EnhancedAIService = Java.type("com.ai.assistance.vexia.api.chat.EnhancedAIService");
     function isBlank(value) {
         return String(value ?? "").trim().length === 0;
     }
@@ -91,10 +84,10 @@ const PdfVisionParser = (function () {
             if (options?.allowUndefined) {
                 return undefined;
             }
-            throw new Error(`${fieldName} 不能为空。`);
+            throw new Error(`${fieldName} must not be empty.`);
         }
         if (!Number.isInteger(value) || value <= 0) {
-            throw new Error(`${fieldName} 必须是大于 0 的整数。`);
+            throw new Error(`${fieldName} must be an integer greater than 0.`);
         }
         return value;
     }
@@ -164,7 +157,7 @@ const PdfVisionParser = (function () {
             resource.close();
         }
         catch (error) {
-            console.warn(`[${TOOL_NAME}] 关闭 ${label} 失败: ${String(error)}`);
+            console.warn(`[${TOOL_NAME}] failed to close ${label}: ${String(error)}`);
         }
     }
     function safeRecycle(bitmap) {
@@ -175,19 +168,19 @@ const PdfVisionParser = (function () {
             bitmap.recycle();
         }
         catch (error) {
-            console.warn(`[${TOOL_NAME}] 回收 bitmap 失败: ${String(error)}`);
+            console.warn(`[${TOOL_NAME}] failed to recycle the bitmap: ${String(error)}`);
         }
     }
     function ensureDirectoryExists(dir) {
         if (dir.exists()) {
             if (!dir.isDirectory()) {
-                throw new Error(`目标路径不是目录: ${String(dir.getAbsolutePath())}`);
+                throw new Error(`The target path is not a directory: ${String(dir.getAbsolutePath())}`);
             }
             return;
         }
         const created = dir.mkdirs();
         if (!created) {
-            throw new Error(`无法创建目录: ${String(dir.getAbsolutePath())}`);
+            throw new Error(`Could not create the directory: ${String(dir.getAbsolutePath())}`);
         }
     }
     function resolveAppContext() {
@@ -197,10 +190,10 @@ const PdfVisionParser = (function () {
         if (typeof Java.getContext === "function") {
             return Java.getContext();
         }
-        throw new Error("无法获取应用 Context。");
+        throw new Error("Could not obtain the application Context.");
     }
     function createOutputDirectory() {
-        const parserRootDir = new File(OPERIT_CLEAN_ON_EXIT_DIR, "pdf_vision_parser");
+        const parserRootDir = new File(VEXIA_CLEAN_ON_EXIT_DIR, "pdf_vision_parser");
         ensureDirectoryExists(parserRootDir);
         const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
         const runDir = new File(parserRootDir, timestamp);
@@ -241,22 +234,22 @@ const PdfVisionParser = (function () {
     }
     function assertVisionBinding(binding) {
         if (!binding || isBlank(binding.configId)) {
-            throw new Error("IMAGE_RECOGNITION 当前没有可用绑定。");
+            throw new Error("IMAGE_RECOGNITION currently has no usable binding.");
         }
         if (!binding.config || binding.config.enableDirectImageProcessing !== true) {
-            throw new Error("IMAGE_RECOGNITION 当前绑定的模型未启用识图能力。");
+            throw new Error("The model bound to IMAGE_RECOGNITION has no vision capability enabled.");
         }
     }
     function validatePdfFile(pdfPath) {
         if (isBlank(pdfPath)) {
-            throw new Error("pdf_path 不能为空。");
+            throw new Error("pdf_path must not be empty.");
         }
         const pdfFile = new File(pdfPath);
         if (!pdfFile.exists() || !pdfFile.isFile()) {
-            throw new Error(`PDF 文件不存在: ${pdfPath}`);
+            throw new Error(`PDF file not found: ${pdfPath}`);
         }
         if (!String(pdfFile.getName()).toLowerCase().endsWith(".pdf")) {
-            throw new Error(`文件不是 PDF: ${pdfPath}`);
+            throw new Error(`The file is not a PDF: ${pdfPath}`);
         }
         return pdfFile;
     }
@@ -276,7 +269,7 @@ const PdfVisionParser = (function () {
         const rawAnalysis = String(await service.callSuspend("analyzeImageWithIntent", imagePath, prompt)).trim();
         const analysis = stripThinkingContent(rawAnalysis);
         if (analysis.length === 0) {
-            throw new Error("识图模型返回了空结果。");
+            throw new Error("The vision model returned an empty result.");
         }
         if (/^Image recognition failed:/i.test(rawAnalysis) || /^Image recognition failed:/i.test(analysis)) {
             throw new Error(rawAnalysis || analysis);
@@ -284,7 +277,7 @@ const PdfVisionParser = (function () {
         return analysis;
     }
     async function processSinglePage(pdfFile, outputDir, pageNumber, prompt, service) {
-        console.log(`[${TOOL_NAME}] 开始处理第 ${pageNumber} 页`);
+        console.log(`[${TOOL_NAME}] processing page ${pageNumber}`);
         const zeroBasedPageIndex = pageNumber - 1;
         const imageFile = new File(outputDir, `page-${padPageNumber(pageNumber)}.${IMAGE_FORMAT}`);
         const imagePath = String(imageFile.getAbsolutePath());
@@ -306,18 +299,18 @@ const PdfVisionParser = (function () {
             outputStream = new FileOutputStream(imageFile);
             const compressed = bitmap.compress(BitmapCompressFormat.PNG, 100, outputStream);
             if (!compressed) {
-                throw new Error(`页面 ${pageNumber} 图片写入失败。`);
+                throw new Error(`Failed to write the image for page ${pageNumber}.`);
             }
             safeClose(outputStream, `page-${pageNumber} output stream`);
             outputStream = null;
             const imageLink = String(NativeInterface.registerImageFromPath(imagePath) || "").trim();
             if (!imageLink) {
-                throw new Error(`页面 ${pageNumber} 图片链接注册失败。`);
+                throw new Error(`Failed to register the image link for page ${pageNumber}.`);
             }
             stage = "vision";
             const analysis = await analyzePageImage(service, imagePath, prompt);
             const pageOutputPath = writePageOutputFile(outputDir, pageNumber, analysis);
-            console.log(`[${TOOL_NAME}] 第 ${pageNumber} 页处理完成`);
+            console.log(`[${TOOL_NAME}] page ${pageNumber} finished`);
             return {
                 page_number: pageNumber,
                 image_path: imagePath,
@@ -447,7 +440,7 @@ const PdfVisionParser = (function () {
             pdfRenderer = new PdfRenderer(fileDescriptor);
             totalPageCount = Number(pdfRenderer.getPageCount());
             if (!Number.isInteger(totalPageCount) || totalPageCount <= 0) {
-                const error = "PDF 没有可处理的页面。";
+                const error = "The PDF has no pages to process.";
                 return {
                     success: false,
                     message: error,
@@ -461,8 +454,8 @@ const PdfVisionParser = (function () {
             const resolvedEndPage = Math.min(endPageInput ?? totalPageCount, totalPageCount);
             if ((startPage ?? 1) > resolvedEndPage) {
                 const error = (startPage ?? 1) > totalPageCount
-                    ? `start_page 超出了总页数，文档总页数为 ${totalPageCount}。`
-                    : "start_page 不能大于 end_page。";
+                    ? `start_page is past the end of the document, which has ${totalPageCount} pages.`
+                    : "start_page cannot be greater than end_page.";
                 return {
                     success: false,
                     message: error,
@@ -489,7 +482,7 @@ const PdfVisionParser = (function () {
                 outputPath = writeMergedOutputFile(outputDir, pages);
                 return {
                     success: false,
-                    message: `第 ${failedPage.page_number} 页处理失败: ${failedPage.error}`,
+                    message: `Page ${failedPage.page_number} failed: ${failedPage.error}`,
                     data: buildData(rawPdfPath, imageDir, outputPath, totalPageCount, pages, visionModel, {
                         page_number: failedPage.page_number,
                         stage: failedPage.stage,
@@ -500,7 +493,7 @@ const PdfVisionParser = (function () {
             outputPath = writeMergedOutputFile(outputDir, pages);
             return {
                 success: true,
-                message: `成功解析 ${pages.length} 页 PDF 并完成识图，结果已写入 ${outputPath}。`,
+                message: `Parsed ${pages.length} PDF pages and ran vision on them; the result is in ${outputPath}.`,
                 data: buildData(rawPdfPath, imageDir, outputPath, totalPageCount, pages, visionModel)
             };
         }

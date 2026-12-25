@@ -23,7 +23,6 @@ export function registerToolPkg() {
     screen: qqbotSettingsScreen,
     params: {},
     title: {
-      zh: "QQ Bot 设置",
       en: "QQ Bot Settings",
     },
   });

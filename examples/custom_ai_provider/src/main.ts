@@ -1,5 +1,5 @@
 const PROVIDER_ID = "example_openai_compatible_provider";
-const PROVIDER_NAME = "示例供应商";
+const PROVIDER_NAME = "Example Provider";
 
 type JsonObject = Record<string, unknown>;
 
@@ -62,7 +62,7 @@ export function registerToolPkg(): boolean {
   ToolPkg.registerAiProvider({
     id: PROVIDER_ID,
     displayName: PROVIDER_NAME,
-    description: "通过 ToolPkg 注册的示例 OpenAI 兼容供应商",
+    description: "An example OpenAI-compatible provider registered through the ToolPkg",
     listModels: { function: listModels },
     sendMessage: { function: sendMessage },
     testConnection: { function: testConnection },
@@ -82,7 +82,7 @@ function requireConfigField(
 ): string {
   const value = normalizeText(config?.[fieldName]).trim();
   if (!value) {
-    throw new Error(`${displayName} 不能为空`);
+    throw new Error(`${displayName} must not be empty`);
   }
   return value;
 }
@@ -108,7 +108,7 @@ function buildHeaders(config: ToolPkg.AiProviderConfig): Record<string, string> 
 function buildModelsEndpoint(apiEndpoint: string): string {
   const endpoint = normalizeText(apiEndpoint).trim();
   if (!endpoint) {
-    throw new Error("API Endpoint 不能为空");
+    throw new Error("The API endpoint must not be empty");
   }
   if (endpoint.includes("/chat/completions")) {
     return endpoint.replace(/\/chat\/completions\/?$/i, "/models");
@@ -146,7 +146,7 @@ function mapPromptTurnsToMessages(chatHistory?: ToolPkg.PromptTurn[]): ProviderM
 
 async function parseJsonSafely(response: CompatibleHttpResponse): Promise<OpenAiCompatibleResponse> {
   if (!response) {
-    throw new Error("响应为空");
+    throw new Error("The response is empty");
   }
   if (typeof response.json === "function") {
     return response.json();
@@ -179,13 +179,13 @@ function ensureHttpOk(response: CompatibleHttpResponse, payload: unknown): void 
   const statusText = normalizeText(response?.statusMessage || response?.statusText || response?.message);
   const statusCode = response?.statusCode || response?.status || response?.code;
   throw new Error(
-    `HTTP 请求失败${statusCode ? ` (${statusCode})` : ""}${statusText ? `: ${statusText}` : ""}${bodyText ? ` ${bodyText}` : ""}`
+    `HTTP request failed${statusCode ? ` (${statusCode})` : ""}${statusText ? `: ${statusText}` : ""}${bodyText ? ` ${bodyText}` : ""}`
   );
 }
 
 function createHttpClient(timeoutMs: number): OkHttpClient {
   if (typeof OkHttp === "undefined") {
-    throw new Error("OkHttp 不可用");
+    throw new Error("OkHttp is not available");
   }
   return OkHttp.newBuilder()
     .connectTimeout(timeoutMs)
@@ -412,7 +412,7 @@ export async function testConnection(event: ToolPkg.AiProviderTestConnectionEven
   await listModels(event as unknown as ToolPkg.AiProviderListModelsEvent);
   return {
     success: true,
-    message: "连接成功"
+    message: "Connected"
   };
 }
 

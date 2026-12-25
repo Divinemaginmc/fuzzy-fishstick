@@ -1,5 +1,5 @@
 ---
-fork: https://github.com/yoruuuchan/Operit
+fork: https://github.com/yoruuuchan/Vexia
 issue: 709
 ---
 
@@ -18,8 +18,8 @@ issue: 709
 
 ## 作用域
 
-- `app/src/main/java/com/ai/assistance/operit/ui/common/composedsl/`
-- `app/src/main/java/com/ai/assistance/operit/ui/features/settings/`
+- `app/src/main/java/com/ai/assistance/vexia/ui/common/composedsl/`
+- `app/src/main/java/com/ai/assistance/vexia/ui/features/settings/`
 - `examples/worldbook` 的列表状态键
 - `tools/compose_dsl/` 生成器与模板
 - 对应 JVM 单元测试

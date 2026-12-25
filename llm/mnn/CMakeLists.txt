@@ -2,26 +2,26 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project("mnn_jni")
 
-include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/operit_git_source.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/vexia_git_source.cmake")
 
 # Pin MNN to the commit behind the latest stable 3.6.1 release. Using the
 # release commit keeps every native configure reproducible across machines.
-set(OPERIT_MNN_STABLE_COMMIT "d407447ed56c4121a11ccbd266dc184ca1ead0c2")
+set(VEXIA_MNN_STABLE_COMMIT "d407447ed56c4121a11ccbd266dc184ca1ead0c2")
 # Migrate every existing cache value, including configurations created from
 # master, so Android Studio cannot reuse a different MNN snapshot.
-set(OPERIT_MNN_GIT_REF "${OPERIT_MNN_STABLE_COMMIT}" CACHE STRING "Git ref used to fetch mnn" FORCE)
+set(VEXIA_MNN_GIT_REF "${VEXIA_MNN_STABLE_COMMIT}" CACHE STRING "Git ref used to fetch mnn" FORCE)
 
-operit_prepare_git_source(
+vexia_prepare_git_source(
     MNN_SOURCE_DIR
-    OPERIT_MNN_BINARY_DIR
+    VEXIA_MNN_BINARY_DIR
     mnn
     "https://github.com/alibaba/MNN.git"
-    "${OPERIT_MNN_GIT_REF}"
+    "${VEXIA_MNN_GIT_REF}"
 )
 
-operit_prepare_git_source(
+vexia_prepare_git_source(
     KLEIDIAI_SRC_DIR
-    OPERIT_KLEIDIAI_BINARY_DIR
+    VEXIA_KLEIDIAI_BINARY_DIR
     kleidiai
     "https://github.com/ARM-software/kleidiai.git"
     "v1.16.0"
@@ -30,32 +30,32 @@ operit_prepare_git_source(
 # MNN can update schema/default/MNN.fbs and its C++ sources in separate commits.
 # Regenerate schema/current from the fetched revision before adding MNN so a
 # clean archive never compiles source files against stale generated symbols.
-set(OPERIT_MNN_FLATBUFFERS_SOURCE_DIR "${MNN_SOURCE_DIR}/3rd_party/flatbuffers")
-set(OPERIT_MNN_FLATC_BUILD_DIR "${OPERIT_MNN_BINARY_DIR}/flatc-host")
-set(OPERIT_MNN_FLATC_OUTPUT_DIR "${OPERIT_MNN_FLATC_BUILD_DIR}/bin")
-set(OPERIT_MNN_FLATC_CMAKE_ARGS
-    "-S" "${OPERIT_MNN_FLATBUFFERS_SOURCE_DIR}"
-    "-B" "${OPERIT_MNN_FLATC_BUILD_DIR}"
+set(VEXIA_MNN_FLATBUFFERS_SOURCE_DIR "${MNN_SOURCE_DIR}/3rd_party/flatbuffers")
+set(VEXIA_MNN_FLATC_BUILD_DIR "${VEXIA_MNN_BINARY_DIR}/flatc-host")
+set(VEXIA_MNN_FLATC_OUTPUT_DIR "${VEXIA_MNN_FLATC_BUILD_DIR}/bin")
+set(VEXIA_MNN_FLATC_CMAKE_ARGS
+    "-S" "${VEXIA_MNN_FLATBUFFERS_SOURCE_DIR}"
+    "-B" "${VEXIA_MNN_FLATC_BUILD_DIR}"
     "-DFLATBUFFERS_BUILD_TESTS=OFF"
     "-DFLATBUFFERS_BUILD_FLATLIB=OFF"
     "-DFLATBUFFERS_BUILD_FLATHASH=OFF"
     "-DFLATBUFFERS_BUILD_GRPCTEST=OFF"
     "-DFLATBUFFERS_BUILD_SHAREDLIB=OFF"
     "-DFLATBUFFERS_INSTALL=OFF"
-    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${OPERIT_MNN_FLATC_OUTPUT_DIR}"
-    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=${OPERIT_MNN_FLATC_OUTPUT_DIR}"
+    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=${VEXIA_MNN_FLATC_OUTPUT_DIR}"
+    "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=${VEXIA_MNN_FLATC_OUTPUT_DIR}"
     "-DCMAKE_BUILD_TYPE=Release"
 )
 
 if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
-    find_program(OPERIT_MNN_HOST_C_COMPILER NAMES gcc NO_CMAKE_FIND_ROOT_PATH)
-    find_program(OPERIT_MNN_HOST_CXX_COMPILER NAMES g++ NO_CMAKE_FIND_ROOT_PATH)
-    if(NOT OPERIT_MNN_HOST_C_COMPILER OR NOT OPERIT_MNN_HOST_CXX_COMPILER)
+    find_program(VEXIA_MNN_HOST_C_COMPILER NAMES gcc NO_CMAKE_FIND_ROOT_PATH)
+    find_program(VEXIA_MNN_HOST_CXX_COMPILER NAMES g++ NO_CMAKE_FIND_ROOT_PATH)
+    if(NOT VEXIA_MNN_HOST_C_COMPILER OR NOT VEXIA_MNN_HOST_CXX_COMPILER)
         message(FATAL_ERROR "MNN schema generation requires the host gcc and g++ compilers on Linux.")
     endif()
-    list(APPEND OPERIT_MNN_FLATC_CMAKE_ARGS
-        "-DCMAKE_C_COMPILER=${OPERIT_MNN_HOST_C_COMPILER}"
-        "-DCMAKE_CXX_COMPILER=${OPERIT_MNN_HOST_CXX_COMPILER}"
+    list(APPEND VEXIA_MNN_FLATC_CMAKE_ARGS
+        "-DCMAKE_C_COMPILER=${VEXIA_MNN_HOST_C_COMPILER}"
+        "-DCMAKE_CXX_COMPILER=${VEXIA_MNN_HOST_CXX_COMPILER}"
     )
 endif()
 
@@ -63,82 +63,82 @@ if(NOT CMAKE_HOST_WIN32)
     # MNN's bundled FlatBuffers enables -Werror for Clang despite known warnings.
     # The schema compiler is a host-only generator, so retain diagnostics without
     # promoting upstream warnings to errors in its Release configuration.
-    list(APPEND OPERIT_MNN_FLATC_CMAKE_ARGS "-DCMAKE_CXX_FLAGS_RELEASE=-Wno-error")
+    list(APPEND VEXIA_MNN_FLATC_CMAKE_ARGS "-DCMAKE_CXX_FLAGS_RELEASE=-Wno-error")
 endif()
 
 execute_process(
     COMMAND "${CMAKE_COMMAND}"
-        ${OPERIT_MNN_FLATC_CMAKE_ARGS}
-    RESULT_VARIABLE OPERIT_MNN_FLATC_CONFIGURE_RESULT
-    OUTPUT_VARIABLE OPERIT_MNN_FLATC_CONFIGURE_OUTPUT
-    ERROR_VARIABLE OPERIT_MNN_FLATC_CONFIGURE_ERROR
+        ${VEXIA_MNN_FLATC_CMAKE_ARGS}
+    RESULT_VARIABLE VEXIA_MNN_FLATC_CONFIGURE_RESULT
+    OUTPUT_VARIABLE VEXIA_MNN_FLATC_CONFIGURE_OUTPUT
+    ERROR_VARIABLE VEXIA_MNN_FLATC_CONFIGURE_ERROR
 )
-if(NOT "${OPERIT_MNN_FLATC_CONFIGURE_RESULT}" STREQUAL "0")
+if(NOT "${VEXIA_MNN_FLATC_CONFIGURE_RESULT}" STREQUAL "0")
     message(FATAL_ERROR
         "Failed to configure the host FlatBuffers compiler for MNN schema generation.\n"
-        "${OPERIT_MNN_FLATC_CONFIGURE_OUTPUT}\n"
-        "${OPERIT_MNN_FLATC_CONFIGURE_ERROR}"
+        "${VEXIA_MNN_FLATC_CONFIGURE_OUTPUT}\n"
+        "${VEXIA_MNN_FLATC_CONFIGURE_ERROR}"
     )
 endif()
 
 execute_process(
     COMMAND "${CMAKE_COMMAND}"
-        "--build" "${OPERIT_MNN_FLATC_BUILD_DIR}"
+        "--build" "${VEXIA_MNN_FLATC_BUILD_DIR}"
         "--target" "flatc"
         "--config" "Release"
         "--parallel"
-    RESULT_VARIABLE OPERIT_MNN_FLATC_BUILD_RESULT
-    OUTPUT_VARIABLE OPERIT_MNN_FLATC_BUILD_OUTPUT
-    ERROR_VARIABLE OPERIT_MNN_FLATC_BUILD_ERROR
+    RESULT_VARIABLE VEXIA_MNN_FLATC_BUILD_RESULT
+    OUTPUT_VARIABLE VEXIA_MNN_FLATC_BUILD_OUTPUT
+    ERROR_VARIABLE VEXIA_MNN_FLATC_BUILD_ERROR
 )
-if(NOT "${OPERIT_MNN_FLATC_BUILD_RESULT}" STREQUAL "0")
+if(NOT "${VEXIA_MNN_FLATC_BUILD_RESULT}" STREQUAL "0")
     message(FATAL_ERROR
         "Failed to build the host FlatBuffers compiler for MNN schema generation.\n"
-        "${OPERIT_MNN_FLATC_BUILD_OUTPUT}\n"
-        "${OPERIT_MNN_FLATC_BUILD_ERROR}"
+        "${VEXIA_MNN_FLATC_BUILD_OUTPUT}\n"
+        "${VEXIA_MNN_FLATC_BUILD_ERROR}"
     )
 endif()
 
 if(CMAKE_HOST_WIN32)
-    set(OPERIT_MNN_FLATC_EXECUTABLE "${OPERIT_MNN_FLATC_OUTPUT_DIR}/flatc.exe")
+    set(VEXIA_MNN_FLATC_EXECUTABLE "${VEXIA_MNN_FLATC_OUTPUT_DIR}/flatc.exe")
 else()
-    set(OPERIT_MNN_FLATC_EXECUTABLE "${OPERIT_MNN_FLATC_OUTPUT_DIR}/flatc")
+    set(VEXIA_MNN_FLATC_EXECUTABLE "${VEXIA_MNN_FLATC_OUTPUT_DIR}/flatc")
 endif()
-if(NOT EXISTS "${OPERIT_MNN_FLATC_EXECUTABLE}")
+if(NOT EXISTS "${VEXIA_MNN_FLATC_EXECUTABLE}")
     message(FATAL_ERROR
         "The host FlatBuffers compiler was built but not found at "
-        "${OPERIT_MNN_FLATC_EXECUTABLE}."
+        "${VEXIA_MNN_FLATC_EXECUTABLE}."
     )
 endif()
 
-set(OPERIT_MNN_SCHEMA_DIR "${MNN_SOURCE_DIR}/schema")
-set(OPERIT_MNN_SCHEMA_CURRENT_DIR "${OPERIT_MNN_SCHEMA_DIR}/current")
-file(GLOB OPERIT_MNN_SCHEMA_HEADERS "${OPERIT_MNN_SCHEMA_CURRENT_DIR}/*.h")
-if(OPERIT_MNN_SCHEMA_HEADERS)
-    file(REMOVE ${OPERIT_MNN_SCHEMA_HEADERS})
+set(VEXIA_MNN_SCHEMA_DIR "${MNN_SOURCE_DIR}/schema")
+set(VEXIA_MNN_SCHEMA_CURRENT_DIR "${VEXIA_MNN_SCHEMA_DIR}/current")
+file(GLOB VEXIA_MNN_SCHEMA_HEADERS "${VEXIA_MNN_SCHEMA_CURRENT_DIR}/*.h")
+if(VEXIA_MNN_SCHEMA_HEADERS)
+    file(REMOVE ${VEXIA_MNN_SCHEMA_HEADERS})
 endif()
-file(GLOB OPERIT_MNN_SCHEMA_FILES "${OPERIT_MNN_SCHEMA_DIR}/default/*.fbs")
-if(NOT OPERIT_MNN_SCHEMA_FILES)
+file(GLOB VEXIA_MNN_SCHEMA_FILES "${VEXIA_MNN_SCHEMA_DIR}/default/*.fbs")
+if(NOT VEXIA_MNN_SCHEMA_FILES)
     message(FATAL_ERROR "MNN schema/default does not contain any FlatBuffers schema files.")
 endif()
 
 execute_process(
-    COMMAND "${OPERIT_MNN_FLATC_EXECUTABLE}"
+    COMMAND "${VEXIA_MNN_FLATC_EXECUTABLE}"
         "-c"
         "-b"
         "--gen-object-api"
         "--reflect-names"
-        ${OPERIT_MNN_SCHEMA_FILES}
-    WORKING_DIRECTORY "${OPERIT_MNN_SCHEMA_CURRENT_DIR}"
-    RESULT_VARIABLE OPERIT_MNN_SCHEMA_GENERATE_RESULT
-    OUTPUT_VARIABLE OPERIT_MNN_SCHEMA_GENERATE_OUTPUT
-    ERROR_VARIABLE OPERIT_MNN_SCHEMA_GENERATE_ERROR
+        ${VEXIA_MNN_SCHEMA_FILES}
+    WORKING_DIRECTORY "${VEXIA_MNN_SCHEMA_CURRENT_DIR}"
+    RESULT_VARIABLE VEXIA_MNN_SCHEMA_GENERATE_RESULT
+    OUTPUT_VARIABLE VEXIA_MNN_SCHEMA_GENERATE_OUTPUT
+    ERROR_VARIABLE VEXIA_MNN_SCHEMA_GENERATE_ERROR
 )
-if(NOT "${OPERIT_MNN_SCHEMA_GENERATE_RESULT}" STREQUAL "0")
+if(NOT "${VEXIA_MNN_SCHEMA_GENERATE_RESULT}" STREQUAL "0")
     message(FATAL_ERROR
         "Failed to generate MNN schema/current headers.\n"
-        "${OPERIT_MNN_SCHEMA_GENERATE_OUTPUT}\n"
-        "${OPERIT_MNN_SCHEMA_GENERATE_ERROR}"
+        "${VEXIA_MNN_SCHEMA_GENERATE_OUTPUT}\n"
+        "${VEXIA_MNN_SCHEMA_GENERATE_ERROR}"
     )
 endif()
 
@@ -178,7 +178,7 @@ set(MNN_BUILD_CONVERTER OFF CACHE BOOL "Build converter" FORCE)
 set(MNN_BUILD_TRAIN OFF CACHE BOOL "Build train" FORCE)
 
 # 添加 MNN 主项目
-add_subdirectory(${MNN_SOURCE_DIR} ${OPERIT_MNN_BINARY_DIR})
+add_subdirectory(${MNN_SOURCE_DIR} ${VEXIA_MNN_BINARY_DIR})
 
 # 包含 JNI 绑定代码（只包含我们需要的文件）
 add_library(

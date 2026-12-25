@@ -4,7 +4,7 @@ exports.TaskExecutor = void 0;
 const plan_parser_1 = require("./plan-parser");
 const i18n_1 = require("../i18n");
 const prompt_turns_1 = require("../prompt-turns");
-const SystemPromptConfig = Java.com.ai.assistance.operit.core.config.SystemPromptConfig;
+const SystemPromptConfig = Java.com.ai.assistance.vexia.core.config.SystemPromptConfig;
 const Unit = Java.kotlin.Unit;
 const TAG = "TaskExecutor";
 const TOOL_TAG = /<tool\b[\s\S]*?<\/tool>/gi;
@@ -232,10 +232,10 @@ class TaskExecutor {
     }
     buildFullInstruction(task, contextInfo) {
         const toolUseHint = [
-            "执行要求：",
-            "1. 如果任务涉及查找事实、资料、网页、数据、案例或外部信息，优先使用可用工具获取信息，不要只凭记忆作答。",
-            "2. 如果可用工具不足以完成任务，再明确说明限制。",
-            "3. 最终输出保持简洁，直接给出对当前子任务有用的结果。"
+            "Execution requirements:",
+            "1. When the task involves facts, sources, web pages, data, cases or outside information, use the available tools rather than answering from memory.",
+            "2. If the available tools cannot finish the task, state the limitation explicitly.",
+            "3. Keep the final output concise and give the result that is useful for this subtask."
         ].join("\n");
         return getI18n().taskInstructionWithContext(contextInfo, `${task.instruction}\n\n${toolUseHint}`).trim();
     }

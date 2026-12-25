@@ -1,6 +1,6 @@
 import dinoRunnerScreen from "./ui/dino_runner/index.ui.js";
 
-const DINO_ROUTE = "toolpkg:com.operit.dino_runner:ui:dino_runner";
+const DINO_ROUTE = "toolpkg:com.vexia.dino_runner:ui:dino_runner";
 
 export function registerToolPkg(): boolean {
   ToolPkg.registerUiRoute({
@@ -11,7 +11,6 @@ export function registerToolPkg(): boolean {
     params: {},
     keepAlive: false,
     title: {
-      zh: "小恐龙快跑",
       en: "Dino Runner",
     },
   });
@@ -21,7 +20,6 @@ export function registerToolPkg(): boolean {
     route: DINO_ROUTE,
     surface: "main_sidebar_plugins",
     title: {
-      zh: "小恐龙快跑",
       en: "Dino Runner",
     },
     icon: Icons.SportsEsports,

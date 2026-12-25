@@ -5,7 +5,7 @@
 // 用法：
 //   node ./scripts/generate-entry-badge.ts --year 2026 [--preview <html 输出路径>]
 // 产物：
-//   app/src/main/java/com/ai/assistance/operit/ui/features/annualreport/entry/AnnualReportBadgeArt.kt
+//   app/src/main/java/com/ai/assistance/vexia/ui/features/annualreport/entry/AnnualReportBadgeArt.kt
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -40,7 +40,7 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const kotlinPath = resolve(
   projectRoot,
   '..',
-  'app/src/main/java/com/ai/assistance/operit/ui/features/annualreport/entry/AnnualReportBadgeArt.kt',
+  'app/src/main/java/com/ai/assistance/vexia/ui/features/annualreport/entry/AnnualReportBadgeArt.kt',
 );
 
 const generator = rough.generator();
@@ -122,7 +122,7 @@ function frame(seed: number, year: number): Stroke[] {
   const tape = rotate([[4, 6], [46, 6], [46, 18], [4, 18]], 25, 12, -32);
   strokes.push(...collect(generator.polygon(tape, options({ seed: seed + 3, fill: 'tape', roughness: 0.7 }))));
   // 文字
-  strokes.push(...writing('Operit', 17, 30, 14, seed + 10, 'lavender', false, 0.2));
+  strokes.push(...writing('Vexia', 17, 30, 14, seed + 10, 'lavender', false, 0.2));
   strokes.push(...writing('年度报告', 27, 22, 38, seed + 20, 'ink', true));
   strokes.push(...writing(String(year), 13, 142, 15, seed + 30, 'coral', false));
   // 圈住年份
@@ -195,7 +195,7 @@ function kotlinSource(frames: Stroke[][]): string {
     (sparkle) => `        BadgeSparkle(${sparkle.x.toFixed(1)}f, ${sparkle.y.toFixed(1)}f, ${sparkle.size.toFixed(1)}f, BadgeInk.${inkName(sparkle.ink)}, ${sparkle.phase.toFixed(2)}f),`,
   );
   return `// 由 annual-report/scripts/generate-entry-badge.ts 生成，修改图形请改脚本后重新生成，不要手改本文件。
-package com.ai.assistance.operit.ui.features.annualreport.entry
+package com.ai.assistance.vexia.ui.features.annualreport.entry
 
 internal enum class BadgeInk { PAPER, INK, GHOST, LAVENDER, CORAL, YELLOW, TAPE, SHADOW }
 

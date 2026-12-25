@@ -13,7 +13,6 @@ function registerToolPkg() {
         screen: index_ui_js_1.default,
         params: {},
         title: {
-            zh: "Linux SSH 管理",
             en: "Linux SSH Manager",
         },
     });

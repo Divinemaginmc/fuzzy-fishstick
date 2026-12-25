@@ -13,13 +13,14 @@ if sys.platform == "win32":
 
 LANG_DIR_RE = re.compile(r"^values-([a-z]{2,3})(?:-r([A-Z0-9]{2,3}))?$")
 LANG_LABELS = {
-    "zh": "中文",
-    "en": "英文",
-    "ko": "韩语",
-    "es": "西班牙语",
-    "pt-BR": "葡萄牙语(巴西)",
-    "ms": "马来语",
-    "id": "印尼语",
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "es": "Spanish",
+    "pt-BR": "Portuguese (Brazil)",
+    "ms": "Malay",
+    "id": "Indonesian",
+    "ro": "Romanian",
 }
 
 
@@ -29,7 +30,7 @@ def _repo_root() -> str:
 
 def _dir_to_language_code(dir_name: str):
     if dir_name == "values":
-        return "zh"
+        return "en"
     match = LANG_DIR_RE.fullmatch(dir_name)
     if not match:
         return None
@@ -50,7 +51,7 @@ def _discover_files(repo_root: str):
 
     default_file = os.path.join(res_dir, "values", "strings.xml")
     if os.path.exists(default_file):
-        files["zh"] = default_file
+        files["en"] = default_file
 
     if not os.path.isdir(res_dir):
         return files
@@ -60,7 +61,7 @@ def _discover_files(repo_root: str):
         if not os.path.isdir(full_dir):
             continue
         code = _dir_to_language_code(entry)
-        if code in (None, "zh"):
+        if code in (None, "en"):
             continue
         file_path = os.path.join(full_dir, "strings.xml")
         if os.path.exists(file_path):
@@ -74,7 +75,7 @@ def parse_strings_file(filepath):
     duplicates = []
 
     if not os.path.exists(filepath):
-        print(f"[X] 文件不存在: {filepath}")
+        print(f"[X] file does not exist: {filepath}")
         return strings_dict, duplicates
 
     try:
@@ -90,7 +91,7 @@ def parse_strings_file(filepath):
             strings_dict[name] = string_elem.text or ""
 
     except Exception as e:
-        print(f"[X] 解析文件失败 {filepath}: {e}")
+        print(f"[X] failed to parse {filepath}: {e}")
 
     return strings_dict, duplicates
 
@@ -112,11 +113,11 @@ def main():
 
     simple_mode = len(sys.argv) > 1 and sys.argv[1] == "--simple"
 
-    print("Android Strings.xml 检查结果")
+    print("Android strings.xml check")
     print("=" * 50)
 
     if not files:
-        print("[X] 未找到任何 strings.xml")
+        print("[X] no strings.xml files found")
         return
 
     all_data = {}
@@ -126,31 +127,31 @@ def main():
 
     for language_code, filepath in files.items():
         language_name = _language_label(language_code)
-        print(f"正在解析 {language_name} ({language_code}): {filepath}")
+        print(f"Parsing {language_name} ({language_code}): {filepath}")
         data, duplicates = parse_strings_file(filepath)
         all_data[language_code] = data
         all_keys.update(data.keys())
         all_duplicates[language_code] = duplicates
         total_duplicates += len(duplicates)
-        print(f"{language_name}: {len(data)} 个字符串, {len(duplicates)} 个重复项")
+        print(f"{language_name}: {len(data)} strings, {len(duplicates)} duplicates")
 
-    print(f"\n总计: {len(all_keys)} 个唯一字符串键")
-    print(f"总重复项: {total_duplicates}")
+    print(f"\nTotal: {len(all_keys)} unique string keys")
+    print(f"Total duplicates: {total_duplicates}")
 
     if not simple_mode:
         print("\n" + "=" * 50)
-        print("重复项详情:")
+        print("Duplicate details:")
         for language_code, duplicates in all_duplicates.items():
             language_name = _language_label(language_code)
             if duplicates:
-                print(f"\n[X] {language_name} 重复项 ({len(duplicates)}个):")
+                print(f"\n[X] {language_name} duplicates ({len(duplicates)}):")
                 for dup in duplicates:
                     print(f"   - {dup}")
             else:
-                print(f"\n[OK] {language_name}: 无重复项")
+                print(f"\n[OK] {language_name}: no duplicates")
 
         print("\n" + "=" * 50)
-        print("缺失项详情:")
+        print("Missing entry details:")
 
     total_missing = 0
     for language_code, data in all_data.items():
@@ -159,28 +160,28 @@ def main():
         total_missing += len(missing)
         if missing:
             if simple_mode:
-                print(f"[X] {language_name}: 缺少 {len(missing)} 个字符串")
+                print(f"[X] {language_name}: {len(missing)} strings missing")
             else:
-                print(f"\n[X] {language_name} 缺失项 ({len(missing)}个):")
+                print(f"\n[X] {language_name} missing entries ({len(missing)}):")
                 categories = _group_missing_keys(missing)
                 for category, keys in sorted(categories.items()):
                     print(f"   [{category}]:")
                     for key in keys[:10]:
                         print(f"     - {key}")
                     if len(keys) > 10:
-                        print(f"     ... 还有 {len(keys) - 10} 个")
+                        print(f"     ... and {len(keys) - 10} more")
         else:
             if simple_mode:
-                print(f"[OK] {language_name}: 完整")
+                print(f"[OK] {language_name}: complete")
             else:
-                print(f"\n[OK] {language_name}: 完整")
+                print(f"\n[OK] {language_name}: complete")
 
-    print(f"\n总缺失项: {total_missing}")
+    print(f"\nTotal missing entries: {total_missing}")
 
     if total_duplicates == 0 and total_missing == 0:
-        print("\n[SUCCESS] 所有语言文件都已完整且无重复项！")
+        print("\n[SUCCESS] every language file is complete and free of duplicates.")
     else:
-        print(f"\n[WARNING] 还需修复: {total_duplicates} 个重复项 + {total_missing} 个缺失项")
+        print(f"\n[WARNING] still to fix: {total_duplicates} duplicates + {total_missing} missing entries")
 
 
 if __name__ == "__main__":

@@ -456,8 +456,8 @@ await Tools.Files.download({
 
 - `examples/types/files.d.ts`
 - `examples/types/results.d.ts`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/ToolRegistration.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/StandardFileSystemTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/LinuxFileSystemTools.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/defaultTool/standard/SafFileSystemTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/ToolRegistration.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/StandardFileSystemTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/LinuxFileSystemTools.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/defaultTool/standard/SafFileSystemTools.kt`

@@ -13,7 +13,7 @@ status: completed
 
 ## 意图
 
-- 让 Operit 作为 A2A 1.0 Server，被其他 Agent 通过局域网外部 HTTP 服务发现和调用。
+- 让 Vexia 作为 A2A 1.0 Server，被其他 Agent 通过局域网外部 HTTP 服务发现和调用。
 - 在同一个监听端口新增标准 Agent Card 和 A2A JSON-RPC 入口。
 - 复用既有聊天执行器，但将每个 A2A 请求隔离为独立聊天与独立任务。
 - A2A 路由沿用已有 Bearer Token；Agent Card 不包含凭据并可被客户端发现。

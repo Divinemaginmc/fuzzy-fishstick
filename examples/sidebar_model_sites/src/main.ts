@@ -13,7 +13,6 @@ export function registerToolPkg(): boolean {
     screen: modelSitesListScreen,
     params: {},
     title: {
-      zh: "网站聚合",
       en: "Model Sites",
     },
   });
@@ -25,7 +24,6 @@ export function registerToolPkg(): boolean {
     screen: modelSitesViewerScreen,
     params: {},
     title: {
-      zh: "站点浏览",
       en: "Site Viewer",
     },
   });
@@ -35,7 +33,6 @@ export function registerToolPkg(): boolean {
     route: MODEL_SITES_LIST_ROUTE,
     surface: "main_sidebar_plugins",
     title: {
-      zh: "网站聚合",
       en: "Model Sites",
     },
     icon: Icons.Language,

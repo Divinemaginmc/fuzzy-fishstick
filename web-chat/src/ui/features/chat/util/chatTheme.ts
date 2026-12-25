@@ -9,7 +9,7 @@ function fallbackColor(value: string | null | undefined, fallback: string) {
 
 function resolveFontFamily(theme: WebThemeSnapshot) {
   if (theme.font.custom_font_asset_url) {
-    return '"OperitThemeFont", "PingFang SC", "Microsoft YaHei", sans-serif';
+    return '"VexiaThemeFont", "PingFang SC", "Microsoft YaHei", sans-serif';
   }
   if (theme.font.system_font_name?.trim()) {
     return `"${theme.font.system_font_name}", "PingFang SC", "Microsoft YaHei", sans-serif`;
@@ -262,7 +262,7 @@ export function buildChatFontFaceCss(theme: WebThemeSnapshot | null) {
   }
 
   return `@font-face {
-    font-family: "OperitThemeFont";
+    font-family: "VexiaThemeFont";
     src: url("${theme.font.custom_font_asset_url}");
   }`;
 }

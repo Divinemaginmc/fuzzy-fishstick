@@ -48,6 +48,6 @@ complete({ text });
 ## 运行时来源
 
 - `app/src/main/assets/js/pako.js`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsEmbeddedLibraryLoader.kt`
-- `app/src/main/java/com/ai/assistance/operit/core/tools/javascript/JsNativeInterfaceDelegates.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsEmbeddedLibraryLoader.kt`
+- `app/src/main/java/com/ai/assistance/vexia/core/tools/javascript/JsNativeInterfaceDelegates.kt`
 - `examples/types/pako.d.ts`

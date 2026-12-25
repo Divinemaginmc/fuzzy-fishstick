@@ -6,7 +6,7 @@ Theme rendering, navigation appearance, settings-surface backgrounds, chat backg
 
 ## Change
 
-- Provide the active scoped snapshot through `LocalThemePreferenceSnapshot` in `OperitTheme`.
+- Provide the active scoped snapshot through `LocalThemePreferenceSnapshot` in `VexiaTheme`.
 - Update the Compose consumers to read their visual values from that local snapshot, including message-stat display flags and settings-surface background treatment.
 - Resolve and provide the active snapshot for independent composition roots: the image-generation `ComposeView` and the floating chat window.
 

@@ -1,7 +1,7 @@
 ---
 title: PromptHook 冷启动聊天绑定修正
 status: implemented_pending_ci
-fork: https://github.com/luojiaping/Operit
+fork: https://github.com/luojiaping/Vexia
 date: 2026-11-07
 ---
 

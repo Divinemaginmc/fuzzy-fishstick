@@ -1,27 +1,24 @@
-Operit license scope
+Vexia license scope
 ====================
 
-The MITNC-1.0 license below covers Operit source code and accompanying
+The MITNC-1.0 license below covers Vexia source code and accompanying
 documentation to the extent authorized by their respective copyright
 holders. It does not change the terms of earlier releases. Contributions
 that remain under LGPL-3.0-only retain those terms (see
 LICENSES/LGPL-3.0-only.txt). Separately licensed components, submodules
 and third-party materials retain their own licenses.
 
-The Operit logo, also used as the app icon, is a work of visual art with
-copyright registration number 国作登字-2026-F-00271809. The artwork is
-excluded from the "Work" licensed below, including when embedded in code,
-documentation or application resources. This license grants no rights to
-copy, modify or redistribute the artwork.
-
-Operit Logo（应用图标）是已办理著作权登记的美术作品，登记号为
-国作登字-2026-F-00271809。该作品不在下述许可的授权范围内。即使作品嵌入
-代码、文档或应用资源中，本许可也不授予复制、修改或再分发该作品的权利。
+The logo artwork, also used as the app icon, is a work of visual art
+registered with the Chinese copyright office under registration number
+Guo-Zuo-Deng-Zi-2026-F-00271809. The artwork is excluded from the "Work"
+licensed below, including when embedded in code, documentation or
+application resources. This license grants no rights to copy, modify or
+redistribute the artwork.
 
 MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
-Copyright (c) 2026 Operit contributors
+Copyright (c) 2026 Vexia contributors
 
 Permission is hereby granted, free of charge, to any person or entity —
 EXCEPT any Excluded Party defined below — obtaining a copy of this

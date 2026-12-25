@@ -18,7 +18,7 @@ namespace {
 constexpr int64_t kModelFormatPmd = 1;
 constexpr int64_t kModelFormatPmx = 2;
 constexpr const char* kUnavailableReason =
-    "Saba native source is not available. Ensure CMake fetched Saba and built MmdWrapper with OPERIT_HAS_SABA.";
+    "Saba native source is not available. Ensure CMake fetched Saba and built MmdWrapper with VEXIA_HAS_SABA.";
 
 std::mutex gLastErrorMutex;
 std::string gLastError;
@@ -263,7 +263,7 @@ bool ReadMotionMaxFrame(const std::string& motionPath, int32_t* outMaxFrame, std
 
 extern "C" JNIEXPORT jboolean JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeIsAvailable(JNIEnv*, jclass) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     return JNI_TRUE;
 #else
     return JNI_FALSE;
@@ -272,7 +272,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeIsAvailable(JNIEnv*, jclass) {
 
 extern "C" JNIEXPORT jstring JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeGetUnavailableReason(JNIEnv* env, jclass) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     return StringToJString(env, "");
 #else
     return StringToJString(env, kUnavailableReason);
@@ -286,7 +286,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeGetLastError(JNIEnv* env, jclass) {
 
 extern "C" JNIEXPORT jstring JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeReadModelName(JNIEnv* env, jclass, jstring pathModel) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     const std::string modelPath = JStringToString(env, pathModel);
     if (modelPath.empty()) {
         SetLastError("model path is empty.");
@@ -311,7 +311,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeReadModelName(JNIEnv* env, jclass, js
 
 extern "C" JNIEXPORT jlongArray JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeReadModelSummary(JNIEnv* env, jclass, jstring pathModel) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     const std::string modelPath = JStringToString(env, pathModel);
     if (modelPath.empty()) {
         SetLastError("model path is empty.");
@@ -349,7 +349,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeReadModelSummary(JNIEnv* env, jclass,
 
 extern "C" JNIEXPORT jstring JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeReadMotionModelName(JNIEnv* env, jclass, jstring pathMotion) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     const std::string motionPath = JStringToString(env, pathMotion);
     if (motionPath.empty()) {
         SetLastError("motion path is empty.");
@@ -374,7 +374,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeReadMotionModelName(JNIEnv* env, jcla
 
 extern "C" JNIEXPORT jlongArray JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeReadMotionSummary(JNIEnv* env, jclass, jstring pathMotion) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     const std::string motionPath = JStringToString(env, pathMotion);
     if (motionPath.empty()) {
         SetLastError("motion path is empty.");
@@ -410,7 +410,7 @@ Java_com_ai_assistance_mmd_MmdNative_nativeReadMotionSummary(JNIEnv* env, jclass
 
 extern "C" JNIEXPORT jint JNICALL
 Java_com_ai_assistance_mmd_MmdNative_nativeReadMotionMaxFrame(JNIEnv* env, jclass, jstring pathMotion) {
-#if defined(OPERIT_HAS_SABA) && OPERIT_HAS_SABA
+#if defined(VEXIA_HAS_SABA) && VEXIA_HAS_SABA
     const std::string motionPath = JStringToString(env, pathMotion);
     if (motionPath.empty()) {
         SetLastError("motion path is empty.");

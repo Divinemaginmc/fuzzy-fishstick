@@ -2,55 +2,54 @@
 {
     "name": "bilibili_tools",
     "display_name": {
-        "zh": "Bilibili 工具集",
         "en": "Bilibili Toolkit"
     },
-    "description": { "zh": "提供B站视频信息分析功能，包括获取字幕、弹幕、评论和搜索视频。", "en": "Analyze Bilibili video information, including subtitles, danmaku, comments, and video search." },
+    "description": { "en": "Analyze Bilibili video information, including subtitles, danmaku, comments, and video search." },
     "enabledByDefault": true,
     "category": "Media",
     "tools": [
         {
             "name": "get_subtitles",
-            "description": { "zh": "从Bilibili视频中获取字幕。", "en": "Get subtitles from a Bilibili video." },
+            "description": { "en": "Get subtitles from a Bilibili video." },
             "parameters": [
-                { "name": "url", "description": { "zh": "Bilibili视频URL，例如：https://www.bilibili.com/video/BV1x341177NN", "en": "Bilibili video URL, e.g. https://www.bilibili.com/video/BV1x341177NN" }, "type": "string", "required": true }
+                { "name": "url", "description": { "en": "Bilibili video URL, e.g. https://www.bilibili.com/video/BV1x341177NN" }, "type": "string", "required": true }
             ]
         },
         {
             "name": "get_danmaku",
-            "description": { "zh": "从Bilibili视频中获取弹幕。", "en": "Get danmaku (bullet comments) from a Bilibili video." },
+            "description": { "en": "Get danmaku (bullet comments) from a Bilibili video." },
             "parameters": [
-                { "name": "url", "description": { "zh": "Bilibili视频URL，例如：https://www.bilibili.com/video/BV1x341177NN", "en": "Bilibili video URL, e.g. https://www.bilibili.com/video/BV1x341177NN" }, "type": "string", "required": true },
-                { "name": "count", "description": { "zh": "要获取的弹幕数量，默认500，最多1000", "en": "Number of danmaku items to fetch (default: 500, max: 1000)." }, "type": "number", "required": false }
+                { "name": "url", "description": { "en": "Bilibili video URL, e.g. https://www.bilibili.com/video/BV1x341177NN" }, "type": "string", "required": true },
+                { "name": "count", "description": { "en": "Number of danmaku items to fetch (default: 500, max: 1000)." }, "type": "number", "required": false }
             ]
         },
         {
             "name": "get_comments",
-            "description": { "zh": "从Bilibili视频中获取热门评论。", "en": "Get hot comments from a Bilibili video." },
+            "description": { "en": "Get hot comments from a Bilibili video." },
             "parameters": [
-                { "name": "url", "description": { "zh": "Bilibili视频URL，例如：https://www.bilibili.com/video/BV1x341177NN", "en": "Bilibili video URL, e.g. https://www.bilibili.com/video/BV1x341177NN" }, "type": "string", "required": true }
+                { "name": "url", "description": { "en": "Bilibili video URL, e.g. https://www.bilibili.com/video/BV1x341177NN" }, "type": "string", "required": true }
             ]
         },
         {
             "name": "search_videos",
-            "description": { "zh": "在Bilibili上搜索视频。", "en": "Search videos on Bilibili." },
+            "description": { "en": "Search videos on Bilibili." },
             "parameters": [
-                { "name": "keyword", "description": { "zh": "要搜索的关键词", "en": "Keyword to search for." }, "type": "string", "required": true },
-                { "name": "page", "description": { "zh": "页码，默认为1", "en": "Page number (default: 1)." }, "type": "number", "required": false },
-                { "name": "count", "description": { "zh": "返回结果的数量，默认10，最多20", "en": "Number of results to return (default: 10, max: 20)." }, "type": "number", "required": false }
+                { "name": "keyword", "description": { "en": "Keyword to search for." }, "type": "string", "required": true },
+                { "name": "page", "description": { "en": "Page number (default: 1)." }, "type": "number", "required": false },
+                { "name": "count", "description": { "en": "Number of results to return (default: 10, max: 20)." }, "type": "number", "required": false }
             ]
         },
         {
             "name": "get_user_info",
-            "description": { "zh": "获取B站用户的基本信息。", "en": "Get basic information for a Bilibili user." },
+            "description": { "en": "Get basic information for a Bilibili user." },
             "parameters": [
-                { "name": "mid", "description": { "zh": "用户的数字ID (UID)", "en": "User numeric ID (UID)." }, "type": "number", "required": true }
+                { "name": "mid", "description": { "en": "User numeric ID (UID)." }, "type": "number", "required": true }
             ]
         }
     ]
 }*/
 
-//参考了https://github.com/vruses/bili-api-interceptor/blob/master/dist/bili-api-interceptor.user.js 特此感谢
+// Based on https://github.com/vruses/bili-api-interceptor/blob/master/dist/bili-api-interceptor.user.js — thanks to the author
 
 const BilibiliVideoAnalysis = (function () {
 
@@ -69,8 +68,8 @@ const BilibiliVideoAnalysis = (function () {
         user: string;
         content: string;
         likes: number;
-        time: string; // 添加评论时间
-        sub_comments: Comment[]; // 添加子评论列表
+        time: string; // comment timestamp
+        sub_comments: Comment[]; // replies to the comment
     }
 
     interface SearchResultVideo {
@@ -122,13 +121,13 @@ const BilibiliVideoAnalysis = (function () {
 
     async function init() {
         if (SESSDATA === undefined) {
-            // SESSDATA 是B站的Cookie，用于访问一些需要登录的API。
-            // 为了简单起见，这里我们不作强制要求。
-            // 如果遇到请求失败的情况，可以尝试手动在这里设置你的SESSDATA值。
-            // 例如: SESSDATA = "your_sessdata_cookie_value";
+            // SESSDATA is the Bilibili cookie that some logged-in APIs require.
+            // For simplicity it is not enforced here.
+            // If requests start failing, set your SESSDATA value here by hand.
+            // e.g. SESSDATA = "your_sessdata_cookie_value";
             SESSDATA = "";
             if (!SESSDATA) {
-                console.log("SESSDATA 未设置，部分需要登录的请求可能会失败。");
+                console.log("SESSDATA is not set; requests that need a login may fail.");
             }
         }
         // Pre-fetch WBI keys if not already available.
@@ -334,7 +333,7 @@ const BilibiliVideoAnalysis = (function () {
         const all_comments: Comment[] = [];
 
         if (!wbiKeys) {
-            return { comments: "", count: 0, error: "获取 WBI keys 失败，无法请求评论 API" };
+            return { comments: "", count: 0, error: "Could not get the WBI keys, so the comments API cannot be called" };
         }
 
         let page_num = 1;
@@ -386,7 +385,7 @@ const BilibiliVideoAnalysis = (function () {
             return { comments: comment_summary, count: all_comments.length, error: null };
         } catch (e: any) {
             const comment_summary = format_comments_to_string(all_comments);
-            return { comments: comment_summary, count: all_comments.length, error: `Failed to get comments: ${e.message}` }; // 返回已获取的部分数据
+            return { comments: comment_summary, count: all_comments.length, error: `Failed to get comments: ${e.message}` }; // return the data collected so far
         }
     }
 
@@ -422,27 +421,27 @@ const BilibiliVideoAnalysis = (function () {
         await init();
         const bvid = await extract_bvid(params.url);
         if (!bvid) {
-            return { success: false, message: `错误: 无法从 URL 提取 BV 号: ${params.url}` };
+            return { success: false, message: `Error: could not extract the BV id from the URL: ${params.url}` };
         }
 
         const { aid, cid, error: infoError } = await get_video_basic_info(bvid);
         if (infoError) {
-            return { success: false, message: `获取视频信息失败: ${infoError}` };
+            return { success: false, message: `Failed to read the video information: ${infoError}` };
         }
         if (!aid || !cid) {
-            return { success: false, message: '获取视频 aid 或 cid 失败' };
+            return { success: false, message: 'Could not get the video aid or cid' };
         }
 
         const { subtitles, error: subtitlesError } = await get_subtitles_from_api(aid, cid);
         if (subtitlesError) {
-            return { success: false, message: `获取字幕失败: ${subtitlesError}` };
+            return { success: false, message: `Failed to get the subtitles: ${subtitlesError}` };
         }
 
         if (subtitles.length === 0) {
-            return { success: true, message: "该视频没有字幕", data: [] };
+            return { success: true, message: "This video has no subtitles", data: [] };
         }
 
-        return { success: true, message: `成功获取 ${subtitles.length} 门语言的字幕`, data: subtitles };
+        return { success: true, message: `Subtitles fetched for ${subtitles.length} languages`, data: subtitles };
     }
 
     async function get_danmaku(params: { url: string, count?: number }): Promise<ToolResponse> {
@@ -450,68 +449,68 @@ const BilibiliVideoAnalysis = (function () {
         const { url, count = 500 } = params;
         const bvid = await extract_bvid(url);
         if (!bvid) {
-            return { success: false, message: `错误: 无法从 URL 提取 BV 号: ${url}` };
+            return { success: false, message: `Error: could not extract the BV id from the URL: ${url}` };
         }
 
         if (count > 1000) {
-            return { success: false, message: "参数 'count' 不能超过 1000" };
+            return { success: false, message: "The count parameter cannot exceed 1000" };
         }
 
         const { aid, cid, error: infoError } = await get_video_basic_info(bvid);
         if (infoError) {
-            return { success: false, message: `获取视频信息失败: ${infoError}` };
+            return { success: false, message: `Failed to read the video information: ${infoError}` };
         }
         if (!cid) {
-            return { success: false, message: '获取视频 cid 失败' };
+            return { success: false, message: 'Could not get the video cid' };
         }
 
         const { danmaku, error: danmakuError } = await get_danmaku_from_api(cid, count);
         if (danmakuError) {
-            return { success: false, message: `获取弹幕失败: ${danmakuError}` };
+            return { success: false, message: `Failed to get the danmaku: ${danmakuError}` };
         }
 
         if (danmaku.length === 0) {
-            return { success: true, message: "该视频没有弹幕", data: [] };
+            return { success: true, message: "This video has no danmaku", data: [] };
         }
 
-        return { success: true, message: `成功获取 ${danmaku.length} 条弹幕`, data: danmaku };
+        return { success: true, message: `Fetched ${danmaku.length} danmaku comments`, data: danmaku };
     }
 
     async function get_comments(params: { url: string }): Promise<ToolResponse> {
         await init();
         const bvid = await extract_bvid(params.url);
         if (!bvid) {
-            return { success: false, message: `错误: 无法从 URL 提取 BV 号: ${params.url}` };
+            return { success: false, message: `Error: could not extract the BV id from the URL: ${params.url}` };
         }
 
         const { aid, error: infoError } = await get_video_basic_info(bvid);
         if (infoError) {
-            return { success: false, message: `获取视频信息失败: ${infoError}` };
+            return { success: false, message: `Failed to read the video information: ${infoError}` };
         }
         if (!aid) {
-            return { success: false, message: '获取视频 aid 失败' };
+            return { success: false, message: 'Could not get the video aid' };
         }
 
         const { comments, count, error: commentsError } = await get_comments_from_api(aid);
 
         if (commentsError && count === 0) {
-            return { success: false, message: `获取评论失败: ${commentsError}` };
+            return { success: false, message: `Failed to get the comments: ${commentsError}` };
         }
 
         if (count === 0) {
-            return { success: true, message: "该视频没有热门评论", data: "" };
+            return { success: true, message: "This video has no top comments", data: "" };
         }
 
         const message = commentsError
-            ? `成功获取 ${count} 条热门评论，但过程中发生错误: ${commentsError}`
-            : `成功获取 ${count} 条热门评论`;
+            ? `Fetched ${count} top comments, but an error occurred: ${commentsError}`
+            : `Fetched ${count} top comments`;
 
         return { success: true, message: message, data: comments };
     }
 
     async function search_videos_from_api(keyword: string, page: number): Promise<{ results: any, error: string | null }> {
         if (!wbiKeys) {
-            return { results: null, error: "获取 WBI keys 失败，无法请求搜索 API" };
+            return { results: null, error: "Could not get the WBI keys, so the search API cannot be called" };
         }
 
         try {
@@ -527,23 +526,23 @@ const BilibiliVideoAnalysis = (function () {
             const response = await client.get(url, getHeaders());
 
             if (!response.isSuccessful()) {
-                return { results: null, error: `搜索失败, status: ${response.statusCode}` };
+                return { results: null, error: `Search failed, status: ${response.statusCode}` };
             }
 
             const search_data = response.json();
             if (search_data.code !== 0) {
-                return { results: null, error: `搜索 API 错误: ${search_data.message}` };
+                return { results: null, error: `Search API error: ${search_data.message}` };
             }
 
             return { results: search_data.data, error: null };
         } catch (e: any) {
-            return { results: null, error: `搜索时发生异常: ${e.message}` };
+            return { results: null, error: `Error during the search: ${e.message}` };
         }
     }
 
     function format_search_results_to_string(data: any, count: number): { formatted: string, result_count: number, total_count: number } {
         if (!data.result) {
-            return { formatted: "没有找到相关结果。", result_count: 0, total_count: 0 };
+            return { formatted: "No matching results.", result_count: 0, total_count: 0 };
         }
 
         const videoResults = data.result
@@ -551,7 +550,7 @@ const BilibiliVideoAnalysis = (function () {
             ?.data;
 
         if (!videoResults || videoResults.length === 0) {
-            return { formatted: "没有找到相关视频结果。", result_count: 0, total_count: data.numResults || 0 };
+            return { formatted: "No matching video results.", result_count: 0, total_count: data.numResults || 0 };
         }
 
         const slicedResults = videoResults.slice(0, count);
@@ -563,12 +562,12 @@ const BilibiliVideoAnalysis = (function () {
                 return [
                     `${index + 1}. "${cleanTitle}" - ${video.author}`,
                     `   BV ID: ${video.bvid}`,
-                    `   播放: ${video.play?.toLocaleString()}`,
-                    `   弹幕: ${video.danmaku?.toLocaleString()}`,
-                    `   点赞: ${video.like?.toLocaleString()}`,
-                    `   时长: ${video.duration}`,
-                    `   发布于: ${new Date(video.pubdate * 1000).toLocaleDateString()}`,
-                    `   简介: ${cleanDescription?.substring(0, 100)}${cleanDescription?.length > 100 ? "..." : ""}`,
+                    `   Views: ${video.play?.toLocaleString()}`,
+                    `   Danmaku: ${video.danmaku?.toLocaleString()}`,
+                    `   Likes: ${video.like?.toLocaleString()}`,
+                    `   Duration: ${video.duration}`,
+                    `   Posted: ${new Date(video.pubdate * 1000).toLocaleDateString()}`,
+                    `   Description: ${cleanDescription?.substring(0, 100)}${cleanDescription?.length > 100 ? "..." : ""}`,
                 ].join("\n");
             })
             .join("\n\n");
@@ -582,40 +581,40 @@ const BilibiliVideoAnalysis = (function () {
         const { keyword, page = 1, count = 10 } = params;
 
         if (count > 20) {
-            return { success: false, message: "参数 'count' 不能超过 20" };
+            return { success: false, message: "The count parameter cannot exceed 20" };
         }
 
         const { results, error } = await search_videos_from_api(keyword, page);
         if (error) {
-            return { success: false, message: `搜索失败: ${error}` };
+            return { success: false, message: `Search failed: ${error}` };
         }
 
         const { formatted, result_count, total_count } = format_search_results_to_string(results, count);
 
         if (result_count === 0) {
-            return { success: true, message: "没有找到相关视频。", data: "" };
+            return { success: true, message: "No matching videos.", data: "" };
         }
 
-        const message = `成功为 "${keyword}" 找到 ${total_count} 个相关视频，当前显示第 ${page} 页的 ${result_count} 个结果。`;
+        const message = `Found ${total_count} videos for "${keyword}"; showing ${result_count} of them on page ${page}.`;
         return { success: true, message, data: formatted };
     }
 
     function format_user_info_to_string(user: UserInfo): string {
         return [
-            `昵称: ${user.name} (UID: ${user.mid})`,
-            `性别: ${user.sex}`,
-            `等级: LV${user.level}`,
-            `生日: ${user.birthday || '未设置'}`,
-            `粉丝数: ${user.follower.toLocaleString()}`,
-            `关注数: ${user.following.toLocaleString()}`,
-            `个人简介: ${user.sign || '这个UP主很懒，什么都没有写...'}`,
-            `头像链接: ${user.face}`
+            `Name: ${user.name} (UID: ${user.mid})`,
+            `Gender: ${user.sex}`,
+            `Level: LV${user.level}`,
+            `Birthday: ${user.birthday || 'not set'}`,
+            `Followers: ${user.follower.toLocaleString()}`,
+            `Following: ${user.following.toLocaleString()}`,
+            `Bio: ${user.sign || 'this uploader is too lazy to write one...'}`,
+            `Avatar: ${user.face}`
         ].join('\n');
     }
 
     async function get_user_info_from_api(mid: number): Promise<{ user_info: UserInfo | null, error: string | null }> {
         if (!wbiKeys) {
-            return { user_info: null, error: "获取 WBI keys 失败，无法请求用户信息 API" };
+            return { user_info: null, error: "Could not get the WBI keys, so the user info API cannot be called" };
         }
 
         try {
@@ -626,12 +625,12 @@ const BilibiliVideoAnalysis = (function () {
             const response = await client.get(url, getHeaders());
 
             if (!response.isSuccessful()) {
-                return { user_info: null, error: `获取用户信息失败, status: ${response.statusCode}` };
+                return { user_info: null, error: `Failed to get the user information, status: ${response.statusCode}` };
             }
 
             const userData = response.json();
             if (userData.code !== 0) {
-                return { user_info: null, error: `用户信息 API 错误: ${userData.message}` };
+                return { user_info: null, error: `User info API error: ${userData.message}` };
             }
 
             // Get user relation stat (not WBI signed)
@@ -660,7 +659,7 @@ const BilibiliVideoAnalysis = (function () {
 
             return { user_info: userInfo, error: null };
         } catch (e: any) {
-            return { user_info: null, error: `获取用户信息时发生异常: ${e.message}` };
+            return { user_info: null, error: `Error while getting the user information: ${e.message}` };
         }
     }
 
@@ -669,20 +668,20 @@ const BilibiliVideoAnalysis = (function () {
         const { mid } = params;
 
         if (!mid || typeof mid !== 'number' || mid <= 0) {
-            return { success: false, message: "参数 'mid' 必须是一个正整数" };
+            return { success: false, message: "The mid parameter must be a positive integer" };
         }
 
         const { user_info, error } = await get_user_info_from_api(mid);
         if (error) {
-            return { success: false, message: `获取用户信息失败: ${error}` };
+            return { success: false, message: `Failed to get the user information: ${error}` };
         }
 
         if (!user_info) {
-            return { success: false, message: "未能获取到用户信息" };
+            return { success: false, message: "Could not retrieve the user information" };
         }
 
         const formatted_info = format_user_info_to_string(user_info);
-        const message = `成功获取 UID:${mid} 的用户信息。`;
+        const message = `Retrieved the user information for UID ${mid}.`;
 
         return { success: true, message, data: formatted_info };
     }
@@ -695,7 +694,7 @@ const BilibiliVideoAnalysis = (function () {
             console.error(`Tool ${func.name} failed unexpectedly`, error);
             complete({
                 success: false,
-                message: `工具执行时发生意外错误: ${error.message}`,
+                message: `Unexpected error while running the tool: ${error.message}`,
             });
         }
     }
@@ -737,7 +736,7 @@ const BilibiliVideoAnalysis = (function () {
         }
 
         console.log("\n[5/5] Testing get_user_info...");
-        const userInfoResult = await get_user_info({ mid: 2 }); // 2 is B站创始人之一的UID
+        const userInfoResult = await get_user_info({ mid: 2 }); // 2 is the UID of one of the Bilibili founders
         if (userInfoResult.success) {
             console.log(`Success: ${userInfoResult.message}`);
             console.log("---------- User Info ----------");

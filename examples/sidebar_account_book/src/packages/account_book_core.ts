@@ -2,11 +2,9 @@
 {
   "name": "account_book_core",
   "display_name": {
-    "zh": "记账核心",
     "en": "Account Book Core"
   },
   "description": {
-    "zh": "直接对记账数据执行查询、创建、更新、删除和汇总。",
     "en": "Query, create, update, delete, and summarize account-book entries directly."
   },
   "enabled_by_default": true,
@@ -15,7 +13,6 @@
     {
       "name": "list_entries",
       "description": {
-        "zh": "列出全部账目并返回汇总。",
         "en": "List all entries and return the summary."
       },
       "parameters": []
@@ -23,14 +20,12 @@
     {
       "name": "get_entry",
       "description": {
-        "zh": "按 id 获取单条账目。",
         "en": "Get a single entry by id."
       },
       "parameters": [
         {
           "name": "id",
           "description": {
-            "zh": "账目 id。",
             "en": "Entry id."
           },
           "type": "string",
@@ -41,45 +36,41 @@
     {
       "name": "create_entry",
       "description": {
-        "zh": "创建新账目。",
         "en": "Create a new entry."
       },
       "parameters": [
-        { "name": "type", "description": { "zh": "账目类型，如 income 或 expense。", "en": "Entry type, such as income or expense." }, "type": "string", "required": false },
-        { "name": "title", "description": { "zh": "账目标题。", "en": "Entry title." }, "type": "string", "required": true },
-        { "name": "amount", "description": { "zh": "金额。", "en": "Amount." }, "type": "number", "required": true },
-        { "name": "category", "description": { "zh": "分类。", "en": "Category." }, "type": "string", "required": false },
-        { "name": "date", "description": { "zh": "日期，建议使用 ISO 字符串。", "en": "Date, preferably as an ISO string." }, "type": "string", "required": false },
-        { "name": "note", "description": { "zh": "备注。", "en": "Note." }, "type": "string", "required": false }
+        { "name": "type", "description": { "en": "Entry type, such as income or expense." }, "type": "string", "required": false },
+        { "name": "title", "description": { "en": "Entry title." }, "type": "string", "required": true },
+        { "name": "amount", "description": { "en": "Amount." }, "type": "number", "required": true },
+        { "name": "category", "description": { "en": "Category." }, "type": "string", "required": false },
+        { "name": "date", "description": { "en": "Date, preferably as an ISO string." }, "type": "string", "required": false },
+        { "name": "note", "description": { "en": "Note." }, "type": "string", "required": false }
       ]
     },
     {
       "name": "update_entry",
       "description": {
-        "zh": "更新已有账目。",
         "en": "Update an existing entry."
       },
       "parameters": [
-        { "name": "id", "description": { "zh": "要更新的账目 id。", "en": "Entry id to update." }, "type": "string", "required": true },
-        { "name": "type", "description": { "zh": "新的账目类型。", "en": "New entry type." }, "type": "string", "required": false },
-        { "name": "title", "description": { "zh": "新的账目标题。", "en": "New entry title." }, "type": "string", "required": false },
-        { "name": "amount", "description": { "zh": "新的金额。", "en": "New amount." }, "type": "number", "required": false },
-        { "name": "category", "description": { "zh": "新的分类。", "en": "New category." }, "type": "string", "required": false },
-        { "name": "date", "description": { "zh": "新的日期。", "en": "New date." }, "type": "string", "required": false },
-        { "name": "note", "description": { "zh": "新的备注。", "en": "New note." }, "type": "string", "required": false }
+        { "name": "id", "description": { "en": "Entry id to update." }, "type": "string", "required": true },
+        { "name": "type", "description": { "en": "New entry type." }, "type": "string", "required": false },
+        { "name": "title", "description": { "en": "New entry title." }, "type": "string", "required": false },
+        { "name": "amount", "description": { "en": "New amount." }, "type": "number", "required": false },
+        { "name": "category", "description": { "en": "New category." }, "type": "string", "required": false },
+        { "name": "date", "description": { "en": "New date." }, "type": "string", "required": false },
+        { "name": "note", "description": { "en": "New note." }, "type": "string", "required": false }
       ]
     },
     {
       "name": "delete_entry",
       "description": {
-        "zh": "删除账目。",
         "en": "Delete an entry."
       },
       "parameters": [
         {
           "name": "id",
           "description": {
-            "zh": "账目 id。",
             "en": "Entry id."
           },
           "type": "string",
@@ -90,7 +81,6 @@
     {
       "name": "get_summary",
       "description": {
-        "zh": "获取当前账目汇总。",
         "en": "Get the current summary."
       },
       "parameters": []

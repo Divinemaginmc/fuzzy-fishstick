@@ -6,7 +6,7 @@ The route guard registry was invoked only for back navigation. Drawer selection,
 
 ## Change
 
-Use one suspended route-transition gate for all `AppRouterState.navigate`, `resetTo`, and `pop` entry points in `OperitApp`. The gate captures the current route instance, waits for its registered handler, and applies the transition only while that same instance remains active.
+Use one suspended route-transition gate for all `AppRouterState.navigate`, `resetTo`, and `pop` entry points in `VexiaApp`. The gate captures the current route instance, waits for its registered handler, and applies the transition only while that same instance remains active.
 
 Incoming intents keep the existing Compose tree alive so registered route guards survive the request.
 

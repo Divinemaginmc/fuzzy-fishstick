@@ -48,16 +48,16 @@ function formatInstallFailure(result: DeepSeekHarnessRuntimeInstallResult): stri
 function formatInstallExecution(result: DeepSeekHarnessRuntimeInstallResult): string {
   const details: string[] = [];
   if (result.executedCommand !== undefined && result.executedCommand.trim()) {
-    details.push(`执行命令: ${result.executedCommand.trim()}`);
+    details.push(`Command: ${result.executedCommand.trim()}`);
   }
   if (result.installExitCode !== undefined) {
-    details.push(`退出码: ${result.installExitCode}`);
+    details.push(`Exit code: ${result.installExitCode}`);
   }
   if (result.installTimedOut !== undefined) {
-    details.push(`是否超时: ${result.installTimedOut ? "是" : "否"}`);
+    details.push(`Timed out: ${result.installTimedOut ? "yes" : "no"}`);
   }
   if (result.installOutput !== undefined && result.installOutput.trim()) {
-    details.push(`原始输出:\n${result.installOutput.trim()}`);
+    details.push(`Raw output:\n${result.installOutput.trim()}`);
   }
   return details.join("\n");
 }
@@ -69,7 +69,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
   const [loading, setLoading] = ctx.useState("loading", false);
   const [serverUrl, setServerUrl] = ctx.useState("serverUrl", "");
   const [errorText, setErrorText] = ctx.useState("errorText", "");
-  const [statusText, setStatusText] = ctx.useState("statusText", "正在检查 DeepSeek Harness");
+  const [statusText, setStatusText] = ctx.useState("statusText", "Checking DeepSeek Harness");
   const [progress, setProgress] = ctx.useState("progress", 0);
   const [outputText, setOutputText] = ctx.useState("outputText", "");
   const [runtimeAction, setRuntimeAction] = ctx.useState<RuntimeAction>("runtimeAction", "");
@@ -84,7 +84,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     setServerUrl("");
     setPageLoading(false);
     setErrorText("");
-    setStatusText("正在启动 DeepSeek Harness Web");
+    setStatusText("Starting DeepSeek Harness Web");
     setProgress(40);
     try {
       const result = await startDeepSeekHarnessWebServer({
@@ -103,11 +103,11 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
       setPageLoading(true);
       setReloadToken(`${Date.now()}`);
       setProgress(90);
-      setStatusText("正在加载 DeepSeek Harness");
+      setStatusText("Loading DeepSeek Harness");
     } catch (error) {
       console.error("DeepSeek Harness startup failed", error);
-      setErrorText("无法从 Linux 运行时启动 DeepSeek Harness。");
-      setStatusText("DeepSeek Harness 启动失败");
+      setErrorText("DeepSeek Harness could not start from the Linux runtime.");
+      setStatusText("DeepSeek Harness failed to start");
     } finally {
       setLoading(false);
     }
@@ -122,7 +122,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     setOutputText("");
     setInstalledVersion("");
     setLatestVersion("");
-    setStatusText("正在检查 DeepSeek Harness");
+    setStatusText("Checking DeepSeek Harness");
     setProgress(5);
     try {
       const inspection = await inspectDeepSeekHarnessRuntime({
@@ -158,11 +158,11 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
       } else {
         setErrorText(inspection.message);
       }
-      setStatusText("DeepSeek Harness 检查失败");
+      setStatusText("The DeepSeek Harness check failed");
     } catch (error) {
       console.error("DeepSeek Harness inspection failed", error);
-      setErrorText("无法检查 DeepSeek Harness 运行时。");
-      setStatusText("DeepSeek Harness 检查失败");
+      setErrorText("The DeepSeek Harness runtime could not be checked.");
+      setStatusText("The DeepSeek Harness check failed");
     } finally {
       setLoading(false);
     }
@@ -176,7 +176,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
     setPageLoading(false);
     setErrorText("");
     setOutputText("");
-    setStatusText("正在准备 DeepSeek Harness 安装");
+    setStatusText("Preparing the DeepSeek Harness install");
     setProgress(12);
     try {
       const result = await installDeepSeekHarnessRuntime({
@@ -201,8 +201,8 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
       await startInstalledRuntime(false);
     } catch (error) {
       console.error("DeepSeek Harness installation failed", error);
-      setErrorText("DeepSeek Harness 安装未能完成。");
-      setStatusText("DeepSeek Harness 安装失败");
+      setErrorText("The DeepSeek Harness install did not finish.");
+      setStatusText("The DeepSeek Harness install failed");
     } finally {
       setLoading(false);
     }
@@ -229,7 +229,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             UI.Icon({ name: "terminal", size: 18, tint: colors.onPrimary }),
             UI.Spacer({ width: 8 }),
             UI.Text({
-              text: "初始化 DeepSeek Harness",
+              text: "Initialise DeepSeek Harness",
               style: "labelLarge",
               color: colors.onPrimary,
             }),
@@ -258,7 +258,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             UI.Icon({ name: "bolt", size: 18, tint: colors.onPrimary }),
             UI.Spacer({ width: 8 }),
             UI.Text({
-              text: "安装更新",
+              text: "Install update",
               style: "labelLarge",
               color: colors.onPrimary,
             }),
@@ -283,7 +283,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             UI.Icon({ name: "Code", size: 18, tint: colors.primary }),
             UI.Spacer({ width: 8 }),
             UI.Text({
-              text: "继续使用当前版本",
+              text: "Keep the current version",
               style: "labelLarge",
               color: colors.primary,
             }),
@@ -312,7 +312,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             UI.Icon({ name: "refresh", size: 18, tint: colors.onPrimary }),
             UI.Spacer({ width: 8 }),
             UI.Text({
-              text: "重新检查",
+              text: "Check again",
               style: "labelLarge",
               color: colors.onPrimary,
             }),
@@ -324,27 +324,27 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
 
   const busy = loading || pageLoading;
   const showProgress = busy;
-  let stateLabel = "准备中";
+  let stateLabel = "Preparing";
   let stateIcon = "Code";
   let stateContainerColor = colors.surfaceVariant;
   let stateContentColor = colors.onSurfaceVariant;
   if (errorText) {
-    stateLabel = "需要处理";
+    stateLabel = "Needs attention";
     stateIcon = "error";
     stateContainerColor = colors.errorContainer;
     stateContentColor = colors.onErrorContainer;
   } else if (busy) {
-    stateLabel = "进行中";
+    stateLabel = "In progress";
     stateIcon = "sync";
     stateContainerColor = colors.secondaryContainer;
     stateContentColor = colors.onSecondaryContainer;
   } else if (runtimeAction === "initialize") {
-    stateLabel = "首次使用";
+    stateLabel = "First run";
     stateIcon = "terminal";
     stateContainerColor = colors.tertiaryContainer;
     stateContentColor = colors.onTertiaryContainer;
   } else if (runtimeAction === "update") {
-    stateLabel = "发现更新";
+    stateLabel = "Update available";
     stateIcon = "bolt";
     stateContainerColor = colors.tertiaryContainer;
     stateContentColor = colors.onTertiaryContainer;
@@ -372,12 +372,12 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             [
               UI.Column({ weight: 1, spacing: 2 }, [
                 UI.Text({
-                  text: "当前版本",
+                  text: "Current version",
                   style: "labelSmall",
                   color: stateContentColor.copy({ alpha: 0.72 }),
                 }),
                 UI.Text({
-                  text: installedVersion || "未安装",
+                  text: installedVersion || "Not installed",
                   style: "bodyMedium",
                   fontWeight: "semiBold",
                   color: stateContentColor,
@@ -387,12 +387,12 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
               ]),
               UI.Column({ weight: 1, spacing: 2, horizontalAlignment: "end" }, [
                 UI.Text({
-                  text: "最新版本",
+                  text: "Latest version",
                   style: "labelSmall",
                   color: stateContentColor.copy({ alpha: 0.72 }),
                 }),
                 UI.Text({
-                  text: latestVersion || "检查中",
+                  text: latestVersion || "Checking",
                   style: "bodyMedium",
                   fontWeight: "semiBold",
                   color: stateContentColor,
@@ -428,7 +428,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             },
             [
               UI.Text({
-                text: "当前进度",
+                text: "Progress",
                 style: "labelSmall",
                 color: stateContentColor.copy({ alpha: 0.72 }),
               }),
@@ -496,7 +496,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
               overflow: "ellipsis",
             }),
             UI.Text({
-              text: "DSH 运行时",
+              text: "DSH runtime",
               style: "labelMedium",
               color: colors.onSurfaceVariant,
             }),
@@ -548,7 +548,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                 UI.Spacer({ width: 10 }),
                 UI.Column({ weight: 1, spacing: 3 }, [
                   UI.Text({
-                    text: "当前状态",
+                    text: "Status",
                     style: "labelSmall",
                     color: stateContentColor.copy({ alpha: 0.72 }),
                   }),
@@ -599,7 +599,7 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
                   }),
                   UI.Spacer({ width: 8 }),
                   UI.Text({
-                    text: "安装输出",
+                    text: "Install output",
                     style: "labelMedium",
                     fontWeight: "semiBold",
                     color: colors.onSurfaceVariant,
@@ -656,14 +656,14 @@ export default function Screen(ctx: ComposeDslContext): ComposeNode {
             onPageStarted: () => {
               setPageLoading(true);
               setProgress(92);
-              setStatusText("正在加载 DeepSeek Harness Web 资源");
+              setStatusText("Loading the DeepSeek Harness Web resources");
             },
             onProgressChanged: (event) => {
               setProgress(Math.max(92, clampProgress(event.progress)));
             },
             onPageFinished: () => {
               setProgress(100);
-              setStatusText("DeepSeek Harness 已就绪");
+              setStatusText("DeepSeek Harness is ready");
               setPageLoading(false);
             },
             onReceivedError: async () => {

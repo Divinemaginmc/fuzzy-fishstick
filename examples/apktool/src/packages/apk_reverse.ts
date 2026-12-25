@@ -3,11 +3,9 @@
 {
     "name": "apk_reverse",
     "display_name": {
-        "zh": "APK 逆向工具包",
         "en": "APK Reverse Toolkit"
     },
     "description": {
-        "zh": "基于内置 dex-jar 运行时的 APK 逆向工具包，提供 inspect/decode/jadx/build/sign/search 等直调能力。JADX 支持独立进程隔离、内存耗尽时保留部分结果并可从断点续跑。",
         "en": "APK reverse toolkit backed by bundled dex-jar runtimes, providing direct inspect/decode/jadx/build/sign/search capabilities. JADX runs in an isolated process, keeps partial results when memory runs out, and can resume from the truncation point."
     },
     "enabledByDefault": true,
@@ -16,7 +14,6 @@
         {
             "name": "usage_advice",
             "description": {
-                "zh": "返回当前 APK 逆向工具包的使用说明与资源状态。",
                 "en": "Return usage notes and runtime resource status for the APK reverse toolkit."
             },
             "parameters": [],
@@ -25,126 +22,117 @@
         {
             "name": "apk_reverse_selftest",
             "description": {
-                "zh": "逐阶段自检：分开测试资源读取、dex-jar 加载、Java.type 解析和 helper 调用，并返回每一步的具体错误。",
                 "en": "Stage-by-stage self test: probes resource read, dex-jar load, Java.type resolution and a helper call, returning the concrete error for each step."
             },
             "parameters": [
-                { "name": "input_apk_path", "description": { "zh": "可选，用于测试 helper 实际调用的 APK 路径。", "en": "Optional APK path used to exercise a real helper call." }, "type": "string", "required": false }
+                { "name": "input_apk_path", "description": { "en": "Optional APK path used to exercise a real helper call." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_inspect",
             "description": {
-                "zh": "检查 APK 基本信息、组件、权限、签名文件摘要、dex 与 so 分布。",
                 "en": "Inspect APK metadata, components, permissions, signature-file digests, dex files, and native libraries."
             },
             "parameters": [
-                { "name": "input_apk_path", "description": { "zh": "APK 文件路径。", "en": "Path to the APK file." }, "type": "string", "required": true }
+                { "name": "input_apk_path", "description": { "en": "Path to the APK file." }, "type": "string", "required": true }
             ]
         },
         {
             "name": "apk_reverse_decode",
             "description": {
-                "zh": "用 apktool 直调方式将 APK 解包到目录。",
                 "en": "Decode an APK into a directory using the direct apktool bridge."
             },
             "parameters": [
-                { "name": "input_apk_path", "description": { "zh": "APK 文件路径。", "en": "Path to the APK file." }, "type": "string", "required": true },
-                { "name": "output_dir", "description": { "zh": "输出目录。", "en": "Output directory." }, "type": "string", "required": true },
-                { "name": "force", "description": { "zh": "是否覆盖输出目录。", "en": "Whether to overwrite the output directory." }, "type": "string", "required": false },
-                { "name": "frame_path", "description": { "zh": "自定义 framework 目录。", "en": "Custom framework directory." }, "type": "string", "required": false },
-                { "name": "frame_tag", "description": { "zh": "自定义 framework tag。", "en": "Custom framework tag." }, "type": "string", "required": false },
-                { "name": "jobs", "description": { "zh": "并发线程数，1-16，默认 1。大型 APK 建议保持 1。", "en": "Concurrency thread count, 1-16, default 1. Keep 1 for large APKs." }, "type": "string", "required": false }
+                { "name": "input_apk_path", "description": { "en": "Path to the APK file." }, "type": "string", "required": true },
+                { "name": "output_dir", "description": { "en": "Output directory." }, "type": "string", "required": true },
+                { "name": "force", "description": { "en": "Whether to overwrite the output directory." }, "type": "string", "required": false },
+                { "name": "frame_path", "description": { "en": "Custom framework directory." }, "type": "string", "required": false },
+                { "name": "frame_tag", "description": { "en": "Custom framework tag." }, "type": "string", "required": false },
+                { "name": "jobs", "description": { "en": "Concurrency thread count, 1-16, default 1. Keep 1 for large APKs." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_jadx",
             "description": {
-                "zh": "用 bundled JADX dex-jar 直调反编译 APK 到目录。",
                 "en": "Decompile an APK into a directory through the bundled JADX dex-jar runtime."
             },
             "parameters": [
-                { "name": "input_apk_path", "description": { "zh": "APK 文件路径。", "en": "Path to the APK file." }, "type": "string", "required": true },
-                { "name": "output_dir", "description": { "zh": "输出目录。", "en": "Output directory." }, "type": "string", "required": true },
-                { "name": "jobs", "description": { "zh": "并发线程数，1-16，默认 1。大型 APK 建议保持 1。", "en": "Concurrency thread count, 1-16, default 1. Keep 1 for large APKs." }, "type": "string", "required": false },
-                { "name": "deobf", "description": { "zh": "是否开启 deobfuscation。", "en": "Whether to enable deobfuscation." }, "type": "string", "required": false },
-                { "name": "show_inconsistent_code", "description": { "zh": "是否显示不一致代码。", "en": "Whether to show inconsistent code." }, "type": "string", "required": false },
-                { "name": "isolated", "description": { "zh": "是否在独立进程中运行 JADX，默认 true。开启后 JADX 获得自己的堆，子进程 OOM 不会让宿主应用闪退。", "en": "Run JADX in a separate process, default TRUE. The child gets its own heap so a child OOM cannot crash the host app. Do not set false for large APKs: in-process JADX has been measured to crash the host." }, "type": "string", "required": false }
+                { "name": "input_apk_path", "description": { "en": "Path to the APK file." }, "type": "string", "required": true },
+                { "name": "output_dir", "description": { "en": "Output directory." }, "type": "string", "required": true },
+                { "name": "jobs", "description": { "en": "Concurrency thread count, 1-16, default 1. Keep 1 for large APKs." }, "type": "string", "required": false },
+                { "name": "deobf", "description": { "en": "Whether to enable deobfuscation." }, "type": "string", "required": false },
+                { "name": "show_inconsistent_code", "description": { "en": "Whether to show inconsistent code." }, "type": "string", "required": false },
+                { "name": "isolated", "description": { "en": "Run JADX in a separate process, default TRUE. The child gets its own heap so a child OOM cannot crash the host app. Do not set false for large APKs: in-process JADX has been measured to crash the host." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_search_text",
             "description": {
-                "zh": "在解包目录、JADX 输出目录或 APK 临时工作区中进行文本搜索。",
                 "en": "Search text in a decoded directory, JADX output directory, or an APK-backed temporary workspace."
             },
             "parameters": [
-                { "name": "input_path", "description": { "zh": "目录路径或 APK 路径。", "en": "Directory path or APK path." }, "type": "string", "required": true },
-                { "name": "query", "description": { "zh": "搜索词或正则。", "en": "Search query or regex." }, "type": "string", "required": true },
-                { "name": "scope", "description": { "zh": "manifest/res/smali/jadx/native_strings/all。", "en": "manifest/res/smali/jadx/native_strings/all." }, "type": "string", "required": false },
-                { "name": "regex", "description": { "zh": "是否按正则搜索。", "en": "Whether to interpret query as regex." }, "type": "string", "required": false },
-                { "name": "case_insensitive", "description": { "zh": "是否忽略大小写。", "en": "Whether to ignore case." }, "type": "string", "required": false },
-                { "name": "max_results", "description": { "zh": "最大结果数。", "en": "Maximum result count." }, "type": "string", "required": false }
+                { "name": "input_path", "description": { "en": "Directory path or APK path." }, "type": "string", "required": true },
+                { "name": "query", "description": { "en": "Search query or regex." }, "type": "string", "required": true },
+                { "name": "scope", "description": { "en": "manifest/res/smali/jadx/native_strings/all." }, "type": "string", "required": false },
+                { "name": "regex", "description": { "en": "Whether to interpret query as regex." }, "type": "string", "required": false },
+                { "name": "case_insensitive", "description": { "en": "Whether to ignore case." }, "type": "string", "required": false },
+                { "name": "max_results", "description": { "en": "Maximum result count." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_search_address",
             "description": {
-                "zh": "在资源、smali、JADX 输出与 native so 中搜索地址/引用/字节模式。",
                 "en": "Search resource IDs, references, offsets, and byte patterns across resources, smali, JADX output, and native libraries."
             },
             "parameters": [
-                { "name": "input_path", "description": { "zh": "目录路径或 APK 路径。", "en": "Directory path or APK path." }, "type": "string", "required": true },
-                { "name": "query", "description": { "zh": "资源 ID、引用名、偏移或 hex 模式。", "en": "Resource ID, reference name, offset, or hex pattern." }, "type": "string", "required": true },
-                { "name": "scope", "description": { "zh": "resource_id/smali_ref/jadx_ref/native_symbol/native_offset/hex_bytes/all。", "en": "resource_id/smali_ref/jadx_ref/native_symbol/native_offset/hex_bytes/all." }, "type": "string", "required": false },
-                { "name": "max_results", "description": { "zh": "最大结果数。", "en": "Maximum result count." }, "type": "string", "required": false }
+                { "name": "input_path", "description": { "en": "Directory path or APK path." }, "type": "string", "required": true },
+                { "name": "query", "description": { "en": "Resource ID, reference name, offset, or hex pattern." }, "type": "string", "required": true },
+                { "name": "scope", "description": { "en": "resource_id/smali_ref/jadx_ref/native_symbol/native_offset/hex_bytes/all." }, "type": "string", "required": false },
+                { "name": "max_results", "description": { "en": "Maximum result count." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_build",
             "description": {
-                "zh": "对解包目录执行 apktool build 直调重编译。",
                 "en": "Rebuild a decoded directory through the direct apktool build bridge."
             },
             "parameters": [
-                { "name": "decoded_dir", "description": { "zh": "解包目录路径。", "en": "Decoded directory path." }, "type": "string", "required": true },
-                { "name": "output_apk_path", "description": { "zh": "输出 APK 路径。", "en": "Output APK path." }, "type": "string", "required": true },
-                { "name": "frame_path", "description": { "zh": "自定义 framework 目录。", "en": "Custom framework directory." }, "type": "string", "required": false },
-                { "name": "frame_tag", "description": { "zh": "自定义 framework tag。", "en": "Custom framework tag." }, "type": "string", "required": false }
+                { "name": "decoded_dir", "description": { "en": "Decoded directory path." }, "type": "string", "required": true },
+                { "name": "output_apk_path", "description": { "en": "Output APK path." }, "type": "string", "required": true },
+                { "name": "frame_path", "description": { "en": "Custom framework directory." }, "type": "string", "required": false },
+                { "name": "frame_tag", "description": { "en": "Custom framework tag." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_sign",
             "description": {
-                "zh": "直接使用 apksig API 对 APK 进行 debug 或 keystore 签名。",
                 "en": "Sign an APK directly through apksig APIs using debug or keystore mode."
             },
             "parameters": [
-                { "name": "input_apk_path", "description": { "zh": "输入 APK 路径。", "en": "Input APK path." }, "type": "string", "required": true },
-                { "name": "output_apk_path", "description": { "zh": "输出 APK 路径。", "en": "Output APK path." }, "type": "string", "required": true },
-                { "name": "sign_mode", "description": { "zh": "debug 或 keystore。", "en": "debug or keystore." }, "type": "string", "required": true },
-                { "name": "keystore_path", "description": { "zh": "keystore 文件路径。", "en": "Keystore file path." }, "type": "string", "required": false },
-                { "name": "storepass", "description": { "zh": "keystore 密码。", "en": "Keystore password." }, "type": "string", "required": false },
-                { "name": "alias", "description": { "zh": "密钥别名。", "en": "Key alias." }, "type": "string", "required": false },
-                { "name": "keypass", "description": { "zh": "密钥密码。", "en": "Key password." }, "type": "string", "required": false }
+                { "name": "input_apk_path", "description": { "en": "Input APK path." }, "type": "string", "required": true },
+                { "name": "output_apk_path", "description": { "en": "Output APK path." }, "type": "string", "required": true },
+                { "name": "sign_mode", "description": { "en": "debug or keystore." }, "type": "string", "required": true },
+                { "name": "keystore_path", "description": { "en": "Keystore file path." }, "type": "string", "required": false },
+                { "name": "storepass", "description": { "en": "Keystore password." }, "type": "string", "required": false },
+                { "name": "alias", "description": { "en": "Key alias." }, "type": "string", "required": false },
+                { "name": "keypass", "description": { "en": "Key password." }, "type": "string", "required": false }
             ]
         },
         {
             "name": "apk_reverse_build_and_sign",
             "description": {
-                "zh": "先 build 再 sign，直接产出签名 APK。",
                 "en": "Build first and sign immediately, producing a signed APK."
             },
             "parameters": [
-                { "name": "decoded_dir", "description": { "zh": "解包目录路径。", "en": "Decoded directory path." }, "type": "string", "required": true },
-                { "name": "output_apk_path", "description": { "zh": "输出签名 APK 路径。", "en": "Output signed APK path." }, "type": "string", "required": true },
-                { "name": "sign_mode", "description": { "zh": "debug 或 keystore。", "en": "debug or keystore." }, "type": "string", "required": true },
-                { "name": "frame_path", "description": { "zh": "自定义 framework 目录。", "en": "Custom framework directory." }, "type": "string", "required": false },
-                { "name": "frame_tag", "description": { "zh": "自定义 framework tag。", "en": "Custom framework tag." }, "type": "string", "required": false },
-                { "name": "keystore_path", "description": { "zh": "keystore 文件路径。", "en": "Keystore file path." }, "type": "string", "required": false },
-                { "name": "storepass", "description": { "zh": "keystore 密码。", "en": "Keystore password." }, "type": "string", "required": false },
-                { "name": "alias", "description": { "zh": "密钥别名。", "en": "Key alias." }, "type": "string", "required": false },
-                { "name": "keypass", "description": { "zh": "密钥密码。", "en": "Key password." }, "type": "string", "required": false }
+                { "name": "decoded_dir", "description": { "en": "Decoded directory path." }, "type": "string", "required": true },
+                { "name": "output_apk_path", "description": { "en": "Output signed APK path." }, "type": "string", "required": true },
+                { "name": "sign_mode", "description": { "en": "debug or keystore." }, "type": "string", "required": true },
+                { "name": "frame_path", "description": { "en": "Custom framework directory." }, "type": "string", "required": false },
+                { "name": "frame_tag", "description": { "en": "Custom framework tag." }, "type": "string", "required": false },
+                { "name": "keystore_path", "description": { "en": "Keystore file path." }, "type": "string", "required": false },
+                { "name": "storepass", "description": { "en": "Keystore password." }, "type": "string", "required": false },
+                { "name": "alias", "description": { "en": "Key alias." }, "type": "string", "required": false },
+                { "name": "keypass", "description": { "en": "Key password." }, "type": "string", "required": false }
             ]
         }
     ]
@@ -192,7 +180,7 @@ const JADX_RUNTIME_CHILD_FIRST_PREFIXES = [
     "com.android."
 ];
 const HELPER_RUNTIME_CHILD_FIRST_PREFIXES = [
-    "com.operit.apkreverse."
+    "com.vexia.apkreverse."
 ];
 const JVM_COMPAT_OS_NAME = "Linux";
 const JVM_COMPAT_OS_ARCH = "aarch64";
@@ -529,7 +517,7 @@ function getCommonClasses() {
         ArrayList: Java.type("java.util.ArrayList"),
         Collections: Java.type("java.util.Collections"),
         FileInputStream: Java.type("java.io.FileInputStream"),
-        KeyStoreHelper: Java.type("com.ai.assistance.operit.core.subpack.KeyStoreHelper"),
+        KeyStoreHelper: Java.type("com.ai.assistance.vexia.core.subpack.KeyStoreHelper"),
         ApkSignerBuilder: Java.type("com.android.apksig.ApkSigner$Builder"),
         ApkSignerConfigBuilder: Java.type("com.android.apksig.ApkSigner$SignerConfig$Builder")
     };
@@ -539,8 +527,8 @@ function ensureJvmCompatibilitySystemProperties() {
     const System = Java.type("java.lang.System");
     const Locale = Java.type("java.util.Locale");
     const File = Java.type("java.io.File");
-    const filesDir = new File("/data/data/com.ai.assistance.operit/files");
-    const cacheDir = new File("/data/data/com.ai.assistance.operit/cache");
+    const filesDir = new File("/data/data/com.ai.assistance.vexia/files");
+    const cacheDir = new File("/data/data/com.ai.assistance.vexia/cache");
     const locale = Locale.getDefault();
     const country = asText(locale.getCountry()).trim();
 
@@ -711,7 +699,7 @@ async function isBundledResourceAvailable(resourceKey, outputFileName) {
 
 function getHelperBridgeClasses() {
     return {
-        ApkReverseHelperFacade: Java.type("com.operit.apkreverse.runtime.ApkReverseHelperFacade")
+        ApkReverseHelperFacade: Java.type("com.vexia.apkreverse.runtime.ApkReverseHelperFacade")
     };
 }
 
@@ -723,7 +711,7 @@ async function callHelperFacade(methodName, invoke, helperLoadTag) {
     } catch (error) {
         const detail = describeError(error);
         throw new Error(`Failed to resolve helper bridge class `
-            + `[stage=Java.type className=com.operit.apkreverse.runtime.ApkReverseHelperFacade `
+            + `[stage=Java.type className=com.vexia.apkreverse.runtime.ApkReverseHelperFacade `
             + `method=${methodName} helperJar=${runtime.runtimeJarPath}]: `
             + `${detail.errorType}: ${detail.message}`);
     }

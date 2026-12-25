@@ -2,7 +2,7 @@
 
 ## Previous behavior
 
-`toolCall` required `__operitCurrentCallId` and dispatched through call-specific native methods. The native dispatch implementation did not use the propagated ToolPkg API version, so the global requirement only rejected valid registrations and host-owned invocations.
+`toolCall` required `__vexiaCurrentCallId` and dispatched through call-specific native methods. The native dispatch implementation did not use the propagated ToolPkg API version, so the global requirement only rejected valid registrations and host-owned invocations.
 
 ## Change
 

@@ -3,8 +3,8 @@ title: 应用一打开就闪退？可能是偏好文件坏了
 date: 2026-10-12
 last_reviewed: 2026-11-06
 related:
-  - issue: https://github.com/AAswordman/Operit/issues/494
-  - pr: https://github.com/AAswordman/Operit/pull/1162
+  - issue: https://github.com/AAswordman/Vexia/issues/494
+  - pr: https://github.com/AAswordman/Vexia/pull/1162
 tags: [DataStore, 崩溃, 恢复, 排障]
 ---
 
@@ -16,7 +16,7 @@ tags: [DataStore, 崩溃, 恢复, 排障]
 
 ```
 java.lang.ClassCastException: java.lang.Boolean cannot be cast to java.lang.Integer
-    at com.ai.assistance.operit.data.preferences.UserPreferencesManager.readThemePreferenceValues(UserPreferencesManager.kt:959)
+    at com.ai.assistance.vexia.data.preferences.UserPreferencesManager.readThemePreferenceValues(UserPreferencesManager.kt:959)
 ```
 
 这段日志说明：应用读取主题偏好时，某个预期为整数的值实际是布尔值，发生了类型不匹配。日志没有指出具体的偏好键，也不能仅凭这段堆栈确定错误数据由哪个版本写入。
@@ -25,9 +25,9 @@ java.lang.ClassCastException: java.lang.Boolean cannot be cast to java.lang.Inte
 
 ## 为什么会这样
 
-可以确认的是，存储值的类型与当前读取代码的预期不一致。是否由历史版本迁移、导入数据或其他写入路径造成，需要结合原始偏好文件和代码历史继续确认，不能直接认定某个版本曾把布尔设置改成整数。相关启动崩溃报告见 [Issue #494](https://github.com/AAswordman/Operit/issues/494)。
+可以确认的是，存储值的类型与当前读取代码的预期不一致。是否由历史版本迁移、导入数据或其他写入路径造成，需要结合原始偏好文件和代码历史继续确认，不能直接认定某个版本曾把布尔设置改成整数。相关启动崩溃报告见 [Issue #494](https://github.com/AAswordman/Vexia/issues/494)。
 
-仓库提供独立的数据恢复界面，可手动检查配置与数据库，参见 [PR #1162](https://github.com/AAswordman/Operit/pull/1162)。以下步骤和限制按当前源码说明，不保证适用于所有历史版本。
+仓库提供独立的数据恢复界面，可手动检查配置与数据库，参见 [PR #1162](https://github.com/AAswordman/Vexia/pull/1162)。以下步骤和限制按当前源码说明，不保证适用于所有历史版本。
 
 ## 检查能确认什么
 
@@ -37,18 +37,18 @@ java.lang.ClassCastException: java.lang.Boolean cannot be cast to java.lang.Inte
 
 ## 办法一：用官方的数据恢复界面
 
-先决条件：手机开 USB 调试，连上电脑。以下示例包名为 `com.ai.assistance.operit`，其他安装变体应使用对应包名。
+先决条件：手机开 USB 调试，连上电脑。以下示例包名为 `com.ai.assistance.vexia`，其他安装变体应使用对应包名。
 
 在电脑上执行下面任一条命令：
 
 ```bash
-adb shell am start -n com.ai.assistance.operit/.ui.recovery.DataRecoveryActivity
+adb shell am start -n com.ai.assistance.vexia/.ui.recovery.DataRecoveryActivity
 ```
 
 或
 
 ```bash
-adb shell am start -a com.ai.assistance.operit.action.OPEN_DATA_RECOVERY
+adb shell am start -a com.ai.assistance.vexia.action.OPEN_DATA_RECOVERY
 ```
 
 操作前先导出并另存一份未经修改的原始快照。配置修复会保全待处理的原文件，然后删除报告中列出的整份 `.preferences_pb` 文件，由应用重新生成；它不是只修改类型错误的那一个键。删除 `user_preferences.preferences_pb` 的影响见下一节。
@@ -62,7 +62,7 @@ adb shell am start -a com.ai.assistance.operit.action.OPEN_DATA_RECOVERY
 
 按钮仅在当前没有操作运行，且配置或数据库报告至少一项支持修复时启用。配置报告还要求检测到可处理文件、没有阻塞问题，并能确认主进程已经停止；无法确认进程状态时也不会执行配置修复。
 
-若报告涉及主进程仍在运行，可先在手机设置中强行停止 Operit，再通过上面的命令直接进入恢复界面，并重新检查。若报告通过、需要人工处理，或文件检查失败，强行停止并不能保证按钮可用。不要把“检查通过”当作已经排除了所有偏好类型错误。
+若报告涉及主进程仍在运行，可先在手机设置中强行停止 Vexia，再通过上面的命令直接进入恢复界面，并重新检查。若报告通过、需要人工处理，或文件检查失败，强行停止并不能保证按钮可用。不要把“检查通过”当作已经排除了所有偏好类型错误。
 
 ## 办法二：在快照副本中移除已确认有问题的偏好文件
 
@@ -85,9 +85,9 @@ adb shell am start -a com.ai.assistance.operit.action.OPEN_DATA_RECOVERY
 
 ## 参考链接
 
-- [Issue #494](https://github.com/AAswordman/Operit/issues/494)：相关启动崩溃报告
-- [PR #1162](https://github.com/AAswordman/Operit/pull/1162)：配置与数据库恢复功能
-- [DataRecoveryActivity.kt](../../../app/src/main/java/com/ai/assistance/operit/ui/recovery/DataRecoveryActivity.kt)：检查报告、修复按钮条件和原件归档路径
-- [PreferencesHealthManager.kt](../../../app/src/main/java/com/ai/assistance/operit/data/recovery/PreferencesHealthManager.kt)：检查范围、主进程状态校验、保全原件后重置偏好文件
-- [RawSnapshotBackupManager.kt](../../../app/src/main/java/com/ai/assistance/operit/data/backup/RawSnapshotBackupManager.kt)：ZIP 目录映射与整份快照恢复行为
-- [UserPreferencesManager.kt](../../../app/src/main/java/com/ai/assistance/operit/data/preferences/UserPreferencesManager.kt)：`user_preferences` 的存储位置、偏好内容和旧资料索引
+- [Issue #494](https://github.com/AAswordman/Vexia/issues/494)：相关启动崩溃报告
+- [PR #1162](https://github.com/AAswordman/Vexia/pull/1162)：配置与数据库恢复功能
+- [DataRecoveryActivity.kt](../../../app/src/main/java/com/ai/assistance/vexia/ui/recovery/DataRecoveryActivity.kt)：检查报告、修复按钮条件和原件归档路径
+- [PreferencesHealthManager.kt](../../../app/src/main/java/com/ai/assistance/vexia/data/recovery/PreferencesHealthManager.kt)：检查范围、主进程状态校验、保全原件后重置偏好文件
+- [RawSnapshotBackupManager.kt](../../../app/src/main/java/com/ai/assistance/vexia/data/backup/RawSnapshotBackupManager.kt)：ZIP 目录映射与整份快照恢复行为
+- [UserPreferencesManager.kt](../../../app/src/main/java/com/ai/assistance/vexia/data/preferences/UserPreferencesManager.kt)：`user_preferences` 的存储位置、偏好内容和旧资料索引

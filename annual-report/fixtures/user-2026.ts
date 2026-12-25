@@ -105,7 +105,7 @@ export const userReport: UserReport = {
   },
   firstMessage: {
     at: '2026-01-01T00:07:31+08:00',
-    text: '新年快乐！帮我把今年的目标整理成一张清单吧：读完 24 本书、学会游泳、把 Operit 的工作流全部用起来。',
+    text: '新年快乐！帮我把今年的目标整理成一张清单吧：读完 24 本书、学会游泳、把 Vexia 的工作流全部用起来。',
     chatTitle: '2026 新年计划',
   },
   longestChat: { title: '毕业论文陪跑计划', messages: 1284 },

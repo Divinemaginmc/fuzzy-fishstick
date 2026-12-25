@@ -23,7 +23,7 @@ Manifest schema 标识，解析模型缺省为 `1`。这是 manifest 数据格�
 
 ### `api_version: string`
 
-宿主 ToolPkg API 版本，字段缺省为 `1.0.0`。解析器要求严格的 `major.minor.patch` 且当前 Operit 支持该版本，否则拒绝加载。当前支持矩阵和各成员最低版本见[API 版本与兼容](../09_compatibility/api_versions.md)。
+宿主 ToolPkg API 版本，字段缺省为 `1.0.0`。解析器要求严格的 `major.minor.patch` 且当前 Vexia 支持该版本，否则拒绝加载。当前支持矩阵和各成员最低版本见[API 版本与兼容](../09_compatibility/api_versions.md)。
 
 ### `requires: ToolPkgManifestRequirement[]`
 

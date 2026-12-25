@@ -27,7 +27,7 @@ function Screen(ctx) {
     const [pageLoading, setPageLoading] = ctx.useState("pageLoading", false);
     const [pageProgress, setPageProgress] = ctx.useState("pageProgress", 0);
     const [deployProgress, setDeployProgress] = ctx.useState("deployProgress", 0);
-    const [statusDetail, setStatusDetail] = ctx.useState("statusDetail", "正在准备 OpenCode 侧边栏");
+    const [statusDetail, setStatusDetail] = ctx.useState("statusDetail", "Preparing the OpenCode sidebar");
     function clampProgress(value) {
         if (!Number.isFinite(value)) {
             return 0;
@@ -38,7 +38,7 @@ function Screen(ctx) {
         const text = String(raw ?? "")
             .replace(/\s+/g, " ")
             .trim();
-        return text || "正在处理中";
+        return text || "Working...";
     }
     function buildOverallProgress() {
         if (pageLoading) {
@@ -52,7 +52,7 @@ function Screen(ctx) {
         setPageLoading(false);
         setPageProgress(0);
         setDeployProgress(4);
-        setStatusDetail("检查 pnpm / OpenCode 运行时并拉起网页");
+        setStatusDetail("Checking the pnpm / OpenCode runtime and starting the page");
         try {
             const result = parseToolResult(await (0, opencode_web_runtime_js_1.ensureOpenCodeWebServer)({
                 on_progress: (event) => {
@@ -63,14 +63,14 @@ function Screen(ctx) {
                 },
             }));
             if (!result?.success || !result?.url) {
-                const message = result?.message || "OpenCode Web 启动失败";
+                const message = result?.message || "OpenCode Web did not start";
                 setErrorText(message);
                 setStatusDetail(message);
                 return;
             }
             setServerUrl(result.url);
             setReloadToken(String(Date.now()));
-            setStatusDetail("正在连接 OpenCode 页面");
+            setStatusDetail("Connecting to the OpenCode page");
             setDeployProgress(88);
             setPageLoading(true);
         }
@@ -153,6 +153,16 @@ function Screen(ctx) {
             maxLines: 1,
             overflow: "ellipsis",
         })),
+        errorText
+            ? UI.Button({
+                text: "Retry",
+                enabled: !loading,
+                onClick: async () => {
+                    await ensureServer();
+                },
+                contentPadding: { horizontal: 18, vertical: 10 },
+            })
+            : UI.Spacer({ width: 0, height: 0 }),
     ]));
     const content = serverUrl
         ? UI.Box({
@@ -173,17 +183,17 @@ function Screen(ctx) {
                     setPageLoading(true);
                     setPageProgress(0);
                     setDeployProgress(88);
-                    setStatusDetail("页面已打开，正在请求 OpenCode 资源");
+                    setStatusDetail("Page opened, requesting the OpenCode resources");
                 },
                 onProgressChanged: (event) => {
                     const nextProgress = clampProgress(Number(event?.progress ?? 0));
                     setPageProgress(nextProgress);
-                    setStatusDetail(nextProgress > 0 ? "OpenCode 页面资源加载中" : "正在建立页面连接");
+                    setStatusDetail(nextProgress > 0 ? "Loading the OpenCode page resources" : "Opening the page connection");
                 },
                 onPageFinished: () => {
                     setPageProgress(100);
                     setDeployProgress(100);
-                    setStatusDetail("OpenCode 页面已就绪");
+                    setStatusDetail("The OpenCode page is ready");
                     setPageLoading(false);
                 },
                 onReceivedError: () => { },

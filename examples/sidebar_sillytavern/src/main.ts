@@ -1,6 +1,6 @@
 import sillyTavernDashboardScreen from "./ui/sillytavern_dashboard/index.ui.js";
 
-const SILLYTAVERN_ROUTE = "toolpkg:com.operit.sidebar_sillytavern:ui:sillytavern_dashboard";
+const SILLYTAVERN_ROUTE = "toolpkg:com.vexia.sidebar_sillytavern:ui:sillytavern_dashboard";
 
 export function registerToolPkg(): boolean {
   ToolPkg.registerUiRoute({
@@ -11,7 +11,6 @@ export function registerToolPkg(): boolean {
     params: {},
     keepAlive: true,
     title: {
-      zh: "酒馆",
       en: "SillyTavern",
     },
   });
@@ -21,7 +20,6 @@ export function registerToolPkg(): boolean {
     route: SILLYTAVERN_ROUTE,
     surface: "main_sidebar_plugins",
     title: {
-      zh: "酒馆",
       en: "SillyTavern",
     },
     icon: Icons.Chat,

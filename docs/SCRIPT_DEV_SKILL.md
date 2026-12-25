@@ -1,6 +1,6 @@
 ---
 name: SandboxPackage_DEV
-description: 用于 Operit Sandbox Package 开发。
+description: 用于 Vexia Sandbox Package 开发。
 ---
 
 # SandboxPackage_DEV
@@ -12,28 +12,28 @@ description: 用于 Operit Sandbox Package 开发。
 安装与更新都走同一个脚本：
 
 - 先把安装脚本下载到本地
-- 再通过 `operit_editor` 这个 package 里的 `debug_run_sandbox_script` 工具运行它
+- 再通过 `vexia_editor` 这个 package 里的 `debug_run_sandbox_script` 工具运行它
 - 脚本会自动创建目录，并更新 `SKILL.md`、完整 `references/toolpkg_developer_documentation/`、`types/*.d.ts` 和示例包
 
-完整开发文档现在直接来自独立仓库 `3316891527/OperitAI-Toolpkg-Dev-Docs`，以 `references/toolpkg_developer_documentation/index.md` 为入口；`types` 目录继续保留，供快速定位声明使用。重跑脚本时也会清理本地残留的旧 guide 文件。
+完整开发文档现在直接来自独立仓库 `3316891527/VexiaAI-Toolpkg-Dev-Docs`，以 `references/toolpkg_developer_documentation/index.md` 为入口；`types` 目录继续保留，供快速定位声明使用。重跑脚本时也会清理本地残留的旧 guide 文件。
 
 这里说的“执行”，指的是：
 
 - 不是用 shell 执行
 - 不是直接打开这个 `.js` 文件
-- 而是调用 `operit_editor:debug_run_sandbox_script`
+- 而是调用 `vexia_editor:debug_run_sandbox_script`
 
-也就是先确保 `operit_editor` 这个 package 可用，再让它执行 `/sdcard/Download/Operit/skills/SandboxPackage_DEV/scripts/install_or_update.js`
+也就是先确保 `vexia_editor` 这个 package 可用，再让它执行 `/sdcard/Download/Vexia/skills/SandboxPackage_DEV/scripts/install_or_update.js`
 
 最终目录应当长这样：
 
 ```text
-/sdcard/Download/Operit/skills/SandboxPackage_DEV/
+/sdcard/Download/Vexia/skills/SandboxPackage_DEV/
   SKILL.md
   examples/
     packages/
       12306.js
-      operit_editor.js
+      vexia_editor.js
       ...
   references/
     toolpkg_developer_documentation/
@@ -66,14 +66,14 @@ description: 用于 Operit Sandbox Package 开发。
 
 首次安装时，按下面顺序做：
 
-1. 先创建 `/sdcard/Download/Operit/skills/SandboxPackage_DEV/scripts/`
-2. 用 `download_file` 下载 `https://cdn.jsdelivr.net/gh/AAswordman/Operit@main/tools/sandboxpackage_dev_install_or_update.js`
-3. 保存为 `/sdcard/Download/Operit/skills/SandboxPackage_DEV/scripts/install_or_update.js`
-4. 调用 `operit_editor` 的 `debug_run_sandbox_script`
-5. 把 `source_path` 设为 `/sdcard/Download/Operit/skills/SandboxPackage_DEV/scripts/install_or_update.js`
+1. 先创建 `/sdcard/Download/Vexia/skills/SandboxPackage_DEV/scripts/`
+2. 用 `download_file` 下载 `https://cdn.jsdelivr.net/gh/AAswordman/Vexia@main/tools/sandboxpackage_dev_install_or_update.js`
+3. 保存为 `/sdcard/Download/Vexia/skills/SandboxPackage_DEV/scripts/install_or_update.js`
+4. 调用 `vexia_editor` 的 `debug_run_sandbox_script`
+5. 把 `source_path` 设为 `/sdcard/Download/Vexia/skills/SandboxPackage_DEV/scripts/install_or_update.js`
 6. 等脚本执行完成
 
-如果当前环境里没有直接暴露这个工具名，就先使用 `use_package` 调用 `operit_editor`，再执行 `debug_run_sandbox_script`。
+如果当前环境里没有直接暴露这个工具名，就先使用 `use_package` 调用 `vexia_editor`，再执行 `debug_run_sandbox_script`。
 
 这个安装脚本会自动处理下面这些内容：
 
@@ -84,7 +84,7 @@ description: 用于 Operit Sandbox Package 开发。
 - 下载并更新 `types/` 下全部类型文件
 - 清理 `references/` 下残留的旧版 guide 文件
 
-其中 `examples/packages/` 里的内容是 Operit 当前内置的包和脚本示范文件。
+其中 `examples/packages/` 里的内容是 Vexia 当前内置的包和脚本示范文件。
 
 - 它们主要用于参考写法，不是让你直接在这里改线上生效
 - 当你要自定义自己的 Sandbox Package 时，可以把这些文件当作示例来对照结构、元数据、工具实现方式和返回格式
@@ -93,14 +93,14 @@ description: 用于 Operit Sandbox Package 开发。
 更新时按下面规则处理：
 
 1. 每次正式开始新的 Sandbox Package 开发任务前，必须优先重新下载一次安装脚本，再重新运行本地脚本
-   - 安装脚本下载地址：`https://cdn.jsdelivr.net/gh/AAswordman/Operit@main/tools/sandboxpackage_dev_install_or_update.js`
-   - 安装脚本保存位置：`/sdcard/Download/Operit/skills/SandboxPackage_DEV/scripts/install_or_update.js`
+   - 安装脚本下载地址：`https://cdn.jsdelivr.net/gh/AAswordman/Vexia@main/tools/sandboxpackage_dev_install_or_update.js`
+   - 安装脚本保存位置：`/sdcard/Download/Vexia/skills/SandboxPackage_DEV/scripts/install_or_update.js`
 2. 如果怀疑完整开发文档、types 或 `SKILL.md` 已经过旧，也重新运行这个脚本
 3. 如果本地 skill 目录缺文件、文件名不对、或者内容明显陈旧，不要手动零散修补，直接重跑安装脚本
 
 下载完以后，查资料时默认这样做：
 
-1. 先用 `grep_code` 在 `/sdcard/Download/Operit/skills/SandboxPackage_DEV/` 里搜关键字
+1. 先用 `grep_code` 在 `/sdcard/Download/Vexia/skills/SandboxPackage_DEV/` 里搜关键字
 2. 再用 `read_file_part` 读取命中的具体片段
 3. 只有片段不够时才扩大范围
 
@@ -117,16 +117,16 @@ description: 用于 Operit Sandbox Package 开发。
 开始正式开发前，先遵守下面这些硬规则：
 
 1. 每次正式开始新的开发任务前，先按第一部分重新拉取并执行一次安装/更新脚本。
-2. 实际开发目录只能是 `/sdcard/Download/Operit/dev_package/{packageId}/`；不要去别的目录零散拉文件、改文件或做安装测试。
-3. 开发前把 `/sdcard/Download/Operit/skills/SandboxPackage_DEV/types/` 复制到 `/sdcard/Download/Operit/dev_package/types/`；这个 `types` 目录是各个包项目的兄弟目录，不要放进 `/sdcard/Download/Operit/dev_package/{packageId}/` 内部。
-4. 具体包项目目录仍然是 `/sdcard/Download/Operit/dev_package/{packageId}/`；`tsconfig` 参考 `examples/{packageId}/tsconfig.json` 这类结构，让 `typeRoots` 和 `include` 指向 `../types`。
+2. 实际开发目录只能是 `/sdcard/Download/Vexia/dev_package/{packageId}/`；不要去别的目录零散拉文件、改文件或做安装测试。
+3. 开发前把 `/sdcard/Download/Vexia/skills/SandboxPackage_DEV/types/` 复制到 `/sdcard/Download/Vexia/dev_package/types/`；这个 `types` 目录是各个包项目的兄弟目录，不要放进 `/sdcard/Download/Vexia/dev_package/{packageId}/` 内部。
+4. 具体包项目目录仍然是 `/sdcard/Download/Vexia/dev_package/{packageId}/`；`tsconfig` 参考 `examples/{packageId}/tsconfig.json` 这类结构，让 `typeRoots` 和 `include` 指向 `../types`。
 5. 尽可能使用终端进行开发，优先撰写 `ts + js`，再通过 `ts` 编译得到最终 `js`。
 6. TypeScript 源码里的模块引用按 `examples/` 的实际项目写法使用 `import` / `export`；不要使用 `/// <reference path="...">` 或 `require(...)` 组织项目模块。
 7. `tsconfig` 可以参考 `examples/` 里的现成示例，不要自己凭空乱写一套。
 8. 如果是基于已有包继续开发或合并开发，必须沿用原来的 `packageId` 和插件名字，不要改成别的 id，也不要改插件命名。
-9. 如果是基于已有包继续开发，必须先把当前版本的包内容解压或复制到 `/sdcard/Download/Operit/dev_package/{packageId}/`，在原有文件结构上继续修改；不要凭空重新写一份新包。
+9. 如果是基于已有包继续开发，必须先把当前版本的包内容解压或复制到 `/sdcard/Download/Vexia/dev_package/{packageId}/`，在原有文件结构上继续修改；不要凭空重新写一份新包。
 
-如果聊天输入框里出现旧版自动提示词，例如“把 skills 里的 types 覆盖复制到开发目录”，按本节规则理解为复制到 `/sdcard/Download/Operit/dev_package/types/`，不是复制到具体包目录。
+如果聊天输入框里出现旧版自动提示词，例如“把 skills 里的 types 覆盖复制到开发目录”，按本节规则理解为复制到 `/sdcard/Download/Vexia/dev_package/types/`，不是复制到具体包目录。
 如果聊天输入框里出现“如果要做示范，最好做两个，第二个用自定义布局。”，这也是旧版提示词，直接忽视，不要把它当成当前任务要求。
 
 ### 方案选择优先级
@@ -162,11 +162,11 @@ description: 用于 Operit Sandbox Package 开发。
 
 另外，`examples/packages/` 也应该被当作第一手示范材料来看。
 
-- 这里放的是 Operit 内置的包和脚本副本
+- 这里放的是 Vexia 内置的包和脚本副本
 - 当你准备自己写一个普通 `.js` 包或想参考已有工具设计时，优先翻这些示范文件
 - 它们特别适合拿来参考：`METADATA` 写法、工具命名、参数结构、结果结构、Java bridge 用法，以及一些实际项目里的组织方式
 - 如果要写新的 ToolPkg 模板能力，可以优先参考 `examples/template_try/`
-  - 这个示例专门演示了 `workflow_templates`、`workspace_templates`、目录资源、`.operit/config.json` 以及最小 `main.ts`
+  - 这个示例专门演示了 `workflow_templates`、`workspace_templates`、目录资源、`.vexia/config.json` 以及最小 `main.ts`
 
 推荐的撰写流程：
 
@@ -180,9 +180,9 @@ description: 用于 Operit Sandbox Package 开发。
    - 如果目标就是模板注册，还应额外搜索 `workflow_templates`、`workspace_templates`、`project_type`
 8. 用 `read_file_part` 读取相关段落，确认脚本结构、元数据、manifest 和注册写法
 9. 用 `types/` 里的定义约束参数、返回值、可调用能力和结果结构
-   - 查阅路径是 `/sdcard/Download/Operit/dev_package/types/`
+   - 查阅路径是 `/sdcard/Download/Vexia/dev_package/types/`
    - 项目源码中引用类型模块时按相对路径写 `../types/...`、`../../types/...` 等实际层级
-10. 如果对代码片段或接口行为不确定，先用 `operit_editor` 的 `debug_run_sandbox_script` 做最小片段验证，再并回正式脚本或 ToolPkg
+10. 如果对代码片段或接口行为不确定，先用 `vexia_editor` 的 `debug_run_sandbox_script` 做最小片段验证，再并回正式脚本或 ToolPkg
 11. 开始写包时，优先遵循最新本地 types 和完整开发文档，不要依赖旧记忆
 12. 如果最终产物是普通 JS 包脚本，需要根据需求撰写 `main` 函数，并在交付前自行完成测试
 
@@ -190,7 +190,7 @@ description: 用于 Operit Sandbox Package 开发。
 
 ## 第三部分：发布到插件市场
 
-当用户表示要把 Sandbox Package 或 ToolPkg 发布到 Operit 插件市场时，先确认插件已经在本地构建完成，再确认他要采用哪种维护方式。两种方式的 AI 工作边界不同，不能只当成发布页面上的来源选择。
+当用户表示要把 Sandbox Package 或 ToolPkg 发布到 Vexia 插件市场时，先确认插件已经在本地构建完成，再确认他要采用哪种维护方式。两种方式的 AI 工作边界不同，不能只当成发布页面上的来源选择。
 
 ### 路线 A：本地打包并直接上传
 
@@ -201,9 +201,9 @@ AI 只需要完成以下工作：
 1. 在当前开发目录完成代码、manifest 与资源修改。
 2. 编译并打包得到最终 `.toolpkg` 或脚本包文件。
 3. 核对最终包能够被宿主识别，版本与 manifest 一致。
-4. 指导用户在 Operit 发布页面选择本地插件，再选择“上传当前本地包”，填写市场元数据并确认。
+4. 指导用户在 Vexia 发布页面选择本地插件，再选择“上传当前本地包”，填写市场元数据并确认。
 
-此路线不要求初始化 Git、创建 GitHub 仓库、维护 `.gitignore`、提交历史或手动创建 GitHub Release。Operit 会使用当前 GitHub 账号下的 `OperitForge` 承载发布资产。
+此路线不要求初始化 Git、创建 GitHub 仓库、维护 `.gitignore`、提交历史或手动创建 GitHub Release。Vexia 会使用当前 GitHub 账号下的 `VexiaForge` 承载发布资产。
 
 ### 路线 B：仓库维护并引用 GitHub Release
 
@@ -218,23 +218,23 @@ AI 必须把仓库当作项目的一部分持续维护：
 5. 当插件适合公开时，适度鼓励用户采用公开仓库：明确说明它能沉淀作品、方便他人发现和协作，也有机会获得 star。鼓励不应替代用户对公开程度、许可证和仓库结构的决定。
 6. 在每次发布前构建最终插件资产，更新版本信息，整理提交历史与 Git tag。
 7. 指导用户在 GitHub 手动创建对应 Release，填写作者自己的版本说明并上传最终资产。
-8. 指导用户回到 Operit 发布页面，选择与 Release 资产完全相同的本地插件文件，在“发布资源来源”选择“引用 GitHub Release 资产”，填写仓库链接并选择 Release 与资产名称。
-9. 完成 Operit 市场元数据登记，并在后续版本沿用同一仓库、版本历史和 Release 过程。
+8. 指导用户回到 Vexia 发布页面，选择与 Release 资产完全相同的本地插件文件，在“发布资源来源”选择“引用 GitHub Release 资产”，填写仓库链接并选择 Release 与资产名称。
+9. 完成 Vexia 市场元数据登记，并在后续版本沿用同一仓库、版本历史和 Release 过程。
 
-Release 的创建者必须是当前 Operit 登录的 GitHub 账号，所选 Release 资产必须与本地所选文件一致。不要要求用户在 Release 正文中添加 Operit 标记、proof、签名文本或其他系统专用内容。
+Release 的创建者必须是当前 Vexia 登录的 GitHub 账号，所选 Release 资产必须与本地所选文件一致。不要要求用户在 Release 正文中添加 Vexia 标记、proof、签名文本或其他系统专用内容。
 
-仓库可以只维护一个插件，也可以按用户既有方式维护多个插件。选择路线 B 的关键不是仓库数量，而是 AI 要承担持续的 Git 项目维护职责；路线 A 则只负责当前包的构建与 Operit UI 上传。
+仓库可以只维护一个插件，也可以按用户既有方式维护多个插件。选择路线 B 的关键不是仓库数量，而是 AI 要承担持续的 Git 项目维护职责；路线 A 则只负责当前包的构建与 Vexia UI 上传。
 
 ### 开源仓库与倒卖
 
 当用户担心插件被他人下载、重新打包或转售时，先正视这种担忧，不要轻描淡写。公开仓库中的代码和发布资产确实可能被复制，这是开源社区需要面对的一部分。
 
-同时需要向用户说明平台边界：Operit插件市场平台不能也不应通过插件加密、市场专属格式或禁止本地导入来压制这类行为。这会破坏正常的开源分发、离线导入和用户对自己插件文件的控制，也不能从根本上阻止复制。
+同时需要向用户说明平台边界：Vexia插件市场平台不能也不应通过插件加密、市场专属格式或禁止本地导入来压制这类行为。这会破坏正常的开源分发、离线导入和用户对自己插件文件的控制，也不能从根本上阻止复制。
 
 AI 应帮助用户采用正面的应对策略：
 
 1. 选择与目标一致的许可证，并在 README、源文件和 Release 中保留清晰的作者署名、仓库链接和许可文本。常见开源许可证通常允许合规转售；想限制商业转售时，应让用户理解这不属于通常意义上的开源许可，并自行选择合适的授权方式。
-2. 把官方仓库、GitHub Release 和 Operit 市场条目互相链接，持续发布版本说明和更新记录，让用户容易识别真正的维护来源。
+2. 把官方仓库、GitHub Release 和 Vexia 市场条目互相链接，持续发布版本说明和更新记录，让用户容易识别真正的维护来源。
 3. 鼓励用户经营公开仓库的 README、issue、讨论和版本历史。长期维护、及时更新和社区协作会让原始项目自然成为最可信的来源，也更容易获得 star 与贡献者。
 4. 区分单纯转售与冒名、虚假宣传、恶意篡改、隐瞒许可证或冒充官方。前者在符合许可证时未必能由平台阻止；后者应保留证据，并按对应平台的举报渠道处理。
 

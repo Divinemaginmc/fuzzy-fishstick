@@ -172,11 +172,11 @@ async function replaceLinuxPath(sourcePath: string, destinationPath: string): Pr
 async function prepareLinuxRuntime(
   onProgress?: EnsureAccountBookWebServerParams["on_progress"]
 ): Promise<{ webAssetZip: string; serverRuntimeZip: string }> {
-  reportProgress(onProgress, "正在读取记账本内置资源", 18);
+  reportProgress(onProgress, "Reading the bundled account book resources", 18);
   const webAssetZip = await resolveResourceZip(WEB_ASSET_RESOURCE_KEY, "sidebar_account_book_web_assets.zip");
   const serverRuntimeZip = await resolveResourceZip(SERVER_RUNTIME_RESOURCE_KEY, "sidebar_account_book_server_runtime.zip");
 
-  reportProgress(onProgress, "正在复制网页与服务资源", 26);
+  reportProgress(onProgress, "Copying the web page and service resources", 26);
   await Tools.Files.copy(webAssetZip, LINUX_WEB_ASSET_ZIP_PATH, false, "android", "linux");
   await Tools.Files.copy(serverRuntimeZip, LINUX_SERVER_RUNTIME_ZIP_PATH, false, "android", "linux");
   await deleteLinuxPathIfExists(LINUX_WEB_STAGE_DIR);
@@ -185,10 +185,10 @@ async function prepareLinuxRuntime(
   await Tools.Files.mkdir(LINUX_SERVER_STAGE_DIR, true, "linux");
   await Tools.Files.mkdir(LINUX_RUNTIME_DIR, true, "linux");
   await Tools.Files.mkdir(ACCOUNT_BOOK_DATA_DIR, true, "linux");
-  reportProgress(onProgress, "正在解压记账本运行资源", 38);
+  reportProgress(onProgress, "Unpacking the account book runtime", 38);
   await Tools.Files.unzip(LINUX_SERVER_RUNTIME_ZIP_PATH, LINUX_SERVER_STAGE_DIR, "linux");
   await Tools.Files.unzip(LINUX_WEB_ASSET_ZIP_PATH, LINUX_WEB_STAGE_DIR, "linux");
-  reportProgress(onProgress, "正在部署记账本网页与服务文件", 48);
+  reportProgress(onProgress, "Deploying the account book page and service files", 48);
   await replaceLinuxPath(
     `${LINUX_SERVER_STAGE_EXTRACTED_DIR}/package.json`,
     LINUX_PACKAGE_JSON_PATH
@@ -312,7 +312,7 @@ async function installRuntimeDependencies(
     ].join(" "),
   ].join("\n"));
   const result = await execServerCommandStreaming(command, 120000, (message) => {
-    reportProgress(onProgress, `安装依赖: ${message}`, 64);
+    reportProgress(onProgress, `Installing dependencies: ${message}`, 64);
   });
   return {
     ...result,
@@ -398,7 +398,7 @@ export async function ensureAccountBookWebServer(
   const onProgress = params?.on_progress;
 
   if (!params?.force_restart) {
-    reportProgress(onProgress, "检查记账本服务状态", 8);
+    reportProgress(onProgress, "Checking the account book service", 8);
     const health = await readHealth(port);
     if (health.ok) {
       return {
@@ -415,14 +415,14 @@ export async function ensureAccountBookWebServer(
     }
   }
 
-  reportProgress(onProgress, "停止旧的记账本服务", 12);
+  reportProgress(onProgress, "Stopping the previous account book service", 12);
   await stopServerIfRequested(Boolean(params?.force_restart));
   const resources = await prepareLinuxRuntime(onProgress);
-  reportProgress(onProgress, "校验记账本运行目录", 54);
+  reportProgress(onProgress, "Validating the account book runtime directory", 54);
   await verifyLinuxRuntimeLayout();
-  reportProgress(onProgress, "检查并安装运行依赖", 58);
+  reportProgress(onProgress, "Checking and installing runtime dependencies", 58);
   const installResult = await installRuntimeDependencies(onProgress);
-  reportProgress(onProgress, "校验依赖安装结果", 74);
+  reportProgress(onProgress, "Validating the dependency install", 74);
   const dependencyState = await readRuntimeDependencyState();
   if (dependencyState.missing.length > 0) {
     throw new Error(
@@ -431,9 +431,9 @@ export async function ensureAccountBookWebServer(
         .join(", ")}`
     );
   }
-  reportProgress(onProgress, "正在启动记账本网页服务", 82);
+  reportProgress(onProgress, "Starting the account book web service", 82);
   const sessionId = await startServer(port);
-  reportProgress(onProgress, "等待记账本网页服务响应", 90);
+  reportProgress(onProgress, "Waiting for the account book web service to respond", 90);
   const started = await waitForHealth(port);
 
   if (!started) {

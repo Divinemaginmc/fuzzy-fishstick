@@ -2,18 +2,15 @@
 {
   "name": "spacexai_draw",
   "display_name": {
-    "zh": "SpaceXAI 图片与视频",
     "en": "SpaceXAI Images and Video"
   },
   "description": {
-    "zh": "使用 SpaceXAI 接口生成图片和视频，并保存到本地。图片支持文生图和图生图：可传公网参考图 URL，或本地图片路径（本地图会转成 data URI，不必先上传图床）。",
     "en": "Generate images and videos with the SpaceXAI APIs and save them locally. Images support text-to-image and image-to-image via public reference URLs or local file paths (local files are sent as data URIs, no image host required)."
   },
   "env": [
     {
       "name": "XAI_API_KEY",
       "description": {
-        "zh": "SpaceXAI API Key（必填）",
         "en": "SpaceXAI API key (required)"
       },
       "required": true
@@ -21,7 +18,6 @@
     {
       "name": "XAI_API_BASE_URL",
       "description": {
-        "zh": "SpaceXAI API 基地址（可选；默认 https://api.x.ai/v1）",
         "en": "SpaceXAI API base URL (optional; default https://api.x.ai/v1)"
       },
       "required": false
@@ -29,7 +25,6 @@
     {
       "name": "XAI_IMAGE_MODEL",
       "description": {
-        "zh": "默认图片模型（可选；未传 model 时使用，默认 grok-imagine-image-2.0）",
         "en": "Default image model (optional; used when model is omitted, default grok-imagine-image-2.0)"
       },
       "required": false
@@ -37,7 +32,6 @@
     {
       "name": "XAI_VIDEO_MODEL",
       "description": {
-        "zh": "默认视频模型（可选；未传 model 时使用，默认 grok-imagine-video）",
         "en": "Default video model (optional; used when model is omitted, default grok-imagine-video)"
       },
       "required": false
@@ -48,38 +42,36 @@
     {
       "name": "draw_image",
       "description": {
-        "zh": "根据提示词调用 SpaceXAI 图像 API 生成或编辑图片。无参考图走文生图；传入 image_urls 或 image_paths 时走图生图（最多 5 张）。本地图片会转成 data URI。保存到本地并返回 Markdown 图片提示。",
         "en": "Generate or edit an image with the SpaceXAI image API. Text-to-image when no reference is given; image-to-image when image_urls or image_paths are provided (up to 5). Local files are sent as data URIs. Saves locally and returns a Markdown image reference."
       },
       "parameters": [
-        { "name": "prompt", "description": { "zh": "绘图或编辑提示词（支持多行，英文或中文皆可）", "en": "Multiline prompt for image generation or editing (Chinese or English)" }, "type": "string", "required": true },
-        { "name": "model", "description": { "zh": "SpaceXAI 图像模型名称；不传则优先取 XAI_IMAGE_MODEL，再用默认值 grok-imagine-image-2.0", "en": "SpaceXAI image model name; falls back to XAI_IMAGE_MODEL, then grok-imagine-image-2.0" }, "type": "string", "required": false },
-        { "name": "aspect_ratio", "description": { "zh": "画布宽高比，例如 9:16 或 2:3；只控制画面形状，不控制清晰度（可选）", "en": "Canvas aspect ratio, e.g. 9:16 or 2:3; controls shape, not detail (optional)" }, "type": "string", "required": false },
-        { "name": "resolution", "description": { "zh": "输出分辨率档位，可选 1k、2k 或 4k；控制像素与细节量，不改变宽高比（可选）", "en": "Output resolution tier: 1k, 2k, or 4k; controls pixel detail without changing aspect ratio (optional)" }, "type": "string", "required": false },
-        { "name": "quality", "description": { "zh": "生成质量档位，可选 low、medium 或 auto；影响质量、耗时与成本，不改变宽高比或分辨率（可选）", "en": "Generation quality: low, medium, or auto; affects quality, latency, and cost, not dimensions (optional)" }, "type": "string", "required": false },
-        { "name": "image_urls", "description": { "zh": "参考图公网 URL 数组（可选；图生图用）。支持字符串数组、JSON 字符串或逗号分隔字符串，最多 5 张", "en": "Public reference image URLs for image-to-image (optional). Accepts a string array, JSON string, or comma-separated string. Up to 5 images." }, "type": "array", "required": false },
-        { "name": "image_paths", "description": { "zh": "参考图本地路径数组（可选；图生图用，会转成 data URI，不必先上传图床）。支持字符串数组、JSON 字符串或逗号分隔字符串，最多 5 张", "en": "Local reference image paths for image-to-image (optional; converted to data URIs, no image host required). Accepts a string array, JSON string, or comma-separated string. Up to 5 images." }, "type": "array", "required": false },
-        { "name": "file_name", "description": { "zh": "自定义保存到本地的文件名（不含路径和扩展名）", "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false }
+        { "name": "prompt", "description": { "en": "Multiline prompt for image generation or editing (Chinese or English)" }, "type": "string", "required": true },
+        { "name": "model", "description": { "en": "SpaceXAI image model name; falls back to XAI_IMAGE_MODEL, then grok-imagine-image-2.0" }, "type": "string", "required": false },
+        { "name": "aspect_ratio", "description": { "en": "Canvas aspect ratio, e.g. 9:16 or 2:3; controls shape, not detail (optional)" }, "type": "string", "required": false },
+        { "name": "resolution", "description": { "en": "Output resolution tier: 1k, 2k, or 4k; controls pixel detail without changing aspect ratio (optional)" }, "type": "string", "required": false },
+        { "name": "quality", "description": { "en": "Generation quality: low, medium, or auto; affects quality, latency, and cost, not dimensions (optional)" }, "type": "string", "required": false },
+        { "name": "image_urls", "description": { "en": "Public reference image URLs for image-to-image (optional). Accepts a string array, JSON string, or comma-separated string. Up to 5 images." }, "type": "array", "required": false },
+        { "name": "image_paths", "description": { "en": "Local reference image paths for image-to-image (optional; converted to data URIs, no image host required). Accepts a string array, JSON string, or comma-separated string. Up to 5 images." }, "type": "array", "required": false },
+        { "name": "file_name", "description": { "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false }
       ]
     },
     {
       "name": "draw_video",
       "description": {
-        "zh": "根据提示词调用 SpaceXAI 视频生成 API 生成视频，支持文生视频、图生视频和视频编辑，轮询完成后下载到本地并返回本地视频链接提示。",
         "en": "Generate a video with the SpaceXAI video API. Supports text-to-video, image-to-video, and video editing. Polls until completion, downloads locally, and returns local video link hints."
       },
       "parameters": [
-        { "name": "prompt", "description": { "zh": "视频提示词（支持多行）", "en": "Multiline video prompt" }, "type": "string", "required": true },
-        { "name": "model", "description": { "zh": "视频模型；不传则优先取 XAI_VIDEO_MODEL，再用默认值 grok-imagine-video", "en": "Video model; falls back to XAI_VIDEO_MODEL, then grok-imagine-video" }, "type": "string", "required": false },
-        { "name": "aspect_ratio", "description": { "zh": "输出比例，可选 1:1、16:9、9:16、4:3、3:4、3:2、2:3；默认 16:9；视频编辑模式不支持", "en": "Output aspect ratio. Supported: 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3. Defaults to 16:9; not supported for video editing." }, "type": "string", "required": false },
-        { "name": "resolution", "description": { "zh": "输出分辨率，仅支持 480p 或 720p；默认 480p；视频编辑模式不支持", "en": "Output resolution, only 480p or 720p. Defaults to 480p; not supported for video editing." }, "type": "string", "required": false },
-        { "name": "duration", "description": { "zh": "输出时长，支持 1-15 秒；默认 5；视频编辑模式不支持", "en": "Output duration from 1 to 15 seconds. Defaults to 5; not supported for video editing." }, "type": "number", "required": false },
-        { "name": "image_url", "description": { "zh": "图生视频输入图 URL（可选）", "en": "Input image URL for image-to-video (optional)" }, "type": "string", "required": false },
-        { "name": "image_path", "description": { "zh": "图生视频输入图本地路径（可选，会转成 data URL）", "en": "Local input image path for image-to-video (optional; converted to a data URL)" }, "type": "string", "required": false },
-        { "name": "video_url", "description": { "zh": "视频编辑输入视频 URL（可选）", "en": "Input video URL for video editing (optional)" }, "type": "string", "required": false },
-        { "name": "file_name", "description": { "zh": "自定义保存到本地的文件名（不含路径和扩展名）", "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
-        { "name": "poll_interval_ms", "description": { "zh": "轮询间隔毫秒数，默认 5000", "en": "Polling interval in milliseconds, default 5000" }, "type": "number", "required": false },
-        { "name": "max_wait_time_ms", "description": { "zh": "最大等待毫秒数，默认 600000", "en": "Maximum wait time in milliseconds, default 600000" }, "type": "number", "required": false }
+        { "name": "prompt", "description": { "en": "Multiline video prompt" }, "type": "string", "required": true },
+        { "name": "model", "description": { "en": "Video model; falls back to XAI_VIDEO_MODEL, then grok-imagine-video" }, "type": "string", "required": false },
+        { "name": "aspect_ratio", "description": { "en": "Output aspect ratio. Supported: 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3. Defaults to 16:9; not supported for video editing." }, "type": "string", "required": false },
+        { "name": "resolution", "description": { "en": "Output resolution, only 480p or 720p. Defaults to 480p; not supported for video editing." }, "type": "string", "required": false },
+        { "name": "duration", "description": { "en": "Output duration from 1 to 15 seconds. Defaults to 5; not supported for video editing." }, "type": "number", "required": false },
+        { "name": "image_url", "description": { "en": "Input image URL for image-to-video (optional)" }, "type": "string", "required": false },
+        { "name": "image_path", "description": { "en": "Local input image path for image-to-video (optional; converted to a data URL)" }, "type": "string", "required": false },
+        { "name": "video_url", "description": { "en": "Input video URL for video editing (optional)" }, "type": "string", "required": false },
+        { "name": "file_name", "description": { "en": "Custom output file name (without path or extension)" }, "type": "string", "required": false },
+        { "name": "poll_interval_ms", "description": { "en": "Polling interval in milliseconds, default 5000" }, "type": "number", "required": false },
+        { "name": "max_wait_time_ms", "description": { "en": "Maximum wait time in milliseconds, default 600000" }, "type": "number", "required": false }
       ]
     }
   ]
@@ -163,7 +155,7 @@ const spacexaiDraw = (function () {
     function getApiKey(): string {
         const apiKey = getEnv("XAI_API_KEY");
         if (!apiKey) {
-            throw new Error("XAI_API_KEY 未配置，请在环境变量中设置 SpaceXAI 的 API Key。");
+            throw new Error("XAI_API_KEY is not set; configure the SpaceXAI API key in the environment.");
         }
         return apiKey;
     }
@@ -248,7 +240,7 @@ const spacexaiDraw = (function () {
         const raw = String(value || "").trim().toLowerCase();
         if (!raw) return "";
         if (!IMAGE_RESOLUTIONS.includes(raw)) {
-            throw new Error(`图片 resolution 仅支持 ${IMAGE_RESOLUTIONS.join("、")}。`);
+            throw new Error(`Image resolution must be one of ${IMAGE_RESOLUTIONS.join(", ")}.`);
         }
         return raw;
     }
@@ -257,7 +249,7 @@ const spacexaiDraw = (function () {
         const raw = String(value || "").trim();
         if (!raw) return DEFAULT_VIDEO_ASPECT_RATIO;
         if (!VIDEO_ASPECT_RATIOS.includes(raw)) {
-            throw new Error(`aspect_ratio 仅支持 ${VIDEO_ASPECT_RATIOS.join(" 或 ")}。`);
+            throw new Error(`aspect_ratio must be one of ${VIDEO_ASPECT_RATIOS.join(", or ")}.`);
         }
         return raw;
     }
@@ -266,7 +258,7 @@ const spacexaiDraw = (function () {
         const raw = String(value || "").trim().toLowerCase();
         if (!raw) return DEFAULT_VIDEO_RESOLUTION;
         if (!VIDEO_RESOLUTIONS.includes(raw)) {
-            throw new Error(`resolution 仅支持 ${VIDEO_RESOLUTIONS.join(" 或 ")}。`);
+            throw new Error(`resolution must be one of ${VIDEO_RESOLUTIONS.join(", or ")}.`);
         }
         return raw;
     }
@@ -275,11 +267,11 @@ const spacexaiDraw = (function () {
         if (value === undefined || value === null || value === "") return DEFAULT_VIDEO_DURATION;
         const parsed = typeof value === "number" ? value : parseInt(String(value), 10);
         if (!Number.isFinite(parsed)) {
-            throw new Error("duration 必须是数字。");
+            throw new Error("duration must be a number.");
         }
         const normalized = Math.floor(parsed);
         if (normalized < MIN_VIDEO_DURATION || normalized > MAX_VIDEO_DURATION) {
-            throw new Error(`duration 仅支持 ${MIN_VIDEO_DURATION}-${MAX_VIDEO_DURATION} 秒。`);
+            throw new Error(`duration must be between ${MIN_VIDEO_DURATION} and ${MAX_VIDEO_DURATION} seconds.`);
         }
         return normalized;
     }
@@ -290,10 +282,10 @@ const spacexaiDraw = (function () {
             try {
                 const result = await Tools.Files.mkdir(dir);
                 if (!result.successful) {
-                    console.warn(`创建目录失败(可能已存在): ${dir} -> ${result.details}`);
+                    console.warn(`Failed to create the directory (it may already exist): ${dir} -> ${result.details}`);
                 }
             } catch (error) {
-                console.warn(`创建目录异常: ${dir} -> ${getErrorMessage(error)}`);
+                console.warn(`Error while creating the directory: ${dir} -> ${getErrorMessage(error)}`);
             }
         }
     }
@@ -302,11 +294,11 @@ const spacexaiDraw = (function () {
         try {
             const parsed = JSON.parse(response.content) as unknown;
             if (!isRecord(parsed)) {
-                throw new Error("响应不是对象");
+                throw new Error("The response is not an object");
             }
             return parsed as JsonMap;
         } catch (error) {
-            throw new Error(`解析 ${label} 响应失败: ${getErrorMessage(error)}`);
+            throw new Error(`Failed to parse the ${label} response: ${getErrorMessage(error)}`);
         }
     }
 
@@ -477,7 +469,7 @@ const spacexaiDraw = (function () {
             }
             return trimmed.split(",").map(item => item.trim()).filter(item => item.length > 0);
         }
-        throw new Error(`${fieldName} 必须是字符串数组、JSON 字符串或逗号分隔字符串。`);
+        throw new Error(`${fieldName} must be an array of strings, a JSON string, or a comma-separated string.`);
     }
 
     function buildImageReference(url: string): JsonMap {
@@ -490,12 +482,12 @@ const spacexaiDraw = (function () {
     async function readLocalImageAsDataUrl(filePath: string): Promise<string> {
         const trimmedPath = String(filePath || "").trim();
         if (!trimmedPath) {
-            throw new Error("image_path 不能为空。");
+            throw new Error("image_path must not be empty.");
         }
 
         const existsResult = await Tools.Files.exists(trimmedPath);
         if (!existsResult.exists) {
-            throw new Error(`本地图片不存在: ${trimmedPath}`);
+            throw new Error(`Local image not found: ${trimmedPath}`);
         }
 
         const binaryResult = await Tools.Files.readBinary(trimmedPath);
@@ -503,7 +495,7 @@ const spacexaiDraw = (function () {
             ? String(binaryResult.contentBase64).trim()
             : "";
         if (!base64Content) {
-            throw new Error(`读取本地图片失败: ${trimmedPath}`);
+            throw new Error(`Failed to read the local image: ${trimmedPath}`);
         }
 
         return `data:${guessMimeTypeFromPath(trimmedPath)};base64,${base64Content}`;
@@ -518,7 +510,7 @@ const spacexaiDraw = (function () {
 
         for (const url of resolvedUrls) {
             if (!isProbablyUrl(url) && !url.toLowerCase().startsWith("data:image/")) {
-                throw new Error(`image_urls 中包含无效链接: ${url}`);
+                throw new Error(`image_urls contains an invalid link: ${url}`);
             }
         }
 
@@ -527,7 +519,7 @@ const spacexaiDraw = (function () {
         }
 
         if (resolvedUrls.length > MAX_IMAGE_REFERENCES) {
-            throw new Error(`图生图参考图最多 ${MAX_IMAGE_REFERENCES} 张。`);
+            throw new Error(`Image-to-image accepts at most ${MAX_IMAGE_REFERENCES} reference images.`);
         }
 
         return resolvedUrls;
@@ -544,15 +536,15 @@ const spacexaiDraw = (function () {
 
         const imageInputCount = (trimmedImageUrl ? 1 : 0) + (trimmedImagePath ? 1 : 0);
         if (imageInputCount > 1) {
-            throw new Error("image_url 和 image_path 只能二选一，请不要同时传。");
+            throw new Error("Pass either image_url or image_path, not both.");
         }
         if (trimmedVideoUrl && imageInputCount > 0) {
-            throw new Error("视频生成一次只能使用一种输入源：纯文本、图片或视频。请不要同时传 image_* 和 video_url。");
+            throw new Error("Video generation takes one input source at a time: text, image or video. Do not pass image_* together with video_url.");
         }
 
         if (trimmedImageUrl) {
             if (!isProbablyUrl(trimmedImageUrl)) {
-                throw new Error("image_url 必须是 http 或 https 链接。");
+                throw new Error("image_url must be an http or https link.");
             }
             return {
                 image: trimmedImageUrl,
@@ -569,7 +561,7 @@ const spacexaiDraw = (function () {
 
         if (trimmedVideoUrl) {
             if (!isProbablyUrl(trimmedVideoUrl)) {
-                throw new Error("video_url 必须是 http 或 https 链接。");
+                throw new Error("video_url must be an http or https link.");
             }
             return {
                 video_url: trimmedVideoUrl,
@@ -623,14 +615,14 @@ const spacexaiDraw = (function () {
                 // Keep diagnostics structural when an upstream returns non-JSON content.
             }
             const diagnostic = buildImageResponseDiagnostic(failurePayload, response.statusCode, endpoint);
-            throw new Error(`xAI 图片 API 调用失败。${diagnostic}`);
+            throw new Error(`The xAI image API call failed. ${diagnostic}`);
         }
 
-        const parsed = await parseJsonResponse(response, "xAI 图片生成");
+        const parsed = await parseJsonResponse(response, "xAI image generation");
         const imageResult = extractImagePayload(parsed);
         if (!imageResult) {
             const diagnostic = buildImageResponseDiagnostic(parsed, response.statusCode, endpoint);
-            throw new Error(`xAI 响应中未找到图片数据，请检查模型和参数是否正确。${diagnostic}`);
+            throw new Error(`No image data in the xAI response; check the model and parameters. ${diagnostic}`);
         }
         return {
             ...imageResult,
@@ -678,15 +670,15 @@ const spacexaiDraw = (function () {
 
         const response = await request.build().execute();
         if (!response.isSuccessful()) {
-            throw new Error(`xAI 视频创建任务失败: ${response.statusCode} - ${response.content}`);
+            throw new Error(`xAI video task creation failed: ${response.statusCode} - ${response.content}`);
         }
 
-        const parsed = await parseJsonResponse(response, "xAI 视频创建");
+        const parsed = await parseJsonResponse(response, "xAI video creation");
         const requestId = typeof parsed.request_id === "string" ? parsed.request_id.trim() : "";
         const status = typeof parsed.status === "string" ? parsed.status.trim() : "";
 
         if (!requestId) {
-            throw new Error(`xAI 视频创建响应中未找到 request_id: ${response.content}`);
+            throw new Error(`No request_id in the xAI creation response: ${response.content}`);
         }
 
         return {
@@ -721,10 +713,10 @@ const spacexaiDraw = (function () {
 
         const response = await request.build().execute();
         if (!response.isSuccessful()) {
-            throw new Error(`xAI 视频查询失败: ${response.statusCode} - ${response.content}`);
+            throw new Error(`xAI video query failed: ${response.statusCode} - ${response.content}`);
         }
 
-        const parsed = await parseJsonResponse(response, "xAI 视频查询");
+        const parsed = await parseJsonResponse(response, "xAI video query");
         const status = typeof parsed.status === "string" ? parsed.status.trim() : "";
         const video = isRecord(parsed.video) ? parsed.video as JsonMap : null;
         const videoUrl = video && typeof video.url === "string" ? video.url.trim() : "";
@@ -756,7 +748,7 @@ const spacexaiDraw = (function () {
 
     async function draw_image(params: ImageParams) {
         if (!params || !params.prompt || params.prompt.trim().length === 0) {
-            throw new Error("参数 prompt 不能为空。");
+            throw new Error("prompt must not be empty.");
         }
         const prompt = params.prompt.trim();
         await ensureDirectories();
@@ -777,24 +769,24 @@ const spacexaiDraw = (function () {
         if (apiResult.response_format === "url") {
             const downloadResult = await Tools.Files.download(apiResult.image_url, filePath);
             if (!downloadResult.successful) {
-                throw new Error(`下载图片失败: ${downloadResult.details}`);
+                throw new Error(`Image download failed: ${downloadResult.details}`);
             }
         } else {
             const writeResult = await Tools.Files.writeBinary(filePath, apiResult.b64_json);
             if (!writeResult.successful) {
-                throw new Error(`保存 base64 图片失败: ${writeResult.details}`);
+                throw new Error(`Failed to save the base64 image: ${writeResult.details}`);
             }
         }
         const fileUri = `file://${filePath}`;
-        const markdown = `![AI生成的图片](${fileUri})`;
+        const markdown = `![AI generated image](${fileUri})`;
         const hintLines: string[] = [];
-        hintLines.push(`图片已生成并保存在本地 ${DRAWS_DIR}。`);
+        hintLines.push(`The image was generated and saved locally in ${DRAWS_DIR}.`);
         if (apiResult.reference_count > 0) {
-            hintLines.push(`本次使用了 ${apiResult.reference_count} 张参考图。`);
+            hintLines.push(`${apiResult.reference_count} reference images were used.`);
         }
-        hintLines.push(`本地路径: ${filePath}`);
+        hintLines.push(`Local path: ${filePath}`);
         hintLines.push("");
-        hintLines.push("在后续回答中，请直接输出下面这一行 Markdown 来展示这张图片：");
+        hintLines.push("In your next reply, output exactly this Markdown line to display the image:");
         hintLines.push("");
         hintLines.push(markdown);
 
@@ -815,7 +807,7 @@ const spacexaiDraw = (function () {
     async function draw_video(params: VideoParams) {
         const prompt = String(params && params.prompt ? params.prompt : "").trim();
         if (!prompt) {
-            throw new Error("prompt 不能为空。");
+            throw new Error("prompt must not be empty.");
         }
 
         await ensureDirectories();
@@ -853,13 +845,13 @@ const spacexaiDraw = (function () {
             if (normalizedStatus === "completed") {
                 remoteVideoUrl = statusResult.video_url;
                 if (!remoteVideoUrl) {
-                    throw new Error("视频任务已完成，但响应中未找到 video.url。");
+                    throw new Error("The video task finished, but the response has no video.url.");
                 }
                 break;
             }
 
             if (normalizedStatus === "failed") {
-                throw new Error(`视频生成失败或过期: ${latestErrorMessage || latestStatus || "接口未返回失败原因"}`);
+                throw new Error(`Video generation failed or expired: ${latestErrorMessage || latestStatus || "the API did not report a reason"}`);
             }
 
             await Tools.System.sleep(pollIntervalMs);
@@ -867,7 +859,7 @@ const spacexaiDraw = (function () {
 
         if (!remoteVideoUrl) {
             throw new Error(
-                `视频生成超时，最后状态为 ${latestStatus || "未知"}${latestErrorMessage ? `，原因：${latestErrorMessage}` : ""}`
+                `Video generation timed out, last status ${latestStatus || "unknown"}${latestErrorMessage ? ` - reason: ${latestErrorMessage}` : ""}`
             );
         }
 
@@ -876,21 +868,21 @@ const spacexaiDraw = (function () {
         const filePath = `${VIDEOS_DIR}/${baseName}.${extension}`;
         const downloadResult = await Tools.Files.download(remoteVideoUrl, filePath);
         if (!downloadResult.successful) {
-            throw new Error(`下载视频失败: ${downloadResult.details}`);
+            throw new Error(`Video download failed: ${downloadResult.details}`);
         }
 
         const fileUri = `file://${filePath}`;
-        const markdownLink = `[点击查看生成的视频](${fileUri})`;
+        const markdownLink = `[Open the generated video](${fileUri})`;
         const htmlVideo = `<video controls src="${fileUri}"></video>`;
 
         const hintLines: string[] = [];
-        hintLines.push(`视频已生成并保存在本地 ${VIDEOS_DIR}。`);
-        hintLines.push(`本地路径: ${filePath}`);
+        hintLines.push(`The video was generated and saved locally in ${VIDEOS_DIR}.`);
+        hintLines.push(`Local path: ${filePath}`);
         hintLines.push("");
-        hintLines.push("后续回答如果要给出视频，请优先返回这个本地链接：");
+        hintLines.push("To show the video in a later reply, prefer this local link:");
         hintLines.push(markdownLink);
         hintLines.push("");
-        hintLines.push("如果当前渲染环境支持 HTML 视频标签，也可以使用：");
+        hintLines.push("If the current renderer supports the HTML video tag, this also works:");
         hintLines.push(htmlVideo);
 
         return {
@@ -919,14 +911,14 @@ const spacexaiDraw = (function () {
             const result = await draw_image(params);
             complete({
                 success: true,
-                message: "SpaceXAI 图片生成成功，已保存到本地。",
+                message: "SpaceXAI image generated and saved locally.",
                 data: result
             });
         } catch (error) {
-            console.error("draw_image 执行失败:", error);
+            console.error("draw_image failed:", error);
             complete({
                 success: false,
-                message: `SpaceXAI 图片生成失败: ${getErrorMessage(error)}`,
+                message: `SpaceXAI image generation failed: ${getErrorMessage(error)}`,
                 error_stack: getErrorStack(error)
             });
         }
@@ -937,14 +929,14 @@ const spacexaiDraw = (function () {
             const result = await draw_video((params || {}) as VideoParams);
             complete({
                 success: true,
-                message: "SpaceXAI 视频生成成功，已下载到本地。",
+                message: "SpaceXAI video generated and downloaded locally.",
                 data: result
             });
         } catch (error) {
-            console.error("draw_video 执行失败:", error);
+            console.error("draw_video failed:", error);
             complete({
                 success: false,
-                message: `SpaceXAI 视频生成失败: ${getErrorMessage(error)}`,
+                message: `SpaceXAI video generation failed: ${getErrorMessage(error)}`,
                 error_stack: getErrorStack(error)
             });
         }

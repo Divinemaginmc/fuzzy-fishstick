@@ -9,28 +9,28 @@ import { applyLocalReplace, applyLocalDelete, overwriteLocalFile } from './local
 import { terminalExec } from './local/terminal';
 
 export const toolImpl = {
-    search_repositories: (p: any) => wrap(searchRepositories, p, '搜索仓库成功', '搜索仓库失败'),
-    get_repository: (p: any) => wrap(getRepository, p, '获取仓库信息成功', '获取仓库信息失败'),
+    search_repositories: (p: any) => wrap(searchRepositories, p, 'Repositories searched', 'Repository search failed'),
+    get_repository: (p: any) => wrap(getRepository, p, 'Repository information read', 'Failed to read the repository information'),
 
-    list_issues: (p: any) => wrap(listIssues, p, '获取 Issues 成功', '获取 Issues 失败'),
-    create_issue: (p: any) => wrap(createIssue, p, '创建 Issue 成功', '创建 Issue 失败'),
-    comment_issue: (p: any) => wrap(commentIssue, p, '发表评论成功', '发表评论失败'),
-    list_issue_comments: (p: any) => wrap(listIssueComments, p, '获取 Issue 评论成功', '获取 Issue 评论失败'),
+    list_issues: (p: any) => wrap(listIssues, p, 'Issues retrieved', 'Failed to get the issues'),
+    create_issue: (p: any) => wrap(createIssue, p, 'Issue created', 'Failed to create the issue'),
+    comment_issue: (p: any) => wrap(commentIssue, p, 'Comment posted', 'Failed to post the comment'),
+    list_issue_comments: (p: any) => wrap(listIssueComments, p, 'Issue comments retrieved', 'Failed to get the issue comments'),
 
-    list_pull_requests: (p: any) => wrap(listPullRequests, p, '获取 PR 列表成功', '获取 PR 列表失败'),
-    create_pull_request: (p: any) => wrap(createPullRequest, p, '创建 PR 成功', '创建 PR 失败'),
-    get_pull_request: (p: any) => wrap(getPullRequest, p, '获取 PR 成功', '获取 PR 失败'),
-    merge_pull_request: (p: any) => wrap(mergePullRequest, p, '合并 PR 成功', '合并 PR 失败'),
+    list_pull_requests: (p: any) => wrap(listPullRequests, p, 'Pull requests retrieved', 'Failed to get the pull requests'),
+    create_pull_request: (p: any) => wrap(createPullRequest, p, 'Pull request created', 'Failed to create the pull request'),
+    get_pull_request: (p: any) => wrap(getPullRequest, p, 'Pull request retrieved', 'Failed to get the pull request'),
+    merge_pull_request: (p: any) => wrap(mergePullRequest, p, 'Pull request merged', 'Failed to merge the pull request'),
 
-    get_file_content: (p: any) => wrap(getFileContent, p, '读取文件成功', '读取文件失败'),
-    create_or_update_file: (p: any) => wrap(createOrUpdateFile, p, '提交文件成功', '提交文件失败'),
-    delete_file: (p: any) => wrap(deleteFile, p, '删除文件成功', '删除文件失败'),
-    create_branch: (p: any) => wrap(createBranch, p, '创建分支成功', '创建分支失败'),
-    patch_file_in_repo: (p: any) => wrap(patchFileInRepo, p, '仓库文件差异更新成功', '仓库文件差异更新失败'),
+    get_file_content: (p: any) => wrap(getFileContent, p, 'File read', 'Failed to read the file'),
+    create_or_update_file: (p: any) => wrap(createOrUpdateFile, p, 'File committed', 'Failed to commit the file'),
+    delete_file: (p: any) => wrap(deleteFile, p, 'File deleted', 'Failed to delete the file'),
+    create_branch: (p: any) => wrap(createBranch, p, 'Branch created', 'Failed to create the branch'),
+    patch_file_in_repo: (p: any) => wrap(patchFileInRepo, p, 'Repository file patched', 'Failed to patch the repository file'),
 
-    apply_local_replace: (p: any) => wrap(applyLocalReplace as any, p, '本地差异更新成功', '本地差异更新失败'),
-    apply_local_delete: (p: any) => wrap(applyLocalDelete as any, p, '本地删除片段成功', '本地删除片段失败'),
-    overwrite_local_file: (p: any) => wrap(overwriteLocalFile as any, p, '本地覆盖写入成功', '本地覆盖写入失败'),
+    apply_local_replace: (p: any) => wrap(applyLocalReplace as any, p, 'Local file patched', 'Failed to patch the local file'),
+    apply_local_delete: (p: any) => wrap(applyLocalDelete as any, p, 'Local snippet deleted', 'Failed to delete the local snippet'),
+    overwrite_local_file: (p: any) => wrap(overwriteLocalFile as any, p, 'Local file overwritten', 'Failed to overwrite the local file'),
 
-    terminal_exec: (p: any) => wrap(terminalExec as any, p, '终端执行成功', '终端执行失败')
+    terminal_exec: (p: any) => wrap(terminalExec as any, p, 'Terminal command succeeded', 'Terminal command failed')
 };
