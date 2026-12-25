@@ -243,12 +243,8 @@ Earlier releases retain their original terms. See the respective licenses and pa
 ## Star History
 
 <div align="center">
-  <a href="https://www.star-history.com/?repos=AAswordman%2FVexia&amp;type=date&amp;legend=top-left">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=AAswordman/Vexia&amp;type=date&amp;theme=dark&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=AAswordman%2FVexia&amp;type=date&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
-      <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=AAswordman%2FVexia&amp;type=date&amp;legend=top-left&amp;sealed_token=x2g4HD_vqrg9vWOmPW-1NFSSSJK2LImmWpVQBambbxIE2pHqGHAzid1rnimOClPo9Xjg6oLM4771kAIr_JgdboIOqdJuFVSozXRgW2w2HOOSCBtWbL1w9w">
-    </picture>
+  <a href="https://www.star-history.com/#Divinemaginmc/fuzzy-fishstick&Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Divinemaginmc/fuzzy-fishstick&type=Date">
   </a>
 </div>
 
