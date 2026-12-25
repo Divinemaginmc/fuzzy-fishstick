@@ -20,6 +20,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import com.ai.assistance.vexia.ui.theme.AgentCancelled
+import com.ai.assistance.vexia.ui.theme.AgentFailed
+import com.ai.assistance.vexia.ui.theme.AgentRunning
+import com.ai.assistance.vexia.ui.theme.AgentSucceeded
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -59,10 +63,10 @@ fun DraggableNodeCard(
     
     // 根据执行状态选择边框颜色
     val executionBorderColor = when (executionState) {
-        is NodeExecutionState.Running -> Color(0xFF2196F3) // 蓝色
-        is NodeExecutionState.Success -> Color(0xFF4CAF50) // 绿色
-        is NodeExecutionState.Skipped -> Color(0xFF9E9E9E) // 灰色
-        is NodeExecutionState.Failed -> Color(0xFFF44336) // 红色
+        is NodeExecutionState.Running -> AgentRunning
+        is NodeExecutionState.Success -> AgentSucceeded
+        is NodeExecutionState.Skipped -> AgentCancelled
+        is NodeExecutionState.Failed -> AgentFailed
         else -> null
     }
     

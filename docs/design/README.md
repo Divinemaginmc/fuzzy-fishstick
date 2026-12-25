@@ -45,8 +45,8 @@ Steps 1–3 of the migration are done; the screens are not.
 | Palette in `ui/theme/Color.kt`, dynamic colour dropped | **Done** |
 | Type scale in `ui/theme/Type.kt` | **Done** |
 | Launcher icon layers | **Done** |
-| Chat screen and tool-run card | Not started |
-| Sweep of ad-hoc `Color(0x…)` literals | Not started |
+| Chat/tool-run components | **Built** — `ui/common/components`: `ToolRunCard`, `RunStatusDot`, `HairlineDivider`, `SectionLabel`; wiring into the transcript is next |
+| Sweep of ad-hoc `Color(0x…)` literals | **Started** — see [`color-sweep.md`](color-sweep.md) |
 
 The remaining order is in [`tokens.md`](tokens.md#migration-order).
 

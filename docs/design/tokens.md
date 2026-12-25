@@ -122,5 +122,6 @@ pulse becomes a static filled dot and the streaming cursor stops blinking.
 3. ~~Swap the launcher icon layers per [`logo.md`](logo.md#android-launcher-recipe).~~ **Done** —
    gradient background, 0.72-scaled glyph foreground and a separate monochrome layer.
 4. Rebuild the chat screen and the tool-run card against [`screens.md`](screens.md).
-5. Sweep the remaining screens; most of the work is replacing ad-hoc `Color(0xFF…)` literals with
-   tokens, which `rg 'Color\(0x'` will enumerate.
+5. Sweep the remaining screens. Begun: workflow node states, the workflow canvas, log levels,
+   permission warnings and the memory graph now read from the ramps. What is left is classified in
+   [`color-sweep.md`](color-sweep.md), and not all of it should move.

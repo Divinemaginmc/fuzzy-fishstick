@@ -38,6 +38,8 @@ import kotlin.math.sin
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.geometry.Rect
 import com.ai.assistance.vexia.util.AppLogger
+import com.ai.assistance.vexia.ui.theme.InkFaintLight
+import com.ai.assistance.vexia.ui.theme.OutlineLight
 
 // 辅助函数：判断两个矩形是否相交
 private fun Rect.intersects(other: Rect): Boolean {
@@ -227,17 +229,17 @@ fun GraphVisualizer(
     val nodePalette = remember(colorScheme) {
         if (colorScheme.surface.luminance() < 0.42f) {
             NodePalette(
-                textColor = Color(0xFFE5E7EB),
+                textColor = OutlineLight,
                 fillColor = Color(0xFF2B313D),
                 underlayColor = Color(0xFF1F2530),
-                defaultBorderColor = Color(0xFF9CA3AF)
+                defaultBorderColor = InkFaintLight
             )
         } else {
             NodePalette(
                 textColor = Color(0xFF1F2937),
-                fillColor = Color(0xFFE5E7EB),
-                underlayColor = Color(0xFFD1D5DB),
-                defaultBorderColor = Color(0xFF9CA3AF)
+                fillColor = OutlineLight,
+                underlayColor = OutlineLight,
+                defaultBorderColor = InkFaintLight
             )
         }
     }

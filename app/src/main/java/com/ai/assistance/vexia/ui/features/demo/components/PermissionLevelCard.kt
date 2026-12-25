@@ -53,6 +53,7 @@ import com.ai.assistance.vexia.core.tools.system.AndroidShellExecutor
 import com.ai.assistance.vexia.data.preferences.androidPermissionPreferences
 import com.ai.assistance.vexia.util.AppLogger
 import kotlinx.coroutines.launch
+import com.ai.assistance.vexia.ui.theme.StatusWarning
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
@@ -811,7 +812,7 @@ private fun AccessibilityPermissionSection(
                                         !isAccessibilityProviderInstalled ||
                                                 !hasAccessibilityServiceEnabled ->
                                                 MaterialTheme.colorScheme.error
-                                        isAccessibilityUpdateNeeded -> Color(0xFFFF9800)
+                                        isAccessibilityUpdateNeeded -> StatusWarning
                                         else -> MaterialTheme.colorScheme.primary
                                     }
                     )
@@ -843,9 +844,9 @@ private fun AdminPermissionSection(
 
         // 添加不支持使用的提示卡片 - 移至顶部
         Surface(
-                color = Color(0xFFFFF8E1), // 浅琥珀色背景
+                color = Color(0xFFFFF8E1), // soft amber background
                 shape = RoundedCornerShape(8.dp),
-                border = BorderStroke(1.dp, Color(0xFFFFB74D)) // 琥珀色边框
+                border = BorderStroke(1.dp, Color(0xFFFFB74D)) // amber border
         ) {
             Row(
                     modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -854,7 +855,7 @@ private fun AdminPermissionSection(
                 Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = null,
-                        tint = Color(0xFFFF9800), // 琥珀色图标
+                        tint = StatusWarning, // amber icon
                         modifier = Modifier.size(20.dp)
                 )
 
@@ -866,7 +867,7 @@ private fun AdminPermissionSection(
                                 MaterialTheme.typography.bodyMedium.copy(
                                         fontWeight = FontWeight.Medium
                                 ),
-                        color = Color(0xFFE65100) // 深琥珀色文字
+                        color = Color(0xFFE65100) // deep amber text
                 )
             }
         }
@@ -1112,7 +1113,7 @@ private fun DebuggerPermissionSection(
                                                 !isShizukuRunning ||
                                                 !hasShizukuPermission ->
                                                 MaterialTheme.colorScheme.error
-                                        isShizukuUpdateNeeded -> Color(0xFFFF9800) // 琥珀色表示待更新
+                                        isShizukuUpdateNeeded -> StatusWarning // amber marks a pending update
                                         else -> MaterialTheme.colorScheme.primary
                                     }
                     )
