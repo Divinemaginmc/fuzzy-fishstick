@@ -702,3 +702,19 @@ Largest files still to do:
 5. Keep live-UI selectors and API data in Chinese, with a header note in the file.
 6. Avoid a blanket `git add -A` if `dist/` ghosts have reappeared — the ignore rules added here cover
    the known ones, but check `git status` for `D ` entries turning back into `M`.
+
+## 2026-12-25 — phase N: theme tokens (design migration, step 1)
+
+`ui/theme/` no longer ships the Compose template. `Color.kt` holds the brand palette from
+`docs/design/tokens.md` (indigo `#4F46E5`, cyan `#22D3EE` reserved for live activity, plus the status
+and agent-run ramps) and full light/dark schemes. Both theme entry points — `Theme.kt` and
+`ThemeColorSchemeResolver.kt` — use those schemes and no longer consume dynamic wallpaper colour.
+
+`Type.kt` now defines all fifteen M3 styles instead of three. `FloatingWindowTheme` used to inline a
+second hardcoded purple scheme; it now reuses the brand scheme.
+
+Launcher icon rebuilt from the design geometry: gradient background, 0.72-scaled glyph foreground and
+a separate monochrome layer for themed icons.
+
+Files cleared of Chinese while editing: `Theme.kt` (41 → 0), `Type.kt` (8 → 0),
+`FloatingWindowTheme.kt` (9 → 0).
