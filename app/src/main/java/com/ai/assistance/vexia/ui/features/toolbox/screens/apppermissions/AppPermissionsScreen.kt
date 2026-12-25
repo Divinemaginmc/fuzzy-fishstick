@@ -40,6 +40,8 @@ import com.ai.assistance.vexia.core.tools.system.AndroidShellExecutor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.ai.assistance.vexia.ui.theme.InkFaintLight
+import com.ai.assistance.vexia.ui.theme.StatusWarning
 
 data class AppInfo(
         val name: String,
@@ -94,7 +96,7 @@ fun AppPermissionsScreen(navController: NavController) {
                 "STORAGE" to Color(0xFF7E57C2),
                 "OTHER_GRANTED" to Color(0xFF66BB6A),
                 "OTHER_DENIED" to Color(0xFF78909C),
-                "undefined" to Color(0xFF9E9E9E)
+                "undefined" to InkFaintLight
         )
     }
 
@@ -553,7 +555,7 @@ fun AppPermissionsScreen(navController: NavController) {
                                                 count = dangerousPerms,
                                                 label = context.getString(R.string.toolbox_permissions_dangerous),
                                                 icon = Icons.Default.Warning,
-                                                iconTint = Color(0xFFFF9800)
+                                                iconTint = StatusWarning
                                         )
                                     }
                                 }
@@ -1022,8 +1024,8 @@ fun PermissionItem(permission: PermissionInfo, onToggle: () -> Unit, groupColor:
                                 imageVector = Icons.Default.Warning,
                                                                             contentDescription = context.getString(R.string.dangerous_permission),
                                 tint =
-                                        if (permission.granted) Color(0xFFFF9800)
-                                        else Color(0xFFFF9800).copy(alpha = 0.6f),
+                                        if (permission.granted) StatusWarning
+                                        else StatusWarning.copy(alpha = 0.6f),
                                 modifier = Modifier.size(24.dp)
                         )
                     } else {

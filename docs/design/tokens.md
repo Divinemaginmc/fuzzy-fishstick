@@ -114,11 +114,14 @@ pulse becomes a static filled dot and the streaming cursor stops blinking.
 
 ## Migration order
 
-1. Replace `Color.kt` and the static schemes in `ThemeColorSchemeResolver` with the tokens above; set
-   dynamic colour to opt-in. Nothing else can proceed until the palette is real.
-2. Replace the `Typography` object in `Type.kt` with the scale above (it currently defines three
-   styles and inherits the rest).
-3. Swap the launcher icon layers per [`logo.md`](logo.md#android-launcher-recipe).
+1. ~~Replace `Color.kt` and the static schemes in `ThemeColorSchemeResolver` with the tokens above;
+   set dynamic colour to opt-in.~~ **Done** — `Color.kt` holds the tokens and both theme entry points
+   (`Theme.kt`, `ThemeColorSchemeResolver.kt`) use them; wallpaper colour is no longer consumed.
+2. ~~Replace the `Typography` object in `Type.kt` with the scale above.~~ **Done** — all fifteen
+   styles are defined, with small-caps tracking on `labelSmall`.
+3. ~~Swap the launcher icon layers per [`logo.md`](logo.md#android-launcher-recipe).~~ **Done** —
+   gradient background, 0.72-scaled glyph foreground and a separate monochrome layer.
 4. Rebuild the chat screen and the tool-run card against [`screens.md`](screens.md).
-5. Sweep the remaining screens; most of the work is replacing ad-hoc `Color(0xFF…)` literals with
-   tokens, which `rg 'Color\(0x'` will enumerate.
+5. Sweep the remaining screens. Begun: workflow node states, the workflow canvas, log levels,
+   permission warnings and the memory graph now read from the ramps. What is left is classified in
+   [`color-sweep.md`](color-sweep.md), and not all of it should move.

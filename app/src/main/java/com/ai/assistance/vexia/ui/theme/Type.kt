@@ -13,34 +13,119 @@ import androidx.core.net.toFile
 import com.ai.assistance.vexia.data.preferences.UserPreferencesManager
 import java.io.File
 
-// Set of Material typography styles to start with
+// The Vexia type scale — see docs/design/tokens.md. Body text stays on the system face because it is
+// the most legible option for dense UI and costs nothing; the wordmark is the only place a display
+// face is used, and that lives in the logo assets rather than here.
 val Typography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = 57.sp,
+        lineHeight = 64.sp,
+        letterSpacing = (-0.25).sp
+    ),
+    displayMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = 45.sp,
+        lineHeight = 52.sp,
+        letterSpacing = 0.sp
+    ),
+    displaySmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 34.sp,
+        lineHeight = 40.sp,
+        letterSpacing = 0.sp
+    ),
+    headlineLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 32.sp,
+        lineHeight = 40.sp,
+        letterSpacing = 0.sp
+    ),
+    headlineMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 28.sp,
+        lineHeight = 36.sp,
+        letterSpacing = 0.sp
+    ),
+    headlineSmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 24.sp,
+        lineHeight = 32.sp,
+        letterSpacing = 0.sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 22.sp,
+        lineHeight = 28.sp,
+        letterSpacing = 0.sp
+    ),
+    titleMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 17.sp,
+        lineHeight = 24.sp,
+        letterSpacing = 0.1.sp
+    ),
+    titleSmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+        letterSpacing = 0.1.sp
+    ),
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
+        letterSpacing = 0.15.sp
     ),
-    titleLarge = TextStyle(
+    bodyMedium = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        letterSpacing = 0.2.sp
     ),
-    labelSmall = TextStyle(
+    bodySmall = TextStyle(
         fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.3.sp
+    ),
+    labelLarge = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
+        letterSpacing = 0.1.sp
+    ),
+    labelMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 12.sp,
         lineHeight = 16.sp,
         letterSpacing = 0.5.sp
+    ),
+    // Small-caps section labels: always uppercase, always tracked.
+    labelSmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 11.sp,
+        lineHeight = 16.sp,
+        letterSpacing = 0.66.sp
     )
 )
 
-/**
- * 根据系统字体名称获取 FontFamily
- */
+/** Map a configured system font name to a FontFamily. */
 fun getSystemFontFamily(systemFontName: String): FontFamily {
     return when (systemFontName) {
         UserPreferencesManager.SYSTEM_FONT_SERIF -> FontFamily.Serif
@@ -51,12 +136,10 @@ fun getSystemFontFamily(systemFontName: String): FontFamily {
     }
 }
 
-/**
- * 从文件路径加载自定义字体
- */
+/** Load a user-supplied font file, returning null when it cannot be read. */
 fun loadCustomFontFamily(context: Context, fontPath: String): FontFamily? {
     return try {
-        // - 修复了 file:// URI 路径无法被 File 正确解析的问题
+        // file:// URIs cannot be parsed by File directly, so resolve them through toFile()
         val file = if (fontPath.startsWith("file://")) {
             Uri.parse(fontPath).toFile()
         } else {
@@ -77,9 +160,7 @@ fun loadCustomFontFamily(context: Context, fontPath: String): FontFamily? {
     }
 }
 
-/**
- * 根据配置解析可选 FontFamily
- */
+/** Resolve the configured FontFamily, or null when the user has not overridden it. */
 fun resolveConfiguredFontFamily(
     context: Context,
     useCustomFont: Boolean,
@@ -101,9 +182,7 @@ fun resolveConfiguredFontFamily(
     }
 }
 
-/**
- * 将指定 FontFamily 应用于整套 Typography
- */
+/** Apply one FontFamily across every style of a Typography. */
 fun applyFontFamilyToTypography(
     baseTypography: Typography,
     fontFamily: FontFamily?,
@@ -131,9 +210,7 @@ fun applyFontFamilyToTypography(
     )
 }
 
-/**
- * 根据用户设置创建自定义 Typography
- */
+/** Build the Typography for the user's font and scale settings. */
 fun createCustomTypography(
     context: Context,
     useCustomFont: Boolean,
@@ -142,7 +219,7 @@ fun createCustomTypography(
     customFontPath: String?,
     fontScale: Float
 ): Typography {
-    // 如果不使用自定义字体且字体大小为默认值，则直接返回默认Typography
+    // With no custom font and a default scale there is nothing to build
     if (!useCustomFont && fontScale == 1.0f) {
         return Typography
     }
@@ -164,7 +241,7 @@ fun createCustomTypography(
         this
     }
 
-    // 创建带有自定义字体的 Typography
+    // Scale every style by the same factor
     return Typography(
         displayLarge = baseTypography.displayLarge.withScale(),
         displayMedium = baseTypography.displayMedium.withScale(),

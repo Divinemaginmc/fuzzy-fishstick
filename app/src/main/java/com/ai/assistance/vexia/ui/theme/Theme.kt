@@ -16,10 +16,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -68,27 +64,6 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import io.github.fletchmckee.liquid.liquefiable
 import io.github.fletchmckee.liquid.rememberLiquidState
 
-private val DarkColorScheme =
-        darkColorScheme(primary = Purple80, secondary = PurpleGrey80, tertiary = Pink80)
-
-private val LightColorScheme =
-        lightColorScheme(
-                primary = Purple40,
-                secondary = PurpleGrey40,
-                tertiary = Pink40,
-
-                /* Other default colors to override
-                background = Color(0xFFFFFBFE),
-                surface = Color(0xFFFFFBFE),
-                onPrimary = Color.White,
-                onSecondary = Color.White,
-                onTertiary = Color.White,
-                onBackground = Color(0xFF1C1B1F),
-                onSurface = Color(0xFF1C1B1F),
-                */
-                )
-
-
 @SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
 fun VexiaTheme(content: @Composable () -> Unit) {
@@ -132,7 +107,7 @@ fun VexiaTheme(content: @Composable () -> Unit) {
     val customFontPath = themeSnapshot.customFontPath
     val fontScale = themeSnapshot.fontScale
 
-    // 创建自定义 Typography
+    // Build the Typography for the user's font settings
     val customTypography = remember(useCustomFont, fontType, systemFontName, customFontPath, fontScale) {
         createCustomTypography(
             context = context,
@@ -144,7 +119,7 @@ fun VexiaTheme(content: @Composable () -> Unit) {
         )
     }
 
-    // 确定是否使用暗色主题
+    // Resolve the dark/light decision
     val systemDarkTheme = isSystemInDarkTheme()
     val darkTheme =
             if (useSystemTheme) {
@@ -153,21 +128,12 @@ fun VexiaTheme(content: @Composable () -> Unit) {
                 themeMode == UserPreferencesManager.THEME_MODE_DARK
             }
 
-    // Dynamic color is available on Android 12+
-    val dynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    // The brand palette is always used. Wallpaper-derived dynamic colour would hand the app a
+    // palette that fights the cyan "something is running" signal the interface depends on, so it is
+    // not consumed here; see docs/design/tokens.md.
+    var colorScheme = if (darkTheme) VexiaDarkColorScheme else VexiaLightColorScheme
 
-    // 基础主题色调
-    var colorScheme =
-            when {
-                dynamicColor -> {
-                    if (darkTheme) dynamicDarkColorScheme(context)
-                    else dynamicLightColorScheme(context)
-                }
-                darkTheme -> DarkColorScheme
-                else -> LightColorScheme
-            }
-
-    // 应用自定义颜色和文本颜色
+    // Apply the user's custom colours and on-colour mode when enabled
     if (useCustomColors) {
         customPrimaryColor?.let { primaryArgb ->
             val primary = Color(primaryArgb)
@@ -189,60 +155,60 @@ fun VexiaTheme(content: @Composable () -> Unit) {
                 androidx.core.view.WindowCompat.getInsetsController(window, decorView)
             }
             
-            // 始终保持沉浸式模式，让Compose处理状态栏背景
+            // Always draw edge to edge and let Compose paint behind the bars
             WindowCompat.setDecorFitsSystemWindows(window, false)
 
-            // 隐藏或显示状态栏
+            // Show or hide the status bar
             if (statusBarHidden) {
-                // 隐藏状态栏
+                // Hide the status bar
                 insetsController?.hide(WindowInsetsCompat.Type.statusBars())
                 insetsController?.systemBarsBehavior = 
                     WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             } else {
-                // 显示状态栏
+                // Show the status bar
                 insetsController?.show(WindowInsetsCompat.Type.statusBars())
                 
-                // 状态栏颜色和图标颜色控制
+                // Status bar colour and icon appearance
                 val statusBarColor = when {
                     statusBarTransparent -> Color.Transparent.toArgb()
-                    useBackgroundImage && backgroundImageUri != null -> Color.Transparent.toArgb()  // 有背景时透明
+                    useBackgroundImage && backgroundImageUri != null -> Color.Transparent.toArgb()  // transparent while a background is showing
                     useCustomStatusBarColor && customStatusBarColorValue != null -> customStatusBarColorValue!!.toInt()
                     else -> colorScheme.primary.toArgb()
                 }
                 window.statusBarColor = statusBarColor
 
-                // 根据状态栏背景色动态设置状态栏图标颜色
-                // isAppearanceLightStatusBars = true 表示图标为深色（适用于浅色背景）
-                // isAppearanceLightStatusBars = false 表示图标为浅色（适用于深色背景）
+                // Pick the status bar icon colour from the bar background
+                // isAppearanceLightStatusBars = true means dark icons, for a light background
+                // isAppearanceLightStatusBars = false means light icons, for a dark background
                 insetsController?.isAppearanceLightStatusBars = !isColorLight(Color(statusBarColor))
             }
             
-            // 设置导航栏颜色（底部小白条所在的区域）
-            // 在有背景图片时，让导航栏透明
+            // Navigation bar colour, the strip that holds the gesture handle
+            // Transparent while a background image is showing
             if (useBackgroundImage && backgroundImageUri != null) {
-                // 关键：禁用导航栏对比度强制模式（Android 10+）
+                // Android 10+ forces a scrim on the navigation bar unless this is disabled
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     window.isNavigationBarContrastEnforced = false
                 }
-                // 设置为完全透明
+                // fully transparent
                 window.navigationBarColor = android.graphics.Color.TRANSPARENT
-                // 根据主题设置导航栏图标颜色
+                // Pick the navigation bar icon colour from the theme
                 insetsController?.isAppearanceLightNavigationBars = !darkTheme
             } else {
-                // 没有背景时使用软件背景色作为导航栏背景色
+                // Without a background image the app background becomes the bar colour
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     window.isNavigationBarContrastEnforced = true
                 }
                 window.navigationBarColor = colorScheme.background.toArgb()
-                // 根据导航栏背景色动态设置导航栏图标颜色
-                // isAppearanceLightNavigationBars = true 表示图标为深色（适用于浅色背景）
-                // isAppearanceLightNavigationBars = false 表示图标为浅色（适用于深色背景）
+                // Pick the navigation bar icon colour from the bar background
+                // isAppearanceLightNavigationBars = true means dark icons, for a light background
+                // isAppearanceLightNavigationBars = false means light icons, for a dark background
                 insetsController?.isAppearanceLightNavigationBars = !isColorLight(colorScheme.background)
             }
         }
     }
 
-    // 视频播放器状态
+    // Video player state
     val exoPlayer =
             remember(
                     useBackgroundImage,
@@ -260,26 +226,26 @@ fun VexiaTheme(content: @Composable () -> Unit) {
                             .setLoadControl(
                                     DefaultLoadControl.Builder()
                                             .setBufferDurationsMs(
-                                                    5000,  // 最小缓冲时间，减少到5秒
-                                                    10000, // 最大缓冲时间，减少到10秒
-                                                    500,   // 回放所需的最小缓冲
-                                                    1000   // 重新缓冲后回放所需的最小缓冲
+                                                    5000,  // minimum buffer, lowered to 5 s
+                                                    10000, // maximum buffer, lowered to 10 s
+                                                    500,   // minimum buffer needed to start playback
+                                                    1000   // minimum buffer needed to resume after a rebuffer
                                             )
-                                            .setTargetBufferBytes(5 * 1024 * 1024) // 将缓冲限制为5MB
+                                            .setTargetBufferBytes(5 * 1024 * 1024) // cap the buffer at 5 MB
                                             .setPrioritizeTimeOverSizeThresholds(true)
                                             .build()
                             )
                             .build()
                             .apply {
-                                // 设置循环播放
+                                // loop playback
                                 repeatMode =
                                         if (videoBackgroundLoop) Player.REPEAT_MODE_ALL
                                         else Player.REPEAT_MODE_OFF
-                                // 设置静音
+                                // mute
                                 volume = if (videoBackgroundMuted) 0f else 1f
                                 playWhenReady = true
 
-                                // 加载视频
+                                // load the video
                                 try {
                                     val mediaItem = MediaItem.Builder()
                                         .setUri(Uri.parse(backgroundImageUri))
@@ -300,7 +266,7 @@ fun VexiaTheme(content: @Composable () -> Unit) {
                 }
             }
 
-    // 释放ExoPlayer资源
+    // Release the ExoPlayer resources
     DisposableEffect(key1 = Unit) { 
         onDispose { 
             try {
@@ -308,12 +274,12 @@ fun VexiaTheme(content: @Composable () -> Unit) {
                 exoPlayer?.clearMediaItems()
                 exoPlayer?.release() 
             } catch (e: Exception) {
-                AppLogger.e("VexiaTheme", "ExoPlayer释放错误", e)
+                AppLogger.e("VexiaTheme", "Error while releasing ExoPlayer", e)
             }
         } 
     }
 
-    // 监听应用生命周期，控制视频播放
+    // Follow the lifecycle so playback stops when the app does
     if (exoPlayer != null) {
         val lifecycleOwner = LocalLifecycleOwner.current
         DisposableEffect(lifecycleOwner) {
@@ -334,7 +300,7 @@ fun VexiaTheme(content: @Composable () -> Unit) {
         }
     }
 
-    // 应用主题和自定义背景
+    // Apply the theme and the custom background
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val liquidGlassBackdrop = rememberLayerBackdrop()
         val waterGlassState = if (isWaterGlassSupported()) rememberLiquidState() else null
@@ -518,7 +484,7 @@ fun VexiaTheme(content: @Composable () -> Unit) {
     }
 }
 
-/** 为亮色主题生成基于主色的完整颜色方案 */
+/** Build a complete light scheme from a user-chosen primary colour. */
 private fun generateLightColorScheme(
         primaryColor: Color,
     secondaryColor: Color,
@@ -541,7 +507,7 @@ private fun generateLightColorScheme(
     val onSecondaryContainer = getContrastingTextColor(secondaryContainer)
 
     // Return a complete color scheme, ensuring onSurface and onSurfaceVariant are consistent
-    return LightColorScheme.copy(
+    return VexiaLightColorScheme.copy(
             primary = primaryColor,
             onPrimary = onPrimary,
             primaryContainer = primaryContainer,
@@ -557,7 +523,7 @@ private fun generateLightColorScheme(
     )
 }
 
-/** 为暗色主题生成基于主色的完整颜色方案 */
+/** Build a complete dark scheme from a user-chosen primary colour. */
 private fun generateDarkColorScheme(
         primaryColor: Color,
     secondaryColor: Color,
@@ -583,7 +549,7 @@ private fun generateDarkColorScheme(
     val onSecondaryContainer = getContrastingTextColor(secondaryContainer, forceLight = true)
 
     // Return a complete color scheme, ensuring onSurface and onSurfaceVariant are consistent
-    return DarkColorScheme.copy(
+    return VexiaDarkColorScheme.copy(
             primary = adjustedPrimaryColor,
             onPrimary = onPrimary,
             primaryContainer = primaryContainer,
@@ -621,7 +587,7 @@ private fun getContrastingTextColor(
     return if (luminance > 0.5) Color.Black else Color.White
 }
 
-/** 使颜色变亮 */
+/** Lighten a colour. */
 private fun lightenColor(color: Color, factor: Float): Color {
     val r = color.red + (1f - color.red) * factor
     val g = color.green + (1f - color.green) * factor
@@ -629,7 +595,7 @@ private fun lightenColor(color: Color, factor: Float): Color {
     return Color(r, g, b, color.alpha)
 }
 
-/** 使颜色变暗 */
+/** Darken a colour. */
 private fun darkenColor(color: Color, factor: Float): Color {
     val r = color.red * (1f - factor)
     val g = color.green * (1f - factor)
@@ -637,7 +603,7 @@ private fun darkenColor(color: Color, factor: Float): Color {
     return Color(r, g, b, color.alpha)
 }
 
-/** 混合两种颜色 */
+/** Blend two colours. */
 private fun blendColors(color1: Color, color2: Color, ratio: Float): Color {
     val r = color1.red * (1 - ratio) + color2.red * ratio
     val g = color1.green * (1 - ratio) + color2.green * ratio
@@ -645,14 +611,14 @@ private fun blendColors(color1: Color, color2: Color, ratio: Float): Color {
     return Color(r, g, b)
 }
 
-/** 判断颜色是否较浅 */
+/** Is the colour light enough to need dark text? */
 private fun isColorLight(color: Color): Boolean {
-    // 计算颜色亮度 (0.0-1.0)
+    // relative luminance, 0.0 to 1.0
     val luminance = 0.299 * color.red + 0.587 * color.green + 0.114 * color.blue
     return luminance > 0.5
 }
 
-/** 判断颜色是否较深 */
+/** Is the colour dark enough to need light text? */
 private fun isColorDark(color: Color): Boolean {
     return !isColorLight(color)
 }

@@ -2,28 +2,13 @@ package com.ai.assistance.vexia.ui.theme
 
 import android.content.Context
 import android.content.res.Configuration
-import android.os.Build
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import com.ai.assistance.vexia.data.preferences.ThemePreferenceSnapshot
 import com.ai.assistance.vexia.data.preferences.UserPreferencesManager
 import com.ai.assistance.vexia.data.preferences.UserPreferencesManager.Companion.ON_COLOR_MODE_AUTO
 import com.ai.assistance.vexia.data.preferences.UserPreferencesManager.Companion.ON_COLOR_MODE_DARK
 import com.ai.assistance.vexia.data.preferences.UserPreferencesManager.Companion.ON_COLOR_MODE_LIGHT
-
-private val ResolvedDarkColorScheme =
-    darkColorScheme(primary = Purple80, secondary = PurpleGrey80, tertiary = Pink80)
-
-private val ResolvedLightColorScheme =
-    lightColorScheme(
-        primary = Purple40,
-        secondary = PurpleGrey40,
-        tertiary = Pink40
-    )
 
 fun resolveThemeColorScheme(
     context: Context,
@@ -39,18 +24,9 @@ fun resolveThemeColorScheme(
             snapshot.themeMode == UserPreferencesManager.THEME_MODE_DARK
         }
 
-    var colorScheme =
-        when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-                if (darkTheme) {
-                    dynamicDarkColorScheme(context)
-                } else {
-                    dynamicLightColorScheme(context)
-                }
-
-            darkTheme -> ResolvedDarkColorScheme
-            else -> ResolvedLightColorScheme
-        }
+    // Brand palette first; dynamic wallpaper colour is deliberately not consulted (see
+    // docs/design/tokens.md). Custom colours below still override it when the user enables them.
+    var colorScheme = if (darkTheme) VexiaDarkColorScheme else VexiaLightColorScheme
 
     if (snapshot.useCustomColors) {
         snapshot.customPrimaryColor?.let { primaryArgb ->
@@ -91,7 +67,7 @@ private fun generateResolvedLightColorScheme(
     val secondaryContainer = lightenResolvedColor(secondaryColor, 0.7f)
     val onSecondaryContainer = getResolvedContrastingTextColor(secondaryContainer)
 
-    return ResolvedLightColorScheme.copy(
+    return VexiaLightColorScheme.copy(
         primary = primaryColor,
         onPrimary = onPrimary,
         primaryContainer = primaryContainer,
@@ -133,7 +109,7 @@ private fun generateResolvedDarkColorScheme(
     val onSecondaryContainer =
         getResolvedContrastingTextColor(secondaryContainer, forceLight = true)
 
-    return ResolvedDarkColorScheme.copy(
+    return VexiaDarkColorScheme.copy(
         primary = adjustedPrimaryColor,
         onPrimary = onPrimary,
         primaryContainer = primaryContainer,

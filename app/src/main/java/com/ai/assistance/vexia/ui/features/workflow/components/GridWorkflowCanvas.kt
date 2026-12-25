@@ -46,6 +46,11 @@ import com.ai.assistance.vexia.data.model.ParameterValue
 import com.ai.assistance.vexia.data.model.WorkflowNode
 import com.ai.assistance.vexia.data.model.WorkflowNodeConnection
 import kotlin.math.roundToInt
+import com.ai.assistance.vexia.ui.theme.AgentCancelled
+import com.ai.assistance.vexia.ui.theme.AgentFailed
+import com.ai.assistance.vexia.ui.theme.AgentSucceeded
+import com.ai.assistance.vexia.ui.theme.StatusInfo
+import com.ai.assistance.vexia.ui.theme.StatusWarning
 
 // 画布配置常量
 private val CANVAS_WIDTH = 4000.dp
@@ -278,7 +283,7 @@ fun GridWorkflowCanvas(
             val scaledCellSize = cellSizePx * scale
             if (scaledCellSize <= 0f) return@Canvas
 
-            val gridDotColor = Color(0xFF888888)
+            val gridDotColor = AgentCancelled
             val startX = ((panOffset.x % scaledCellSize) + scaledCellSize) % scaledCellSize
             val startY = ((panOffset.y % scaledCellSize) + scaledCellSize) % scaledCellSize
             val points = mutableListOf<Offset>()
@@ -329,7 +334,7 @@ fun GridWorkflowCanvas(
                 }
 
                 // 绘制网格点背景
-                val gridDotColor = Color(0xFF888888) // 更深、对比度更高的颜色
+                val gridDotColor = AgentCancelled // 更深、对比度更高的颜色
                 val points = mutableListOf<Offset>()
                 var x = 0f
                 while (x <= width) {
@@ -349,7 +354,7 @@ fun GridWorkflowCanvas(
                     cap = StrokeCap.Round
                 )
 
-                val referenceLineColor = Color(0xFFFF9800).copy(alpha = 0.75f)
+                val referenceLineColor = StatusWarning.copy(alpha = 0.75f)
                 val referenceLineWidth = 2.5f
                 val referenceDash = PathEffect.dashPathEffect(floatArrayOf(12f, 10f), 0f)
 
@@ -451,15 +456,15 @@ fun GridWorkflowCanvas(
                         val activeColor =
                             when (targetState) {
                                 is NodeExecutionState.Running -> Color(0xFF2196F3)
-                                is NodeExecutionState.Failed -> Color(0xFFF44336)
-                                is NodeExecutionState.Success -> Color(0xFF4CAF50)
-                                else -> Color(0xFF4285F4)
+                                is NodeExecutionState.Failed -> AgentFailed
+                                is NodeExecutionState.Success -> AgentSucceeded
+                                else -> StatusInfo
                             }
 
                         val inactiveColor = Color(0xFFBDBDBD)
                         val lineColor =
                             if (!hasExecutionInfo) {
-                                Color(0xFF4285F4)
+                                StatusInfo
                             } else if (active) {
                                 activeColor
                             } else {

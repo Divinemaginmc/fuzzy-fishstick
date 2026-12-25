@@ -38,9 +38,17 @@ python3 docs/design/tools/vexia_brand.py
 
 ## Status
 
-This is a design specification. Nothing here is wired into the app yet: `ui/theme/Color.kt` still
-holds the template purple, `Type.kt` still uses the default scale, and the launcher icon is still the
-old hand-drawn robot. The migration order is in [`tokens.md`](tokens.md#migration-order).
+Steps 1–3 of the migration are done; the screens are not.
+
+| Step | State |
+|---|---|
+| Palette in `ui/theme/Color.kt`, dynamic colour dropped | **Done** |
+| Type scale in `ui/theme/Type.kt` | **Done** |
+| Launcher icon layers | **Done** |
+| Chat/tool-run components | **Built** — `ui/common/components`: `ToolRunCard`, `RunStatusDot`, `HairlineDivider`, `SectionLabel`; wiring into the transcript is next |
+| Sweep of ad-hoc `Color(0x…)` literals | **Started** — see [`color-sweep.md`](color-sweep.md) |
+
+The remaining order is in [`tokens.md`](tokens.md#migration-order).
 
 ## On Figma
 

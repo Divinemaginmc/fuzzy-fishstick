@@ -4,8 +4,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.ai.assistance.vexia.ui.theme.AgentCancelled
+import com.ai.assistance.vexia.ui.theme.AgentQueued
+import com.ai.assistance.vexia.ui.theme.InkFaintLight
+import com.ai.assistance.vexia.ui.theme.StatusError
+import com.ai.assistance.vexia.ui.theme.StatusInfo
+import com.ai.assistance.vexia.ui.theme.StatusSuccess
+import com.ai.assistance.vexia.ui.theme.StatusWarning
 
-/** 日志记录数据类 */
+/** One captured log line. */
 data class LogRecord(
         val message: String,
         val level: LogLevel,
@@ -15,14 +22,14 @@ data class LogRecord(
         val tid: String? = null
 )
 
-/** 日志级别 */
+/** Android log levels, with the token colour each one uses in the viewer. */
 enum class LogLevel(val displayName: String, val symbol: String, val color: Color) {
-    VERBOSE("详细", "V", Color(0xFF9E9E9E)),
-    DEBUG("调试", "D", Color(0xFF2196F3)),
-    INFO("信息", "I", Color(0xFF4CAF50)),
-    WARNING("警告", "W", Color(0xFFFFC107)),
-    ERROR("错误", "E", Color(0xFFF44336)),
-    FATAL("致命", "F", Color(0xFF9C27B0)),
-    SILENT("静默", "S", Color(0xFF607D8B)),
-    UNKNOWN("未知", "?", Color(0xFF9E9E9E))
+    VERBOSE("Verbose", "V", InkFaintLight),
+    DEBUG("Debug", "D", StatusInfo),
+    INFO("Info", "I", StatusSuccess),
+    WARNING("Warning", "W", StatusWarning),
+    ERROR("Error", "E", StatusError),
+    FATAL("Fatal", "F", AgentQueued),
+    SILENT("Silent", "S", AgentCancelled),
+    UNKNOWN("Unknown", "?", InkFaintLight)
 }
