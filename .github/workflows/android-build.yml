@@ -1,0 +1,245 @@
+name: Android Build
+
+# Builds a debug APK on every push to main, and any task on demand from the Actions tab.
+# Ported from the upstream project's build, which is the same module layout: JDK 21, NDK
+# 25.1.8937393, CMake 3.22.1, Rust-built ripgrep, then the Gradle task.
+
+on:
+  workflow_dispatch:
+    inputs:
+      gradle_task:
+        description: Gradle task to run
+        required: true
+        default: assembleDebug
+        type: choice
+        options:
+          - assembleDebug
+          - ':app:assembleRelease'
+          - ':app:bundleRelease'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/android-build.yml
+      - .gitmodules
+      - app/**
+      - avator/**
+      - build.gradle.kts
+      - ci/script/download_android_dependencies.sh
+      - ci/script/prepare_android_dependencies.py
+      - cmake/**
+      - examples/**
+      - gradle/**
+      - gradle.properties
+      - gradlew
+      - llm/**
+      - package.json
+      - package-lock.json
+      - pnpm-workspace.yaml
+      - quickjs/**
+      - settings.gradle.kts
+      - showerclient/**
+      - terminal/**
+      - tools/native_ripgrep/**
+      - tools/example_packages/sync_example_packages.py
+      - web-chat/**
+      - annual-report/**
+
+concurrency:
+  group: android-build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: '21'
+  NODE_VERSION: '22'
+  ANDROID_NDK_VERSION: '25.1.8937393'
+  ANDROID_CMAKE_VERSION: '3.22.1'
+  ANDROID_API_LEVEL: '26'
+  RUST_VERSION: '1.88.0'
+  MANUAL_DEPS_DIR: manual-deps
+
+jobs:
+  build:
+    name: Build Android artifacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # This fork has no terminal gitlink — the import kept .gitmodules but dropped the
+      # submodule entry, so `git submodule update` is a no-op and `:terminal` would have no
+      # sources. Fetch the pinned upstream commit into terminal/ instead.
+      - name: Fetch terminal sources
+        shell: bash
+        env:
+          TERMINAL_REPO: https://github.com/AAswordman/OperitTerminalCore.git
+          TERMINAL_SHA: e4646680663789002b43bbfffa6e69e65c35e614
+        run: |
+          set -euo pipefail
+          git init --quiet terminal
+          git -C terminal remote add origin "$TERMINAL_REPO"
+          git -C terminal fetch --quiet --depth 1 origin "$TERMINAL_SHA"
+          git -C terminal checkout --quiet FETCH_HEAD
+          test -f terminal/build.gradle.kts
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install Android SDK, NDK and CMake
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-34" \
+            "platforms;android-36" \
+            "build-tools;34.0.0" \
+            "build-tools;35.0.0" \
+            "ndk;$ANDROID_NDK_VERSION" \
+            "cmake;$ANDROID_CMAKE_VERSION"
+
+      - name: Restore Android CMake source cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            **/.cxx/*/*-src
+          key: android-cmake-sources-${{ runner.os }}-${{ runner.arch }}-arm64-v8a-ndk-${{ env.ANDROID_NDK_VERSION }}-cmake-${{ env.ANDROID_CMAKE_VERSION }}-${{ hashFiles('cmake/**', '**/CMakeLists.txt', '**/*.cmake', '**/build.gradle.kts', 'gradle.properties') }}
+
+      - name: Restore Android dependency cache
+        id: cache-manual-deps
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.MANUAL_DEPS_DIR }}
+          key: android-full-deps-${{ runner.os }}-${{ hashFiles('ci/script/download_android_dependencies.sh', 'ci/script/prepare_android_dependencies.py') }}
+
+      - name: Restore generated STT asset cache
+        uses: actions/cache@v5
+        with:
+          path: app/build/generated/stt-model-assets
+          key: stt-model-assets-${{ runner.os }}-${{ hashFiles('app/config/stt-model-assets.properties') }}
+
+      - name: Download Android dependencies
+        if: steps.cache-manual-deps.outputs.cache-hit != 'true'
+        run: bash ci/script/download_android_dependencies.sh full "$MANUAL_DEPS_DIR"
+
+      - name: Prepare Android dependencies
+        run: |
+          python3 ci/script/prepare_android_dependencies.py \
+            --profile full \
+            --archives "$MANUAL_DEPS_DIR" \
+            --repository "$GITHUB_WORKSPACE"
+
+      - name: Restore native ripgrep cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tools/native_ripgrep/target
+          key: native-ripgrep-arm64-${{ runner.os }}-${{ runner.arch }}-ndk-${{ env.ANDROID_NDK_VERSION }}-api-${{ env.ANDROID_API_LEVEL }}-rust-${{ env.RUST_VERSION }}-${{ hashFiles('tools/native_ripgrep/Cargo.toml', 'tools/native_ripgrep/Cargo.lock', 'tools/native_ripgrep/**/*.rs') }}
+
+      - name: Build native ripgrep
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android${ANDROID_API_LEVEL}-clang"
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup target add --toolchain "$RUST_VERSION" aarch64-linux-android
+          cargo "+$RUST_VERSION" build \
+            --manifest-path tools/native_ripgrep/Cargo.toml \
+            --release \
+            --target aarch64-linux-android \
+            --locked
+          install -Dm755 \
+            tools/native_ripgrep/target/aarch64-linux-android/release/libvexia_ripgrep.so \
+            app/src/main/jniLibs/arm64-v8a/libvexia_ripgrep.so
+          test -s app/src/main/jniLibs/arm64-v8a/libvexia_ripgrep.so
+
+      - name: Install JavaScript dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install -g pnpm@10.34.5
+          npm ci --no-audit --no-fund
+          npm --prefix web-chat ci --no-audit --no-fund
+          npm --prefix annual-report ci --no-audit --no-fund
+
+      - name: Build WebChat assets
+        run: npm run build:webchat
+
+      - name: Build annual report assets
+        run: npm run build:annualreport
+
+      - name: Build bundled ToolPkg packages
+        run: |
+          npm run build:examples:github
+          python3 tools/example_packages/sync_example_packages.py --no-hot-reload
+
+      - name: Configure Android SDK
+        shell: bash
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Run Gradle build
+        env:
+          DISPATCH_GRADLE_TASK: ${{ inputs.gradle_task }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$EVENT_NAME" in
+            push) gradle_task=assembleDebug ;;
+            workflow_dispatch) gradle_task="$DISPATCH_GRADLE_TASK" ;;
+            *) echo "Unsupported workflow event: $EVENT_NAME" >&2; exit 2 ;;
+          esac
+          chmod +x ./gradlew
+          ./gradlew "$gradle_task" --stacktrace --no-daemon
+
+      - name: Upload Android reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: vexia-android-reports-${{ github.run_number }}
+          path: |
+            app/build/reports/**
+            build/reports/**
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload successful Android outputs
+        if: success()
+        uses: actions/upload-artifact@v6
+        with:
+          name: vexia-android-apk-${{ github.run_number }}
+          path: |
+            app/build/outputs/apk/**/*.apk
+            app/build/outputs/bundle/**/*.aab
+          if-no-files-found: error
+          retention-days: 14
